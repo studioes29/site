@@ -486,12 +486,15 @@
   };
   const mailOk = m => /^\S+@\S+\.\S+$/.test(m || '');
 
+  /* Black Friday : site Vitrine à 490 € au lieu de 990 €, du 27 novembre 2026 au 30 novembre inclus (heure de Paris).
+     Pendant l'offre, la commande du Vitrine passe par une demande (la fonction de paiement en ligne garde 990 €). */
+  const BF_SITE = (() => { const t = Date.now(); return /[?&]blackweek\b/.test(location.search) || (t >= Date.parse('2026-11-27T00:00:00+01:00') && t < Date.parse('2026-12-01T00:00:00+01:00')); })();
   /* devis : grille du 20 octobre 2026, prix « dès » */
   const PJ = {
     mariage: { l: 'Un mariage', g: 'Photographie', ic: 'ap', date: 1, f: { l: 'Formule', o: [['Cérémonie', 1290, 'Moments clés, 4 à 6 h'], ['Journée', 1890, '8 à 10 h sur place'], ['Journée et album', 2590, 'Album imprimé, séance à deux']] }, o: { l: 'Options', o: [['Aperçu de 20 photos le soir même', 150], ['Une heure de plus', 80]] } },
     evenement: { l: 'Un événement', g: 'Photographie', ic: 'ap', date: 1, f: { l: 'Durée', o: [['Concert', 250, 'Spectacle, 1 h 30 à 2 h'], ['Demi-journée', 350, '4 h sur place'], ['Journée ou festival', 550, '8 h sur place, par jour', 'j']] }, o: { l: 'Options', o: [['Sélection livrée le soir même', 150], ['Une heure de plus', 80]] } },
     annee: { l: 'Un suivi photo annuel', g: 'Photographie', ic: 'ca', f: { l: 'Forfait', o: [['4 demi-journées', [1290, 109], 'soit 323 € l’une'], ['8 demi-journées', [2490, 209], 'soit 311 € l’une'], ['12 demi-journées', [3590, 299], 'soit 299 € l’une'], ['Plus de 12', null, 'sur devis']] }, p: { l: 'Paiement', o: [['Par an', 'en une fois'], ['Par mois', 'sur 12 mois']] } },
-    site: { l: 'Un site internet', g: 'Web', ic: 'ec', f: { l: 'Formule', o: [['Essentiel', [490, [6, 12]], 'Une page'], ['Vitrine', [990, [6, 12, 24]], '3 à 5 pages'], ['Sur mesure', [1990, [6, 12, 24]], 'Autant de pages qu’il faut'], ['À définir ensemble', null, 'On en parle']] }, p: { l: 'Paiement, sans frais', o: [['En une fois', 'acompte de 30 %', 0], ['En 6 fois', 'par carte', 6], ['En 12 fois', 'par carte', 12], ['En 24 fois', 'par carte', 24]] }, o: { l: 'En plus', o: [['Reportage photo du lieu et de l’équipe', 350], ['Une fonction sur mesure', null]] } },
+    site: { l: 'Un site internet', g: 'Web', ic: 'ec', f: { l: 'Formule', o: [['Essentiel', [490, [6, 12]], 'Une page'], ['Vitrine', [BF_SITE ? 490 : 990, [6, 12, 24]], BF_SITE ? '3 à 5 pages, 490 € au lieu de 990 € jusqu’au 30 novembre' : '3 à 5 pages'], ['Sur mesure', [1990, [6, 12, 24]], 'Autant de pages qu’il faut'], ['À définir ensemble', null, 'On en parle']] }, p: { l: 'Paiement, sans frais', o: [['En une fois', 'acompte de 30 %', 0], ['En 6 fois', 'par carte', 6], ['En 12 fois', 'par carte', 12], ['En 24 fois', 'par carte', 24]] }, o: { l: 'En plus', o: [['Reportage photo du lieu et de l’équipe', 350], ['Une fonction sur mesure', null]] } },
     app: { l: 'Une application', g: 'Web', ic: 'pl', f: { l: 'Formule', o: [['Outil simple', [490, [6, 12], 9], 'Une seule fonction : devis en ligne, quiz, réservation simple'], ['Application', [990, [6, 12, 24], 19], 'Des comptes : inscriptions d’adhérents, planning, suivi de dossiers'], ['Plateforme', [1990, [6, 12, 24], 39], 'Toute une activité : espace client, paiements, e-mails automatiques'], ['Une idée à préciser', null, 'On en parle']] }, p: { l: 'Paiement, sans frais', o: [['En une fois', 'acompte de 30 %', 0], ['En 6 fois', 'par carte', 6], ['En 12 fois', 'par carte', 12], ['En 24 fois', 'par carte', 24]] } },
     identite: { l: 'Une identité visuelle', g: 'Design graphique', ic: 'gr', f: { l: 'Projet', o: [['Logo et univers', null, 'Logotype, couleurs, typographies'], ['Identité complète', null, 'Charte et déclinaisons'], ['Identité et signalétique', null, 'Enseigne, panneaux, lieux'], ['À définir ensemble', null, 'On en parle']] } },
     campagne: { l: 'Une campagne', g: 'Design graphique', ic: 'ms', date: 1, f: { l: 'Projet', o: [['Événement ou festival', null, 'Affiche et déclinaisons'], ['Saison culturelle', null, 'Direction artistique de saison'], ['Recrutement ou institution', null, 'Message, affichage, réseaux'], ['À définir ensemble', null, 'On en parle']] } },
@@ -596,7 +599,7 @@
   /* ce qui se commande en ligne : tout ce qui a un prix fixe ; les formules « dès » et « à définir » passent par un échange */
   const clesCommande = () => {
     const f = ES.f, o = ES.o; let p = null;
-    if (ES.k === 'site' && f < 2 && !o.includes(1)) { p = [f ? 'site-vitrine' : 'site-essentiel']; if (o.includes(0)) p.push('site-photo'); }
+    if (ES.k === 'site' && f < 2 && !o.includes(1) && !(BF_SITE && f === 1)) { p = [f ? 'site-vitrine' : 'site-essentiel']; if (o.includes(0)) p.push('site-photo'); }
     else if (ES.k === 'app' && f < 2) p = [f ? 'app-application' : 'app-outil'];
     else if (ES.k === 'evenement') { p = [['concert', 'demi', 'journee'][f] + (f === 2 && ES.j > 1 ? '*' + ES.j : '')]; if (o.includes(0)) p.push('soir'); if (o.includes(1)) p.push('heure'); }
     else if (ES.k === 'mariage') { p = [['mariage-ceremonie', 'mariage-journee', 'mariage-album'][f]]; if (o.includes(0)) p.push('soir'); if (o.includes(1)) p.push('heure'); }
