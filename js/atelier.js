@@ -197,14 +197,17 @@ void main(){
       x = Math.min(1 - w / 2, Math.max(w / 2, x)); y = Math.min(1 - h / 2, Math.max(h / 2, y));
       return [x - w / 2, y - h / 2, w, h];
     };
+    let tw = null; // mouvement de caméra en cours
     const taille = () => {
       const d = Math.min(devicePixelRatio || 1, MOB ? 2 : 1.75); W = H.clientWidth; Hh = H.clientHeight;
-      C.width = Math.round(W * d); C.height = Math.round(Hh * d); gl.viewport(0, 0, C.width, C.height);
+      const cw = Math.round(W * d), ch = Math.round(Hh * d), change = C.width !== cw || C.height !== ch;
+      if (change) { C.width = cw; C.height = ch; gl.viewport(0, 0, cw, ch); }
       /* l'enseigne tient lieu de titre : dans une fenêtre étroite, le cadre glisse à droite pour la garder entière */
-      if (!MOB) { const w = Math.min(1, W / Hh / IA) / 1.035, bx = Math.max(cadreX, Math.min(1 - w / 2, NEON[0] + NEON[2] + .014 - w / 2)), dx = bx - base.x; base.x = bx; cx += dx; tcx += dx; }
+      if (!MOB) { const w = Math.min(1, W / Hh / IA) / 1.035, bx = Math.max(cadreX, Math.min(1 - w / 2, NEON[0] + NEON[2] + .014 - w / 2)), dx = bx - base.x; base.x = bx; cx += dx; tcx += dx; if (tw) { tw.a[1] += dx; tw.b[1] += dx; } }
+      if (change && pret) image(performance.now(), true);
     };
+    let pret = false, image = null;
     taille(); addEventListener('resize', taille);
-    let tw = null; // mouvement de caméra en cours
     const bouge = (s2, x2, y2) => { tw = { t0: performance.now(), d: RM ? 1 : 1100, a: [ec, cx, cy], b: [s2, x2, y2] }; ech = s2; tcx = x2; tcy = y2; };
     const zoneLibre = () => {
       let ax0 = 28, ay0 = MOB ? 70 : 92, ax1 = W - 28, ay1 = Hh - (MOB ? 24 : 96);
@@ -224,7 +227,7 @@ void main(){
     const chargeClose = (id) => closeIm[id] || (closeIm[id] = charge(R + 'c-' + id + '-' + moment + '.webp').catch(() => null));
     const volIm = {}, unites = gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS);
     const chargeVol = (id) => volIm[id] || (volIm[id] = (VOLS[id] && unites >= 10 && !RM ? Promise.all(Array.from({ length: NV - 1 }, (_, k) => charge(R + 'v/' + id + '-' + moment + '-' + String(k + 1).padStart(2, '0') + '.webp'))) : Promise.reject()).catch(() => null));
-    let defile = false, spD = -1, enC = null, dolOn = false;
+    let defile = false, spD = -1, enC = null, dolOn = false, dfL = 0;
     if (!MOB && M.closeups) setTimeout(() => {
       let k = Promise.resolve();
       ['photo', 'web', 'graph', 'fill', 'contact'].forEach(id => { k = k.then(() => chargeClose(id)).then(() => chargeVol(id)); });
@@ -289,7 +292,7 @@ void main(){
     if (!MOB && M.chat) charge(R + 'l-chat-' + moment + '.webp').then(im => { kIm = im; maj(7, T.K, im); gl.uniform4fv(U('uKR'), M.chat.rect); }).catch(() => {});
 
     /* ---------- interactions ---------- */
-    let hovZ = 0, hovA = 0, tx = 0, ty = 0, mx = 0, my = 0, survol = 0, flT = -9e9, plT = -9e9, teT = -9e9, neT = -9e9, mixT = -1, chargeB = null, imgB = null, enVue = true;
+    let tactile = false, pfL = 1, spL = -1; let hovZ = 0, hovA = 0, tx = 0, ty = 0, mx = 0, my = 0, survol = 0, flT = -9e9, plT = -9e9, teT = -9e9, neT = -9e9, mixT = -1, chargeB = null, imgB = null, enVue = true;
     const versImage = (e) => { const r = C.getBoundingClientRect(), R0 = rect(ec, cx, cy); return [R0[0] + (e.clientX - r.left) / r.width * R0[2], R0[1] + (e.clientY - r.top) / r.height * R0[3]]; };
     const ecranSous = (e) => {
       if (vol) return null;
@@ -307,6 +310,7 @@ void main(){
     const milieu = () => { const [a, b] = [...doigts.values()], rc = C.getBoundingClientRect(); return [(a[0] + b[0]) / 2 - rc.left, (a[1] + b[1]) / 2 - rc.top, Math.hypot(a[0] - b[0], a[1] - b[1]) || 1]; };
     const finPince = () => { pince = null; if (ech < 1.12) { glisse = borneG(cx - base.x); bouge(1, base.x + glisse, base.y); tw.d = 450; } };
     C.addEventListener('pointerdown', e => {
+      tactile = e.pointerType !== 'mouse'; if (tactile) tx = ty = 0;
       doigts.set(e.pointerId, [e.clientX, e.clientY]);
       if (MOB && !ouverte && !vol && doigts.size === 2) {
         const [mx, my, d] = milieu(), q = rect(ec, cx, cy);
@@ -319,7 +323,8 @@ void main(){
     const bloque = (e) => { if (MOB && !ouverte && (pince || (e.touches && e.touches.length > 1))) e.preventDefault(); };
     C.addEventListener('touchstart', bloque, { passive: false }); C.addEventListener('touchmove', bloque, { passive: false }); C.addEventListener('gesturestart', e => { if (MOB) e.preventDefault(); });
     C.addEventListener('pointermove', e => {
-      const r = C.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width) * 2 - 1; ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      const r = C.getBoundingClientRect(); tactile = e.pointerType !== 'mouse';
+      if (!tactile) { tx = ((e.clientX - r.left) / r.width) * 2 - 1; ty = ((e.clientY - r.top) / r.height) * 2 - 1; }
       if (doigts.has(e.pointerId)) doigts.set(e.pointerId, [e.clientX, e.clientY]);
       if (MOB && pince && doigts.size >= 2) {
         const [mx, my, d] = milieu(), s = Math.max(1, Math.min(3, pince.s0 * d / pince.d0)), q = rect(s, .5, .5);
@@ -408,12 +413,15 @@ void main(){
 
     /* ---------- boucle ---------- */
     const t0 = performance.now(); let tp = 0, demoT = 0, telT = -9e9, mainT = -9e9, msgI = Math.floor(Date.now() / 11000);
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !enVue) { enVue = true; requestAnimationFrame(image); } enVue = v; }).observe(H);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; enVue = v; if (v) suite(); }).observe(H);
     H.classList.add('at-pret');
-    function image(t) {
+    let raf = 0; const suite = () => { if (!raf && enVue) raf = requestAnimationFrame(image); };
+    image = function (t, hors) {
+      if (!hors) raf = 0;
       if (!enVue) return;
-      const el = (t - t0) / 1000, dt = Math.min(.1, Math.max(.001, (t - (tp || t)) / 1000)); tp = t; const k = RM ? 1 : 1 - Math.exp(-dt * 3.6), k2 = 1 - Math.exp(-dt * 3);
-      const ax = MOB ? Math.sin(el * .35) * .22 : tx, ay = MOB ? Math.cos(el * .27) * .14 : ty;
+      if (t < tp) t = tp; /* Safari : l'heure de l'image peut être en léger retard sur performance.now() */
+      const el = (t - t0) / 1000, dt = hors ? .001 : Math.min(.1, Math.max(.001, (t - (tp || t)) / 1000)); tp = t; const k = RM ? 1 : 1 - Math.exp(-dt * 3.6), k2 = 1 - Math.exp(-dt * 3);
+      const seul = MOB || tactile, ax = seul ? Math.sin(el * .35) * .22 : tx, ay = seul ? Math.cos(el * .27) * .14 : ty;
       if (MOB && dragX === null && !ouverte && Math.abs(vx) > 1e-4) { const g2 = borneG(glisse + vx * dt); if (g2 === glisse) vx = 0; glisse = g2; vx *= Math.exp(-dt * 4.5); cx = tcx = base.x + glisse; }
       mx += (ax - mx) * k2; my += (ay - my) * k2;
       let ne0 = 1;
@@ -440,8 +448,12 @@ void main(){
         }
       }
       /* défilement : la caméra entre dans la pièce, vers le mur de photos */
-      const sp = it.fin ? Math.min(1, Math.max(0, scrollY / (Hh * .8))) : 0;
+      const spC = it.fin ? Math.min(1, Math.max(0, scrollY / (Hh * .8))) : 0;
+      if (spL < 0 || RM) spL = spC; else { spL += (spC - spL) * (1 - Math.exp(-dt * 14)); if (Math.abs(spC - spL) < .0004) spL = spC; }
+      const sp = spL;
       defile = sp > 0 && !ouverte && !vol && cm < .01;
+      /* zone ouverte ou refermée en cours de défilement : la poussée s'installe et se retire en douceur, sans saut de cadre */
+      dfL += ((defile ? 1 : 0) - dfL) * (RM ? 1 : 1 - Math.exp(-dt * 9)); if (dfL < .001) dfL = 0; else if (dfL > .999) dfL = 1;
       if (sp !== spD) { spD = sp; H.style.setProperty('--sd', sp.toFixed(3)); }
       if (tw) {
         const p = Math.min(1, (t - tw.t0) / tw.d), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
@@ -449,7 +461,7 @@ void main(){
         if (p >= 1) tw = null;
       } else { ec += (ech - ec) * k; cx += (tcx - cx) * k; cy += (tcy - cy) * k; }
       gl.uniform4fv(U('uR'), rect(ec, cx, cy));
-      const pf = RM || ouverte === 'web' ? 0 : (ouverte ? .4 : 1); gl.uniform2f(U('uPar'), -mx * pf, -my * pf);
+      const pf = RM || ouverte === 'web' ? 0 : (ouverte ? .4 : 1); pfL += (pf - pfL) * (RM ? 1 : k); gl.uniform2f(U('uPar'), -mx * pfL, -my * pfL);
       gl.uniform1f(U('uT'), el);
       { const kh = 1 - Math.exp(-dt * 11); let cible = survol ? 1 : 0;
         if (survol && survol !== hovZ) { if (hovA < .04) hovZ = survol; else cible = 0; }
@@ -490,15 +502,17 @@ void main(){
         if (fini) { const f = vol.fin; vol = null; if (f) f(); }
       } else {
         gl.uniform4f(U('uW'), 1 - cm, 0, 0, cm); if (cm > 0) gl.uniform4fv(U('uRC'), rectClose(t));
-        if (defile) { /* la caméra avance vers le mur de photos : poussée nette sur le rendu, les plans proches glissent plus vite (profondeur) */
-          const b = (M.cibles && M.cibles.photo) || [.3, .1, .7, .3], e = lisse(sp), ty2 = MOB ? (NEON[1] + (b[1] + b[3]) / 2) / 2 : (b[1] + b[3]) / 2, fx = MOB ? cx : cx + ((b[0] + NEON[0] + NEON[2]) / 2 - cx) * e, fy = cy + (ty2 - cy) * e;
+        if (dfL > 0 && !vol && cm < .01) { /* la caméra avance vers le mur de photos : poussée nette sur le rendu, les plans proches glissent plus vite (profondeur) */
+          const b = (M.cibles && M.cibles.photo) || [.3, .1, .7, .3], e = lisse(sp) * dfL, ty2 = MOB ? (NEON[1] + (b[1] + b[3]) / 2) / 2 : (b[1] + b[3]) / 2, fx = MOB ? cx : cx + ((b[0] + NEON[0] + NEON[2]) / 2 - cx) * e, fy = cy + (ty2 - cy) * e;
           gl.uniform4fv(U('uR'), rect(ec + (MOB ? .32 : .42) * e, fx, fy)); gl.uniform3f(U('uDol'), fx, fy, (MOB ? .24 : .3) * e); dolOn = true;
         } else if (dolOn) { gl.uniform3f(U('uDol'), .5, .5, 0); dolOn = false; }
       }
       if (kIm && lampe === lampe0 && mixT < 0 && !RM && it.fin) { gl.uniform1f(U('uKF'), (el * 6) % 48); gl.uniform1f(U('uKOn'), 1); } else gl.uniform1f(U('uKOn'), 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      requestAnimationFrame(image);
-    }
-    requestAnimationFrame(image);
+      if (!hors) suite();
+    };
+    pret = true; suite();
+    /* retour sur l'onglet : on repart de l'instant présent, sans rattraper le temps passé ailleurs */
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { tp = 0; suite(); } });
   }
 })();

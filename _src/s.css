@@ -991,7 +991,8 @@ p.inc svg{margin-top:2px}
 .croise2 h2 .it{display:block;font-size:.55em;letter-spacing:-.02em;margin-top:.15em}
 .croise2 p{margin:14px 0 20px;max-width:34em;color:var(--mu)}
 @media (max-width:640px){.croise2{grid-template-columns:1fr}}
-.nav a[aria-current="page"]{opacity:1;font-weight:600}
+.nav a[aria-current="page"]{opacity:1;font-weight:600;background:rgba(20,20,20,.08);box-shadow:inset 0 0 0 1px rgba(20,20,20,.1)}
+.hd.dk .nav a[aria-current="page"]{background:rgba(238,237,246,.16);box-shadow:inset 0 0 0 1px rgba(238,237,246,.22)}
 .nav .nv-fill{color:var(--fl3)}
 .hd.dk .nav .nv-fill{color:var(--fl2)}
 .hero3 h1{white-space:normal;margin-left:0;text-wrap:balance}

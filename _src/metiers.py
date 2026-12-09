@@ -300,7 +300,7 @@ of = entete('Offres', 'Offres', 'Prix de départ et formules.', 'Photographie, s
 of += '''
 <section class="sec feuille fo-f u-menthe" id="of-photo" aria-labelledby="t-op">
   <div class="w">
-    <div class="sec-t rv"><div><p class="pt"><i>01</i><span>Photographie</span></p><h2 class="d" id="t-op">Les formules<span class="it">Événement, suivi annuel, mariage.</span></h2></div><p class="lead">Un reportage ponctuel, un photographe attitré à l’année ou une journée de mariage. Livraison d’une sélection retouchée, droits d’utilisation inclus.</p></div>
+    <div class="sec-t rv"><div><p class="pt"><i>01</i><span>Photographie</span></p><h2 class="d" id="t-op">Photographie<span class="it">Événement, suivi annuel, mariage.</span></h2></div><p class="lead">Un reportage ponctuel, un photographe attitré à l’année ou une journée de mariage. Livraison d’une sélection retouchée, droits d’utilisation inclus.</p></div>
 ''' + offres_ph + '''
   </div>
 </section>
