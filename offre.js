@@ -37,7 +37,7 @@
     var majA = function () {
       var v = +s.value, y = v >= 2 ? 450 : 0
       au.querySelector('[data-px=sv]').textContent = nb(v * 450); au.querySelector('[data-px=sy]').textContent = nb(y)
-      syn.style.opacity = y ? '' : '.5'
+      syn.classList.toggle('off', !y)
       au.querySelector('[data-tot]').textContent = nb(v * 450 + y)
     }
     s.addEventListener('input', majA); majA()

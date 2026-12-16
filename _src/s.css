@@ -2886,3 +2886,46 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .ag .of[data-fm]{cursor:default}
 .ag .of[data-fm] .bt{background:var(--ink)!important;color:#fff!important}
 .ag .of[data-fm] .bt .ar{background:#ffffff26!important;color:#fff}
+
+/* Outils et Audit (17 déc.) */
+/* réalisations sur feuille claire : des cartes à l'encre, jamais de blanc sur beige */
+.ag .ro-f .ad{background:var(--ink);color:var(--papier);box-shadow:none}
+.ag .ro-f .ad-l span{color:rgba(247,244,236,.66)}
+.ag .ro-f .ad:nth-child(n){margin-top:0}
+/* prix écrit en toutes lettres : sur une ligne, à la taille du titre de la carte */
+.bl-p b.tx{font-size:clamp(34px,4.2vw,60px);letter-spacing:-.06em;line-height:.92;white-space:nowrap}
+/* renvoi vers l'audit : une phrase et un bouton, sous un filet */
+.pont{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:clamp(30px,3.6vw,52px);padding-top:clamp(24px,2.8vw,36px);border-top:1px solid rgba(247,244,236,.18)}
+.pont p{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.05em;line-height:1.05}
+/* Audit : les trois temps en liste, la fiche de diagnostic en exemple */
+.rcv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,90px);align-items:start}
+.rcv-l{margin:0;padding:0;list-style:none;border-top:1px solid rgba(20,20,20,.16)}
+.rcv-l li{display:grid;gap:8px;padding:clamp(20px,2.2vw,30px) 0;border-bottom:1px solid rgba(20,20,20,.16)}
+.rcv-l b{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.05em;line-height:1.02}
+.rcv-l p{max-width:30em;font-size:16px;line-height:1.45;color:var(--mu)}
+.fd{margin:0;padding:clamp(22px,2.6vw,36px);border-radius:var(--r);background:var(--ink);color:var(--papier)}
+.fd figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fd figcaption b{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.05em;line-height:1.05}
+.fd figcaption span{flex:none;padding:5px 11px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(247,244,236,.32);font-size:13px;line-height:1.2}
+.fd-s{margin-top:6px;font-size:15px;color:rgba(247,244,236,.66)}
+.fd table{width:100%;margin-top:clamp(18px,2vw,26px);border-collapse:collapse;font-size:15px;line-height:1.35}
+.fd th{padding:0 0 10px;font-weight:500;font-size:13.5px;text-align:left;color:rgba(247,244,236,.66)}
+.fd th:last-child,.fd td:last-child{text-align:right;white-space:nowrap}
+.fd td{padding:13px 0;border-top:1px solid rgba(247,244,236,.16);vertical-align:top}
+.fd td:first-child{padding-right:14px}
+.fd-o{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 16px;margin-top:clamp(14px,1.8vw,22px);padding:18px 20px;border-radius:var(--r2);background:var(--papier);color:var(--ink)}
+.fd-o small{grid-column:1/-1;font-size:13.5px;color:var(--mu)}
+.fd-o span{font-size:16px;font-weight:600;line-height:1.3}
+.fd-o b{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.05em;line-height:.9;white-space:nowrap}
+@media (max-width:860px){.rcv{grid-template-columns:1fr}.fd-o span{grid-column:1/-1}.fd-o b{grid-column:1/-1;margin-top:8px}}
+/* module d'audit : le calcul à gauche, le total à droite ; la ligne inactive en contour, sans gris */
+.ag .sz-au{max-width:none;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:stretch}
+.ag .sz-au .sz-r{display:flex;flex-direction:column}
+.ag .sz-au .sz-tot{flex:1;margin-top:0;flex-direction:column;align-items:flex-start;justify-content:space-between;flex-wrap:nowrap;padding:clamp(24px,2.6vw,36px)}
+.ag .sz-au .sz-c.off{background:none;box-shadow:inset 0 0 0 1.5px rgba(247,244,236,.3);color:rgba(247,244,236,.72)}
+.ag .sz-au .sz-c.off .sz-t>span{color:inherit}
+@media (max-width:860px){.ag .sz-au{grid-template-columns:1fr}.ag .sz-au .sz-tot{gap:22px}}
+/* citation sur feuille claire : le complément reste lisible */
+.ag .u-papier .pv .lead{color:var(--mu)}
+/* modules sur feuille noire : lignes et total dans le même beige */
+.ag [data-dark] .sz-c{background:var(--papier)}

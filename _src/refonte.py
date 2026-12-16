@@ -59,7 +59,7 @@ def regle(id, val, mn, mx, lab, cls=''):
             '<input id="%s" type="number" inputmode="numeric" min="%d" max="%d" value="%d" aria-label="%s">'
             '<button type="button" data-d="1" aria-label="Un de plus">+</button></span>') % (cls, id, mn, mx, val, lab)
 
-SCRIPT_OFFRE = '<script src="/offre.js?v=6" defer></script>'
+SCRIPT_OFFRE = '<script src="/offre.js?v=7" defer></script>'
 
 # ---------- Culture ----------
 FQ_CU = [
@@ -201,16 +201,24 @@ FQ_OU = [
     ('L’outil utilise-t-il l’intelligence artificielle ?', 'Par défaut, non : nous concevons avec l’IA, mais l’outil fonctionne sans elle. Si une fonction en a besoin, nous vous le disons avant et vous décidez.'),
     ('Et si nos besoins changent ?', 'L’outil évolue avec vous. Chaque ajout est chiffré à part, avant d’être fait.'),
 ]
-cartes_ou = '<div class="bls">%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p><p class="au-l rv"><a class="bt cl" href="/audit/">Plusieurs services à équiper ? Commencez par un audit %s</a></p>' % (
+# Réalisations : une rangée d'écrans, un par tâche, qui mène à l'étude de cas (textes repris de la vitrine)
+REAL_OU = [('Tableau de bord', 'Flouz, application de budget', '/projets/flouz/', '/projets/flouz/img/tableau-800.webp'),
+           ('Budgets', 'Flouz, application de budget', '/projets/flouz/', '/projets/flouz/img/budget-800.webp'),
+           ('Objectifs', 'Flouz, application de budget', '/projets/flouz/', '/projets/flouz/img/objectifs-800.webp'),
+           ('Tâches du jour', 'Plateforme interne, outil de gestion', '/projets/plateforme-interne/', '/projets/plateforme-interne/img/maintenant-800.webp'),
+           ('Clients', 'Plateforme interne, outil de gestion', '/projets/plateforme-interne/', '/projets/plateforme-interne/img/clients-800.webp'),
+           ('Argent', 'Plateforme interne, outil de gestion', '/projets/plateforme-interne/', '/projets/plateforme-interne/img/argent-800.webp')]
+real_ou = ''.join('<a class="ad" href="%s"><span class="ad-i"><img src="%s" alt="%s : %s" loading="lazy" width="800" height="1067"></span><span class="ad-l"><b class="d">%s</b><span>%s</span></span></a>' % (l, im, k.split(',')[0], t.lower(), t, k) for t, k, l, im in REAL_OU)
+cartes_ou = ('<div class="bls">%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p>'
+             '<div class="pont rv"><p class="d">Plusieurs services à équiper ?</p><a class="bt ct" href="/audit/">Commencer par un audit %s</a></div>') % (
     carte('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Vos données à votre nom', 'Pris en main avec vous'], '/projets/flouz/img/cover-800.webp', 'Décrire mon besoin', 'data-est data-k="app"'),
-    carte('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/projets/plateforme-interne/img/cover-800.webp', 'Décrire mon projet', 'data-est data-k="app"', '', True).replace('<span class="u">€</span>', ''), E, ar())
-ou_droite = '<div class="mh-trio" aria-hidden="true"><span class="tr-c" style="position:relative;display:block"><img src="/projets/flouz/img/budget.webp" alt="" width="1200" height="1600"></span></div>'
+    carte('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/projets/plateforme-interne/img/cover-800.webp', 'Décrire mon projet', 'data-est data-k="app"', '', True).replace('<span class="u">€</span>', '').replace('<b class="d">Sur devis</b>', '<b class="d tx">Sur devis</b>'), E, ar())
 ou_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="app">Décrire mon besoin %s</button></div>' % AR
 ou = entete('Outils', 'Un outil', 'à la place du tableur.', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning.',
             ' u-noir mh-wb-s', FG('Outils', 'right:-3vw;font-size:calc(var(--fg-t) * 1.15)'), '', ou_act, True)
-ou += ('<section class="sec feuille vi-f u-papier" id="vitrine" aria-labelledby="t-vi">' + FG('Écrans', 'left:-2vw;bottom:-.34em;--vy:-80px;font-size:calc(var(--fg-t) * .8)') +
-       '<div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Réalisations</span></p><h2 class="d" id="t-vi">Réalisations<span class="it">Un outil, une tâche.</span></h2></div></div>'
-       '<div class="vi rv">' + vit_outils + '</div></div></section>'
+ou += ('<section class="sec feuille ro-f u-papier" id="realisations" aria-labelledby="t-re">'
+       '<div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-re">Réalisations<span class="it">Un outil, une tâche.</span></h2></div></div>'
+       '<div class="adl">' + real_ou + '</div></div></section>'
        + offre('02', 'offre', 'Outils', 'à partir de 490' + E, '', cartes_ou, 'u-noir')
        + faq(FQ_OU) + contact_r('Votre outil, chiffré sous 48 heures.', 'Web'))
 page('metiers/outils', 'Outils de gestion sur mesure · Studio ES', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning. À partir de 490 €.',
@@ -226,19 +234,28 @@ FQ_AU = [
     ('Que se passe-t-il si la collaboration s’arrête ?', 'Le code source et les données vous sont remis, et chaque outil est documenté pour être repris par un autre prestataire.'),
     ('Et notre prestataire informatique ?', 'Nous travaillons avec lui. Il est informé dès l’audit et garde la main sur votre système.'),
 ]
-recu = '<div class="rc3 rv">%s</div>' % ''.join('<div class="rc3-c"><i class="d">%s</i><b class="d">%s</b><p>%s</p></div>' % x for x in [
-    ('1', 'Une demi-journée par service', 'Sur place, avec les agents qui font le travail.'),
-    ('2', 'Une fiche de diagnostic', 'Par service : tâches relevées, temps passé, outil proposé et son prix.'),
-    ('3', 'Une synthèse', 'À partir de deux services, une restitution à la direction.')])
-audit = ('<div class="sz sz-au rv" data-au><div class="sz-q"><p class="d"><label for="au-n">Services à auditer</label></p>' + regle('au-n', 1, 1, 30, 'Nombre de services') + '</div>'
+# Ce que vous recevez : les trois temps, et la fiche de diagnostic montrée telle qu'elle est remise (exemple)
+recu = ('<div class="rcv rv"><ol class="rcv-l">%s</ol>'
+        '<figure class="fd" aria-label="Exemple de fiche de diagnostic"><figcaption><b class="d">Fiche de diagnostic</b><span>Exemple</span></figcaption>'
+        '<p class="fd-s">Service des ressources humaines</p>'
+        '<table><thead><tr><th scope="col">Tâches relevées</th><th scope="col">Temps passé</th></tr></thead><tbody>'
+        '<tr><td>Suivi des demandes de congés</td><td>6&nbsp;h par mois</td></tr>'
+        '<tr><td>Relance des pièces manquantes</td><td>4&nbsp;h par mois</td></tr>'
+        '<tr><td>Mise à jour du tableau des effectifs</td><td>3&nbsp;h par mois</td></tr></tbody></table>'
+        '<p class="fd-o"><small>Outil proposé</small><span>Suivi des demandes, avec relances</span><b class="d">490' + E + '</b></p></figure></div>') % ''.join(
+    '<li><b class="d">%s</b><p>%s</p></li>' % x for x in [
+    ('Une demi-journée par service', 'Sur place, avec les agents qui font le travail.'),
+    ('Une fiche de diagnostic', 'Par service : tâches relevées, temps passé, outil proposé et son prix.'),
+    ('Une synthèse', 'À partir de deux services, une restitution à la direction.')])
+audit = ('<div class="sz sz-au rv" data-au><div class="sz-g"><div class="sz-q"><p class="d"><label for="au-n">Services à auditer</label></p>' + regle('au-n', 1, 1, 30, 'Nombre de services') + '</div>'
          '<div class="sz-b"><div class="sz-c"><span class="sz-t"><b class="d">Audit des services</b><span>450' + E + ' par service : une demi-journée sur place et sa fiche de diagnostic.</span></span><em data-px="sv">450' + E + '</em></div>'
-         '<div class="sz-c" data-syn><span class="sz-t"><b class="d">Synthèse et restitution</b><span>À partir de deux services.</span></span><em data-px="sy">0' + E + '</em></div></div>'
-         '<div class="sz-tot"><p><small>Votre audit</small><b class="d" data-tot>450' + E + '</b></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div>'
-         '<ul class="sz-n"><li>Les outils retenus sont chiffrés à part, à partir de 490' + E + '.</li></ul></div>')
+         '<div class="sz-c" data-syn><span class="sz-t"><b class="d">Synthèse et restitution</b><span>À partir de deux services.</span></span><em data-px="sy">0' + E + '</em></div></div></div>'
+         '<div class="sz-r"><div class="sz-tot"><p><small>Votre audit</small><b class="d" data-tot>450' + E + '</b></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div>'
+         '<ul class="sz-n"><li>Les outils retenus sont chiffrés à part, à partir de 490' + E + '.</li></ul></div></div>')
 au_act = '<div class="mh-ac"><a class="bt" href="#offre">Chiffrer mon audit %s</a></div>' % AR
 au = entete('Audit', 'L’audit', 'avant l’outil.', 'Une demi-journée dans chaque service pour relever les tâches répétitives et dire, par écrit, lesquelles un outil peut alléger.',
             ' u-noir mh-wb-s', FG('Audit', 'right:-3vw;font-size:calc(var(--fg-t) * 1.15)'), '', au_act, True)
-au += ('<section class="sec feuille u-papier" aria-labelledby="t-rc"><div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Le déroulé</span></p><h2 class="d" id="t-rc">Ce que vous recevez<span class="it">Par écrit, service par service.</span></h2></div></div>' + recu + '</div></section>'
+au += ('<section class="sec feuille u-papier" aria-labelledby="t-rc"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-rc">Ce que vous recevez<span class="it">Par écrit, service par service.</span></h2></div></div>' + recu + '</div></section>'
        + offre('02', 'offre', 'Audit', 'à partir de 450' + E, '', audit, 'u-noir')
        + '<section class="sec feuille u-papier" aria-label="Résultats"><div class="w pv rv"><p class="pv-c d">Dans un service administratif où ce dispositif est en place, les tâches récurrentes prennent jusqu’à quatre fois moins de temps.</p>'
          '<p class="lead">Ce temps ne supprime pas un poste : il revient aux missions que le service repoussait.</p></div></section>'
