@@ -7,9 +7,9 @@ Prix de départ publics : reportage photo d'événement dès 250 € ; mariage e
 ## Métiers
 
 - [Photographie](https://studioes.fr/metiers/photographie/) : reportage sur le vif, sans poses ni mise en scène, puis une sélection resserrée et retouchée. Concerts, festivals, institutions, entreprises, mariages.
-- [Sites et applications](https://studioes.fr/metiers/sites-et-outils/) : sites rédigés, référencés et mis en ligne ; applications web et outils sur mesure (gestion, réservation, devis en ligne).
-- [Design graphique](https://studioes.fr/metiers/graphisme/) : identités visuelles, campagnes et directions artistiques, éditions, signalétique.
-- [Offres et tarifs](https://studioes.fr/offres/) : toutes les formules, prix de départ et options.
+- [Sites et applications](https://studioes.fr/metiers/sites/) : sites rédigés, référencés et mis en ligne ; applications web et outils sur mesure (gestion, réservation, devis en ligne).
+- [Design graphique](https://studioes.fr/metiers/culture/) : identités visuelles, campagnes et directions artistiques, éditions, signalétique.
+- [Offres et tarifs](https://studioes.fr/tarifs/) : toutes les formules, prix de départ et options.
 
 ## Réalisations
 

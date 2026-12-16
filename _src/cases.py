@@ -182,11 +182,11 @@ def page(c):
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": url + "#projet", "name": '%s, %s' % (c['nom'], c['k'][0].lower()), "url": url, "inLanguage": "fr-FR", "image": url + "img/og.jpg", "creator": {"@id": "https://studioes.fr/#studio"}, "keywords": "identité visuelle, logo, " + c['k'][1].lower()},
                                                           {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio ES", "item": "https://studioes.fr/"}, {"@type": "ListItem", "position": 2, "name": c['nom'], "item": url}]}]}
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False), h, count=1, flags=re.S)
-    h = h.replace('<a class="ret" href="/realisations/"', '<a class="ret" href="/metiers/graphisme/"')
+    h = h.replace('<a class="ret" href="/"', '<a class="ret" href="/metiers/culture/"')
     pal = b['pal']
     w, hh = sz('cover')
     m = ['<main>', '<section class="fh w" aria-labelledby="t" style="--pc:%s;--pc2:%s">' % (b['dark'] if c['slug'] != 'creche-oceane' else pal[1][1], pal[1][1] if c['slug'] != 'creche-oceane' else pal[2][1]),
-         '  <div class="tx">', '    <p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/graphisme/">Graphisme</a></p>',
+         '  <div class="tx">', '    <p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/culture/">Graphisme</a></p>',
          '    <h1 class="d" id="t">%s<span class="se">%s</span></h1>' % (esc(c['nom']), esc(nb(c['se']))),
          '    <div class="k">%s</div>' % ''.join('<span>%s</span>' % esc(x) for x in c['k']),
          '    <dl class="meta">', '    <div><dt>Client</dt><dd>%s</dd></div>' % esc(c['nom']), '    <div><dt>Intervention</dt><dd>%s</dd></div>' % esc(c['inter']),

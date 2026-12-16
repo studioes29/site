@@ -5,13 +5,19 @@ import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIBLES = {
     'a-propos': '/#contact', 'about': '/#contact', 'contact': '/#contact', 'services': '/',
-    'atrium': '/metiers/photographie/#reportages', 'photographie': '/metiers/photographie/', 'graphisme': '/metiers/graphisme/',
-    'campagnes': '/metiers/graphisme/#campagnes', 'portfolio': '/realisations/', 'projects': '/realisations/', 'work': '/realisations/',
-    'budget': '/projets/budget-participatif/', 'campagne-festin-dmouettes-2025': '/projets/festin-d-mouettes/', 'festin-dmouettes-2026': '/projets/festin-d-mouettes/',
+    'photographie': '/metiers/photographie/', 'graphisme': '/metiers/culture/',
+    'campagnes': '/metiers/culture/', 'portfolio': '/', 'projects': '/', 'work': '/',
+    'budget': '/', 'campagne-festin-dmouettes-2025': '/projets/festin-d-mouettes/', 'festin-dmouettes-2026': '/projets/festin-d-mouettes/',
     'la-soute-saison-culturelle-2627': '/projets/la-soute/', 'soute': '/projets/la-soute/', 'marelle': '/projets/mjc-la-marelle/',
-    'recrutement': '/projets/campagnes-de-recrutement/', 'voeux': '/projets/voeux-2025/',
-    'digue': '/inauguration/', 'square': '/inauguration/', 'forum': '/forum-asso/',
-    'covering-camion-frigorifique': '/signaletique/', 'signaletique-aire-de-carenage': '/signaletique/', 'un-sac-qui-a-la-cote': '/editions/',
+    'recrutement': '/', 'voeux': '/',
+    'digue': '/', 'square': '/', 'forum': '/',
+    'covering-camion-frigorifique': '/metiers/culture/', 'signaletique-aire-de-carenage': '/metiers/culture/', 'un-sac-qui-a-la-cote': '/editions/',
+    # refonte 2027 : pages remplacées ou retirées
+    'metiers/sites-et-outils': '/metiers/sites/', 'metiers/graphisme': '/metiers/culture/', 'offres': '/tarifs/', 'realisations': '/',
+    'identites': '/metiers/culture/', 'signaletique': '/metiers/culture/',
+    **{x: '/metiers/photographie/' for x in ('synapson', 'the-avener', 'sara-lugo', 'inauguration', 'voeux-ph', 'forum-asso', 'commemo', 'fl-auto-photo')},
+    **{'projets/' + x: '/' for x in ('academie-des-sports', 'boucherie-les-fistons', 'budget-participatif', 'campagnes-de-recrutement', 'christopher-poupon', 'creche-oceane', 'don-d-organes',
+                                     'elodie-viconte', 'ete-sportif', 'fl-auto', 'laureen-boudigou', 'maison-ble', 'mam-our-et-merveilles', 'molan-move', 'objectif-zero-plastique', 'voeux-2025')},
 }
 GABARIT = ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Studio ES</title><link rel="canonical" href="https://studioes.fr{c}">'
            '<meta http-equiv="refresh" content="0; url={u}"><script>location.replace("{u}")</script></head><body><a href="{u}">Studio ES</a></body></html>\n')

@@ -15,8 +15,7 @@ def ar(): return '<span class="ar"><svg class="i"><use href="#ar"/></svg></span>
 
 # ---------- galeries de graphisme (même visionneuse que les reportages) ----------
 GRAPH = [
-    ('identites', 'Identités visuelles', 'ident', ['fl-auto-id-2', 'pierceval-1', 'maison-ble-1', 'laureen-1', 'poupon-1', 'oceane-1', 'molan-move-1', 'viconte-1']),
-    ('signaletique', 'Signalétique', 'ident', ['carenage-1', 'jardin-1', 'jardin-3', 'totem-1', 'totem-2', 'creche-sig-1', 'creche-sig-4', 'creche-sig-6']),
+    ('atrium', 'Atrium', 'edit', ['atrium-1', 'atrium-2', 'atrium-3', 'atrium-4', 'atrium-5']),
     ('affiches', 'Affiches', 'camp', ['affiches-2', 'affiches-4', 'affiches-6', 'affiches-8', 'affiches-10', 'affiches-12', 'affiches-14', 'affiches-15', 'affiches-16']),
     ('editions', 'Éditions', 'edit', ['marelle-1', 'marelle-2', 'marelle-3', 'marelle-4', 'marelle-5', 'editions-1', 'editions-4', 'editions-5', 'editions-6', 'editions-7', 'saisons-ellipse-67', 'fdm-4', 'fdm-2']),
 ]
@@ -74,6 +73,10 @@ TR = [
     ('Danakil', '#r=danakil', '/p/t/danakil-8.webp', 'photo', 'Concert'),
     ('Festidreuz', '#r=pub-festidreuz', '/p/t/pub-festidreuz-1.webp', 'photo', 'Festival'),
 ]
+# refonte 2027 : seuls les projets des quatre services restent publiés
+GARDE = ('Pierceval Tattoo', 'Matmatah', 'La Soute', 'Les Petites Folies', 'MJC La Marelle', 'L’Ellipse', 'Fest’in d’mouettes', 'flouz.', 'Plateforme interne', 'Fill',
+         'Philippe Katerine', 'Le Chant de l’Eucalyptus', 'Affiches', 'Fatal Bazooka', 'Danakil', 'Festidreuz')
+TR = [t for t in TR if t[0] in GARDE]
 NOM = {'photo': 'Photographie', 'web': 'Web', 'graph': 'Graphisme'}
 def tuile(t, cls='', n=0):
     """Carte nuancier : l'image cadrée sur une puce claire, l'étiquette dessous avec les pastilles de discipline."""
@@ -89,7 +92,7 @@ def tuile(t, cls='', n=0):
             '<span class="nu-l"><b>%s</b><span>%s</span><small>%s</small></span></a>') % (
         T[0], ' nu-x' if len(T) > 1 else '', cls, href, ' data-r="%s"' % g if g else '', tags, img, titre, ligne[0].lower() + ligne[1:], w, h, badge, titre, ligne, lab)
 
-SEL = ['Genezio', 'Pierceval Tattoo', 'Les Petites Folies', 'La Soute', 'FL Auto', 'Campagnes de recrutement', 'Inauguration', 'MJC La Marelle']
+SEL = ['Genezio', 'Pierceval Tattoo', 'Les Petites Folies', 'La Soute', 'flouz.', 'L’Ellipse', 'Matmatah', 'MJC La Marelle']
 # la première carte reçoit la photographie de la bannière : au défilement, la scène se rétracte exactement à sa place
 SCENE = ('Genezio', '#r=genezio', '/h/scene-900.webp', 'photo', 'Concert')
 carte = tuile(SCENE, ' nu-scene')
@@ -150,7 +153,7 @@ def _srcset(m, h=''):
     return tag.replace(' src="%s"' % src, ' src="%s" srcset="%s" sizes="%s"' % (src, jeu, sizes), 1)
 def adapte(h): return re.sub(r'<img [^>]*?src="(/[^"]+\.(?:jpg|webp))"[^>]*>', lambda m: _srcset(m, h), h)
 
-BLACKWEEK = ('', 'offres', 'metiers/photographie')
+BLACKWEEK = ()
 HEAD_END = T.index('<main id="haut">'); FOOT = T.index('</main>')
 def page(path, title, desc, canon, main, home=False, ld='', og=''):
     h = T[:HEAD_END] + '<main id="haut">\n' + main + '\n' + T[FOOT:]
@@ -168,21 +171,22 @@ def page(path, title, desc, canon, main, home=False, ld='', og=''):
     # la rubrique courante est signalée dans le menu
     if path: h = h.replace('<a href="/%s/">' % path, '<a aria-current="page" href="/%s/">' % path)
     # bandeau Black Week : seulement sur l'accueil, les offres et la photographie
-    if path in BLACKWEEK: h = h.replace('</body>', '<script src="/blackweek.js?v=8" defer></script>\n</body>', 1)
+    if path in BLACKWEEK: h = h.replace('</body>', '<script src="/blackweek.js?v=9" defer></script>\n</body>', 1)
     h = adapte(h)
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(h)
 
-page('', 'Studio ES · Photographie, web et design graphique en Bretagne', 'Studio de photographie de reportage et de création web en Bretagne : événements, mariages, entreprises, sites internet et applications sur mesure.', 'https://studioes.fr/', HOME + '\n' + sect('contact'), True)
+page('', 'Studio ES · Saisons culturelles, photographie, sites et outils', 'Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.', 'https://studioes.fr/', HOME + '\n' + sect('contact'), True)
 
 contact = sect('contact')
 def nettoie(s):
     s = re.sub(r'<div class="qui rv">.*?</div></div>\s*', '', s, count=1, flags=re.S)
     s = re.sub(r'<div class="sec-t rv">.*?</div>\s*', '', s, count=1, flags=re.S)
     return s
-contact_p = nettoie(contact).replace('<div class="ct">', '<div class="sec-t rv"><h2 class="d" id="t-ct">Contact<span class="it">Parlons de votre projet.</span></h2><p class="lead">Réponse sous 48 h, devis gratuit et sans engagement.</p></div>\n    <div class="ct">', 1)
+contact_p = nettoie(contact).replace('<div class="ct">', '<div class="sec-t rv"><h2 class="d" id="t-ct">Contact<span class="it">Votre projet, chiffré sous 48 heures.</span></h2><p class="lead">Réponse sous 48 h, devis gratuit et sans engagement.</p></div>\n    <div class="ct">', 1)
 exec(open(os.path.join(D, 'metiers.py'), encoding='utf8').read())
 exec(open(os.path.join(D, 'reportages.py'), encoding='utf8').read())
+exec(open(os.path.join(D, 'refonte.py'), encoding='utf8').read())
 
 # ---------- Réalisations : toutes disciplines, plusieurs étiquettes par projet ----------
 n = {k: sum(1 for t in TR if k in t[3].split()) for k in NOM}
@@ -199,5 +203,5 @@ page('realisations', 'Réalisations : photo, web et design graphique · Studio E
 exec(open(os.path.join(D, 'voisins.py'), encoding='utf8').read())
 # sécurité : CSP par empreintes et politique de référent, sur les pages générées uniquement
 import subprocess
-subprocess.run([sys.executable, os.path.join(D, 'securite.py')] + [os.path.join(OUT, x, 'index.html') for x in ('', 'metiers/photographie', 'metiers/sites-et-outils', 'metiers/graphisme', 'offres', 'realisations') + tuple(i for i, _ in RP_PAGES)], check=True)
+subprocess.run([sys.executable, os.path.join(D, 'securite.py')] + [os.path.join(OUT, x, 'index.html') for x in ('',) + REFONTE_PAGES + tuple(i for i, _ in RP_PAGES)], check=True)
 print('ok')

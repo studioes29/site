@@ -184,9 +184,9 @@ def page(p):
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Studio ES","item":"https://studioes.fr/"},{"@type":"ListItem","position":2,"name":p['nom'],"item":"https://studioes.fr/projets/%s/"%s}]}]}
     T=re.sub(r'<script type="application/ld\+json">.*?</script>','<script type="application/ld+json">%s</script>'%json.dumps(ld,ensure_ascii=False),T,count=1,flags=re.S)
     T=T.replace('</head>','<style>.gal .solo{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}</style></head>',1)
-    T=T.replace('href="/metiers/graphisme/#identites" aria-label','href="/metiers/graphisme/#campagnes" aria-label')
+    T=T.replace('href="/metiers/culture/#realisations" aria-label','href="/metiers/culture/#realisations" aria-label')
     nsup=len(set(n for c in p['ch'] for n,_,_ in c[3]))
-    hero=('<section class="fh w" aria-labelledby="t" style="--pc:%s;--pc2:%s">\n  <div class="tx">\n    <p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/graphisme/">Graphisme</a></p>\n'
+    hero=('<section class="fh w" aria-labelledby="t" style="--pc:%s;--pc2:%s">\n  <div class="tx">\n    <p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/culture/">Graphisme</a></p>\n'
       '    <h1 class="d" id="t">%s<span class="se">%s</span></h1>\n    <div class="k"><span>%s</span><span>%s</span></div>\n    <dl class="meta">\n'
       '    <div><dt>Intervention</dt><dd>%s</dd></div>\n    <div><dt>Discipline</dt><dd>%s</dd></div>\n  </dl>\n  </div>\n  <div class="cd" data-r>\n'
       '    <div class="chip"><div class="win"><img src="img/cover.webp" srcset="img/cover-800.webp 800w, img/cover.webp 1400w" sizes="(max-width: 860px) 100vw, 60vw" width="1400" height="980" fetchpriority="high" alt="%s"></div><div class="lab"><b>%s</b><span>%s</span><small>%s</small></div></div>\n  </div>\n</section>\n'

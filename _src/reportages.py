@@ -18,6 +18,7 @@ CORP = {
     'fl-auto-photo': ('FL Auto, l’atelier', 'Reportage photo dans un garage : l’équipe, les gestes de métier et l’atelier, pour l’identité et la communication de l’entreprise.'),
 }
 GTXT = {
+    'atrium': ('Brochure de saison 2025/2026 et bâche d’une scène de musiques actuelles : les pages de spectacle, la couverture et l’affichage, conçus par Studio ES.', 'edition'),
     'identites': ('Logotypes, univers et déclinaisons : une sélection d’identités visuelles conçues par Studio ES. Chaque identité a son étude de cas, du signe aux supports.', 'identite'),
     'signaletique': ('Panneaux, plaques, totems et vitrophanie : une sélection de signalétique conçue par Studio ES, de la maquette aux fichiers prêts pour le fabricant.', 'identite'),
     'affiches': ('Expositions, spectacles et événements : une sélection d’affiches conçues par Studio ES, déclinées ensuite sur les réseaux, l’affichage et la presse.', 'campagne'),
@@ -83,7 +84,7 @@ def rp_page(r, gal):
     i, n = r['id'], len(r['ph'])
     titre, sous, lead, desc, leg = textes(r, gal)
     url = 'https://studioes.fr/%s/' % i
-    rub, rub_url = ('Design graphique', '/metiers/graphisme/') if gal else ('Photographie', '/metiers/photographie/')
+    rub, rub_url = ('Design graphique', '/metiers/culture/') if gal else ('Photographie', '/metiers/photographie/')
     k = r['k']
     tous = GALS if gal else REPS
     pos = tous.index(r); tour = tous[pos + 1:] + tous[:pos]  # rotation : chaque page reçoit autant de liens qu'elle en donne

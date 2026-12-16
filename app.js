@@ -908,7 +908,7 @@
   if (H === '#mentions') { const b = document.querySelector('[data-legal]'); if (b) setTimeout(() => b.click(), 300); return; }
   if (H === '#devis' || H === '#estimer') { const b = document.querySelector('[data-est]'); if (b) setTimeout(() => b.click(), 300); return; }
   if (H === '#cal') { const b = document.querySelector('[data-cal]'); try { history.replaceState(null, '', location.pathname); } catch (e) {} if (b) setTimeout(() => b.click(), 300); return; }
-  const vers = { '#photographie': '/metiers/photographie/', '#travaux': '/metiers/photographie/#photographie', '#web': '/metiers/sites-et-outils/', '#realisations': '/realisations/', '#applications': '/metiers/sites-et-outils/#applications', '#offre': '/metiers/photographie/#formules', '#offres': '/metiers/photographie/#formules' }[H];
+  const vers = { '#photographie': '/metiers/photographie/', '#travaux': '/metiers/photographie/#photographie', '#web': '/metiers/sites/', '#realisations': '/realisations/', '#applications': '/metiers/outils/#offre', '#offre': '/metiers/photographie/#formules', '#offres': '/metiers/photographie/#formules' }[H];
   if (vers && !document.getElementById(H.slice(1))) { location.replace(vers); return; }
   const m = { '#rdv': 'contact' }[H]; const t = m && document.getElementById(m); if (t) setTimeout(() => t.scrollIntoView(), 200); })();
 
