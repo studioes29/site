@@ -30,7 +30,6 @@ def LD2(nom, url, service, offres, items):
 
 def AG(h):
     # deux teintes (beige et noir), feuilles arrondies qui se chevauchent, grain sur chaque feuille
-    h = h.replace('class="sec feuille', 'class="sec feuille grain').replace('class="mh rh', 'class="mh rh grain')
     return '<div class="ag">' + h + '</div>'
 
 def suite_fill(titre, texte):
