@@ -2,28 +2,34 @@
    Le nombre se choisit sur une réglette graduée : un curseur natif, habillé d'un trait par unité. */
 (function () {
   var nb = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €' }
-  document.querySelectorAll('[data-rg]').forEach(function (z) {
-    var r = z.querySelector('.rg-r')
-    var peindre = function () {
-      var v = +r.value
-      z.style.setProperty('--p', ((v - r.min) / (r.max - r.min) * 100) + '%')
-      document.querySelectorAll('[data-v="' + r.id + '"]').forEach(function (e) { e.textContent = v })
-      document.querySelectorAll('[data-pl="' + r.id + '"]').forEach(function (e) { e.hidden = v < 2 })
-    }
-    r.addEventListener('input', peindre); peindre()
+  // compteurs : moins, plus, ou le nombre tapé ; un appui prolongé fait défiler
+  document.querySelectorAll('[data-stp]').forEach(function (z) {
+    var i = z.querySelector('input'), t
+    var pose = function (v) { v = Math.max(+i.min, Math.min(+i.max, Math.round(v) || 0)); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })) }
+    z.querySelectorAll('button').forEach(function (b) {
+      var pas = function () { pose(+i.value + +b.dataset.d) }
+      var stop = function () { clearTimeout(t); clearInterval(t) }
+      b.addEventListener('click', function (e) { if (e.detail === 0) pas() })
+      b.addEventListener('pointerdown', function () { pas(); stop(); t = setTimeout(function () { t = setInterval(pas, 70) }, 420) })
+      ;['pointerup', 'pointerleave', 'pointercancel'].forEach(function (x) { b.addEventListener(x, stop) })
+    })
+    i.addEventListener('change', function () { pose(+i.value) })
+    i.addEventListener('focus', function () { i.select() })
   })
   var sz = document.querySelector('[data-sz]')
   if (sz) {
-    var n = sz.querySelector('#sz-n'), p = sz.querySelector('#sz-p'), bro = sz.querySelector('[data-b=bro]'), dec = sz.querySelector('[data-b=dec]')
+    var n = sz.querySelector('#sz-n'), p = sz.querySelector('#sz-p'), bro = sz.querySelector('[data-b=bro]'), dec = sz.querySelector('[data-b=dec]'), phc = sz.querySelector('[data-b=ph]')
     var px = function (k) { return sz.querySelector('[data-px=' + k + ']') }
     var maj = function (e) {
       // au moins un bloc reste coché : décocher le dernier recoche l'autre
-      if (!bro.checked && !dec.checked) { (e && e.target === bro ? dec : bro).checked = true }
+      // la photographie se coche comme les autres blocs : cochée, elle part d'une soirée ; à zéro, elle se décoche
+      if (e && e.target === phc) { p.value = phc.checked ? Math.max(1, +p.value) : 0 } else phc.checked = +p.value > 0
+      if (!bro.checked && !dec.checked && !phc.checked) { (e && e.target === bro ? dec : bro).checked = true }
       var d = 1490 + Math.max(0, +n.value - 10) * 75, ph = +p.value * 350
       px('dec').textContent = nb(d); px('ph').textContent = nb(ph)
       sz.querySelector('[data-tot]').textContent = nb((bro.checked ? 1490 : 0) + (dec.checked ? d : 0) + ph)
     }
-    ;[bro, dec].forEach(function (x) { x.addEventListener('change', maj) }); [n, p].forEach(function (x) { x.addEventListener('input', maj) }); maj()
+    ;[bro, dec, phc].forEach(function (x) { x.addEventListener('change', maj) }); [n, p].forEach(function (x) { x.addEventListener('input', maj) }); maj()
   }
   var au = document.querySelector('[data-au]')
   if (au) {
@@ -40,6 +46,10 @@
   if (tq) {
     var liste = tq.querySelector('[data-liste]'), vide = tq.querySelector('[data-vide]'), tot = tq.querySelector('[data-tot]'), mois = tq.querySelector('[data-mois]'), lib = tq.querySelector('[data-lib]'), vu = 0, anim
     var lignes = [].slice.call(tq.querySelectorAll('.tl'))
+    // le total suit la lecture, comme un panier : il s'efface quand le devis complet est à l'écran
+    var barre = tq.querySelector('[data-barre]'), choisi = false, vuK = false
+    var montre = function () { if (barre) barre.hidden = !choisi || vuK }
+    if (barre && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { vuK = es[0].isIntersecting; montre() }, { threshold: .35 }).observe(tq.querySelector('.tk'))
     var compter = function (de, a) {
       // le total défile jusqu'à sa nouvelle valeur, sauf si la personne a demandé moins d'animations
       cancelAnimationFrame(anim)
@@ -62,6 +72,7 @@
       lib.textContent = des ? 'Total, à partir de' : 'Total'
       compter(vu, une); vu = une
       mois.hidden = !parMois; mois.textContent = parMois ? 'puis ' + (desM ? 'dès ' : '') + nb(parMois) + ' par mois' : ''
+      if (barre) { barre.querySelector('[data-lib2]').textContent = lib.textContent; barre.querySelector('[data-tot2]').textContent = nb(une); barre.querySelector('[data-mois2]').textContent = mois.textContent; choisi = liste.children.length > 0; montre() }
     }
     lignes.forEach(function (l) { l.addEventListener('click', function () { l.setAttribute('aria-pressed', l.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); majT() }) })
   }

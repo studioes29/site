@@ -7,7 +7,7 @@ BANDEAU = {'Culture': ('/projets/festin-d-mouettes/img/cover.webp', '1&nbsp;490'
 
 def entete(nom, titre, it, lead, cls='', fg='', droite='', actions='', dark=False):
     # bandeau des pages de la refonte : uniquement typographique, sur fond neutre ; le prix d'entrée termine la ligne de texte
-    prix = BANDEAU[nom][1]
+    prix = BANDEAU[nom][1]; it = it.rstrip('.'); titre = titre.rstrip('.')
     sombre = nom in ('Photographie', 'Sites', 'Outils', 'Audit')
     return ('<section class="mh rh %s"%s aria-labelledby="h1"><div class="w">\n  <p class="fil"><a href="/">Studio ES</a><span>/</span><span>%s</span></p>\n'
             '  <h1 class="d" id="h1">%s%s</h1>\n  <div class="rh-b"><p class="lead">%s%s</p>%s</div>\n</div></section>') % (
@@ -20,7 +20,7 @@ def faq(items, n='', fill=None, u='u-papier'):
     q = ''.join('<details class="fq-i"><summary><span>%s</span><i aria-hidden="true"></i></summary><p>%s</p></details>' % x for x in items)
     f = ('<aside class="flc rv" aria-label="Fill">%s<p class="flc-t d">%s</p><p class="flc-p">%s</p><a class="bt" href="https://fill.studioes.fr/">Découvrir Fill %s</a></aside>' % (FILL_LOGO, fill[0], fill[1], AR)) if fill else ''
     return ('<section class="sec feuille fq-f ' + u + '" aria-labelledby="t-fq"><div class="w"><div class="sec-t rv"><div>'
-            '<h2 class="d" id="t-fq">Questions<span class="it">Les réponses, avant de nous écrire.</span></h2></div></div><div class="fq-g%s"><div class="fq rv">%s</div>%s</div></div></section>') % (' a' if fill else '', q, f)
+            '<h2 class="d" id="t-fq">Questions fréquentes</h2></div></div><div class="fq-g%s"><div class="fq rv">%s</div>%s</div></div></section>') % (' a' if fill else '', q, f)
 
 def ld_faq(items):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a).replace('&nbsp;', ' ')}} for q, a in items]}
@@ -53,12 +53,13 @@ def offre(n, id, titre, it, lead, corps, u='u-papier', fg=''):
             '<h2 class="d" id="t-%s">%s<span class="it">%s</span></h2></div>%s</div>%s</div></section>') % (
         u, ' dk' if u == 'u-noir' else '', ' data-dark' if u == 'u-noir' else '', id, id, fg, id, titre, it, '<p class="lead">%s</p>' % lead if lead else '', corps)
 
-def regle(id, val, mn, mx, lab):
-    # une réglette graduée : un trait par unité, on fait glisser le repère (curseur natif, donc clavier, souris et doigt)
-    return ('<span class="rg" data-rg style="--s:%d"><span class="rg-t" aria-hidden="true"><span class="rg-f"></span></span>'
-            '<input class="rg-r" id="%s" type="range" min="%d" max="%d" value="%d" aria-label="%s"></span>') % (mx - mn, id, mn, mx, val, lab)
+def regle(id, val, mn, mx, lab, cls=''):
+    # un compteur : moins, le nombre (que l'on peut aussi taper), plus
+    return ('<span class="stp%s" data-stp><button type="button" data-d="-1" aria-label="Un de moins">−</button>'
+            '<input id="%s" type="number" inputmode="numeric" min="%d" max="%d" value="%d" aria-label="%s">'
+            '<button type="button" data-d="1" aria-label="Un de plus">+</button></span>') % (cls, id, mn, mx, val, lab)
 
-SCRIPT_OFFRE = '<script src="/offre.js?v=5" defer></script>'
+SCRIPT_OFFRE = '<script src="/offre.js?v=6" defer></script>'
 
 # ---------- Culture ----------
 FQ_CU = [
@@ -89,32 +90,37 @@ SCENE_CU = [('philippe-katerine', 'Philippe Katerine', '/p/t/philippe-katerine-2
             ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp'), ('helena', 'Helena', '/p/t/helena-3.webp')]
 sur_scene = ''.join('<a class="ad" href="/%s/" data-r="%s"><span class="ad-i"><img src="%s" alt="" loading="lazy"></span><span class="ad-l"><b class="d">%s</b><span>Concert</span></span></a>' % (r, r, im, t) for r, t, im in SCENE_CU)
 
+_ch = lambda L: '<span class="sz-ch">' + ''.join('<u>%s</u>' % x for x in L) + '</span>'
 saison = ('<div class="sz rv" data-sz>'
-  '<div class="sz-q"><p class="d"><label for="sz-n">Combien d’événements à annoncer ?</label><b class="cz-v" data-v="sz-n">10</b></p>' + regle('sz-n', 10, 1, 60, 'Nombre d’événements') + '<p class="cz-l">Les dix premiers sont compris dans les déclinaisons.</p></div>'
+  '<div class="sz-q"><p class="d"><label for="sz-n">Événements à annoncer</label></p>' + regle('sz-n', 10, 1, 60, 'Nombre d’événements') + '</div>'
   '<div class="sz-b">'
   '<label class="sz-c"><input type="checkbox" data-b="bro" checked><span class="sz-k" aria-hidden="true"></span><span class="sz-t"><b class="d">Brochure de saison</b>'
-  '<span>Jusqu’à 28 pages. Au-delà, 180' + E + ' par cahier de 4 pages : le nombre de pages se fixe avec vous.</span></span><em data-px="bro">1&nbsp;490' + E + '</em></label>'
+  '<span>Jusqu’à 28 pages, puis 180' + E + ' par cahier de 4 pages.</span></span><em data-px="bro">1&nbsp;490' + E + '</em></label>'
   '<label class="sz-c"><input type="checkbox" data-b="dec"><span class="sz-k" aria-hidden="true"></span><span class="sz-t"><b class="d">Déclinaisons</b>'
-  '<span>Le kit de saison et 10 événements, puis 75' + E + ' par événement.</span>'
-  '<span class="sz-d"><i>Kit de saison</i> affiche, programme de poche, annonce et habillage des comptes, bannières pour le site et la billetterie, gabarits.</span>'
-  '<span class="sz-d"><i>Par événement</i> affiche, publication, story, vignette pour le site, visuel pour écran.</span></span><em data-px="dec">1&nbsp;490' + E + '</em></label>'
-  '<div class="sz-c sz-ph"><span class="sz-t"><b class="d">Photographie de scène</b><span>350' + E + ' la soirée, prise de vue, traitement et trajet compris. <b class="cz-s"><span data-v="sz-p">0</span> soirée<span data-pl="sz-p">s</span></b></span>' + regle('sz-p', 0, 0, 24, 'Nombre de soirées photographiées') + '</span><em data-px="ph">0' + E + '</em></div>'
+  '<span>10 événements compris, puis 75' + E + ' par événement.</span>'
+  '<span class="sz-d"><i>Pour la saison</i>' + _ch(['Affiche', 'Programme de poche', 'Annonce sur vos réseaux', 'Habillage de vos comptes', 'Bannières du site et de la billetterie', 'Gabarits']) + '</span>'
+  '<span class="sz-d"><i>Pour chaque événement</i>' + _ch(['Affiche', 'Publication', 'Story', 'Vignette pour le site', 'Visuel pour écran']) + '</span></span><em data-px="dec">1&nbsp;490' + E + '</em></label>'
+  '<div class="sz-c sz-ph"><label class="sz-pl"><input type="checkbox" data-b="ph"><span class="sz-k" aria-hidden="true"></span><span class="sz-t"><b class="d">Photographie de scène</b>'
+  '<span>350' + E + ' la soirée : prise de vue, traitement et trajet.</span></span></label>' + regle('sz-p', 0, 0, 24, 'Nombre de soirées photographiées', ' sm') + '<em data-px="ph">0' + E + '</em></div>'
   '</div>'
   '<div class="sz-tot"><p><small>Votre saison</small><b class="d" data-tot>1&nbsp;490' + E + '</b></p><button type="button" class="bt" data-est data-g="Design graphique">Demander ce devis ' + AR + '</button></div>'
-  '<ul class="sz-n"><li>Dossier de presse, encart, bâche, invitation, carte d’abonné : 35' + E + ' la pièce.</li><li>Identité du lieu et site de saison avec billetterie : sur devis.</li></ul>'
   '</div>')
 
+REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/affiche.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/saisons-ellipse/', '', '/projets/saisons-ellipse/img/s23.webp', 'Centre culturel'),
+           ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/p1.webp', 'Brochure de saison'), ('Atrium', '/atrium/', 'atrium', '/p/t/atrium-4.webp', 'Brochure et bâche'),
+           ('Fest’in d’mouettes', '/projets/festin-d-mouettes/', '', '/projets/festin-d-mouettes/img/f23.webp', 'Festival'), ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
+real_cu = ''.join('<a class="ad" href="%s"%s><span class="ad-i"><img src="%s" alt="" loading="lazy"></span><span class="ad-l"><b class="d">%s</b><span>%s</span></span></a>' % (l, ' data-r="%s"' % r if r else '', im, t, k) for t, l, r, im, k in REAL_CU)
 cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets/la-soute/img/affiche.webp" alt=""><img class="b" src="/projets/mjc-la-marelle/img/p1.webp" alt="">'
              '<img class="c" src="/p/t/atrium-1.webp" alt=""></div>')
-cu_act = '<div class="mh-ac"><a class="bt" href="#saison">Composer ma saison %s</a><a class="bt ct" href="#realisations">Voir les réalisations</a></div>' % AR
+cu_act = '<div class="mh-ac"><a class="bt" href="#saison">Composer ma saison %s</a></div>' % AR
 cu = entete('Culture', 'La saison', 'avant la scène.', 'Brochures, affiches, déclinaisons et photographie de scène pour les salles, les festivals et les lieux culturels.',
             ' u-papier mh-gr-s', FG('Saison', 'right:-2vw;font-size:calc(var(--fg-t) * 1.05)'), cu_droite, cu_act)
 cu += ('<section class="sec feuille dk u-noir" data-dark id="realisations" aria-labelledby="t-re">' + FG('Saisons', 'right:-2vw;bottom:-.3em;--vy:-80px;font-size:calc(var(--fg-t) * .72)') +
        '<div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Réalisations</span></p><h2 class="d" id="t-re">Réalisations<span class="it">Des lieux, des saisons.</span></h2></div></div>'
-       + grands + nuancier(PETITS, 'Réalisations') + '</div></section>'
+       '<div class="adl">' + real_cu + '</div></div></section>'
        '<section class="sec feuille ad-f u-papier" aria-labelledby="t-sc"><div class="w"><div class="sec-t rv"><div><p class="pt"><i>02</i><span>Sur scène</span></p>'
-       '<h2 class="d" id="t-sc">Sur scène<span class="it">Les soirs de spectacle, photographiés.</span></h2></div><div class="mh-ac"><a class="bt ct" href="/metiers/photographie/">Voir la photographie ' + ar() + '</a></div></div>'
-       '<div class="adl">' + sur_scene + '</div></div></section>'
+       '<h2 class="d" id="t-sc">Sur scène<span class="it">Les soirs de spectacle, photographiés.</span></h2></div></div>'
+       '<div class="adl">' + sur_scene + '</div><p class="sc-ac rv"><a class="bt ct" href="/metiers/photographie/">Voir la photographie ' + ar() + '</a></p></div></section>'
        + offre('03', 'saison', 'Saison', 'à partir de 1&nbsp;490' + E, '', saison, 'u-noir', FG('Saison', 'right:-3vw;top:-.38em;--vy:-70px;font-size:calc(var(--fg-t) * .62)'))
        + faq(FQ_CU, fill=('Et pendant la saison ?', 'Rédaction, publications, changements de dernière minute : Fill prend le relais, au mois.'))
        + contact_r('Votre saison, chiffrée sous 48 heures.', 'Design graphique') + SCRIPT_OFFRE)
@@ -133,7 +139,7 @@ _RI = {r['id']: r for r in _R}
 TETES2 = [('philippe-katerine', 1), ('gael-faye', 0), ('matmatah', 9), ('la-fouine', 0), ('fatal-bazooka', 0), ('helena', 2), ('danakil', 7), ('pub-eucalyptus', 1)]
 tetes2 = ''.join('<a class="ta ta%d" href="/%s/" data-r="%s"><img src="/p/%s.jpg" alt="" loading="lazy"><span><b class="d">%s</b><small>%s</small></span></a>' % (
     i + 1, r, r, _RI[r]['ph'][min(j, len(_RI[r]['ph']) - 1)], _RI[r]['t'], _KR.get(_RI[r]['k'], '')) for i, (r, j) in enumerate(TETES2))
-ph2_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="evenement">Demander un devis %s</button><a class="bt ct" href="#reportages">Voir les reportages</a></div>' % AR
+ph2_act = '<div class="mh-ac"><a class="bt" href="#formules">Voir les formules %s</a></div>' % AR
 ph2_droite = ph_droite.replace('/p/t/voeux-ph-2.webp', '/p/t/pub-petites-folies-2.webp').replace('/projets/fl-auto/img/photo-2.webp', '/p/t/matmatah-10.webp')
 cartes_ph = '<div class="bls">%s%s</div><p class="note rv">Sélection livrée sous cinq jours.</p>' % (
     carte('Soirée', 'Un concert ou une demi-journée sur place.', '350', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Livraison le soir même en option'], '/p/t/philippe-katerine-2.webp', 'Demander mon devis', 'data-est data-k="evenement"', ''),
@@ -142,8 +148,8 @@ ph2 = entete('Photographie', 'La scène', 'sur le vif.', 'Photographie de concer
              ' u-noir mh-ph-s', FG('Photo', 'right:-2vw;font-size:calc(var(--fg-t) * 1.1)'), ph2_droite, ph2_act, True)
 ph2 += ('<section class="sec feuille ph-f u-papier" id="reportages" aria-labelledby="t-tr">' + FG('Reportage', 'right:-2vw;bottom:-.3em;--vy:-80px;font-size:calc(var(--fg-t) * .72)') +
         '<div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Portfolio</span></p><h2 class="d" id="t-tr">Reportages<span class="it">Concerts et festivals.</span></h2></div></div>'
-        '<div class="tetes">' + tetes2 + '</div>\n' + travaux.replace('<h3 class="d">Reportages récents</h3>', '<h3 class="d">Tous les reportages</h3>').replace('id="travaux"', 'id="photographie"') + '\n</section>'
-        + offre('02', 'formules', 'Photographie', 'à partir de 350' + E, '', cartes_ph, 'u-noir', FG('Formules', 'right:-3vw;top:-.38em;--vy:-70px;font-size:calc(var(--fg-t) * .62)'))
+        '' + travaux.replace('<h3 class="d">Reportages récents</h3>', '<h3 class="d">Tous les reportages</h3>').replace('id="travaux"', 'id="photographie"') + '\n</section>'
+        + offre('02', 'formules', 'Formules', 'à partir de 350' + E, '', cartes_ph, 'u-noir', '')
         + faq(FQ_PH, fill=('Et le lendemain ?', 'Publier les images, annoncer la suite : Fill s’en charge, au mois.'))
         + contact_r('Votre date, chiffrée sous 48 heures.', 'Photographie'))
 page('metiers/photographie', 'Photographe de concerts et de festivals · Studio ES', 'Photographie de concerts et de festivals en Bretagne et partout en France : la scène, le public, les coulisses. À partir de 350 €.',
@@ -168,7 +174,7 @@ apercu = re.search(r'<div class="ae rv" id="apercu".*?<script src="/apercu.js[^>
 cartes_si = '<div class="bls">%s%s</div><p class="note rv">Suivi à 9%s par mois : hébergement et nom de domaine, un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
     carte('Vitrine', 'Une page à votre identité. Le prix monte avec le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/projets/pierceval-tattoo/img/cover-800.webp', 'Démarrer mon site', 'data-est data-k="site"'),
     carte('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente en ligne, devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/projets/la-soute/img/cover-800.webp', 'Décrire mon projet', 'data-est data-k="site"', 'dès', True), E)
-si_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="site">Démarrer mon site %s</button><a class="bt ct" href="#vitrine">Voir les réalisations</a></div>' % AR
+si_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="site">Démarrer mon site %s</button></div>' % AR
 si = entete('Sites', 'Un site', 'sans le chantier.', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels.',
             ' u-noir mh-wb-s', FG('Sites', 'right:-3vw;font-size:calc(var(--fg-t) * 1.25)'), wb_droite, si_act, True)
 si += ('<section class="sec feuille vi-f u-papier" id="vitrine" aria-labelledby="t-vi">' + FG('Écrans', 'left:-2vw;bottom:-.34em;--vy:-80px;font-size:calc(var(--fg-t) * .8)') +
@@ -193,7 +199,7 @@ cartes_ou = '<div class="bls">%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%
     carte('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Vos données à votre nom', 'Pris en main avec vous'], '/projets/flouz/img/cover-800.webp', 'Décrire mon besoin', 'data-est data-k="app"'),
     carte('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/projets/plateforme-interne/img/cover-800.webp', 'Décrire mon projet', 'data-est data-k="app"', '', True).replace('<span class="u">€</span>', ''), E, ar())
 ou_droite = '<div class="mh-trio" aria-hidden="true"><span class="tr-c" style="position:relative;display:block"><img src="/projets/flouz/img/budget.webp" alt="" width="1200" height="1600"></span></div>'
-ou_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="app">Décrire mon besoin %s</button><a class="bt ct" href="#vitrine">Voir les réalisations</a></div>' % AR
+ou_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="app">Décrire mon besoin %s</button></div>' % AR
 ou = entete('Outils', 'Un outil', 'à la place du tableur.', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning.',
             ' u-noir mh-wb-s', FG('Outils', 'right:-3vw;font-size:calc(var(--fg-t) * 1.15)'), '', ou_act, True)
 ou += ('<section class="sec feuille vi-f u-papier" id="vitrine" aria-labelledby="t-vi">' + FG('Écrans', 'left:-2vw;bottom:-.34em;--vy:-80px;font-size:calc(var(--fg-t) * .8)') +
@@ -218,7 +224,7 @@ recu = '<div class="rc3 rv">%s</div>' % ''.join('<div class="rc3-c"><i class="d"
     ('1', 'Une demi-journée par service', 'Sur place, avec les agents qui font le travail.'),
     ('2', 'Une fiche de diagnostic', 'Par service : tâches relevées, temps passé, outil proposé et son prix.'),
     ('3', 'Une synthèse', 'À partir de deux services, une restitution à la direction.')])
-audit = ('<div class="sz sz-au rv" data-au><div class="sz-q"><p class="d"><label for="au-n">Combien de services ?</label><b class="cz-v" data-v="au-n">1</b></p>' + regle('au-n', 1, 1, 30, 'Nombre de services') + '</div>'
+audit = ('<div class="sz sz-au rv" data-au><div class="sz-q"><p class="d"><label for="au-n">Services à auditer</label></p>' + regle('au-n', 1, 1, 30, 'Nombre de services') + '</div>'
          '<div class="sz-b"><div class="sz-c"><span class="sz-t"><b class="d">Audit des services</b><span>450' + E + ' par service : une demi-journée sur place et sa fiche de diagnostic.</span></span><em data-px="sv">450' + E + '</em></div>'
          '<div class="sz-c" data-syn><span class="sz-t"><b class="d">Synthèse et restitution</b><span>À partir de deux services.</span></span><em data-px="sy">0' + E + '</em></div></div>'
          '<div class="sz-tot"><p><small>Votre audit</small><b class="d" data-tot>450' + E + '</b></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div>'
@@ -257,9 +263,10 @@ LIGNES = [
 ]
 def _px(n): return ('{:,}'.format(n)).replace(',', '&nbsp;') + E
 tf += ('<section class="sec feuille u-p2" aria-label="Tarifs"><div class="w tq" data-tq><div class="tq-l">%s</div>'
-       '<aside class="tk rv" aria-live="polite"><p class="tk-h d">Votre devis</p><p class="tk-v" data-vide>Touchez les lignes dont vous avez besoin.</p><ul class="tk-u" data-liste></ul>'
+       '<aside class="tk rv" aria-live="polite"><p class="tk-h d">Votre devis</p><p class="tk-v" data-vide hidden></p><ul class="tk-u" data-liste></ul>'
        '<p class="tk-t"><small data-lib>Total</small><b class="d" data-tot>0' + E + '</b><span data-mois hidden></span></p>'
-       '<button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button><p class="tk-n">Identité d’un lieu, site de saison avec billetterie, outil sur mesure : sur devis, sous 48 heures. <a href="/conditions/"><u>Les conditions</u></a>.</p></aside></div></section>') % ''.join(
+       '<button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button><p class="tk-n">Identité d’un lieu, site de saison avec billetterie, outil sur mesure : sur devis, sous 48 heures. <a href="/conditions/"><u>Les conditions</u></a>.</p></aside>'
+       '<div class="tb" data-barre hidden><p><small data-lib2>Total</small><b class="d" data-tot2>0' + E + '</b><span data-mois2></span></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div></div></section>') % ''.join(
     '<div class="tq-g rv"><h2 class="d"><a href="%s">%s</a></h2><div class="tq-r">%s</div></div>' % (l, n, ''.join(
         '<button type="button" class="tl" aria-pressed="false" data-p="%d" data-m="%d" data-d="%d" data-n="%s"><span class="tl-k" aria-hidden="true"></span><span class="tl-n">%s</span><b>%s%s%s</b></button>' % (
             px, 1 if u == 'par mois' else 0, d, lab.split(' :')[0].split(',')[0], lab, 'dès ' if d else '', _px(px), ' ' + u if u else '') for lab, px, u, d in L)) for n, l, L in LIGNES)
