@@ -1,26 +1,15 @@
 /* Modules d'offre : la saison (page Culture) et l'audit. Les prix sont ceux affichés sur la page.
-   Le nombre se choisit sur une grille de cases : on clique ou on glisse jusqu'à la case voulue. Un curseur caché garde le clavier et les lecteurs d'écran. */
+   Le nombre se choisit sur une réglette graduée : un curseur natif, habillé d'un trait par unité. */
 (function () {
   var nb = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €' }
-  document.querySelectorAll('[data-cz]').forEach(function (z) {
-    var r = z.querySelector('.cz-r'), g = z.querySelector('.cz-g'), c = [].slice.call(g.children), mn = +r.min, tenu = false, depart = 0
+  document.querySelectorAll('[data-rg]').forEach(function (z) {
+    var r = z.querySelector('.rg-r')
     var peindre = function () {
       var v = +r.value
-      c.forEach(function (e, k) { e.classList.toggle('on', k < v) })
+      z.style.setProperty('--p', ((v - r.min) / (r.max - r.min) * 100) + '%')
       document.querySelectorAll('[data-v="' + r.id + '"]').forEach(function (e) { e.textContent = v })
       document.querySelectorAll('[data-pl="' + r.id + '"]').forEach(function (e) { e.hidden = v < 2 })
     }
-    var poser = function (v) { v = Math.max(mn, Math.min(+r.max, v)); if (v !== +r.value) { r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })) } }
-    var rang = function (e) { var t = document.elementFromPoint(e.clientX, e.clientY); var k = c.indexOf(t); return k }
-    g.addEventListener('pointerdown', function (e) {
-      var k = rang(e); if (k < 0) return
-      tenu = true; depart = +r.value
-      // recliquer la dernière case allumée l'éteint, pour pouvoir revenir en arrière d'un cran
-      poser(k + 1 === depart ? k : k + 1)
-      c[k].classList.add('dn'); setTimeout(function () { c[k].classList.remove('dn') }, 180)
-    })
-    window.addEventListener('pointermove', function (e) { if (!tenu || e.pointerType === 'touch') return; var k = rang(e); if (k >= 0) poser(k + 1) })
-    window.addEventListener('pointerup', function () { tenu = false }); window.addEventListener('pointercancel', function () { tenu = false })
     r.addEventListener('input', peindre); peindre()
   })
   var sz = document.querySelector('[data-sz]')
@@ -46,5 +35,34 @@
       au.querySelector('[data-tot]').textContent = nb(v * 450 + y)
     }
     s.addEventListener('input', majA); majA()
+  }
+  var tq = document.querySelector('[data-tq]')
+  if (tq) {
+    var liste = tq.querySelector('[data-liste]'), vide = tq.querySelector('[data-vide]'), tot = tq.querySelector('[data-tot]'), mois = tq.querySelector('[data-mois]'), lib = tq.querySelector('[data-lib]'), vu = 0, anim
+    var lignes = [].slice.call(tq.querySelectorAll('.tl'))
+    var compter = function (de, a) {
+      // le total défile jusqu'à sa nouvelle valeur, sauf si la personne a demandé moins d'animations
+      cancelAnimationFrame(anim)
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tot.textContent = nb(a); return }
+      var t0 = performance.now()
+      var pas = function (t) { var x = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - x, 3); tot.textContent = nb(Math.round(de + (a - de) * e)); if (x < 1) anim = requestAnimationFrame(pas) }
+      anim = requestAnimationFrame(pas)
+    }
+    var majT = function () {
+      var une = 0, parMois = 0, des = false, desM = false; liste.textContent = ''
+      lignes.forEach(function (l) {
+        if (l.getAttribute('aria-pressed') !== 'true') return
+        var p = +l.dataset.p, m = l.dataset.m === '1'
+        if (m) parMois += p; else une += p
+        if (l.dataset.d === '1') { if (m) desM = true; else des = true }
+        var li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('b')
+        s.textContent = l.dataset.n; b.textContent = (l.dataset.d === '1' ? 'dès ' : '') + nb(p) + (m ? ' par mois' : ''); li.appendChild(s); li.appendChild(b); liste.appendChild(li)
+      })
+      vide.hidden = liste.children.length > 0
+      lib.textContent = des ? 'Total, à partir de' : 'Total'
+      compter(vu, une); vu = une
+      mois.hidden = !parMois; mois.textContent = parMois ? 'puis ' + (desM ? 'dès ' : '') + nb(parMois) + ' par mois' : ''
+    }
+    lignes.forEach(function (l) { l.addEventListener('click', function () { l.setAttribute('aria-pressed', l.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); majT() }) })
   }
 })()
