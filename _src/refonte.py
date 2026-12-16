@@ -8,7 +8,7 @@ BANDEAU = {'Culture': ('/projets/festin-d-mouettes/img/cover.webp', '1&nbsp;490'
 def entete(nom, titre, it, lead, cls='', fg='', droite='', actions='', dark=False):
     # bandeau des pages de la refonte : uniquement typographique, sur fond neutre ; le prix d'entrée termine la ligne de texte
     prix = BANDEAU[nom][1]
-    sombre = nom == 'Photographie'
+    sombre = nom in ('Photographie', 'Sites', 'Outils', 'Audit')
     return ('<section class="mh rh %s"%s aria-labelledby="h1"><div class="w">\n  <p class="fil"><a href="/">Studio ES</a><span>/</span><span>%s</span></p>\n'
             '  <h1 class="d" id="h1">%s%s</h1>\n  <div class="rh-b"><p class="lead">%s%s</p>%s</div>\n</div></section>') % (
         'u-noir' if sombre else 'u-papier', ' data-dark' if sombre else '', nom, titre, '<span class="it">%s</span>' % it if it else '', lead,
@@ -16,10 +16,10 @@ def entete(nom, titre, it, lead, cls='', fg='', droite='', actions='', dark=Fals
 
 FILL_LOGO = re.search(r'<svg class="fl-lg".*?</svg>', HOME, re.S).group(0).replace('class="fl-lg"', 'class="flc-lg"')
 
-def faq(items, n='', fill=None):
+def faq(items, n='', fill=None, u='u-papier'):
     q = ''.join('<details class="fq-i"><summary><span>%s</span><i aria-hidden="true"></i></summary><p>%s</p></details>' % x for x in items)
     f = ('<aside class="flc rv" aria-label="Fill">%s<p class="flc-t d">%s</p><p class="flc-p">%s</p><a class="bt" href="https://fill.studioes.fr/">Découvrir Fill %s</a></aside>' % (FILL_LOGO, fill[0], fill[1], AR)) if fill else ''
-    return ('<section class="sec feuille fq-f u-papier" aria-labelledby="t-fq"><div class="w"><div class="sec-t rv"><div>'
+    return ('<section class="sec feuille fq-f ' + u + '" aria-labelledby="t-fq"><div class="w"><div class="sec-t rv"><div>'
             '<h2 class="d" id="t-fq">Questions<span class="it">Les réponses, avant de nous écrire.</span></h2></div></div><div class="fq-g%s"><div class="fq rv">%s</div>%s</div></div></section>') % (' a' if fill else '', q, f)
 
 def ld_faq(items):
@@ -29,7 +29,8 @@ def LD2(nom, url, service, offres, items):
     d = json.loads(LD(nom, url, service, offres)); d["@graph"].append(ld_faq(items)); return json.dumps(d, ensure_ascii=False)
 
 def AG(h):
-    # direction « agence » : fond papier et noir, sections à plat séparées par un filet, tout en lignes typographiques
+    # deux teintes (beige et noir), feuilles arrondies qui se chevauchent, grain sur chaque feuille
+    h = h.replace('class="sec feuille', 'class="sec feuille grain').replace('class="mh rh', 'class="mh rh grain')
     return '<div class="ag">' + h + '</div>'
 
 def suite_fill(titre, texte):
@@ -42,13 +43,16 @@ def contact_r(titre, g=''):
     return h
 
 def carte(titre, ds, px, inc, img, bouton, attr, pre='dès', rec=False, suf=''):
-    return ('<article class="fo-r rv"><div class="fo-n"><h3 class="d">%s</h3><p>%s</p></div><ul class="fo-i">%s</ul>'
-            '<p class="fo-p"><small>%s</small><b class="d">%s</b><span class="u">€</span><i>%s</i></p>'
-            '<button type="button" class="bt sm" %s>%s %s</button></article>') % (titre, ds, ''.join('<li>%s</li>' % x for x in inc), pre, px, suf, attr, bouton, AR)
+    # une offre = un billet : le corps à gauche, le talon détachable avec le prix à droite
+    return ('<article class="bl rv"><div class="bl-c"><h3 class="d">%s</h3><p>%s</p><ul>%s</ul></div>'
+            '<div class="bl-s"><p class="bl-p"><small>%s</small><b class="d">%s</b><span class="u">€</span><i>%s</i></p>'
+            '<button type="button" class="bt sm" %s>%s %s</button><span class="bl-t" aria-hidden="true"></span></div></article>') % (
+        titre, ds, ''.join('<li>%s</li>' % x for x in inc), pre, px, suf, attr, bouton, AR)
 
 def offre(n, id, titre, it, lead, corps, u='u-papier', fg=''):
-    return ('<section class="sec feuille fo-f %s" id="%s" aria-labelledby="t-%s">%s<div class="w"><div class="sec-t rv"><div><p class="pt"><i>%s</i><span>L’offre</span></p>'
-            '<h2 class="d" id="t-%s">%s<span class="it">%s</span></h2></div>%s</div>%s</div></section>') % (u, id, id, fg, n, id, titre, it, '<p class="lead">%s</p>' % lead if lead else '', corps)
+    return ('<section class="sec feuille fo-f %s%s"%s id="%s" aria-labelledby="t-%s">%s<div class="w"><div class="sec-t rv"><div>'
+            '<h2 class="d" id="t-%s">%s<span class="it">%s</span></h2></div>%s</div>%s</div></section>') % (
+        u, ' dk' if u == 'u-noir' else '', ' data-dark' if u == 'u-noir' else '', id, id, fg, id, titre, it, '<p class="lead">%s</p>' % lead if lead else '', corps)
 
 def regle(id, val, mn, mx, lab):
     # une réglette graduée : un trait par unité, on fait glisser le repère (curseur natif, donc clavier, souris et doigt)
@@ -69,7 +73,7 @@ GRANDS = [('La Soute', '/projets/la-soute/', '/projets/la-soute/img/cover.webp',
           ('L’Ellipse', '/projets/saisons-ellipse/', '/projets/saisons-ellipse/img/cover.webp', 'Centre culturel', 'Brochure de saison de 28 pages et déclinaisons')]
 def _img(src):
     return src if os.path.exists(os.path.join(RACINE, src.lstrip('/'))) else src.replace('cover.webp', 'cover-800.webp')
-grands = ''.join('<a class="vd rv" href="%s"><span class="vd-i"><img src="%s" alt="%s, %s" loading="lazy"></span><span class="vd-l"><b class="d">%s</b><span>%s</span><span>%s</span></span></a>' % (
+grands = '<div class="du rv">%s</div>' % ''.join('<a class="du-c" href="%s"><span class="du-i"><img src="%s" alt="%s, %s" loading="lazy"></span><span class="du-l"><b class="d">%s</b><span>%s</span><small>%s</small></span></a>' % (
     l, _img(im), t, k.lower(), t, k, liv) for t, l, im, k, liv in GRANDS)
 PETITS = [
     ('MJC La Marelle', '/projets/mjc-la-marelle/', 'mjc-la-marelle', '#1F4A33', 'Maison des jeunes et de la culture', 'Brochure de saison'),
@@ -84,7 +88,7 @@ def _ix(t, lien, img, coul, k, liv):
 index_cu = '<div class="ix">%s</div>' % ''.join(_ix(*x) for x in PETITS)
 SCENE_CU = [('philippe-katerine', 'Philippe Katerine', '/p/t/philippe-katerine-2.webp'), ('gael-faye', 'Gaël Faye', '/p/t/gael-faye-1.webp'),
             ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp'), ('helena', 'Helena', '/p/t/helena-3.webp')]
-sur_scene = ''.join('<a class="ps-c" href="/%s/" data-r="%s"><span class="ps-i"><img src="%s" alt="" loading="lazy"></span><b class="d">%s</b></a>' % (r, r, im, t) for r, t, im in SCENE_CU)
+sur_scene = ''.join('<a class="ad" href="/%s/" data-r="%s"><span class="ad-i"><img src="%s" alt="" loading="lazy"></span><span class="ad-l"><b class="d">%s</b><span>Concert</span></span></a>' % (r, r, im, t) for r, t, im in SCENE_CU)
 
 saison = ('<div class="sz rv" data-sz>'
   '<div class="sz-q"><p class="d"><label for="sz-n">Combien d’événements à annoncer ?</label><b class="cz-v" data-v="sz-n">10</b></p>' + regle('sz-n', 10, 1, 60, 'Nombre d’événements') + '<p class="cz-l">Les dix premiers sont compris dans les déclinaisons.</p></div>'
@@ -106,13 +110,13 @@ cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets
 cu_act = '<div class="mh-ac"><a class="bt" href="#saison">Composer ma saison %s</a><a class="bt ct" href="#realisations">Voir les réalisations</a></div>' % AR
 cu = entete('Culture', 'La saison', 'avant la scène.', 'Brochures, affiches, déclinaisons et photographie de scène pour les salles, les festivals et les lieux culturels.',
             ' u-papier mh-gr-s', FG('Saison', 'right:-2vw;font-size:calc(var(--fg-t) * 1.05)'), cu_droite, cu_act)
-cu += ('<section class="sec feuille gr-f u-papier" id="realisations" aria-labelledby="t-re">' + FG('Saisons', 'right:-2vw;bottom:-.3em;--vy:-80px;font-size:calc(var(--fg-t) * .72)') +
+cu += ('<section class="sec feuille dk u-noir" data-dark id="realisations" aria-labelledby="t-re">' + FG('Saisons', 'right:-2vw;bottom:-.3em;--vy:-80px;font-size:calc(var(--fg-t) * .72)') +
        '<div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Réalisations</span></p><h2 class="d" id="t-re">Réalisations<span class="it">Des lieux, des saisons.</span></h2></div></div>'
-       + grands + index_cu + '</div></section>'
-       '<section class="sec feuille dk ad-f u-noir" data-dark aria-labelledby="t-sc"><div class="w"><div class="sec-t rv"><div><p class="pt"><i>02</i><span>Sur scène</span></p>'
-       '<h2 class="d" id="t-sc">Sur scène<span class="it">Les soirs de spectacle, photographiés.</span></h2></div><div class="mh-ac"><a class="bt cl" href="/metiers/photographie/">Voir la photographie ' + ar() + '</a></div></div>'
-       '<div class="ps rv">' + sur_scene + '</div></div></section>'
-       + offre('03', 'saison', 'Saison', 'à partir de 1&nbsp;490' + E, '', saison, 'u-papier', FG('Saison', 'right:-3vw;top:-.38em;--vy:-70px;font-size:calc(var(--fg-t) * .62)'))
+       + grands + nuancier(PETITS, 'Réalisations') + '</div></section>'
+       '<section class="sec feuille ad-f u-papier" aria-labelledby="t-sc"><div class="w"><div class="sec-t rv"><div><p class="pt"><i>02</i><span>Sur scène</span></p>'
+       '<h2 class="d" id="t-sc">Sur scène<span class="it">Les soirs de spectacle, photographiés.</span></h2></div><div class="mh-ac"><a class="bt ct" href="/metiers/photographie/">Voir la photographie ' + ar() + '</a></div></div>'
+       '<div class="adl">' + sur_scene + '</div></div></section>'
+       + offre('03', 'saison', 'Saison', 'à partir de 1&nbsp;490' + E, '', saison, 'u-noir', FG('Saison', 'right:-3vw;top:-.38em;--vy:-70px;font-size:calc(var(--fg-t) * .62)'))
        + faq(FQ_CU, fill=('Et pendant la saison ?', 'Rédaction, publications, changements de dernière minute : Fill prend le relais, au mois.'))
        + contact_r('Votre saison, chiffrée sous 48 heures.', 'Design graphique') + SCRIPT_OFFRE)
 page('metiers/culture', 'Brochures et communication de saison culturelle · Studio ES', 'Brochures de saison, affiches, déclinaisons et photographie de scène pour les salles, festivals et lieux culturels. À partir de 1 490 €.',
@@ -132,7 +136,7 @@ tetes2 = ''.join('<a class="ta ta%d" href="/%s/" data-r="%s"><img src="/p/%s.jpg
     i + 1, r, r, _RI[r]['ph'][min(j, len(_RI[r]['ph']) - 1)], _RI[r]['t'], _KR.get(_RI[r]['k'], '')) for i, (r, j) in enumerate(TETES2))
 ph2_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="evenement">Demander un devis %s</button><a class="bt ct" href="#reportages">Voir les reportages</a></div>' % AR
 ph2_droite = ph_droite.replace('/p/t/voeux-ph-2.webp', '/p/t/pub-petites-folies-2.webp').replace('/projets/fl-auto/img/photo-2.webp', '/p/t/matmatah-10.webp')
-cartes_ph = '<div class="fo">%s%s</div><p class="note rv">Sélection livrée sous cinq jours.</p>' % (
+cartes_ph = '<div class="bls">%s%s</div><p class="note rv">Sélection livrée sous cinq jours.</p>' % (
     carte('Soirée', 'Un concert ou une demi-journée sur place.', '350', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Livraison le soir même en option'], '/p/t/philippe-katerine-2.webp', 'Demander mon devis', 'data-est data-k="evenement"', ''),
     carte('Journée ou festival', 'Une journée entière, ou chaque jour d’un festival : la scène, le public, les coulisses.', '550', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Images du jour pour vos réseaux'], '/p/t/pub-petites-folies-1.webp', 'Demander mon devis', 'data-est data-k="evenement"', '', True, ' par jour'))
 ph2 = entete('Photographie', 'La scène', 'sur le vif.', 'Photographie de concerts et de festivals : la scène, le public, les coulisses.',
@@ -140,7 +144,7 @@ ph2 = entete('Photographie', 'La scène', 'sur le vif.', 'Photographie de concer
 ph2 += ('<section class="sec feuille ph-f u-papier" id="reportages" aria-labelledby="t-tr">' + FG('Reportage', 'right:-2vw;bottom:-.3em;--vy:-80px;font-size:calc(var(--fg-t) * .72)') +
         '<div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Portfolio</span></p><h2 class="d" id="t-tr">Reportages<span class="it">Concerts et festivals.</span></h2></div></div>'
         '<div class="tetes">' + tetes2 + '</div>\n' + travaux.replace('<h3 class="d">Reportages récents</h3>', '<h3 class="d">Tous les reportages</h3>').replace('id="travaux"', 'id="photographie"') + '\n</section>'
-        + offre('02', 'formules', 'Photographie', 'à partir de 350' + E, '', cartes_ph, 'u-papier', FG('Formules', 'right:-3vw;top:-.38em;--vy:-70px;font-size:calc(var(--fg-t) * .62)'))
+        + offre('02', 'formules', 'Photographie', 'à partir de 350' + E, '', cartes_ph, 'u-noir', FG('Formules', 'right:-3vw;top:-.38em;--vy:-70px;font-size:calc(var(--fg-t) * .62)'))
         + faq(FQ_PH, fill=('Et le lendemain ?', 'Publier les images, annoncer la suite : Fill s’en charge, au mois.'))
         + contact_r('Votre date, chiffrée sous 48 heures.', 'Photographie'))
 page('metiers/photographie', 'Photographe de concerts et de festivals · Studio ES', 'Photographie de concerts et de festivals en Bretagne et partout en France : la scène, le public, les coulisses. À partir de 350 €.',
@@ -162,7 +166,7 @@ VITRINE = [v for v in _VIT if v[0] in ('flouz', 'plateforme')]
 vit_outils = vitrine()
 VITRINE = _VIT
 apercu = re.search(r'<div class="ae rv" id="apercu".*?<script src="/apercu.js[^>]*></script>\s*</div>', wb, re.S).group(0).replace('de la formule Essentiel', 'de la formule Vitrine').replace('href="#web"', 'href="#offre"')
-cartes_si = '<div class="fo">%s%s</div><p class="note rv">Suivi à 9%s par mois : hébergement et nom de domaine, un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
+cartes_si = '<div class="bls">%s%s</div><p class="note rv">Suivi à 9%s par mois : hébergement et nom de domaine, un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
     carte('Vitrine', 'Une page à votre identité. Le prix monte avec le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/projets/pierceval-tattoo/img/cover-800.webp', 'Démarrer mon site', 'data-est data-k="site"'),
     carte('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente en ligne, devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/projets/la-soute/img/cover-800.webp', 'Décrire mon projet', 'data-est data-k="site"', 'dès', True), E)
 si_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="site">Démarrer mon site %s</button><a class="bt ct" href="#vitrine">Voir les réalisations</a></div>' % AR
@@ -171,7 +175,7 @@ si = entete('Sites', 'Un site', 'sans le chantier.', 'Sites vitrines et sites su
 si += ('<section class="sec feuille vi-f u-papier" id="vitrine" aria-labelledby="t-vi">' + FG('Écrans', 'left:-2vw;bottom:-.34em;--vy:-80px;font-size:calc(var(--fg-t) * .8)') +
        '<div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Réalisations</span></p><h2 class="d" id="t-vi">Réalisations<span class="it">Un projet, un usage.</span></h2></div></div>'
        '<div class="vi rv">' + vit_sites + '</div></div></section>'
-       + offre('02', 'offre', 'Sites', 'à partir de 490' + E, '', cartes_si + apercu, 'u-papier')
+       + offre('02', 'offre', 'Sites', 'à partir de 490' + E, '', cartes_si + apercu, 'u-p2')
        + faq(FQ_SI, fill=('Un site vit.', 'Actualités, nouvelles pages, publications : Fill le tient à jour, au mois.'))
        + contact_r('Votre site, chiffré sous 48 heures.', 'Web'))
 page('metiers/sites', 'Création de sites internet · Studio ES', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels. À partir de 490 €, mis en ligne sous dix jours.',
@@ -186,7 +190,7 @@ FQ_OU = [
     ('L’outil utilise-t-il l’intelligence artificielle ?', 'Par défaut, non : nous concevons avec l’IA, mais l’outil fonctionne sans elle. Si une fonction en a besoin, nous vous le disons avant et vous décidez.'),
     ('Et si nos besoins changent ?', 'L’outil évolue avec vous. Chaque ajout est chiffré à part, avant d’être fait.'),
 ]
-cartes_ou = '<div class="fo">%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p><p class="au-l rv"><a class="bt cl" href="/audit/">Plusieurs services à équiper ? Commencez par un audit %s</a></p>' % (
+cartes_ou = '<div class="bls">%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p><p class="au-l rv"><a class="bt cl" href="/audit/">Plusieurs services à équiper ? Commencez par un audit %s</a></p>' % (
     carte('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Vos données à votre nom', 'Pris en main avec vous'], '/projets/flouz/img/cover-800.webp', 'Décrire mon besoin', 'data-est data-k="app"'),
     carte('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/projets/plateforme-interne/img/cover-800.webp', 'Décrire mon projet', 'data-est data-k="app"', '', True).replace('<span class="u">€</span>', ''), E, ar())
 ou_droite = '<div class="mh-trio" aria-hidden="true"><span class="tr-c" style="position:relative;display:block"><img src="/projets/flouz/img/budget.webp" alt="" width="1200" height="1600"></span></div>'
@@ -196,7 +200,7 @@ ou = entete('Outils', 'Un outil', 'à la place du tableur.', 'Outils de gestion 
 ou += ('<section class="sec feuille vi-f u-papier" id="vitrine" aria-labelledby="t-vi">' + FG('Écrans', 'left:-2vw;bottom:-.34em;--vy:-80px;font-size:calc(var(--fg-t) * .8)') +
        '<div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Réalisations</span></p><h2 class="d" id="t-vi">Réalisations<span class="it">Un outil, une tâche.</span></h2></div></div>'
        '<div class="vi rv">' + vit_outils + '</div></div></section>'
-       + offre('02', 'offre', 'Outils', 'à partir de 490' + E, '', cartes_ou, 'u-papier')
+       + offre('02', 'offre', 'Outils', 'à partir de 490' + E, '', cartes_ou, 'u-noir')
        + faq(FQ_OU) + contact_r('Votre outil, chiffré sous 48 heures.', 'Web'))
 page('metiers/outils', 'Outils de gestion sur mesure · Studio ES', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning. À partir de 490 €.',
      'https://studioes.fr/metiers/outils/', AG(ou), og='og-web.jpg',
@@ -224,10 +228,10 @@ au_act = '<div class="mh-ac"><a class="bt" href="#offre">Chiffrer mon audit %s</
 au = entete('Audit', 'L’audit', 'avant l’outil.', 'Une demi-journée dans chaque service pour relever les tâches répétitives et dire, par écrit, lesquelles un outil peut alléger.',
             ' u-noir mh-wb-s', FG('Audit', 'right:-3vw;font-size:calc(var(--fg-t) * 1.15)'), '', au_act, True)
 au += ('<section class="sec feuille u-papier" aria-labelledby="t-rc"><div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Le déroulé</span></p><h2 class="d" id="t-rc">Ce que vous recevez<span class="it">Par écrit, service par service.</span></h2></div></div>' + recu + '</div></section>'
-       + offre('02', 'offre', 'Audit', 'à partir de 450' + E, '', audit, 'u-papier')
-       + '<section class="sec feuille dk u-noir" data-dark aria-label="Résultats"><div class="w pv rv"><p class="pv-c d">Dans un service administratif où ce dispositif est en place, les tâches récurrentes prennent jusqu’à quatre fois moins de temps.</p>'
+       + offre('02', 'offre', 'Audit', 'à partir de 450' + E, '', audit, 'u-noir')
+       + '<section class="sec feuille u-papier" aria-label="Résultats"><div class="w pv rv"><p class="pv-c d">Dans un service administratif où ce dispositif est en place, les tâches récurrentes prennent jusqu’à quatre fois moins de temps.</p>'
          '<p class="lead">Ce temps ne supprime pas un poste : il revient aux missions que le service repoussait.</p></div></section>'
-       + faq(FQ_AU) + contact_r('Votre audit, chiffré sous 48 heures.') + SCRIPT_OFFRE)
+       + faq(FQ_AU, u='u-p2') + contact_r('Votre audit, chiffré sous 48 heures.') + SCRIPT_OFFRE)
 page('audit', 'Audit des tâches répétitives, service par service · Studio ES', 'Une demi-journée dans chaque service pour relever les tâches répétitives et proposer, par écrit, les outils qui les allègent. À partir de 450 €.',
      'https://studioes.fr/audit/', AG(au), ld=LD2('Audit', 'https://studioes.fr/audit/', 'Audit d’organisation et outils de gestion', [('Audit, par service', 450)], FQ_AU))
 _f = os.path.join(OUT, 'audit', 'index.html'); _h2 = open(_f, encoding='utf8').read()
@@ -253,7 +257,7 @@ LIGNES = [
     ('Audit', '/audit/', [('Audit d’un service', 450, '', 0), ('Synthèse et restitution, à partir de deux services', 450, '', 0)]),
 ]
 def _px(n): return ('{:,}'.format(n)).replace(',', '&nbsp;') + E
-tf += ('<section class="sec feuille u-papier" aria-label="Tarifs"><div class="w tq" data-tq><div class="tq-l">%s</div>'
+tf += ('<section class="sec feuille u-p2" aria-label="Tarifs"><div class="w tq" data-tq><div class="tq-l">%s</div>'
        '<aside class="tk rv" aria-live="polite"><p class="tk-h d">Votre devis</p><p class="tk-v" data-vide>Touchez les lignes dont vous avez besoin.</p><ul class="tk-u" data-liste></ul>'
        '<p class="tk-t"><small data-lib>Total</small><b class="d" data-tot>0' + E + '</b><span data-mois hidden></span></p>'
        '<button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button><p class="tk-n">Identité d’un lieu, site de saison avec billetterie, outil sur mesure : sur devis, sous 48 heures. <a href="/conditions/"><u>Les conditions</u></a>.</p></aside></div></section>') % ''.join(
