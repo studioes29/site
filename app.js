@@ -217,7 +217,7 @@
     const ba = $('.bascule[data-ap]', c);
     if (ba) $$('button', ba).forEach(b => b.addEventListener('click', () => { ba.dataset.v = b.dataset.v; $$('button', ba).forEach(x => x.setAttribute('aria-pressed', String(x === b))); c.dataset.achat = b.dataset.v; majCarte(c); }));
     /* un clic n'importe où sur la carte ouvre le devis, avec ce qui a été choisi */
-    c.addEventListener('click', e => { if (e.target.closest('.sel,.opt,.bascule,a')) return; ouvreDevis(etatCarte(c)); });
+    c.addEventListener('click', e => { if (e.target.closest('.sel,.opt,.bascule,a')) return; demandeDe(); });
     repere(c);
   });
   addEventListener('resize', () => cartes.forEach(repere));
@@ -423,7 +423,7 @@
     $('#gpB').addEventListener('click', fermeGal);
     gpG.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) ouvreLb(+b.dataset.i); });
     $('#gpSim').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) ouvreGal(trouve(b.dataset.r)); });
-    $('#gpGo').addEventListener('click', () => { const r = G.r; fermeGal(); const gk = r && { ident: 'identite', camp: 'campagne', edit: 'edition' }[r.k]; ouvreDevis(gk ? { k: gk, f: 0, o: [] } : { k: 'evenement', f: r && r.k === 'public' ? 2 : 0, o: [] }); });
+    $('#gpGo').addEventListener('click', () => { const r = G.r; fermeGal(); const gk = r && { ident: 'identite', camp: 'campagne', edit: 'edition' }[r.k]; demandeDe(gk ? { k: gk, f: 0, o: [] } : { k: 'evenement', f: r && r.k === 'public' ? 2 : 0, o: [] }); });
     $('#lbP').addEventListener('click', () => vaLb(-1)); $('#lbN').addEventListener('click', () => vaLb(1)); $('#lbX').addEventListener('click', fermeLb);
     lb.addEventListener('click', e => { if (!e.target.closest('img,button')) fermeLb(); });
     /* geste : le sens est décidé au départ ; à l'horizontale la rangée suit le doigt, vers le bas la photo se détache et le fond s'éclaircit */
@@ -856,8 +856,35 @@
     });
     estB.addEventListener('input', gardeCmd); estB.addEventListener('change', gardeCmd);
     retourPaiement();
-    $$('[data-est]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); ES.g = b.dataset.g || (b.dataset.k && PJ[b.dataset.k] ? PJ[b.dataset.k].g : null); ouvreDevis(b.dataset.swipe != null ? { swipe: 1 } : b.dataset.k && PJ[b.dataset.k] ? { k: b.dataset.k, f: 0, o: [] } : null); }));
+    $$('[data-est]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); demande(b); }));
   }
+
+  /* demande de devis : plus de configurateur. Le prix se compose sur les pages ; le bouton ouvre le message, avec le récapitulatif du module s'il y en a un. */
+  const recap = b => {
+    const t = (r, s) => { const e = r.querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    const m = b && b.closest('[data-sz],[data-au],[data-tq],.bl');
+    if (!m) return '';
+    if (m.matches('[data-sz]')) {
+      const n = +m.querySelector('#sz-n').value, s = +m.querySelector('#sz-p').value, l = ['Saison, ' + n + ' événement' + (n > 1 ? 's' : '') + ' à annoncer :'];
+      if (m.querySelector('[data-b=bro]').checked) l.push('- Brochure de saison, ' + t(m, '[data-px=bro]'));
+      if (m.querySelector('[data-b=dec]').checked) l.push('- Déclinaisons, ' + t(m, '[data-px=dec]'));
+      if (s) l.push('- Photographie de scène, ' + s + ' soirée' + (s > 1 ? 's' : '') + ', ' + t(m, '[data-px=ph]'));
+      return l.join('\n') + '\nTotal affiché : ' + t(m, '[data-tot]') + '.\n\n';
+    }
+    if (m.matches('[data-au]')) { const n = +m.querySelector('#au-n').value; return 'Audit, ' + n + ' service' + (n > 1 ? 's' : '') + '.\nTotal affiché : ' + t(m, '[data-tot]') + '.\n\n'; }
+    if (m.matches('[data-tq]')) { const l = [...m.querySelectorAll('[data-liste] li')].map(li => '- ' + [...li.children].map(c => c.textContent.trim()).join(', ')); return l.length ? 'Devis composé sur la page Tarifs :\n' + l.join('\n') + '\nTotal affiché : ' + t(m, '[data-tot]') + (t(m, '[data-mois]') ? ', ' + t(m, '[data-mois]') : '') + '.\n\n' : ''; }
+    const h = t(m, 'h3'); return h ? 'Formule ' + h + ' (' + t(m, '.bl-p small') + ' ' + t(m, '.bl-p b') + ' €).\n\n' : '';
+  };
+  const titreM = x => { const h = $('#shMT'); if (h) h.textContent = x; };
+  const demande = b => {
+    const f = $('#ecrire'); if (!f) { location.href = '/contact/'; return; }
+    const ta = f.querySelector('[name=message]'), r = recap(b);
+    if (r && (!ta.value || ta.dataset.auto === ta.value)) { ta.value = r; ta.dataset.auto = r; }
+    f.dataset.sujet = 'Demande de devis depuis studioes.fr'; titreM('Demander un devis');
+    ouvreF('#shM'); setTimeout(() => f.querySelector('[name=nom]').focus({ preventScroll: true }), 450); compte('devis-ouvert', 'Ouverture du devis');
+  };
+  const demandeDe = () => demande(null);
+  $$('[data-msg]').forEach(b => b.addEventListener('click', () => { const f = $('#ecrire'); if (f) delete f.dataset.sujet; titreM('Écrire un message'); }, true));
 
   /* message libre */
   const form = $('#ecrire');
@@ -867,7 +894,7 @@
     if (!mailOk(d.email)) { toast('Cette adresse e-mail semble incomplète.'); return; }
     if (!d.message) { toast('Quelques mots sur votre projet, et c’est parti.'); return; }
     const bt = $('button[type=submit]', form); bt.disabled = true; bt.classList.add('charge');
-    try { await envoie({ _subject: 'Nouveau message depuis studioes.fr', Nom: d.nom, Email: d.email, 'Téléphone': d.tel || '', Message: d.message }); form.reset(); fermeF(); toast('Message envoyé. Réponse sous 48 h.'); compte('message-envoye', 'Message envoyé'); }
+    try { await envoie({ _subject: form.dataset.sujet || 'Nouveau message depuis studioes.fr', Nom: d.nom, Email: d.email, 'Téléphone': d.tel || '', Message: d.message }); form.reset(); fermeF(); toast('Message envoyé. Réponse sous 48 h.'); compte('message-envoye', 'Message envoyé'); }
     catch (er) { toast('L’envoi n’a pas abouti. Réessayez ou écrivez à contact@studioes.fr.'); }
     bt.disabled = false; bt.classList.remove('charge');
   });

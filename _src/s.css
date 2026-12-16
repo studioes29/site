@@ -2820,3 +2820,8 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .bl .bt .ar{background:color-mix(in srgb,var(--bf) 14%,transparent)}
 .bl-t{display:none}
 @media (max-width:760px){.bl{grid-template-columns:1fr}.bl-s{border-left:0;border-top:1px solid color-mix(in srgb,var(--bt) 18%,transparent)}}
+
+/* contact : deux cartes depuis le retrait du configurateur de devis */
+@media (min-width:861px){.ctc .ct,.ct:has(>.ca:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px}}
+/* accueil : le bloc Fill reste dans les deux teintes, la couleur de Fill vit dans sa maquette */
+.feuille.fl-f{background:#ECE6D8}
