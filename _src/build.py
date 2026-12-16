@@ -156,6 +156,7 @@ def adapte(h): return re.sub(r'<img [^>]*?src="(/[^"]+\.(?:jpg|webp))"[^>]*>', l
 BLACKWEEK = ()
 HEAD_END = T.index('<main id="haut">'); FOOT = T.index('</main>')
 def page(path, title, desc, canon, main, home=False, ld='', og=''):
+    main = re.sub(r'<p class="pt">.*?</p>', '', main, flags=re.S)  # refonte 2027 : plus de pré-titre numéroté au-dessus des titres de rubrique
     h = T[:HEAD_END] + '<main id="haut">\n' + main + '\n' + T[FOOT:]
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, h)
     h = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + desc, h)

@@ -2672,3 +2672,51 @@ div.sz-c{grid-template-columns:minmax(0,1fr) auto auto;cursor:default}
 @media (max-width:760px){.tf-g{grid-template-columns:1fr}.tf-g dl>div{flex-wrap:wrap}}
 .sec-t>.mh-ac{justify-self:end;align-self:end}
 @media (max-width:860px){.sec-t>.mh-ac{justify-self:start}}
+/* Refonte 2027, second passage : sélecteur en cases, carte Fill, tarifs en cartes */
+.sz-q{display:block}
+.sz-q>p.d{display:flex;align-items:baseline;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.05em;line-height:1.05;margin-bottom:16px}
+.cz-v{font-size:clamp(54px,7vw,96px);letter-spacing:-.07em;line-height:.8}
+.cz{position:relative;display:block}
+.cz-r{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.cz-g{display:grid;grid-template-columns:repeat(var(--c,20),minmax(0,1fr));gap:6px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.cz-g i{position:relative;display:block;aspect-ratio:1;border-radius:10px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--ln);transition:background .28s,transform .45s var(--sp),box-shadow .28s}
+.cz-g i.k::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:currentColor;opacity:.28}
+.cz-g i.on{background:var(--ink);color:#fff;box-shadow:none}
+.cz-g i.on.k::after{opacity:.55}
+.cz-g i.dn{transform:scale(.86)}
+@media (hover:hover){.cz-g i:not(.on):hover{background:var(--paper2)}}
+.cz-r:focus-visible+.cz-g{outline:2px solid var(--bleu);outline-offset:6px;border-radius:12px}
+.cz-l{margin-top:12px;font-size:14px;color:var(--mu)}
+.sz-ph .cz{margin-top:12px}
+.sz-ph .cz-g{grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:5px;max-width:520px}
+.sz-ph .cz-g i{border-radius:8px;background:var(--paper)}
+.sz-ph .cz-g i.on{background:var(--ink)}
+.cz-s{font-weight:600;color:var(--ink);white-space:nowrap}
+div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.fq-g.a{display:grid;grid-template-columns:minmax(0,880px) minmax(250px,340px);justify-content:space-between;gap:28px clamp(28px,5vw,80px);align-items:start}
+.flc{position:sticky;top:104px;display:grid;justify-items:start;gap:12px;padding:28px 26px 26px;border-radius:var(--r);background:#E4DBFA;color:#1A1A1A}
+.flc-lg{width:86px;height:auto;margin-bottom:6px}
+.flc-t{font-size:clamp(26px,2.3vw,32px);letter-spacing:-.05em;line-height:1.02}
+.flc-p{font-size:15.5px;line-height:1.5;color:rgba(26,26,26,.72)}
+.flc .bt{margin-top:8px}
+@media (max-width:980px){.fq-g.a{grid-template-columns:1fr}.flc{position:static;max-width:520px}}
+.tn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.3vw,18px);margin-bottom:22px}
+.tn-c{grid-column:span 2;display:flex;flex-direction:column;padding:10px;border-radius:var(--r);background:var(--chip)}
+.tn-c:nth-child(-n+2){grid-column:span 3}
+.tn-h{display:flex;flex-direction:column;justify-content:space-between;gap:38px;min-height:clamp(180px,17vw,250px);padding:20px 20px 18px;border-radius:var(--r2);background:var(--t);color:#1A1A1A;transition:transform .6s var(--e)}
+.tn-c.s .tn-h{color:#fff}
+@media (hover:hover){.tn-h:hover{transform:translateY(-3px)}}
+.tn-n{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.05em;line-height:1}
+.tn-p{display:grid;gap:4px}
+.tn-p small{font-size:14px;opacity:.7}
+.tn-p b{font-size:clamp(50px,6vw,88px);letter-spacing:-.07em;line-height:.82}
+.tn-c dl{margin:0;padding:10px 12px 6px;display:grid}
+.tn-c dl>div{display:flex;align-items:baseline;gap:10px;padding:10px 0}
+.tn-c dt{font-size:15px;color:var(--mu);max-width:70%}
+.tn-c dl i{flex:1;min-width:18px;border-bottom:1.5px dotted rgba(20,20,20,.28);transform:translateY(-4px)}
+.tn-c dd{margin:0;font:600 16.5px/1.2 var(--d);letter-spacing:-.03em;white-space:nowrap}
+@media (max-width:980px){.tn-c,.tn-c:nth-child(-n+2){grid-column:span 3}.tn-c:last-child{grid-column:1/-1}}
+@media (max-width:640px){.tn{grid-template-columns:1fr}.tn-c,.tn-c:nth-child(-n+2),.tn-c:last-child{grid-column:auto}}
+.sz-au .cz-g{--c:15}
+.sz-ph .cz-g{--c:24;grid-template-columns:repeat(var(--c),minmax(0,1fr))}
+@media (max-width:760px){.sz-q .cz-g{--c:10;gap:5px}.sz-q .cz-g i{border-radius:8px}.sz-ph .cz-g{--c:12}}
