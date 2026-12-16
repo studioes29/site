@@ -2780,3 +2780,9 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .tk-n{font-size:13px;line-height:1.45;color:rgba(255,255,255,.55)}
 @media (prefers-reduced-motion:reduce){.tk-u li{animation:none}}
 @media (max-width:900px){.tq{grid-template-columns:1fr}.tk{position:static}.tl{grid-template-columns:auto minmax(0,1fr);padding:15px 8px}.tl b{grid-column:2}}
+/* Bandeau typographique : plus d'image ni de prix isolé */
+.rh{padding-bottom:calc(var(--fr) + clamp(44px,6vw,96px))}
+.rh-b{align-items:flex-end}
+.rh .lead{max-width:36em}
+.rh .lead b{font-weight:600;color:var(--tx);white-space:nowrap}
+.rh .mh-ac{margin-top:0}
