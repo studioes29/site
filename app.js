@@ -862,7 +862,7 @@
   /* demande de devis : plus de configurateur. Le prix se compose sur les pages ; le bouton ouvre le message, avec le récapitulatif du module s'il y en a un. */
   const recap = b => {
     const t = (r, s) => { const e = r.querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
-    const m = b && b.closest('[data-sz],[data-au],[data-tq],.bl');
+    const m = b && b.closest('[data-sz],[data-au],[data-tq],.bl,.of[data-fm]');
     if (!m) return '';
     if (m.matches('[data-sz]')) {
       const n = +m.querySelector('#sz-n').value, s = +m.querySelector('#sz-p').value, l = ['Saison, ' + n + ' événement' + (n > 1 ? 's' : '') + ' à annoncer :'];
@@ -873,12 +873,13 @@
     }
     if (m.matches('[data-au]')) { const n = +m.querySelector('#au-n').value; return 'Audit, ' + n + ' service' + (n > 1 ? 's' : '') + '.\nTotal affiché : ' + t(m, '[data-tot]') + '.\n\n'; }
     if (m.matches('[data-tq]')) { const l = [...m.querySelectorAll('[data-liste] li')].map(li => '- ' + [...li.children].map(c => c.textContent.trim()).join(', ')); return l.length ? 'Devis composé sur la page Tarifs :\n' + l.join('\n') + '\nTotal affiché : ' + t(m, '[data-tot]') + (t(m, '[data-mois]') ? ', ' + t(m, '[data-mois]') : '') + '.\n\n' : ''; }
+    if (m.matches('.of')) return 'Formule ' + m.dataset.fm + '.\n\n';
     const h = t(m, 'h3'); return h ? 'Formule ' + h + ' (' + t(m, '.bl-p small') + ' ' + t(m, '.bl-p b') + ' €).\n\n' : '';
   };
   const titreM = x => { const h = $('#shMT'); if (h) h.textContent = x; };
   const demande = b => {
     /* hors d'un module de prix, la demande passe par la page du service concerné */
-    if (!b || !b.closest('[data-sz],[data-au],[data-tq],.bl')) {
+    if (!b || !b.closest('[data-sz],[data-au],[data-tq],.bl,.of[data-fm]')) {
       const k = b && b.dataset.k, v = { evenement: '/metiers/photographie/#formules', annee: '/metiers/photographie/#formules', mariage: '/metiers/photographie/#formules', site: '/metiers/sites/#offre', app: '/metiers/outils/#offre', identite: '/metiers/culture/#saison', campagne: '/metiers/culture/#saison', edition: '/metiers/culture/#saison' }[k] || '/tarifs/';
       const [ch, an] = v.split('#');
       if (location.pathname === ch && an && document.getElementById(an)) document.getElementById(an).scrollIntoView({ behavior: 'smooth' }); else location.href = v;

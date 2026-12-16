@@ -141,9 +141,15 @@ tetes2 = ''.join('<a class="ta ta%d" href="/%s/" data-r="%s"><img src="/p/%s.jpg
     i + 1, r, r, _RI[r]['ph'][min(j, len(_RI[r]['ph']) - 1)], _RI[r]['t'], _KR.get(_RI[r]['k'], '')) for i, (r, j) in enumerate(TETES2))
 ph2_act = '<div class="mh-ac"><a class="bt" href="#formules">Voir les formules %s</a></div>' % AR
 ph2_droite = ph_droite.replace('/p/t/voeux-ph-2.webp', '/p/t/pub-petites-folies-2.webp').replace('/projets/fl-auto/img/photo-2.webp', '/p/t/matmatah-10.webp')
-cartes_ph = '<div class="bls">%s%s</div><p class="note rv">Sélection livrée sous cinq jours.</p>' % (
-    carte('Soirée', 'Un concert ou une demi-journée sur place.', '350', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Livraison le soir même en option'], '/p/t/philippe-katerine-2.webp', 'Demander mon devis', 'data-est data-k="evenement"', ''),
-    carte('Journée ou festival', 'Une journée entière, ou chaque jour d’un festival : la scène, le public, les coulisses.', '550', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Images du jour pour vos réseaux'], '/p/t/pub-petites-folies-1.webp', 'Demander mon devis', 'data-est data-k="evenement"', '', True, ' par jour'))
+def carte_of(titre, ds, px, inc, img, suf=''):
+    # formule photo : la carte d'avant la refonte (image, prix, ce qui est compris, bouton)
+    return ('<article class="of ph rv" data-fm="%s (%s' + E.replace('&nbsp;', ' ') + '%s)"><div class="im"><img src="%s" alt="" loading="lazy"></div><div class="lab"><h3 class="d">%s</h3><p class="ds">%s</p>'
+            '<p class="px"><b class="prix">%s</b><span class="u">€%s</span></p><ul class="inc">%s</ul>'
+            '<div class="pied"><button type="button" class="bt sm" data-est>Demander mon devis %s</button></div></div></article>') % (
+        titre, px, suf, img, titre, ds, px, suf, ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in inc), AR)
+cartes_ph = '<div class="grp grp2">%s%s</div><p class="note rv">Sélection livrée sous cinq jours.</p>' % (
+    carte_of('Soirée', 'Un concert ou une demi-journée sur place.', '350', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Livraison le soir même en option'], '/p/t/philippe-katerine-2.webp'),
+    carte_of('Journée ou festival', 'Une journée entière, ou chaque jour d’un festival : la scène, le public, les coulisses.', '550', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Images du jour pour vos réseaux'], '/p/t/pub-petites-folies-1.webp', ' par jour'))
 ph2 = entete('Photographie', 'La scène', 'sur le vif.', 'Photographie de concerts et de festivals : la scène, le public, les coulisses.',
              ' u-noir mh-ph-s', FG('Photo', 'right:-2vw;font-size:calc(var(--fg-t) * 1.1)'), ph2_droite, ph2_act, True)
 ph2 += ('<section class="sec feuille ph-f u-papier" id="reportages" aria-labelledby="t-tr">' + FG('Reportage', 'right:-2vw;bottom:-.3em;--vy:-80px;font-size:calc(var(--fg-t) * .72)') +

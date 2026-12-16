@@ -2881,3 +2881,8 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .ag .tk .bt,.ag .tb .bt{background:var(--papier)!important;color:var(--ink)!important}
 /* Culture : les six réalisations sur une seule ligne */
 @media (min-width:861px){.ag .adl:has(>.ad:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* Photographie : deux formules, cartes côte à côte */
+@media (min-width:861px){.ag .grp.grp2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px}}
+.ag .of[data-fm]{cursor:default}
+.ag .of[data-fm] .bt{background:var(--ink)!important;color:#fff!important}
+.ag .of[data-fm] .bt .ar{background:#ffffff26!important;color:#fff}
