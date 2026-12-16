@@ -877,6 +877,13 @@
   };
   const titreM = x => { const h = $('#shMT'); if (h) h.textContent = x; };
   const demande = b => {
+    /* hors d'un module de prix, la demande passe par la page du service concerné */
+    if (!b || !b.closest('[data-sz],[data-au],[data-tq],.bl')) {
+      const k = b && b.dataset.k, v = { evenement: '/metiers/photographie/#formules', annee: '/metiers/photographie/#formules', mariage: '/metiers/photographie/#formules', site: '/metiers/sites/#offre', app: '/metiers/outils/#offre', identite: '/metiers/culture/#saison', campagne: '/metiers/culture/#saison', edition: '/metiers/culture/#saison' }[k] || '/tarifs/';
+      const [ch, an] = v.split('#');
+      if (location.pathname === ch && an && document.getElementById(an)) document.getElementById(an).scrollIntoView({ behavior: 'smooth' }); else location.href = v;
+      return;
+    }
     const f = $('#ecrire'); if (!f) { location.href = '/contact/'; return; }
     const ta = f.querySelector('[name=message]'), r = recap(b);
     if (r && (!ta.value || ta.dataset.auto === ta.value)) { ta.value = r; ta.dataset.auto = r; }
@@ -933,7 +940,7 @@
 /* anciens ancrages */
 (() => { const H = location.hash;
   if (H === '#mentions') { const b = document.querySelector('[data-legal]'); if (b) setTimeout(() => b.click(), 300); return; }
-  if (H === '#devis' || H === '#estimer') { const b = document.querySelector('[data-est]'); if (b) setTimeout(() => b.click(), 300); return; }
+  if (H === '#devis' || H === '#estimer') { location.replace('/tarifs/'); return; }
   if (H === '#cal') { const b = document.querySelector('[data-cal]'); try { history.replaceState(null, '', location.pathname); } catch (e) {} if (b) setTimeout(() => b.click(), 300); return; }
   const vers = { '#photographie': '/metiers/photographie/', '#travaux': '/metiers/photographie/#photographie', '#web': '/metiers/sites/', '#realisations': '/realisations/', '#applications': '/metiers/outils/#offre', '#offre': '/metiers/photographie/#formules', '#offres': '/metiers/photographie/#formules' }[H];
   if (vers && !document.getElementById(H.slice(1))) { location.replace(vers); return; }

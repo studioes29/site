@@ -208,7 +208,7 @@ def page(c):
           '  <div class="cqd-w" tabindex="0" role="region" aria-label="Livrables"><div class="mq" style="--ar:3/4">%s</div></div></section>' % ''.join(
               '<figure><img src="img/%s.webp" alt="%s" loading="lazy" decoding="async"><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (n, esc(t), esc(t), esc(l)) for n, t, l in c['liv']),
           '', '<section class="end w" aria-labelledby="fin">', '  <h2 class="d" id="fin" data-r>%s ? <span class="se">%s</span></h2>' % (esc(c['fin'][0]), esc(c['fin'][1])),
-          '  <div class="bts" data-r>', '    <a class="bt bt-a" href="/#devis">Demander un devis<span class="o">%s</span></a>' % AR,
+          '  <div class="bts" data-r>', '    <a class="bt bt-a" href="/tarifs/">Voir les tarifs<span class="o">%s</span></a>' % AR,
           '    <a class="bt bt-g" href="/#cal">Réserver un appel<span class="o">%s</span></a>' % AR, '  </div>', '</section>']
     out = h + '\n'.join(m) + '\n' + TAIL
     if re.search('[–—]', re.sub(r'<(script|style)[^>]*>.*?</\1>', '', out, flags=re.S)): raise SystemExit('tiret long dans ' + c['slug'])
