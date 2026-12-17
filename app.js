@@ -32,7 +32,9 @@
   const fige = () => pile.forEach(el => { el.classList.add('empile'); const h = el.offsetHeight; if (Math.abs((el._h || 0) - h) > 2) { el._h = h; el.style.setProperty('--h', h + 'px'); } });
   fige(); if (window.ResizeObserver) { const ro = new ResizeObserver(() => fige()); pile.forEach(el => ro.observe(el)); }
   /* la rubrique visible à une hauteur donnée est la dernière feuille qui la recouvre */
-  const ici = y => { let h = null; for (const el of pile) { const r = el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) h = el; } return h; };
+  /* sur les pages en deux teintes, les feuilles sont dans un conteneur : elles comptent aussi pour la teinte du menu */
+  const zones = pile.concat([...document.querySelectorAll('main > .ag > .mh, main > .ag > .feuille')]);
+  const ici = y => { let h = null; for (const el of zones) { const r = el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) h = el; } return h; };
   const sur = y => { const h = ici(y); return !!h && h.hasAttribute('data-dark'); };
   const teinte = (el, y) => { const h = ici(y); const f = h ? getComputedStyle(h).getPropertyValue('--fond').trim() : ''; if (f !== el._f) { el._f = f; el.style.setProperty('--hf', f || 'var(--papier)'); } };
   let tic = false;
@@ -47,6 +49,15 @@
   addEventListener('scroll', () => { if (!tic) { tic = true; requestAnimationFrame(etat); } }, { passive: true });
   addEventListener('resize', etat); etat();
   $$('[data-haut]').forEach(b => b.addEventListener('click', () => scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' })));
+
+  /* réalisations : une pastille « Voir » suit le pointeur, à la place du zoom au survol */
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduit) {
+    const cur = document.createElement('span'); cur.className = 'curv'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = 'Voir'; document.body.appendChild(cur);
+    const CIB = '.ad, .pj, .rc, .cs, .ta, .du-c, a.of, #gpSim button';
+    addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest(CIB); cur.classList.toggle('on', !!c); if (c) cur.style.translate = e.clientX + 'px ' + e.clientY + 'px'; }, { passive: true });
+    addEventListener('scroll', () => cur.classList.remove('on'), { passive: true });
+    document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+  }
 
   /* apparition au défilement */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
@@ -423,7 +434,8 @@
     $('#gpB').addEventListener('click', fermeGal);
     gpG.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) ouvreLb(+b.dataset.i); });
     $('#gpSim').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) ouvreGal(trouve(b.dataset.r)); });
-    $('#gpGo').addEventListener('click', () => { const r = G.r; fermeGal(); const gk = r && { ident: 'identite', camp: 'campagne', edit: 'edition' }[r.k]; demandeDe(gk ? { k: gk, f: 0, o: [] } : { k: 'evenement', f: r && r.k === 'public' ? 2 : 0, o: [] }); });
+    /* le bouton mène aux formules de la page du service */
+    $('#gpGo').addEventListener('click', () => { const r = G.r, graph = r && { ident: 1, camp: 1, edit: 1 }[r.k]; fermeGal(); const [pg, an] = graph ? ['/metiers/culture/', 'saison'] : ['/metiers/photographie/', 'formules']; const c = location.pathname === pg && document.getElementById(an); if (c) c.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth' }); else location.href = pg + '#' + an; });
     $('#lbP').addEventListener('click', () => vaLb(-1)); $('#lbN').addEventListener('click', () => vaLb(1)); $('#lbX').addEventListener('click', fermeLb);
     lb.addEventListener('click', e => { if (!e.target.closest('img,button')) fermeLb(); });
     /* geste : le sens est décidé au départ ; à l'horizontale la rangée suit le doigt, vers le bas la photo se détache et le fond s'éclaircit */

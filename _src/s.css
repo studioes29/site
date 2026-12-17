@@ -2888,10 +2888,6 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .ag .of[data-fm] .bt .ar{background:#ffffff26!important;color:#fff}
 
 /* Outils et Audit (17 déc.) */
-/* réalisations sur feuille claire : des cartes à l'encre, jamais de blanc sur beige */
-.ag .ro-f .ad{background:var(--ink);color:var(--papier);box-shadow:none}
-.ag .ro-f .ad-l span{color:rgba(247,244,236,.66)}
-.ag .ro-f .ad:nth-child(n){margin-top:0}
 /* prix écrit en toutes lettres : sur une ligne, à la taille du titre de la carte */
 .bl-p b.tx{font-size:clamp(34px,4.2vw,60px);letter-spacing:-.06em;line-height:.92;white-space:nowrap}
 /* renvoi vers l'audit : une phrase et un bouton, sous un filet */
@@ -2929,3 +2925,99 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .ag .u-papier .pv .lead{color:var(--mu)}
 /* modules sur feuille noire : lignes et total dans le même beige */
 .ag [data-dark] .sz-c{background:var(--papier)}
+
+/* Retours du 17 déc. : alternance des feuilles, cartes, formules, module Saison, Fill */
+/* en-têtes : le bouton sous le texte, à gauche */
+.rh-b{display:grid;justify-items:start;justify-content:start;gap:clamp(18px,2vw,28px)}
+/* secondes lignes de titre : la pleine teinte de la feuille, jamais de gris */
+.ag h1 .it,.ag h2 .it,.sec-t h2 .it,.fl-f h2 .it{color:inherit;opacity:1}
+/* cartes : sur feuille noire, une carte beige ; sur feuille claire, l'image seule et sa légende. Toutes à la même hauteur */
+.ag .ad,.ag .rc,.of,#gpSim button{background:var(--papier);color:var(--ink);box-shadow:none}
+.ag .ad:nth-child(n){margin-top:0}
+.u-papier :is(.ad,.rc){background:none;padding:0;border-radius:0}
+.u-papier .ad-i,.u-papier .rc .im{border-radius:var(--r2)}
+.u-papier .ad-l,.u-papier .rc .lab{padding:14px 2px 0}
+.ad-l span,.rc .lab span,.rc .lab small{color:inherit}
+/* survol : plus de zoom ni de carte qui se soulève, une pastille suit le pointeur */
+@media (hover:hover){
+  :is(.rc,.cs,.tl,.un,.sy,.ta,.ad,.ga,.ak,.du-c,.of.sv,.pk,.nu-photo,.nu-web,.nu-graph):hover img,:is(.gp-g,.ds-m,.gr-m,.ph-pl,.gx) :is(a,button):hover img{transform:none;clip-path:none}
+  :is(.rc,.ad,.ak,.pk):hover{transform:none;translate:none}
+}
+.curv{position:fixed;z-index:90;left:0;top:0;display:grid;place-items:center;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--ink);color:var(--papier);box-shadow:0 0 0 1px rgba(247,244,236,.55);font-size:14px;font-weight:600;letter-spacing:-.01em;pointer-events:none;opacity:0;scale:.3;transition:opacity .25s,scale .45s var(--sp)}
+.curv.on{opacity:1;scale:1}
+/* réalisations web et outils : une carte par projet, ses fonctions en clair */
+.pjl{display:grid;gap:clamp(14px,1.8vw,28px)}
+.pj3{grid-template-columns:repeat(3,minmax(0,1fr))}.pj2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pj{display:flex;flex-direction:column;text-align:left;color:var(--ink)}
+.pj-i{display:block;aspect-ratio:4/3;border-radius:var(--r2);overflow:hidden}
+.pj-i img{display:block;width:100%;height:100%;object-fit:cover}
+.pj-l{display:grid;gap:5px;margin-top:18px}
+.pj-l b{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.05em;line-height:1}
+.pj-l span{font-size:15px}
+.pj-f{display:grid;margin-top:16px;border-top:1px solid rgba(20,20,20,.16)}
+.pj-f span{display:block;padding:12px 0;border-bottom:1px solid rgba(20,20,20,.16);font-size:14.5px;line-height:1.45}
+.pj-f b{display:block;font-size:15.5px;font-weight:600}
+.pj-v{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;font-size:15px;font-weight:600}
+[data-dark] .pj{padding:10px;border-radius:var(--r);background:var(--papier)}
+[data-dark] .pj>:not(.pj-i){margin-inline:10px}
+[data-dark] .pj-v{padding-bottom:12px}
+@media (max-width:860px){.pjl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--g) * -1);padding:4px var(--g) 24px}.pjl::-webkit-scrollbar{display:none}.pj{flex:0 0 82vw;scroll-snap-align:start}}
+/* formules : mêmes rangées d'une carte à l'autre, montants alignés */
+.ag .of.ph .lab{display:flex;flex-direction:column;flex:1}
+.ag .of.ph .pied{margin-top:auto}
+.ag .of.ph .px small{margin-right:.4em;font-size:14px}
+@media (min-width:641px){.ag .of.ph .ds{min-height:3em}}
+.pont{justify-content:flex-start}
+/* module Saison : trois colonnes ; un bloc retenu est plein, un bloc à ajouter est en contour */
+.sn-q{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-bottom:22px}
+.sn-q .d{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.05em;line-height:1.05}
+.sn-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.sn-c{display:flex;flex-direction:column;gap:16px;padding:clamp(20px,2vw,28px);border-radius:var(--r);box-shadow:inset 0 0 0 1.5px rgba(247,244,236,.32);color:var(--papier);transition:background .35s,color .35s,box-shadow .35s}
+.sn-c:has(input:checked){background:var(--papier);color:var(--ink);box-shadow:none}
+.sn-h{display:grid;gap:8px;cursor:pointer}
+.sn-h input{position:absolute;opacity:0;pointer-events:none}
+.sn-h b{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.05em;line-height:1.02}
+.sn-h span{font-size:14.5px;line-height:1.45}
+.sn-c:has(input:focus-visible){outline:2px solid var(--papier);outline-offset:3px}
+.sn-d p{margin:12px 0 7px;font-size:13px;font-weight:600}.sn-d p:first-child{margin-top:0}
+.sn-d .sz-ch{margin-top:0}
+.sn-d .sz-ch u{box-shadow:inset 0 0 0 1px currentColor}
+.sn-s{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:600}
+.sn-p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.sn-p em{font:600 clamp(22px,2vw,28px)/1 var(--d);font-style:normal;letter-spacing:-.04em;white-space:nowrap}
+.sn-k{padding:10px 18px;border-radius:99px;background:var(--papier);color:var(--ink);font-size:14px;font-weight:600;line-height:1;cursor:pointer}
+.sn-k::after{content:"Ajouter"}
+.sn-c:has(input:checked) .sn-k{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sn-c:has(input:checked) .sn-k::after{content:"Retirer"}
+.sn .sz-tot{margin-top:clamp(10px,1.2vw,16px)}
+@media (max-width:860px){.sn-b{grid-template-columns:1fr}}
+/* Audit : la citation ferme la feuille du module */
+.pv-n{margin-top:clamp(44px,6vw,90px);padding-top:clamp(30px,4vw,56px);border-top:1px solid rgba(247,244,236,.18)}
+[data-dark] .pv .lead{color:var(--papier)}
+/* Fill : une feuille à sa couleur */
+.feuille.fl-f{background:#E4DBFA;color:#1A1A1A}
+/* visionneuse et pages de reportage : la question, puis son bouton, au centre */
+.gp-f{display:grid;justify-items:start;gap:18px;margin:clamp(44px,6vw,84px) 0;padding:0;border-radius:0;background:none;color:inherit;text-align:left}
+.gp-f p{font-size:clamp(28px,3.6vw,50px);letter-spacing:-.05em;line-height:1.02}
+.gp-f .bt{background:var(--papier);color:var(--ink)}
+.gp-f .bt .ar{background:rgba(20,20,20,.08)}
+/* site en aperçu : sa propre feuille */
+.ap-f .ae{margin:0}
+/* questions fréquentes : le titre à gauche, les questions à droite */
+@media (min-width:981px){.ag .fq-f>.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(30px,5vw,90px);align-items:start}.ag .fq-f .sec-t{margin-bottom:0}.ag .fq-f .fq{max-width:none}}
+/* compteur dans une colonne du module : toujours à l'inverse du fond de la carte */
+.sn-c .stp.sm button{background:var(--papier);color:var(--ink)}
+.sn-c:has(input:checked) .stp.sm button{background:var(--ink);color:var(--papier)}
+/* prix écrit en lettres : même ligne de base que les chiffres */
+.ag .of.ph .px{display:flex;align-items:baseline;min-height:clamp(44px,4.4vw,60px)}
+/* secondes lignes de titre : pleine teinte, partout */
+:is(h1,h2) .it{opacity:1!important;color:inherit!important}
+/* un seul clair : les cartes et les champs prennent le beige de la feuille, jamais un blanc à côté */
+.ag,.ac-s,.sheet{--chip:var(--papier)}
+.ag .u-papier .fq-i summary i,.ag .u-papier .ae-c{box-shadow:inset 0 0 0 1.5px rgba(20,20,20,.18)}
+.ag .u-papier .ae-c{background:none}
+.ag .u-papier :is(input,textarea,select):not([type=checkbox],[type=range],[type=number]){box-shadow:inset 0 0 0 1.5px rgba(20,20,20,.18)}
+.fl-f .fl-g{justify-content:stretch}.fl-f .fl-t{text-align:left;justify-items:start;justify-self:stretch}
+/* rangées qui défilent : la première carte s'aligne sur la marge du titre */
+@media (max-width:860px){.adl,.pjl{scroll-padding-inline:var(--g)}}
+@media (max-width:860px){.fl-f .fl-t{align-self:stretch}}

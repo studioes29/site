@@ -112,7 +112,7 @@ def rp_page(r, gal):
 <section class="sec feuille dk u-noir rp-f" data-dark id="photos" aria-label="%s">
   <div class="w">
     <div class="gp-g rp-g" data-rp="%s">%s</div>
-    <div class="gp-f"><p class="d">%s</p><button type="button" class="bt" data-est data-k="%s">%s %s</button></div>
+    <div class="gp-f"><p class="d">%s</p><a class="bt" href="%s">%s %s</a></div>
   </div>
 </section>
 <section class="sec feuille u-papier rp-a" aria-labelledby="t-au">
@@ -121,7 +121,7 @@ def rp_page(r, gal):
     <div class="rp-sim">%s</div>
   </div>
 </section>
-''' % ('Photos' if not gal else 'Réalisations', i, ''.join(ph), 'Un projet graphique ?' if gal else 'Un événement à photographier ?', gk,
+''' % ('Photos' if not gal else 'Réalisations', i, ''.join(ph), 'Un projet graphique ?' if gal else 'Un événement à photographier ?', '/metiers/culture/#saison' if gal else '/metiers/photographie/#formules',
        'Voir l’offre' if gal else 'Voir les formules', AR, 'Autres galeries' if gal else 'Autres reportages', ''.join(carte(x) for x in autres)))
     corps += contact_m('Identité, campagne ou édition : décrivez le projet, le devis suit.' if gal else 'Concert, festival, événement ou entreprise : quelques choix, une estimation immédiate.', 'Design graphique' if gal else 'Photographie')
     imgs = []
