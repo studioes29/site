@@ -127,7 +127,7 @@ saison = ('<div class="sn rv" data-sz>'
   '</div>')
 
 REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/affiche.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/saisons-ellipse/', '', '/projets/saisons-ellipse/img/s23.webp', 'Centre culturel'),
-           ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/p1.webp', 'Brochure de saison'), ('Atrium', '/atrium/', 'atrium', '/p/t/atrium-4.webp', 'Brochure et bâche'),
+           ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/p1.webp', 'Brochure de saison'), ('Atrium', '/projets/atrium/', '', '/p/t/atrium-4.webp', 'Brochure et bâche'),
            ('Fest’in d’mouettes', '/projets/festin-d-mouettes/', '', '/projets/festin-d-mouettes/img/f23.webp', 'Festival'), ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
 real_cu = ''.join('<a class="ad" href="%s"%s><span class="ad-i"><img src="%s" alt="" loading="lazy"></span><span class="ad-l"><b class="d">%s</b><span>%s</span></span></a>' % (l, ' data-r="%s"' % r if r else '', im, t, k) for t, l, r, im, k in REAL_CU)
 cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets/la-soute/img/affiche.webp" alt=""><img class="b" src="/projets/mjc-la-marelle/img/p1.webp" alt="">'

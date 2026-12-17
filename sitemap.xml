@@ -368,6 +368,16 @@
     <image:image><image:loc>https://studioes.fr/images/fill-site.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/images/fill-mobile.webp</image:loc></image:image>
   </url>
+  <url><loc>https://studioes.fr/projets/atrium/</loc><lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/couv.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/page.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/bache.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/cover-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/saisons-ellipse/img/cover-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes/img/cover-480.webp</image:loc></image:image>
+  </url>
   <url><loc>https://studioes.fr/projets/festin-d-mouettes/</loc><lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes/img/og.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes/img/cover.webp</image:loc></image:image>

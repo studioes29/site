@@ -4,7 +4,7 @@ Usage : python3 _src/cas_refonte.py"""
 import os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = 1
-RUB = {'festin-d-mouettes': ('culture', 'Culture'), 'saisons-ellipse': ('culture', 'Culture'), 'mjc-la-marelle': ('culture', 'Culture'), 'la-soute': ('culture', 'Culture'),
+RUB = {'atrium': ('culture', 'Culture'), 'festin-d-mouettes': ('culture', 'Culture'), 'saisons-ellipse': ('culture', 'Culture'), 'mjc-la-marelle': ('culture', 'Culture'), 'la-soute': ('culture', 'Culture'),
        'fill': ('sites', 'Sites'), 'pierceval-tattoo': ('sites', 'Sites'), 'flouz': ('outils', 'Outils'), 'plateforme-interne': ('outils', 'Outils')}
 for slug, (rub, nom) in RUB.items():
     f = os.path.join(R, 'projets', slug, 'index.html'); h = open(f, encoding='utf8').read()
