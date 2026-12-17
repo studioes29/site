@@ -27,12 +27,16 @@ def faq(items, n='', fill=None, u='u-papier'):
     return ('<section class="sec feuille fq-f ' + u + '" aria-labelledby="t-fq"><div class="w"><div class="sec-t rv"><div>'
             '<h2 class="d" id="t-fq">Questions<span class="it">fréquentes</span></h2></div></div><div class="fq-g"><div class="fq rv">%s</div></div></div></section>%s') % (q, fill_f(*fill) if fill else '')
 
-def projets(L, cls=''):
-    # réalisations web et outils : une carte par projet, ses fonctions en clair, vers l'étude de cas
-    return '<div class="pjl%s">%s</div>' % (cls, ''.join(
-        '<a class="pj rv" href="%s"><span class="pj-i"><img src="%s" alt="%s, %s" loading="lazy"></span><span class="pj-l"><b class="d">%s</b><span>%s</span></span>'
-        '<span class="pj-f">%s</span><span class="pj-v">Voir l’étude de cas %s</span></a>' % (
-            l, im, t, g.lower(), t, g, ''.join('<span><b>%s</b>%s</span>' % x for x in fx), ar()) for t, g, l, im, fx in L))
+def projets(L):
+    # (titre, genre, lien, format de l'image, [(fonction, ligne, image)]) : la fonction survolée ou touchée met l'image à jour
+    h = ''
+    for i, (t, g, l, ar_, fx) in enumerate(L):
+        h += ('<article class="pz rv%s" data-pz style="--ar:%s"><div class="pz-v"><img src="%s" alt="%s, %s : %s" loading="lazy"></div>'
+              '<div class="pz-t"><h3 class="d">%s</h3><p class="pz-g">%s</p><div class="pz-f">%s</div>'
+              '<a class="bt ct" href="%s">Voir l’étude de cas %s</a></div></article>') % (
+            ' inv' if i % 2 else '', ar_, fx[0][2], t, g.lower(), fx[0][0].lower(), t, g,
+            ''.join('<button type="button" aria-pressed="%s" data-im="%s"><b>%s</b><span><span>%s</span></span></button>' % ('true' if j == 0 else 'false', im, n, x) for j, (n, x, im) in enumerate(fx)), l, ar())
+    return '<div class="pzl">%s</div>' % h
 
 def ld_faq(items):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a).replace('&nbsp;', ' ')}} for q, a in items]}
@@ -71,7 +75,7 @@ def regle(id, val, mn, mx, lab, cls=''):
             '<input id="%s" type="number" inputmode="numeric" min="%d" max="%d" value="%d" aria-label="%s">'
             '<button type="button" data-d="1" aria-label="Un de plus">+</button></span>') % (cls, id, mn, mx, val, lab)
 
-SCRIPT_OFFRE = '<script src="/offre.js?v=8" defer></script>'
+SCRIPT_OFFRE = '<script src="/offre.js?v=9" defer></script>'
 
 # ---------- Culture ----------
 FQ_CU = [
@@ -102,19 +106,22 @@ SCENE_CU = [('philippe-katerine', 'Philippe Katerine', '/p/t/philippe-katerine-2
             ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp'), ('helena', 'Helena', '/p/t/helena-3.webp')]
 sur_scene = ''.join('<a class="ad" href="/%s/" data-r="%s"><span class="ad-i"><img src="%s" alt="" loading="lazy"></span><span class="ad-l"><b class="d">%s</b><span>Concert</span></span></a>' % (r, r, im, t) for r, t, im in SCENE_CU)
 
-_ch = lambda L: '<span class="sz-ch">' + ''.join('<u>%s</u>' % x for x in L) + '</span>'
+_li = lambda L: '<ul class="sn-l">' + ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in L) + '</ul>'
 def _col(k, titre, ds, prix, extra='', coche=False):
-    return ('<div class="sn-c"><label class="sn-h"><input type="checkbox" id="sz-%s" data-b="%s"%s><b class="d">%s</b><span>%s</span></label>%s'
-            '<p class="sn-p"><em data-px="%s">%s</em><label class="sn-k" for="sz-%s" aria-hidden="true"></label></p></div>') % (k, k, ' checked' if coche else '', titre, ds, extra, k, prix, k)
+    # une colonne du module : toute la carte se coche, la case en haut à droite montre l'état
+    return ('<div class="sn-c"><label class="sn-h"><input type="checkbox" id="sz-%s" data-b="%s"%s><span class="sn-x" aria-hidden="true"></span><b class="d">%s</b><span>%s</span></label>%s'
+            '<p class="sn-p"><em data-px="%s">%s</em></p></div>') % (k, k, ' checked' if coche else '', titre, ds, extra, k, prix)
 saison = ('<div class="sn rv" data-sz>'
   '<div class="sn-q"><p class="d"><label for="sz-n">Événements à annoncer</label></p>' + regle('sz-n', 10, 1, 60, 'Nombre d’événements') + '</div>'
   '<div class="sn-b">'
-  + _col('bro', 'Brochure de saison', 'Jusqu’à 28 pages, puis 180' + E + ' par cahier de 4 pages.', '1&nbsp;490' + E, '', True)
+  + _col('bro', 'Brochure de saison', 'Jusqu’à 28 pages, puis 180' + E + ' par cahier de 4 pages.', '1&nbsp;490' + E,
+         _li(['Mise en page complète', 'Vos relectures comprises', 'Fichier aux normes de votre imprimeur', 'Suivi du bon à tirer']), True)
   + _col('dec', 'Déclinaisons', '10 événements compris, puis 75' + E + ' par événement.', '1&nbsp;490' + E,
-         '<div class="sn-d"><p>Pour la saison</p>' + _ch(['Affiche', 'Programme de poche', 'Annonce sur vos réseaux', 'Habillage de vos comptes', 'Bannières du site et de la billetterie', 'Gabarits'])
-         + '<p>Pour chaque événement</p>' + _ch(['Affiche', 'Publication', 'Story', 'Vignette pour le site', 'Visuel pour écran']) + '</div>')
-  + _col('ph', 'Photographie de scène', '350' + E + ' la soirée : prise de vue, traitement et trajet.', '0' + E,
-         '<div class="sn-s"><span>Soirées</span>' + regle('sz-p', 0, 0, 24, 'Nombre de soirées photographiées', ' sm') + '</div>')
+         '<div class="sn-d"><p>Pour la saison</p>' + _li(['Affiche', 'Programme de poche', 'Annonce sur vos réseaux', 'Habillage de vos comptes', 'Bannières du site et de la billetterie', 'Gabarits'])
+         + '<p>Pour chaque événement</p>' + _li(['Affiche', 'Publication', 'Story', 'Vignette pour le site', 'Visuel pour écran']) + '</div>')
+  + _col('ph', 'Photographie de scène', '350' + E + ' la soirée.', '0' + E,
+         _li(['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Sélection livrée sous cinq jours'])
+         + '<div class="sn-s"><span>Soirées</span>' + regle('sz-p', 0, 0, 24, 'Nombre de soirées photographiées', ' sm') + '</div>')
   + '</div>'
   '<div class="sz-tot"><p><small>Votre saison</small><b class="d" data-tot>1&nbsp;490' + E + '</b></p><button type="button" class="bt" data-est data-g="Design graphique">Demander ce devis ' + AR + '</button></div>'
   '</div>')
@@ -197,9 +204,12 @@ cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par
     carte_of('Vitrine', 'Une page à votre identité. Le prix monte avec le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/projets/pierceval-tattoo/img/cover-800.webp', '', 'Démarrer mon site', 'data-est data-k="site"', 'dès'),
     carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/projets/la-soute/img/cover-800.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès'), E)
 _V = {v[0]: v for v in _VIT}
-def _pj(k, img, n=3):
-    v = _V[k]; return (v[1], v[2], v[3], img, [(e[0], e[1]) for e in v[5][:n]])
-real_si = projets([_pj('pierceval', '/projets/pierceval-tattoo/img/cover-800.webp'), _pj('soute', '/projets/la-soute/img/cover-800.webp'), _pj('fill', '/projets/fill/img/cover-800.webp')], ' pj3')
+def _pj(k, ar_, ims):
+    v = _V[k]; return (v[1], v[2], v[3], ar_, [(e[0], e[1], im) for e, im in zip(v[5], ims)])
+_d = lambda p, L: ['/projets/%s/img/d-%s-800.webp' % (p, x) for x in L]
+real_si = projets([_pj('pierceval', '16/10', _d('pierceval-tattoo', ['hero', 'rdv-type', 'cadeau-ok', 'real'])),
+                   _pj('soute', '16/10', _d('la-soute', ['accueil', 'agenda', 'billetterie', 'menu'])),
+                   _pj('fill', '16/10', _d('fill', ['accueil', 'simulateur', 'fonctionnement', 'calendrier']))])
 si_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="site">Démarrer mon site %s</button></div>' % AR
 si = entete('Sites', 'Un site', 'sans le chantier.', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels.',
             ' u-papier mh-wb-s', '', wb_droite, si_act)
@@ -221,11 +231,16 @@ FQ_OU = [
     ('L’outil utilise-t-il l’intelligence artificielle ?', 'Par défaut, non : nous concevons avec l’IA, mais l’outil fonctionne sans elle. Si une fonction en a besoin, nous vous le disons avant et vous décidez.'),
     ('Et si nos besoins changent ?', 'L’outil évolue avec vous. Chaque ajout est chiffré à part, avant d’être fait.'),
 ]
-real_ou = projets([_pj('flouz', '/projets/flouz/img/cover-800.webp'), _pj('plateforme', '/projets/plateforme-interne/img/cover-800.webp', 4)], ' pj2')
-cartes_ou = ('<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p>'
-             '<div class="pont rv"><p class="d">Plusieurs services à équiper ?</p><a class="bt ct" href="/audit/">Commencer par un audit %s</a></div>') % (
+real_ou = projets([_pj('flouz', '4/5', ['/projets/flouz/img/%s-800.webp' % x for x in ('tableau', 'budget', 'objectifs')]),
+                   _pj('plateforme', '16/10', _d('plateforme-interne', ['maintenant', 'prospection', 'clients', 'argent']))])
+# l'audit : une troisième carte, en négatif des deux autres
+carte_au = ('<article class="of ph au rv"><div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Avant l’outil : une demi-journée dans chaque service pour dire lesquels en ont besoin.</p>'
+            '<p class="px"><small>dès</small><b class="prix">450</b><span class="u">€ par service</span></p><ul class="inc">%s</ul>'
+            '<div class="pied"><a class="bt sm" href="/audit/">Voir l’audit %s</a></div></div></article>') % (
+    ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in ['Sur place, avec les agents', 'Une fiche de diagnostic par service', 'Une synthèse à partir de deux services']), AR)
+cartes_ou = ('<div class="grp grp3">%s%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p>') % (
     carte_of('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Vos données à votre nom', 'Pris en main avec vous'], '/projets/flouz/img/cover-800.webp', '', 'Décrire mon besoin', 'data-est data-k="app"', 'dès'),
-    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/projets/plateforme-interne/img/cover-800.webp', '', 'Décrire mon projet', 'data-est data-k="app"'), E, ar())
+    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/projets/plateforme-interne/img/cover-800.webp', '', 'Décrire mon projet', 'data-est data-k="app"'), carte_au, E)
 ou_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="app">Décrire mon besoin %s</button></div>' % AR
 ou = entete('Outils', 'Un outil', 'à la place du tableur.', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning.',
             ' u-noir mh-wb-s', '', '', ou_act, True)
@@ -287,23 +302,29 @@ TARIFS = [
 ]
 tf = entete('Tarifs', 'Les tarifs', '', 'Un prix d’entrée pour chaque service, et le sur-mesure sur devis.', ' u-noir', FG('Tarifs', 'right:-2vw;bottom:-.42em;font-size:calc(var(--fg-t) * .95)'), '', '', True)
 # Tarifs : on touche les lignes dont on a besoin, le devis se compose à côté. (libellé, prix, unité, « à partir de »)
+# (identifiant, libellé, prix, unité, « à partir de », quantité possible, ligne exigée, ligne ajoutée d'office)
 LIGNES = [
-    ('Culture', '/metiers/culture/', [('Brochure de saison, jusqu’à 28 pages', 1490, '', 0), ('Cahier de 4 pages supplémentaire', 180, '', 0), ('Déclinaisons : kit de saison et 10 événements', 1490, '', 0),
-                                    ('Événement supplémentaire', 75, '', 0), ('Pièce à l’unité : dossier de presse, encart, bâche, invitation, carte d’abonné', 35, '', 0)]),
-    ('Photographie', '/metiers/photographie/', [('Soirée ou demi-journée', 350, '', 0), ('Journée ou festival', 550, 'par jour', 0)]),
-    ('Sites', '/metiers/sites/', [('Site vitrine', 490, '', 1), ('Site sur mesure', 990, '', 1), ('Suivi du site', 9, 'par mois', 0)]),
-    ('Outils', '/metiers/outils/', [('Outil', 490, '', 1), ('Suivi de l’outil', 9, 'par mois', 1)]),
-    ('Audit', '/audit/', [('Audit d’un service', 450, '', 0), ('Synthèse et restitution, à partir de deux services', 450, '', 0)]),
+    ('Culture', '/metiers/culture/', [('bro', 'Brochure de saison, jusqu’à 28 pages', 1490, '', 0, 0, '', ''), ('cah', 'Cahier de 4 pages supplémentaire', 180, '', 0, 1, 'bro', ''),
+                                    ('dec', 'Déclinaisons : kit de saison et 10 événements', 1490, '', 0, 0, '', ''), ('evt', 'Événement supplémentaire', 75, '', 0, 1, 'dec', ''),
+                                    ('pie', 'Pièce à l’unité : dossier de presse, encart, bâche, invitation, carte d’abonné', 35, '', 0, 1, '', '')]),
+    ('Photographie', '/metiers/photographie/', [('soi', 'Soirée ou demi-journée', 350, '', 0, 1, '', ''), ('jou', 'Journée ou festival', 550, 'par jour', 0, 1, '', '')]),
+    ('Sites', '/metiers/sites/', [('vit', 'Site vitrine', 490, '', 1, 0, '', 'sui'), ('mes', 'Site sur mesure', 990, '', 1, 0, '', 'sui'), ('sui', 'Suivi du site', 9, 'par mois', 0, 0, 'vit|mes', '')]),
+    ('Outils', '/metiers/outils/', [('out', 'Outil', 490, '', 1, 1, '', 'suo'), ('suo', 'Suivi de l’outil', 9, 'par mois', 1, 0, 'out', '')]),
+    ('Audit', '/audit/', [('aud', 'Audit d’un service', 450, '', 0, 1, '', ''), ('syn', 'Synthèse et restitution, à partir de deux services', 450, '', 0, 0, 'aud', '')]),
 ]
 def _px(n): return ('{:,}'.format(n)).replace(',', '&nbsp;') + E
+def _ligne(k, lab, px, u, d, q, req, add):
+    return ('<div class="tl" data-id="%s" data-p="%d" data-m="%d" data-d="%d" data-n="%s"%s%s%s>'
+            '<button type="button" class="tl-b" aria-pressed="false"><span class="tl-k" aria-hidden="true"></span><span class="tl-n">%s</span><b>%s%s%s</b></button>%s</div>') % (
+        k, px, 1 if u == 'par mois' else 0, d, lab.split(' :')[0].split(',')[0], ' data-req="%s"' % req if req else '', ' data-add="%s"' % add if add else '', ' data-q' if q else '',
+        lab, 'dès ' if d else '', _px(px), ' ' + u if u else '',
+        '<span class="tl-q" hidden><button type="button" data-d="-1" aria-label="Un de moins">−</button><output>1</output><button type="button" data-d="1" aria-label="Un de plus">+</button></span>' if q else '')
 tf += ('<section class="sec feuille u-p2" aria-label="Tarifs"><div class="w tq" data-tq><div class="tq-l">%s</div>'
        '<aside class="tk rv" aria-live="polite"><p class="tk-h d">Votre devis</p><p class="tk-v" data-vide hidden></p><ul class="tk-u" data-liste></ul>'
        '<p class="tk-t"><small data-lib>Total</small><b class="d" data-tot>0' + E + '</b><span data-mois hidden></span></p>'
        '<button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button><p class="tk-n">Identité d’un lieu, site de saison avec billetterie, outil sur mesure : sur devis, sous 48 heures. <a href="/conditions/"><u>Les conditions</u></a>.</p></aside>'
        '<div class="tb" data-barre hidden><p><small data-lib2>Total</small><b class="d" data-tot2>0' + E + '</b><span data-mois2></span></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div></div></section>') % ''.join(
-    '<div class="tq-g rv"><h2 class="d"><a href="%s">%s</a></h2><div class="tq-r">%s</div></div>' % (l, n, ''.join(
-        '<button type="button" class="tl" aria-pressed="false" data-p="%d" data-m="%d" data-d="%d" data-n="%s"><span class="tl-k" aria-hidden="true"></span><span class="tl-n">%s</span><b>%s%s%s</b></button>' % (
-            px, 1 if u == 'par mois' else 0, d, lab.split(' :')[0].split(',')[0], lab, 'dès ' if d else '', _px(px), ' ' + u if u else '') for lab, px, u, d in L)) for n, l, L in LIGNES)
+    '<div class="tq-g rv"><h2 class="d"><a href="%s">%s</a></h2><div class="tq-r">%s</div></div>' % (l, n, ''.join(_ligne(*x) for x in L)) for n, l, L in LIGNES)
 tf += SCRIPT_OFFRE
 tf += contact_r('Votre projet, chiffré sous 48 heures.')
 page('tarifs', 'Tarifs · Studio ES', 'Les tarifs de Studio ES : saison culturelle à partir de 1 490 €, photographie à partir de 350 €, sites et outils à partir de 490 €, audit à partir de 450 €.',

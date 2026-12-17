@@ -42,7 +42,7 @@
     tic = false; const y = scrollY, H = innerHeight;
     hd.classList.toggle('on', y > 10); hd.classList.toggle('dk', sur(32)); teinte(hd, 32);
     const loin = y > H * 1.2;
-    if (dock) { dock.classList.toggle('dk', sur(H - 40)); dock.classList.toggle('haut', loin); }
+    if (dock) { dock.classList.toggle('dk', sur(innerWidth > 860 ? 40 : H - 40)); dock.classList.toggle('haut', loin); }
     if (hautBt) { hautBt.classList.toggle('on', loin); hautBt.classList.toggle('dk', sur(H - 50)); }
     pile.forEach((el, i) => { const n = pile[i + 1]; if (!n) return; const d = clamp((H * .3 - n.getBoundingClientRect().top) / (H * .3), 0, 1); el.style.setProperty('--dim', reduit ? 0 : (d * d * .34).toFixed(3)); });
   };
@@ -50,17 +50,13 @@
   addEventListener('resize', etat); etat();
   $$('[data-haut]').forEach(b => b.addEventListener('click', () => scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' })));
 
-  /* réalisations : une pastille « Voir » suit le pointeur, à la place du zoom au survol */
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduit) {
-    const cur = document.createElement('span'); cur.className = 'curv'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = 'Voir'; document.body.appendChild(cur);
-    const CIB = '.ad, .pj, .rc, .cs, .ta, .du-c, a.of, #gpSim button';
-    addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest(CIB); cur.classList.toggle('on', !!c); if (c) cur.style.translate = e.clientX + 'px ' + e.clientY + 'px'; }, { passive: true });
-    addEventListener('scroll', () => cur.classList.remove('on'), { passive: true });
-    document.addEventListener('pointerleave', () => cur.classList.remove('on'));
-  }
-
-  /* menu : « Contact » descend à la rubrique de la page quand elle existe */
-  $$('[data-ctc]').forEach(a => a.addEventListener('click', e => { const c = document.getElementById('contact'); if (c) { e.preventDefault(); c.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth' }); } }));
+  /* réalisations web et outils : la fonction survolée, ciblée au clavier ou touchée met l'image du projet à jour */
+  $$('[data-pz]').forEach(z => {
+    const img = z.querySelector('.pz-v img'), bs = [...z.querySelectorAll('.pz-f button')];
+    const va = b => { if (b.getAttribute('aria-pressed') === 'true') return; bs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const n = new Image(); n.onload = () => { img.classList.add('ch'); setTimeout(() => { img.src = b.dataset.im; img.classList.remove('ch'); }, reduit ? 0 : 160); }; n.src = b.dataset.im; };
+    bs.forEach(b => { b.addEventListener('mouseenter', () => va(b)); b.addEventListener('focus', () => va(b)); b.addEventListener('click', () => va(b)); });
+  });
 
   /* apparition au défilement */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
@@ -91,7 +87,7 @@
   };
   /* première apparition : les chiffres tournent depuis zéro quand la carte entre à l'écran */
   const prixVus = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; prixVus.unobserve(el); el.dataset.vu = 1; odo(el, el.dataset.t, true); } }), { threshold: .6 });
-  $$('.prix').forEach(el => { el.dataset.t = el.textContent.trim().replace(/\s/g, NB); el.innerHTML = `<span class="sr">${el.dataset.t}</span><span class="v" aria-hidden="true" style="visibility:hidden">${el.dataset.t}</span>`; if (reduit) { el.dataset.vu = 1; odo(el, el.dataset.t, true); } else prixVus.observe(el); });
+  $$('.prix').forEach(el => { const tx = el.textContent.trim(); el.dataset.t = /\d/.test(tx) ? tx.replace(/\s/g, NB) : tx.replace(/\s/g, '\u00a0'); el.innerHTML = `<span class="sr">${el.dataset.t}</span><span class="v" aria-hidden="true" style="visibility:hidden">${el.dataset.t}</span>`; if (reduit) { el.dataset.vu = 1; odo(el, el.dataset.t, true); } else prixVus.observe(el); });
 
   /* cartes d'accueil : inclinaison légère au pointeur */
   if (!tactile && !reduit) $$('[data-tilt]').forEach(c => {

@@ -61,12 +61,12 @@
     var majT = function () {
       var une = 0, parMois = 0, des = false, desM = false; liste.textContent = ''
       lignes.forEach(function (l) {
-        if (l.getAttribute('aria-pressed') !== 'true') return
-        var p = +l.dataset.p, m = l.dataset.m === '1'
+        if (!on(l)) return
+        var n = l._q || 1, p = +l.dataset.p * n, m = l.dataset.m === '1'
         if (m) parMois += p; else une += p
         if (l.dataset.d === '1') { if (m) desM = true; else des = true }
         var li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('b')
-        s.textContent = l.dataset.n; b.textContent = (l.dataset.d === '1' ? 'dès ' : '') + nb(p) + (m ? ' par mois' : ''); li.appendChild(s); li.appendChild(b); liste.appendChild(li)
+        s.textContent = l.dataset.n + (n > 1 ? ' × ' + n : ''); b.textContent = (l.dataset.d === '1' ? 'dès ' : '') + nb(p) + (m ? ' par mois' : ''); li.appendChild(s); li.appendChild(b); liste.appendChild(li)
       })
       vide.hidden = liste.children.length > 0
       lib.textContent = des ? 'Total, à partir de' : 'Total'
@@ -74,6 +74,36 @@
       mois.hidden = !parMois; mois.textContent = parMois ? 'puis ' + (desM ? 'dès ' : '') + nb(parMois) + ' par mois' : ''
       if (barre) { barre.querySelector('[data-lib2]').textContent = lib.textContent; barre.querySelector('[data-tot2]').textContent = nb(une); barre.querySelector('[data-mois2]').textContent = mois.textContent; choisi = liste.children.length > 0; montre() }
     }
-    lignes.forEach(function (l) { l.addEventListener('click', function () { l.setAttribute('aria-pressed', l.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); majT() }) })
+    // un vrai panier : quantités, lignes liées (le suivi vient avec le site, le cahier avec la brochure, la synthèse dès deux services)
+    var par = {}; lignes.forEach(function (l) { par[l.dataset.id] = l })
+    var on = function (l) { return l.querySelector('.tl-b').getAttribute('aria-pressed') === 'true' }
+    var pose = function (l, v) {
+      l.querySelector('.tl-b').setAttribute('aria-pressed', v ? 'true' : 'false'); if (!v) l._q = 1
+      var q = l.querySelector('.tl-q'); if (q) { q.hidden = !v; q.querySelector('output').textContent = l._q || 1 }
+    }
+    var exige = function (l) { return (l.dataset.req || '').split('|').filter(Boolean) }
+    var regles = function () {
+      // une ligne qui en exige une autre s'éteint quand aucune des lignes exigées n'est retenue
+      lignes.forEach(function (l) { var r = exige(l); if (r.length && on(l) && !r.some(function (k) { return on(par[k]) })) pose(l, false) })
+      // la synthèse suit le nombre de services audités
+      var a = par.aud, s = par.syn; if (a && s) pose(s, on(a) && (a._q || 1) >= 2)
+    }
+    lignes.forEach(function (l) {
+      l._q = 1
+      l.querySelector('.tl-b').addEventListener('click', function () {
+        if (l.dataset.id === 'syn') return
+        var v = !on(l); pose(l, v)
+        if (v) { var r = exige(l); if (r.length && !r.some(function (k) { return on(par[k]) })) pose(par[r[0]], true); if (l.dataset.add) pose(par[l.dataset.add], true) }
+        regles(); majT()
+      })
+      var q = l.querySelector('.tl-q')
+      if (q) q.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return
+        l._q = Math.max(0, Math.min(99, (l._q || 1) + +b.dataset.d))
+        if (!l._q) pose(l, false); else q.querySelector('output').textContent = l._q
+        regles(); majT()
+      })
+    })
+
   }
 })()
