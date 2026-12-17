@@ -9,5 +9,5 @@ for slug, (acc, lib, url) in FIN.items():
     p = 'projets/%s/index.html' % slug; h = io.open(p, encoding='utf8').read()
     h = re.sub(r'<span class="se">[^<]*</span>(</h2>\s*<div class="bts")', '<span class="se">%s sous 48 heures</span>\\1' % acc, h, count=1)
     if lib: h = re.sub(r'(<section class="end[^>]*>.*?)<a class="bt bt-a" href="[^"]*">[^<]*<', lambda m: m.group(1) + '<a class="bt bt-a" href="%s">%s<' % (url, lib), h, count=1, flags=re.S)
-    h = re.sub(r'/projets/cas\.css\?v=\d+', '/projets/cas.css?v=2', h)
+    h = re.sub(r'/projets/cas\.css\?v=\d+', '/projets/cas.css?v=3', h)
     io.open(p, 'w', encoding='utf8').write(h)

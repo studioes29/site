@@ -3146,10 +3146,6 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
   .ad:hover .ad-i::after,.rc:hover .im::after,.of.sv:hover .im::after{opacity:1;transform:none}
   .ad:hover .ad-i,.rc:hover .im,.of.sv:hover .im{border-end-end-radius:34px}
   .rp-g a:hover,.rp-g a:hover img{border-end-end-radius:44px}
-  /* soulignés qui se tracent */
-  .ft li a,.ft .bas a,.ft .bas button,.tq h2 a,h2.d>a,.ad-l b,.rc .lab b{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .5s var(--e)}
-  .ft li a:hover,.ft li button:hover{text-decoration:none}
-  .ft li a:hover,.ft .bas a:hover,.ft .bas button:hover,h2.d>a:hover,.ad:hover .ad-l b,.rc:hover .lab b{background-size:100% 1.5px}
   /* questions : le texte avance, le signe s'inverse */
   .fq-i summary span{transition:translate .5s var(--e)}
   .fq-i summary:hover span{translate:10px 0}
@@ -3181,4 +3177,10 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 @media (prefers-reduced-motion:reduce){.of.rv .im>img{clip-path:none}.fg.dfl,.fg-m{animation:none}}
 /* pied de page : le bouton de retour en haut ne couvre plus les mentions */
 .ft .bas{padding-right:58px}
-.ad-l b,.rc .lab b{width:fit-content;max-width:100%}
+/* Saison : les livrables des déclinaisons sur deux colonnes */
+.sn-d:has(>p~p){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;grid-auto-flow:column;column-gap:18px}
+.sn-d:has(>p~p)>p{margin:0 0 10px}
+/* pied de page : pas de souligné au survol, le lien s'atténue */
+.ft li a,.ft li button,.ft .bas a,.ft .bas button{transition:opacity .25s}
+@media (hover:hover){.ft li a:hover,.ft li button:hover,.ft .bas a:hover,.ft .bas button:hover{text-decoration:none;opacity:.55}}
+.sn-d:has(>p~p)>.sn-l{align-content:start}
