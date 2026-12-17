@@ -3123,3 +3123,62 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .mn-p a[aria-current="page"] b,.mn-s ul a[aria-current="page"]{color:inherit}
 .of .inc svg,.sn-l svg{color:inherit}
 @media (max-width:860px){.ag :is(.grp2,.grp3) .of.ph:not(.au) h3{min-height:2.04em}}
+
+/* ===== Mouvement : passage général (17 déc.) =====
+   Un seul vocabulaire : la feuille. Les cartes se soulèvent comme une feuille qu'on prend, le coin d'une image
+   s'arrondit autour de sa pastille, les soulignés se tracent, les filigranes glissent. */
+/* appui : tout ce qui se clique répond, souris ou doigt */
+.bt:active{scale:.96}
+:is(.ca,.of.sv,.ad,.rc,.sn-h,.fq-i summary):active{scale:.985}
+.stp button,.tl-q button{transition:scale .35s var(--sp),background .25s}
+.stp button:active,.tl-q button:active{scale:.86}
+/* cartes : la feuille se soulève, légèrement de travers, une sur deux dans l'autre sens */
+.of,.ca{transition:opacity .9s var(--e),transform 1.1s var(--e),rotate .6s var(--sp),box-shadow .5s;transition-delay:calc(var(--i,0) * 70ms),calc(var(--i,0) * 70ms),0s,0s}
+@media (hover:hover){
+  .of:hover,.ca:hover{rotate:-.45deg}
+  :is(.of,.ca):nth-child(even):hover{rotate:.45deg}
+  .of.au:hover{rotate:0deg}
+  .stp button:hover,.tl-q button:hover{scale:1.12}
+  /* images cliquables : le coin s'arrondit autour de la pastille, la flèche se redresse */
+  .ad-i,.rc .im,.of.sv .im,.rp-g a,.rp-g a img{transition:border-radius .6s var(--e)}
+  .of.sv .im{position:relative}
+  .ad-i::after,.rc .im::after,.of.sv .im::after{content:"→";position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--papier);color:#141414;font-size:18px;line-height:1;opacity:0;transform:scale(.3) rotate(-70deg);transition:opacity .25s,transform .6s var(--sp)}
+  .ad:hover .ad-i::after,.rc:hover .im::after,.of.sv:hover .im::after{opacity:1;transform:none}
+  .ad:hover .ad-i,.rc:hover .im,.of.sv:hover .im{border-end-end-radius:34px}
+  .rp-g a:hover,.rp-g a:hover img{border-end-end-radius:44px}
+  /* soulignés qui se tracent */
+  .ft li a,.ft .bas a,.ft .bas button,.tq h2 a,h2.d>a,.ad-l b,.rc .lab b{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .5s var(--e)}
+  .ft li a:hover,.ft li button:hover{text-decoration:none}
+  .ft li a:hover,.ft .bas a:hover,.ft .bas button:hover,h2.d>a:hover,.ad:hover .ad-l b,.rc:hover .lab b{background-size:100% 1.5px}
+  /* questions : le texte avance, le signe s'inverse */
+  .fq-i summary span{transition:translate .5s var(--e)}
+  .fq-i summary:hover span{translate:10px 0}
+  .fq-i summary:hover i{background:var(--ink)!important;box-shadow:none!important}
+  .fq-i summary:hover i::before,.fq-i summary:hover i::after{background:var(--papier)}
+  /* cases à cocher du module Saison */
+  .sn-x{transition:scale .4s var(--sp),rotate .4s var(--sp),background .25s,border-color .25s}
+  .sn-h:hover .sn-x{scale:1.16;rotate:-6deg}
+  /* menu : la ligne survolée avance, les autres s'effacent */
+  .mn-p a{transition:translate .5s var(--e),opacity .3s}
+  .mn-p:has(a:hover) a:not(:hover){opacity:.38}
+  .mn-p a:hover{translate:14px 0}
+  /* fonctions d'un projet : la ligne active avance */
+  .pz-f button{transition:translate .45s var(--e),opacity .3s,background .3s}
+  .pz-f button[aria-pressed=true]{translate:8px 0}
+}
+.fq-i[open] p{animation:fq-in .55s var(--e) both}
+@keyframes fq-in{from{opacity:0;translate:0 -10px}}
+/* images des cartes : elles se déroulent à l'arrivée */
+.of.rv .im>img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--e) calc(var(--i,0) * 90ms + .15s),transform .9s var(--e)}
+.of.rv.in .im>img{clip-path:inset(0)}
+/* filigranes : le mot glisse avec le défilement, le signe flotte, « Studio ES » défile en continu dans la feuille Contact */
+.fg{--vy:0px!important;--vx:-9vw}
+.fg-m{animation:fg-flotte 15s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes fg-flotte{to{translate:0 -26px;rotate:6deg}}
+.fg.dfl{left:0!important;right:auto!important;--vx:0px;text-shadow:calc(var(--lw) + .34em) 0 0 currentColor,calc(2 * (var(--lw) + .34em)) 0 0 currentColor,calc(3 * (var(--lw) + .34em)) 0 0 currentColor,calc(4 * (var(--lw) + .34em)) 0 0 currentColor;animation:fg-defile 46s linear infinite;animation-play-state:paused}
+@keyframes fg-defile{to{translate:calc(-1 * (var(--lw) + .34em)) 0}}
+.vu>.fg.dfl,.vu>.fg-m,.vu .fg-m{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){.of.rv .im>img{clip-path:none}.fg.dfl,.fg-m{animation:none}}
+/* pied de page : le bouton de retour en haut ne couvre plus les mentions */
+.ft .bas{padding-right:58px}
+.ad-l b,.rc .lab b{width:fit-content;max-width:100%}

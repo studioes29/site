@@ -15,7 +15,6 @@ def ar(): return '<span class="ar"><svg class="i"><use href="#ar"/></svg></span>
 
 # ---------- galeries de graphisme (même visionneuse que les reportages) ----------
 GRAPH = [
-    ('atrium', 'Atrium', 'edit', ['atrium-1', 'atrium-2', 'atrium-3', 'atrium-4', 'atrium-5']),
     ('affiches', 'Affiches', 'camp', ['affiches-2', 'affiches-4', 'affiches-6', 'affiches-8', 'affiches-10', 'affiches-12', 'affiches-14', 'affiches-15', 'affiches-16']),
     ('editions', 'Éditions', 'edit', ['marelle-1', 'marelle-2', 'marelle-3', 'marelle-4', 'marelle-5', 'editions-1', 'editions-4', 'editions-5', 'editions-6', 'editions-7', 'saisons-ellipse-67', 'fdm-4', 'fdm-2']),
 ]

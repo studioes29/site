@@ -210,7 +210,7 @@ _d = lambda p, L: ['/projets/%s/img/d-%s-800.webp' % (p, x) for x in L]
 real_si = projets([_pj('pierceval', '16/10', _d('pierceval-tattoo', ['hero', 'rdv-type', 'cadeau-ok', 'real'])),
                    _pj('soute', '16/10', _d('la-soute', ['accueil', 'agenda', 'billetterie', 'menu'])),
                    _pj('fill', '16/10', _d('fill', ['accueil', 'simulateur', 'fonctionnement', 'calendrier']))])
-si_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="site">Démarrer mon site %s</button></div>' % AR
+si_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 si = entete('Sites', 'Un site', 'sans le chantier.', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels.',
             ' u-papier mh-wb-s', '', wb_droite, si_act)
 si += ('<section class="sec feuille dk u-noir" data-dark id="vitrine" aria-labelledby="t-vi">'
@@ -241,7 +241,7 @@ carte_au = ('<article class="of ph au rv"><div class="lab"><p class="au-k">Plusi
 cartes_ou = ('<div class="grp grp3">%s%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p>') % (
     carte_of('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Vos données à votre nom', 'Pris en main avec vous'], '/projets/flouz/img/cover-800.webp', '', 'Décrire mon besoin', 'data-est data-k="app"', 'dès'),
     carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/projets/plateforme-interne/img/cover-800.webp', '', 'Décrire mon projet', 'data-est data-k="app"'), carte_au, E)
-ou_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="app">Décrire mon besoin %s</button></div>' % AR
+ou_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 ou = entete('Outils', 'Un outil', 'à la place du tableur.', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning.',
             ' u-noir mh-wb-s', '', '', ou_act, True)
 ou += ('<section class="sec feuille u-papier" id="realisations" aria-labelledby="t-re">'

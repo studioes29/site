@@ -956,7 +956,7 @@
   if (H === '#mentions') { const b = document.querySelector('[data-legal]'); if (b) setTimeout(() => b.click(), 300); return; }
   if (H === '#devis' || H === '#estimer') { location.replace('/tarifs/'); return; }
   if (H === '#cal') { const b = document.querySelector('[data-cal]'); try { history.replaceState(null, '', location.pathname); } catch (e) {} if (b) setTimeout(() => b.click(), 300); return; }
-  const vers = { '#photographie': '/metiers/photographie/', '#travaux': '/metiers/photographie/#photographie', '#web': '/metiers/sites/', '#realisations': '/realisations/', '#applications': '/metiers/outils/#offre', '#offre': '/metiers/photographie/#formules', '#offres': '/metiers/photographie/#formules' }[H];
+  const vers = { '#photographie': '/metiers/photographie/', '#travaux': '/metiers/photographie/#reportages', '#web': '/metiers/sites/', '#realisations': '/realisations/', '#applications': '/metiers/outils/#offre', '#offre': '/metiers/photographie/#formules', '#offres': '/metiers/photographie/#formules' }[H];
   if (vers && !document.getElementById(H.slice(1))) { location.replace(vers); return; }
   const m = { '#rdv': 'contact' }[H]; const t = m && document.getElementById(m); if (t) setTimeout(() => t.scrollIntoView(), 200); })();
 
@@ -994,4 +994,20 @@ setInterval(function(){if(document.hidden)return;im[k].classList.remove('on');k=
     b.addEventListener('click', () => { g.classList.add('ouvert'); maj(); const c = cartes[mob.matches ? 4 : 10]; if (c) c.querySelector('a,[tabindex]')?.focus?.({ preventScroll: true }); });
     mob.addEventListener('change', maj); maj();
   });
+})();
+
+/* mouvement des fonds : les filigranes suivent le défilement ; « Studio ES » défile dans la feuille Contact */
+(() => {
+  const fg = [...document.querySelectorAll('.fg,.fg-m')]; if (!fg.length) return;
+  const reduit = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const vus = new Set();
+  fg.forEach(f => { const s = f.closest('.feuille,.mh,section'); if (!s) return; f._s = s;
+    if (f.classList.contains('fg') && s.classList.contains('ct-f')) { const pose = () => f.style.setProperty('--lw', f.offsetWidth + 'px'); pose(); f.classList.add('dfl'); if (document.fonts && document.fonts.ready) document.fonts.ready.then(pose); addEventListener('resize', pose); } });
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('vu', e.isIntersecting); fg.forEach(f => { if (f._s === e.target) e.isIntersecting ? vus.add(f) : vus.delete(f); }); maj(); }), { rootMargin: '80px' });
+  new Set(fg.map(f => f._s).filter(Boolean)).forEach(s => io.observe(s));
+  let att = false;
+  const maj = () => { if (att || reduit) return; att = true; requestAnimationFrame(() => { att = false; const H = innerHeight;
+    vus.forEach(f => { if (f.classList.contains('dfl')) return; const r = f._s.getBoundingClientRect(); const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - H / 2) / (H / 2 + r.height / 2))); f.style.setProperty('--px', (-p).toFixed(3)); }); }); };
+  addEventListener('scroll', maj, { passive: true }); addEventListener('resize', maj);
 })();

@@ -84,7 +84,7 @@ def rp_page(r, gal):
     i, n = r['id'], len(r['ph'])
     titre, sous, lead, desc, leg = textes(r, gal)
     url = 'https://studioes.fr/%s/' % i
-    rub, rub_url = ('Design graphique', '/metiers/culture/') if gal else ('Photographie', '/metiers/photographie/')
+    rub, rub_url = ('Culture', '/metiers/culture/') if gal else ('Photographie', '/metiers/photographie/')
     k = r['k']
     tous = GALS if gal else REPS
     pos = tous.index(r); tour = tous[pos + 1:] + tous[:pos]  # rotation : chaque page reçoit autant de liens qu'elle en donne
@@ -95,7 +95,7 @@ def rp_page(r, gal):
     autres = autres[:6]
     gk = {'ident': 'identite', 'camp': 'campagne', 'edit': 'edition'}.get(k, 'evenement')
     act = ('<div class="mh-ac"><button type="button" class="bt" data-est data-k="%s">%s %s</button><a class="bt ct" href="%s">%s</a></div>'
-           % (gk, 'Voir l’offre' if gal else 'Voir les formules', AR, rub_url + ('#identites' if gal else '#reportages'), 'Le design graphique' if gal else 'Tous les reportages'))
+           % (gk, 'Voir l’offre' if gal else 'Voir les formules', AR, rub_url + ('#realisations' if gal else '#reportages'), 'Toutes les réalisations' if gal else 'Tous les reportages'))
     tete = ('<section class="mh u-noir mh-rp" data-dark aria-labelledby="h1">%s<div class="w mh-g">\n  <div class="mh-t"><p class="fil"><a href="/">Studio ES</a><span>/</span><a href="%s">%s</a><span>/</span><span>%s</span></p>\n'
             '  <h1 class="d" id="h1">%s<span class="it">%s.</span></h1>\n  <p class="lead">%s</p>%s%s</div>\n</div></section>') % (
         FG(KLAB.get(k, 'Reportage'), 'right:-2vw;bottom:-.3em;font-size:calc(var(--fg-t) * .72)'), rub_url, rub, titre, titre, sous, lead,

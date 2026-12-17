@@ -89,3 +89,17 @@ html:has(.c2){background:#F7F4EC}
   .c2 .bref>div+div{border-left:0}
   .c2 .bref>div{border-bottom:0}
 }
+/* mouvement (17 déc.) : même vocabulaire que le reste du site */
+.c2 .bt:active{scale:.96}
+.c2 .vois a{position:relative}
+.c2 .vois img{transition:border-radius .6s var(--e,ease)}
+.c2 .vois b{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .5s var(--e,ease);display:inline;padding-bottom:1px}
+.c2 .vois a>span{display:block}
+@media (hover:hover){
+  .c2 .vois a:hover img{border-end-end-radius:44px}
+  .c2 .vois a:hover b{background-size:100% 1.5px}
+  .c2 figure img{transition:border-radius .6s var(--e,ease),translate .6s var(--e,ease)}
+  .c2 figure:hover img{translate:0 -6px}
+  .c2 footer a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .5s var(--e,ease)}
+  .c2 footer a:hover{background-size:100% 1.5px;text-decoration:none}
+}
