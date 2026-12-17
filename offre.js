@@ -87,11 +87,14 @@
       lignes.forEach(function (l) { var r = exige(l); if (r.length && on(l) && !r.some(function (k) { return on(par[k]) })) pose(l, false) })
       // la synthèse suit le nombre de services audités
       var a = par.aud, s = par.syn; if (a && s) pose(s, on(a) && (a._q || 1) >= 2)
+      // le suivi suit le site ou l'outil : coché avec lui, décoché avec lui
+      pose(par.sui, on(par.vit) || on(par.mes)); pose(par.suo, on(par.out))
     }
+    var SUIT = { syn: 1, sui: 1, suo: 1 }
     lignes.forEach(function (l) {
       l._q = 1
       l.querySelector('.tl-b').addEventListener('click', function () {
-        if (l.dataset.id === 'syn') return
+        if (SUIT[l.dataset.id]) return
         var v = !on(l); pose(l, v)
         if (v) { var r = exige(l); if (r.length && !r.some(function (k) { return on(par[k]) })) pose(par[r[0]], true); if (l.dataset.add) pose(par[l.dataset.add], true) }
         regles(); majT()

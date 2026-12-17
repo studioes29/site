@@ -75,7 +75,7 @@ def regle(id, val, mn, mx, lab, cls=''):
             '<input id="%s" type="number" inputmode="numeric" min="%d" max="%d" value="%d" aria-label="%s">'
             '<button type="button" data-d="1" aria-label="Un de plus">+</button></span>') % (cls, id, mn, mx, val, lab)
 
-SCRIPT_OFFRE = '<script src="/offre.js?v=9" defer></script>'
+SCRIPT_OFFRE = '<script src="/offre.js?v=10" defer></script>'
 
 # ---------- Culture ----------
 FQ_CU = [
