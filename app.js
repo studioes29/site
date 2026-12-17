@@ -54,7 +54,7 @@
   $$('[data-pz]').forEach(z => {
     const img = z.querySelector('.pz-v img'), bs = [...z.querySelectorAll('.pz-f button')];
     const va = b => { if (b.getAttribute('aria-pressed') === 'true') return; bs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-      const n = new Image(); n.onload = () => { img.classList.add('ch'); setTimeout(() => { img.src = b.dataset.im; img.classList.remove('ch'); }, reduit ? 0 : 160); }; n.src = b.dataset.im; };
+      const n = new Image(); n.onload = () => { img.classList.add('ch'); setTimeout(() => { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = b.dataset.im; img.classList.remove('ch'); }, reduit ? 0 : 160); }; n.src = b.dataset.im; };
     /* le survol est écouté sur la liste entière (et au premier mouvement), pour réagir même si le pointeur était déjà dessus */
     const sous = e => { const b = e.target.closest && e.target.closest('button'); if (b && bs.includes(b)) va(b); };
     const liste = z.querySelector('.pz-f'); ['mouseover', 'mousemove', 'pointerover', 'focusin', 'click'].forEach(t => liste.addEventListener(t, sous));
