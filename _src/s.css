@@ -3021,3 +3021,16 @@ div.sz-c.sz-ph{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 /* rangées qui défilent : la première carte s'aligne sur la marge du titre */
 @media (max-width:860px){.adl,.pjl{scroll-padding-inline:var(--g)}}
 @media (max-width:860px){.fl-f .fl-t{align-self:stretch}}
+/* menu du haut, sur ordinateur : une capsule flottante à la teinte de la feuille, le nom à gauche, les métiers, le contact à droite */
+.hd-c{display:none}
+@media (min-width:861px){
+  .hd{top:14px;pointer-events:none}
+  .hd,.hd.on,.hd.dk.on{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  .hd .w{pointer-events:auto;width:max-content;max-width:calc(100% - 2 * var(--g));height:56px;margin-inline:auto;padding:0 8px 0 20px;gap:clamp(18px,2.4vw,40px);border-radius:999px;background:color-mix(in srgb,var(--hf,var(--papier)) 80%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(127,127,127,.26),0 14px 34px -22px rgba(0,0,0,.45);transition:background .4s}
+  .hd .nav{position:static;transform:none}
+  .hd-c{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 16px;border-radius:999px;background:var(--ink);color:var(--papier);font-size:14.5px;font-weight:500}
+  .hd-c .ar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(247,244,236,.16)}
+  .hd.dk .hd-c{background:var(--papier);color:var(--ink)}
+  .hd.dk .hd-c .ar{background:rgba(20,20,20,.1)}
+  .rh{padding-top:clamp(110px,13vh,150px)}
+}

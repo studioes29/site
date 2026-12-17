@@ -59,6 +59,9 @@
     document.addEventListener('pointerleave', () => cur.classList.remove('on'));
   }
 
+  /* menu : « Contact » descend à la rubrique de la page quand elle existe */
+  $$('[data-ctc]').forEach(a => a.addEventListener('click', e => { const c = document.getElementById('contact'); if (c) { e.preventDefault(); c.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth' }); } }));
+
   /* apparition au défilement */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
   $$('.rv').forEach(e => io.observe(e));
