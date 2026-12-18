@@ -102,9 +102,10 @@ def _ix(t, lien, img, coul, k, liv):
     return '<a class="ix-r rv" href="%s"%s><b class="d">%s</b><span>%s</span><span>%s</span><span class="ix-i"><img src="%s" alt="" loading="lazy"></span></a>' % (
         '/%s/' % g if g else lien, ' data-r="%s"' % g if g else '', t, k, liv, '/p/%s.webp' % img if '/' in img else '/p/n/%s.webp' % img)
 index_cu = '<div class="ix">%s</div>' % ''.join(_ix(*x) for x in PETITS)
-SCENE_CU = [('philippe-katerine', 'Philippe Katerine', '/p/t/philippe-katerine-2.webp'), ('gael-faye', 'Gaël Faye', '/p/t/gael-faye-1.webp'),
-            ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp'), ('helena', 'Helena', '/p/t/helena-3.webp')]
-sur_scene = ''.join('<a class="ad" href="/%s/" data-r="%s"><span class="ad-i"><img src="%s" alt="" loading="lazy"></span><span class="ad-l"><b class="d">%s</b><span>Concert</span></span></a>' % (r, r, im, t) for r, t, im in SCENE_CU)
+SCENE_CU = [('helena', 'Helena', '/p/t/helena-2.webp'), ('franglish', 'Franglish', '/p/t/franglish-5.webp'), ('rimk', 'Rim’K', '/p/t/rimk-1.webp'),
+            ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp')]
+_rc = lambda l, r, im, t, k: '<a class="rc" href="%s"%s><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (l, ' data-r="%s"' % r if r else '', im, t, k)
+sur_scene = ''.join(_rc('/%s/' % r, r, im, t, 'Concert') for r, t, im in SCENE_CU)
 
 _li = lambda L: '<ul class="sn-l">' + ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in L) + '</ul>'
 def _col(k, titre, ds, prix, extra='', coche=False):
@@ -129,7 +130,7 @@ saison = ('<div class="sn rv" data-sz>'
 REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/affiche.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/saisons-ellipse/', '', '/projets/saisons-ellipse/img/s23.webp', 'Centre culturel'),
            ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/p1.webp', 'Brochure de saison'), ('Atrium', '/projets/atrium/', '', '/p/t/atrium-4.webp', 'Brochure et bâche'),
            ('Fest’in d’mouettes', '/projets/festin-d-mouettes/', '', '/projets/festin-d-mouettes/img/f23.webp', 'Festival'), ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
-real_cu = ''.join('<a class="ad" href="%s"%s><span class="ad-i"><img src="%s" alt="" loading="lazy"></span><span class="ad-l"><b class="d">%s</b><span>%s</span></span></a>' % (l, ' data-r="%s"' % r if r else '', im, t, k) for t, l, r, im, k in REAL_CU)
+real_cu = ''.join(_rc(l, r, im, t, k) for t, l, r, im, k in REAL_CU)
 cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets/la-soute/img/affiche.webp" alt=""><img class="b" src="/projets/mjc-la-marelle/img/p1.webp" alt="">'
              '<img class="c" src="/p/t/atrium-1.webp" alt=""></div>')
 cu_act = '<div class="mh-ac"><a class="bt" href="#saison">Composer ma saison %s</a></div>' % AR
@@ -137,10 +138,10 @@ cu = entete('Culture', 'La saison', 'avant la scène.', 'Brochures, affiches, d�
             ' u-papier mh-gr-s', FG('Saison', 'right:-2vw;font-size:calc(var(--fg-t) * 1.05)'), cu_droite, cu_act)
 cu += ('<section class="sec feuille dk u-noir" data-dark id="realisations" aria-labelledby="t-re">' + FG('Saisons', 'right:-2vw;bottom:-.3em;--vy:-80px;font-size:calc(var(--fg-t) * .72)') +
        '<div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Réalisations</span></p><h2 class="d" id="t-re">Réalisations<span class="it">Des lieux, des saisons</span></h2></div></div>'
-       '<div class="adl">' + real_cu + '</div></div></section>'
+       '<div class="rail rv" id="reals" role="region" aria-label="Réalisations">' + real_cu + '</div></div></section>'
        '<section class="sec feuille ad-f u-papier" aria-labelledby="t-sc"><div class="w"><div class="sec-t rv"><div><p class="pt"><i>02</i><span>Sur scène</span></p>'
        '<h2 class="d" id="t-sc">Sur scène<span class="it">Les soirs de spectacle, photographiés</span></h2></div></div>'
-       '<div class="adl">' + sur_scene + '</div><p class="sc-ac rv"><a class="bt ct" href="/metiers/photographie/">Voir la photographie ' + ar() + '</a></p></div></section>'
+       '<div class="rail rv" id="usages" role="region" aria-label="Sur scène">' + sur_scene + '</div><p class="sc-ac rv"><a class="bt ct" href="/metiers/photographie/">Voir la photographie ' + ar() + '</a></p></div></section>'
        + offre('03', 'saison', 'Saison', 'à partir de 1&nbsp;490' + E, '', saison, 'u-noir', FG('Saison', 'right:-3vw;top:-.38em;--vy:-70px;font-size:calc(var(--fg-t) * .62)'))
        + faq(FQ_CU, fill=('Et pendant la saison ?', 'Rédaction, publications, changements de dernière minute : Fill prend le relais, au mois.'))
        + contact_r('Votre saison, chiffrée sous 48 heures', 'Design graphique') + SCRIPT_OFFRE)
@@ -202,7 +203,7 @@ VITRINE = _VIT
 apercu = re.search(r'<div class="ae rv" id="apercu".*?<script src="/apercu.js[^>]*></script>\s*</div>', wb, re.S).group(0).replace('de la formule Essentiel', 'de la formule Vitrine').replace('href="#web"', 'href="#offre"')
 cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois : hébergement et nom de domaine, un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
     carte_of('Vitrine', 'Une page à votre identité. Le prix monte avec le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/projets/pierceval-tattoo/img/cover-800.webp', '', 'Démarrer mon site', 'data-est data-k="site"', 'dès'),
-    carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/projets/la-soute/img/cover-800.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès'), E)
+    carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/m_sites.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
 _V = {v[0]: v for v in _VIT}
 def _pj(k, ar_, ims):
     v = _V[k]; return (v[1], v[2], v[3], ar_, [(e[0], e[1], im) for e, im in zip(v[5], ims)])
@@ -234,13 +235,14 @@ FQ_OU = [
 real_ou = projets([_pj('flouz', '4/5', ['/projets/flouz/img/%s-800.webp' % x for x in ('tableau', 'budget', 'objectifs')]),
                    _pj('plateforme', '16/10', _d('plateforme-interne', ['maintenant', 'prospection', 'clients', 'argent']))])
 # l'audit : une troisième carte, en négatif des deux autres
-carte_au = ('<article class="of ph au rv"><div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Avant l’outil : une demi-journée dans chaque service pour dire lesquels en ont besoin.</p>'
+carte_au = ('<article class="of ph au rv" data-fm="Audit (dès 450 € par service)"><div class="im im-au" aria-hidden="true"><div class="fd"><p class="fd-t">Diagnostic<span>Service RH</span></p>'
+            '<p class="fd-n">13&nbsp;h<span>par mois, sur trois tâches</span></p></div></div><div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Avant l’outil : une demi-journée dans chaque service pour dire lesquels en ont besoin.</p>'
             '<p class="px"><small>dès</small><b class="prix">450</b><span class="u">€ par service</span></p><ul class="inc">%s</ul>'
             '<div class="pied"><a class="bt sm" href="/audit/">Voir l’audit %s</a></div></div></article>') % (
     ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in ['Sur place, avec les agents', 'Une fiche de diagnostic par service', 'Une synthèse à partir de deux services']), AR)
 cartes_ou = ('<div class="grp grp3">%s%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p>') % (
-    carte_of('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Vos données à votre nom', 'Pris en main avec vous'], '/projets/flouz/img/cover-800.webp', '', 'Décrire mon besoin', 'data-est data-k="app"', 'dès'),
-    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/projets/plateforme-interne/img/cover-800.webp', '', 'Décrire mon projet', 'data-est data-k="app"'), carte_au, E)
+    carte_of('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Vos données à votre nom', 'Pris en main avec vous'], '/accueil/m_outils.webp', '', 'Décrire mon besoin', 'data-est data-k="app"', 'dès'),
+    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/accueil/r_plateforme.webp', '', 'Décrire mon projet', 'data-est data-k="app"', rare=True), carte_au, E)
 ou_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 ou = entete('Outils', 'Un outil', 'à la place du tableur.', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning.',
             ' u-noir mh-wb-s', '', '', ou_act, True)

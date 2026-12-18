@@ -98,9 +98,10 @@
     const b = $('.prix', px), u = $('.u', px), sm = $('small', px);
     const d = document.createElement('div'); d.className = 'lab-d';
     const reste = u ? u.textContent.replace(/^\s*€\s*/, '').trim() : '';
-    const m = (of.dataset.fm || '').match(/(\d[\d\s\u00a0\u202f]*)\s*€/), n = m ? m[1].trim() : (b ? b.textContent.trim() : '');
-    d.innerHTML = (sm ? `<small>${sm.textContent}</small>` : '') + `<em>${n}&nbsp;€</em>` + (reste ? `<span>${reste}</span>` : '');
-    of.dataset.prix = n + '\u00a0€' + (reste ? ' ' + reste : ''); of.dataset.des = sm ? sm.textContent : '';
+    const m = (of.dataset.fm || '').match(/(\d[\d\s\u00a0\u202f]*)\s*€/), pa = (of.dataset.fm || '').match(/\(([^)]*)\)/), n = m ? m[1].trim() : (pa ? pa[1].charAt(0).toUpperCase() + pa[1].slice(1) : '');
+    const eu = m ? '\u00a0€' : '';  // « Sur devis » s'écrit sans euro
+    d.innerHTML = (sm && m ? `<small>${sm.textContent}</small>` : '') + `<em>${n}${eu}</em>` + (reste ? `<span>${reste}</span>` : '');
+    of.dataset.prix = n + eu + (reste ? ' ' + reste : ''); of.dataset.des = sm ? sm.textContent : '';
     of.appendChild(d);
   });
   // formules : on choisit une carte, sa fiche (ce qui est compris, le bouton) s'affiche à côté
@@ -119,7 +120,7 @@
       cs.forEach(x => { x.classList.toggle('choisie', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
       const remplit = () => {
         const nom = $('h3', c).textContent, inc = $$('.inc li', c).map(li => li.textContent.trim()), bt = $('.pied .bt', c);
-        if (note) inc.push(note);
+        if (note && !c.matches('.au')) inc.push(note);  // le suivi mensuel ne concerne pas l'audit
         $('.fo-c', fi).innerHTML =
           (inc.length ? `<ul>${inc.map(x => `<li>${ok}${x}</li>`).join('')}</ul>` : '') +
           (bt ? `<button type="button" class="bt">${bt.textContent.trim()} <span class="ar"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>` : '');

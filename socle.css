@@ -89,6 +89,7 @@ html.menu-ouvert{overflow:hidden}
 .rc .lab b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,2vw,30px);letter-spacing:-.05em;line-height:.95;color:inherit!important;white-space:normal}
 .rc .lab span,.rc .lab small{display:inline;font-size:13px;line-height:1.35;opacity:.75;color:inherit!important;margin:0}
 .rc .lab span::after{content:"\00a0·\00a0"}
+.rc .lab span:last-child::after{content:none}
 .rc .lab>span{margin-top:6px;display:inline-block}
 @media (hover:hover){.rc:hover{transform:translateY(-8px) scale(1.012)!important;box-shadow:0 2px 3px rgba(20,20,20,.25),0 32px 44px -26px rgba(20,20,20,.62)!important}.rc:hover .im img{transform:scale(1.045)}}
 @media (max-width:760px){.rc{--f:8px;--r:14px;width:72vw!important;border-radius:21px!important}}
@@ -150,6 +151,32 @@ html body .grp>.of.rare .reflet::after{content:"";position:absolute;inset:-6px;b
 @property --mx{syntax:"<percentage>";inherits:true;initial-value:30%}
 @property --my{syntax:"<percentage>";inherits:true;initial-value:20%}
 
+/* trois formules : cartes un peu plus étroites pour garder la colonne du titre */
+html body .grp.grp3>.of.of{width:clamp(200px,15.5vw,236px)!important}
+html body .grp.grp3>.of h3{font-size:clamp(22px,1.8vw,26px)!important}
+html body .grp.grp3>.of .ds{font-size:12.5px!important}
+html body .grp>.of .im img[src*="pierceval-tattoo"]{object-position:90% 50%}
+/* carte Audit : une fiche de diagnostic en guise d'image */
+html body .grp>.of .im.im-au{background:var(--sx-nuit),#1b1b1a;background-blend-mode:screen;display:flex;align-items:flex-start;color:var(--sx-beige)}
+.im-au .fd{width:100%;padding:clamp(16px,1.4vw,20px) clamp(14px,1.3vw,18px) 0;font-size:11.5px;line-height:1.3}
+.im-au .fd p{margin:0}
+.im-au .fd-t{max-width:52%;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(14px,1.12vw,16px);letter-spacing:-.03em;line-height:1.05;padding-bottom:12px}
+.im-au .fd-t span{display:block;margin-top:4px;font-family:inherit;font-weight:400;font-size:11px;letter-spacing:0;opacity:.6}
+.im-au .fd-n{margin-top:clamp(14px,1.3vw,20px)!important;padding-top:12px;border-top:1px solid rgba(247,244,236,.16);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(40px,3.4vw,50px);letter-spacing:-.06em;line-height:.9;white-space:nowrap}
+.im-au .fd-n span{display:block;margin-top:8px;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:11.5px;letter-spacing:0;line-height:1.3;opacity:.7;white-space:normal}
+/* modules de chiffrage (Culture, Audit) : des cartes claires sur fond sombre, celles qu'on ne prend pas s'éteignent comme les formules */
+html body .sn-c.sn-c{border-radius:23px;background:var(--sx-doux),var(--sx-papier);background-blend-mode:multiply;color:var(--sx-noir);box-shadow:0 1px 1px rgba(0,0,0,.25),0 22px 34px -24px rgba(0,0,0,.8);transition:filter .5s var(--sx-dx),transform .6s var(--sx-dx),box-shadow .6s var(--sx-dx)}
+html body .sn-c.sn-c:not(:has(input:checked)){filter:saturate(.75) brightness(.72)}
+html body .sn-c.sn-c:has(input:checked){transform:translateY(-8px);box-shadow:0 2px 3px rgba(0,0,0,.25),0 34px 46px -26px rgba(0,0,0,.85)}
+html body .sn-c .sn-x{box-shadow:inset 0 0 0 1.5px currentColor}
+html body .sn-c .stp.sm button,html body .sn-c:has(input:checked) .stp.sm button{background:var(--sx-noir);color:var(--sx-beige)}
+html body .sn-c :is(.sn-p,.sn-s){border-color:rgba(20,20,20,.14)!important}
+html body .sn-c:has(input:focus-visible){outline:2px solid var(--sx-beige);outline-offset:5px}
+html body .sz-tot{border-radius:23px!important;background:var(--sx-doux),var(--sx-papier)!important;background-blend-mode:multiply!important;color:var(--sx-noir)!important}
+html body .ag .sz-au .sz-c,html body .sz-au .sz-c{border-radius:18px;background:var(--sx-doux),var(--sx-papier);background-blend-mode:multiply;color:var(--sx-noir);box-shadow:0 1px 1px rgba(0,0,0,.25),0 18px 28px -22px rgba(0,0,0,.8);transition:filter .5s var(--sx-dx)}
+html body .ag .sz-au .sz-c.off,html body .sz-au .sz-c.off{background:var(--sx-doux),var(--sx-papier);color:var(--sx-noir);box-shadow:none;filter:saturate(.75) brightness(.62)}
+/* rail posé dans le contenu : il déborde jusqu'aux bords de la section, la première carte reste calée sur le titre */
+main .w > .rail{margin-inline:calc(-1 * var(--side))}
 /* fiche de la formule choisie */
 .fiche-of{margin-top:clamp(26px,3vw,40px);max-width:30em}
 .fiche-of ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -165,6 +192,7 @@ html body .grp>.of.rare .reflet::after{content:"";position:absolute;inset:-6px;b
   main section:has(> .w > .grp) > .w > .fiche-of{order:3;margin-top:8px}
   main section:has(> .w > .grp) > .w > .note{order:4}
   html body .grp.grp{overflow-x:auto!important;scroll-snap-type:x mandatory;overflow-y:hidden!important;overscroll-behavior-x:contain;margin:0 -18px!important;padding:26px 18px 32px!important;scrollbar-width:none}
+  html body .grp.grp3>.of.of{width:68vw!important}
   html body .grp>.of.of{width:68vw!important;--f:8px;--r:14px;border-radius:21px!important;scroll-snap-align:start;scroll-margin-left:18px}
   html body .grp>.of.rare .im{border-radius:21px!important}
 }
