@@ -20,11 +20,11 @@ html .rc.rare,html .fiche.rare{transform:perspective(1000px) rotate(var(--rot,0d
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* marqueur des cartes rares : les encoches du nom et du prix sont en nacre, quelle que soit la couleur des autres cartes de la rangée */
 html body .rare.rare.rare{color:#141414!important;
-  background:linear-gradient(var(--dir,108deg),#f3e7ee,#e6eef6 22%,#eaf5ec 42%,#f7f1df 60%,#f1e6f3 80%,#e6eef6) var(--bx,40%) var(--by,40%)/320% 320%,#f4efe6!important;background-blend-mode:normal!important}
+  background:linear-gradient(var(--dir,108deg),#f7cfe2,#fbe6b4 20%,#c9f0dc 40%,#c8dcfa 60%,#e2cbf7 80%,#f7cfe2) var(--bx,40%) var(--by,40%)/300% 300%,#f4efe6!important;background-blend-mode:normal!important}
 html body .rare .lab *,html body .rare .lab-d *{color:#141414!important}
 /* sur une rubrique claire, la carte rare reste sombre : nacre noire */
 html body :is(section:not([data-dark]),.sec-pap) .rare.rare.rare{color:#F7F4EC!important;
-  background:linear-gradient(var(--dir,108deg),#201a22,#161b22 22%,#18211b 42%,#24201a 60%,#211a24 80%,#161b22) var(--bx,40%) var(--by,40%)/320% 320%,#151515!important}
+  background:linear-gradient(var(--dir,108deg),#4a2238,#4d3d17 20%,#17402f 40%,#1b3157 60%,#3a2456 80%,#4a2238) var(--bx,40%) var(--by,40%)/300% 300%,#151515!important}
 html body :is(section:not([data-dark]),.sec-pap) .rare :is(.lab,.lab-d) *{color:#F7F4EC!important}
 /* variante à comparer : encoches noires, texte or, liseré doré */
 html[data-rare=or] body :is(section,div) .rare.rare.rare{color:#E2C27A!important;background:#121212!important}

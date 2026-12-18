@@ -188,7 +188,10 @@
       </span><span class="cc-d" aria-hidden="true"><b>Bien reçu</b><span>Réponse sous 48&nbsp;heures.</span></span></div></div>`;
     const cal = $('[data-cal]', ct), msg = $('[data-msg]', ct); if (msg) msg.remove();
     ct.classList.add('ct-cc'); ct.prepend(f);
-    const dir = $('#contact .dir'); if (dir && cal) { const col = document.createElement('div'); col.className = 'cc-a'; ct.appendChild(col); col.appendChild(cal); col.appendChild(dir); }
+    // composition : titre, coordonnées et appel à gauche ; la carte, en grand, à droite, sur deux cartes vierges
+    const w = ct.closest('.w'), dir = $('#contact .dir'), col = document.createElement('div'); col.className = 'cc-a';
+    if (dir) col.appendChild(dir); if (cal) col.appendChild(cal);
+    if (w) { w.classList.add('cx'); w.appendChild(col); w.appendChild(f); ct.hidden = true; } else ct.appendChild(col);
     $$('.cc-m button', f).forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
     let attente = false;
     f.addEventListener('submit', e => { e.preventDefault();
