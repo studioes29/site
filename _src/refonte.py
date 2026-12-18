@@ -210,7 +210,7 @@ vit_outils = vitrine()
 VITRINE = _VIT
 apercu = re.search(r'<div class="ae rv" id="apercu".*?<script src="/apercu.js[^>]*></script>\s*</div>', wb, re.S).group(0).replace('de la formule Essentiel', 'de la formule Vitrine').replace('href="#web"', 'href="#offre"')
 cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois : hébergement et nom de domaine, un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
-    carte_of('Vitrine', 'Une page à votre identité. Le prix monte avec le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/projets/pierceval-tattoo/img/id-vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"', 'dès'),
+    carte_of('Vitrine', 'Une page à votre identité. Le prix monte avec le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/m_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"', 'dès'),
     carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/m_sites.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
 _V = {v[0]: v for v in _VIT}
 def _pj(k, ar_, ims):
@@ -243,14 +243,14 @@ FQ_OU = [
 real_ou = projets([_pj('flouz', '4/5', ['/projets/flouz/img/%s-800.webp' % x for x in ('tableau', 'budget', 'objectifs')]),
                    _pj('plateforme', '16/10', _d('plateforme-interne', ['maintenant', 'prospection', 'clients', 'argent']))])
 # l'audit : une troisième carte, en négatif des deux autres
-carte_au = ('<article class="of ph au rv" data-fm="Audit (dès 450 € par service)"><div class="im"><img src="/p/t/fl-auto-photo-4.webp" alt="" loading="lazy"></div>'
-            '<div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Avant l’outil : une demi-journée dans chaque service pour dire lesquels en ont besoin.</p>'
+carte_au = ('<article class="of ph au rv rare" data-fm="Audit (dès 450 € par service)"><div class="im"><img src="/p/t/fl-auto-photo-4.webp" alt="" loading="lazy"></div>'
+            '<div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Nous observons vos services, puis vous disons par écrit quoi outiller en premier.</p>'
             '<p class="px"><small>dès</small><b class="prix">450</b><span class="u">€ par service</span></p><ul class="inc">%s</ul>'
             '<div class="pied"><a class="bt sm" href="/audit/">Voir l’audit %s</a></div></div></article>') % (
-    ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in ['Sur place, avec les agents', 'Une fiche de diagnostic par service', 'Une synthèse à partir de deux services']), AR)
+    ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in ['Une demi-journée sur place, avec vos équipes', 'Par service : tâches relevées, temps passé, outil proposé et son prix', 'Dès deux services, une synthèse remise à la direction']), AR)
 cartes_ou = ('<div class="grp grp3">%s%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p>') % (
     carte_of('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Vos données à votre nom', 'Pris en main avec vous'], '/accueil/m_outils.webp', '', 'Décrire mon besoin', 'data-est data-k="app"', 'dès'),
-    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/accueil/r_plateforme.webp', '', 'Décrire mon projet', 'data-est data-k="app"', rare=True), carte_au, E)
+    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/accueil/r_plateforme.webp', '', 'Décrire mon projet', 'data-est data-k="app"'), carte_au, E)
 ou_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 ou = entete('Outils', 'Un outil', 'à la place du tableur.', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning.',
             ' u-noir mh-wb-s', '', '', ou_act, True)
@@ -291,7 +291,7 @@ audit = ('<div class="cz cz-au rv" data-au><div class="cz-g">'
          '</div><div class="cz-c">'
          + carte_ck('sv', 'Audit des services', 'Une demi-journée sur place et sa fiche de diagnostic.', '450' + E, '/p/t/fl-auto-photo-4.webp',
                     '450' + E + ' par service : les tâches relevées avec ceux qui les font, le temps passé, l’outil proposé et son prix.')
-         + carte_ck('sy', 'Synthèse et restitution', 'À partir de deux services.', '0' + E, '/p/t/fl-auto-photo-8.webp',
+         + carte_ck('sy', 'Synthèse et restitution', 'À partir de deux services.', '0' + E, '/p/t/fl-auto-photo-11.webp',
                     'Une restitution à la direction : ce qui revient d’un service à l’autre, et par où commencer.', attr=' data-syn')
          + '</div></div>')
 au_act = '<div class="mh-ac"><a class="bt" href="#offre">Chiffrer mon audit %s</a></div>' % AR

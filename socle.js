@@ -75,14 +75,15 @@
 
   // cartes : la fenêtre photo est découpée par les encoches (titre en bas à gauche, prix en haut à droite), tous les angles arrondis
   const chemin = (W, H, r, g, d) => {
-    const A = (x, y, s) => `A${r} ${r} 0 0 ${s} ${x.toFixed(2)} ${y.toFixed(2)}`;
+    // une bande plus étroite que deux rayons se termine en demi-cercle, sans pointe
+    const A = (x, y, s, q = r) => `A${q.toFixed(2)} ${q.toFixed(2)} 0 0 ${s} ${x.toFixed(2)} ${y.toFixed(2)}`;
     const ok = n => n && n.w > 2 * r && n.h > 2 * r;
     let p = `M0 ${r}` + A(r, 0, 1);
-    if (ok(d)) p += `H${(W - d.w - r).toFixed(2)}` + A(W - d.w, r, 1) + `V${(d.h - r).toFixed(2)}` + A(W - d.w + r, d.h, 0) + `H${(W - r).toFixed(2)}` + A(W, d.h + r, 1);
+    if (ok(d)) { p += `H${(W - d.w - r).toFixed(2)}` + A(W - d.w, r, 1) + `V${(d.h - r).toFixed(2)}` + A(W - d.w + r, d.h, 0) + `H${(W - r).toFixed(2)}` + A(W, d.h + r, 1); }
     else p += `H${W - r}` + A(W, r, 1);
-    p += `V${(H - r).toFixed(2)}` + A(W - r, H, 1);
-    if (ok(g)) p += `H${(g.w + r).toFixed(2)}` + A(g.w, H - r, 1) + `V${(H - g.h + r).toFixed(2)}` + A(g.w - r, H - g.h, 0) + `H${r}` + A(0, H - g.h - r, 1);
-    else p += `H${r}` + A(0, H - r, 1);
+    if (ok(g)) { const q = Math.max(1, Math.min(r, (W - g.w) / 2));
+      p += `V${(H - q).toFixed(2)}` + A(W - q, H, 1, q) + `H${(g.w + q).toFixed(2)}` + A(g.w, H - q, 1, q) + `V${(H - g.h + r).toFixed(2)}` + A(g.w - r, H - g.h, 0) + `H${r}` + A(0, H - g.h - r, 1); }
+    else p += `V${(H - r).toFixed(2)}` + A(W - r, H, 1) + `H${r}` + A(0, H - r, 1);
     return `path('${p}Z')`;
   };
   const decoupe = c => {

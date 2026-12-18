@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-mVYJ7p9qJgB5jKa7egasdBJu72m4C6DcjJ5DcOJGddk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-VKhFd1rftqTBvcG6yR7avSs0dFx6FP2MgQtsTB5DI/Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio ES · Saisons culturelles, photographie, sites et outils</title>
 <meta name="description" content="Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.">
@@ -775,8 +775,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
     let p = `M0 ${r}` + A(r, 0, 1);
     if (d) p += `H${(W - d.w - r).toFixed(2)}` + A(W - d.w, r, 1) + `V${(d.h - r).toFixed(2)}` + A(W - d.w + r, d.h, 0) + `H${(W - r).toFixed(2)}` + A(W, d.h + r, 1);
     else p += `H${W - r}` + A(W, r, 1);
-    p += `V${(H - r).toFixed(2)}` + A(W - r, H, 1);
-    if (g) p += `H${(g.w + r).toFixed(2)}` + A(g.w, H - r, 1) + `V${(H - g.h + r).toFixed(2)}` + A(g.w - r, H - g.h, 0) + `H${r}` + A(0, H - g.h - r, 1);
+    // une bande plus étroite que deux rayons se termine en demi-cercle, sans pointe
+    const q = g ? Math.max(1, Math.min(r, (W - g.w) / 2)) : r, B = (x, y) => `A${q.toFixed(2)} ${q.toFixed(2)} 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}`;
+    p += `V${(H - q).toFixed(2)}` + B(W - q, H);
+    if (g) p += `H${(g.w + q).toFixed(2)}` + B(g.w, H - q) + `V${(H - g.h + r).toFixed(2)}` + A(g.w - r, H - g.h, 0) + `H${r}` + A(0, H - g.h - r, 1);
     else p += `H${r}` + A(0, H - r, 1);
     return `path('${p}Z')`;
   };
