@@ -13,30 +13,31 @@ lp = N.new('ShaderNodeLightPath'); mxm = N.new('ShaderNodeMath'); mxm.operation 
 L.new(lp.outputs['Is Camera Ray'], mxm.inputs[0]); L.new(lp.outputs['Is Transmission Ray'], mxm.inputs[1])
 ms = N.new('ShaderNodeMixShader'); L.new(mxm.outputs[0], ms.inputs['Fac']); L.new(bg.outputs[0], ms.inputs[1]); L.new(bg2.outputs[0], ms.inputs[2])
 L.new(ms.outputs[0], N['World Output'].inputs['Surface'])
-SUN = {'matin': (0, 0, (1, .8, .62), 3.0), 'jour': (0, 0, (1, .9, .76), 3.6), 'soir': (0, 0, (1, .58, .32), 2.8), 'nuit': (0, 0, (.5, .6, 1), 0)}[MOMENT]
+SUN = {'matin': (0, 0, (1, .8, .62), 3.0), 'jour': (0, 0, (1, .9, .76), 6.5), 'soir': (0, 0, (1, .58, .32), 2.8), 'nuit': (0, 0, (.5, .6, 1), 0)}[MOMENT]
 if SUN[3] > 0:
     bpy.ops.object.light_add(type='SUN'); sn = bpy.context.object
     el, az = math.radians(SUN[0]), math.radians(SUN[1])
     # light comes in through the left window: direction from -x side
-    a2 = math.radians({'matin': -12, 'jour': 18, 'soir': 34}[MOMENT]); el = math.radians({'matin': 16, 'jour': 22, 'soir': 9}[MOMENT])
+    a2 = math.radians({'matin': -12, 'jour': 18, 'soir': 34}[MOMENT]); el = math.radians({'matin': 14, 'jour': 19, 'soir': 9}[MOMENT])
     d = Vector((math.cos(el) * math.cos(a2), math.cos(el) * math.sin(a2), -math.sin(el))).normalized()
-    sn.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); sn.data.energy = SUN[3]; sn.data.color = SUN[2]; sn.data.angle = math.radians(1.2)
+    sn.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); sn.data.energy = SUN[3]; sn.data.color = SUN[2]; sn.data.angle = math.radians(.5)
 else:
     bpy.ops.object.light_add(type='AREA', location=(WX - .5, fy, fz + .3)); mn_ = bpy.context.object; mn_.data.size = 1; mn_.data.energy = 2.5; mn_.data.color = (.55, .65, 1)
     mn_.rotation_euler = (0, math.radians(-75), 0); mn_.visible_camera = False; mn_.visible_glossy = False; mn_.visible_transmission = False
 # soft fill from the room behind the camera (bounce)
-bpy.ops.object.light_add(type='AREA', location=(.6, -2.6, 1.8)); fl = bpy.context.object; fl.data.size = 2.5; fl.data.energy = {'matin': 16, 'jour': 20, 'soir': 8, 'nuit': 1.2}[MOMENT]
+bpy.ops.object.light_add(type='AREA', location=(.6, -2.6, 1.8)); fl = bpy.context.object; fl.data.size = 2.5; fl.data.energy = {'matin': 12, 'jour': 12, 'soir': 7, 'nuit': 1.2}[MOMENT]
 fl.data.color = (1, .88, .76) if MOMENT != 'nuit' else (.7, .75, 1); fl.rotation_euler = (math.radians(70), 0, 0); fl.visible_camera = False; fl.visible_glossy = False
 
 # ---------------------------------------------------------------- camera
 META = '/tmp/rd/meta-p.json' if os.environ.get('PORTRAIT') else '/tmp/rd/meta.json'
 PORT = bool(os.environ.get('PORTRAIT'))
-bpy.ops.object.camera_add(location=(-.1, -2.15, 1.36) if PORT else (.82, -1.22, 1.36)); cam = bpy.context.object; S.camera = cam
-tgt = Vector((-.1, .55, 1.14)) if PORT else Vector((-.06, .3, 1.11))
+CAMP = [float(v) for v in os.environ.get('CAM', '-.02,-3.5,1.34,-.02,.55,1.3,36' if PORT else '1.45,-3.45,1.34,.22,.55,.97,32').split(',')]   # position, visée, focale
+bpy.ops.object.camera_add(location=CAMP[:3]); cam = bpy.context.object; S.camera = cam
+tgt = Vector(CAMP[3:6])
 cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
-cam.data.lens = 21.5; cam.data.sensor_width = 36
-if PORT: cam.data.lens = 25; cam.data.sensor_fit = 'HORIZONTAL'; cam.data.sensor_width = 36
-cam.data.dof.use_dof = MODE == 'beauty'; cam.data.dof.focus_distance = (Vector((0, .1, YB + .15)) - cam.location).length; cam.data.dof.aperture_fstop = 2.8
+cam.data.lens = CAMP[6]; cam.data.sensor_width = 36
+if PORT: cam.data.sensor_fit = 'HORIZONTAL'
+cam.data.dof.use_dof = MODE == 'beauty'; cam.data.dof.focus_distance = (Vector((0, .1, YB + .15)) - cam.location).length; cam.data.dof.aperture_fstop = 4
 S.render.resolution_x = RX; S.render.resolution_y = int(RX * 10 / 16) if PORT else int(RX * 9 / 16); S.render.resolution_percentage = 100
 
 # ---------------------------------------------------------------- render settings
@@ -54,7 +55,7 @@ try:
         try: vs.look = lk; break
         except Exception: pass
 except Exception: vs.view_transform = 'Filmic'
-vs.exposure = {'matin': .3, 'jour': .15, 'soir': .35, 'nuit': .55}[MOMENT]
+vs.exposure = float(os.environ.get('EXPO', {'matin': .3, 'jour': .15, 'soir': .35, 'nuit': .55}[MOMENT]))
 S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'
 
 def meta():
@@ -69,7 +70,7 @@ def meta():
         me = o.data; vs_ = [v.co for v in me.vertices]
         xs = sorted(set(round(v.x, 6) for v in vs_)); ys = sorted(set(round(v.y, 6) for v in vs_))
         return [(xs[0], ys[-1], 0), (xs[-1], ys[-1], 0), (xs[-1], ys[0], 0), (xs[0], ys[0], 0)]  # TL TR BR BL
-    for n in ('mon_screen', 'ph_scr', 'lap_scr', 'ip_scr'):
+    for n in ('mon_screen', 'ph_scr', 'lap_scr'):
         o = bpy.data.objects[n]; res[n] = proj(o, corners(o))
     res['tea'] = proj(tea, [(0, 0, .085)])[0]
     res['lamp_head'] = proj(hd, [(0, 0, -.06)])[0]
@@ -84,12 +85,12 @@ def meta():
                 for v in c.bound_box:
                     p = world_to_camera_view(S, cam, c.matrix_world @ Vector(v)); xs.append(p.x); ys.append(1 - p.y)
         return [round(min(xs), 4), round(min(ys), 4), round(max(xs), 4), round(max(ys), 4)]
-    res['cibles'] = {'photo': bbox(['gallery']), 'web': bbox(['mon_screen']), 'graph': bbox(['ipad']), 'fill': bbox(['fill']), 'contact': bbox(['phone'])}
+    res['cibles'] = {'photo': bbox(['gallery']), 'web': bbox(['mon_screen']), 'outils': bbox(['lap_scr']), 'graph': bbox(['culture']), 'fill': bbox(['fill']), 'contact': bbox(['phone'])}
     json.dump(res, open(META, 'w'), indent=1)
 
 if MODE == 'mask':
     # flat colours per zone, black elsewhere ; screen etc. own ids
-    ZC = {'photo': 1, 'web': 2, 'graph': 3, 'fill': 4, 'contact': 5, 'lampe': 6, 'plante': 7, 'tasse': 8, 'neon': 9, 'declic': 10}
+    ZC = {'photo': 1, 'web': 2, 'graph': 3, 'fill': 4, 'contact': 5, 'lampe': 6, 'plante': 7, 'tasse': 8, 'neon': 9, 'outils': 10}
     # screen gets its own id (11) so the live desktop can be mapped exactly
     ZONES['mon_screen'] = 'ecran'; ZC['ecran'] = 11; ZC['chat'] = 12
     cache = {}
@@ -152,7 +153,9 @@ if CLOSE or FLIGHT:
     elif Z_ == 'photo':
         t = ctr(['gallery']); look(cam, t + Vector((0, -2.75, 0)), t); cam.data.lens = 32
     elif Z_ == 'graph':
-        o = bpy.data.objects['ip_scr']; t = o.matrix_world.translation.copy(); n = (o.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); look(cam, t + n * .8, t)
+        t = ctr(['culture']); look(cam, t + Vector((-.25, -1.25, .08)), t)
+    elif Z_ == 'outils':
+        o = bpy.data.objects['lap_scr']; t = o.matrix_world.translation.copy(); n = (o.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); look(cam, t + n * .95 + Vector((0, 0, .06)), t)
     elif Z_ == 'fill':
         o = bpy.data.objects['fill_lbl']; t = ctr(['fill']); n = (o.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); n.z = 0; n.normalize(); n = Matrix.Rotation(-.22, 3, 'Z') @ n; look(cam, t + n * .55 + Vector((0, 0, .16)), t)
     elif Z_ == 'contact':

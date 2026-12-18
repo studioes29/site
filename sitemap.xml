@@ -319,9 +319,11 @@
   </url>
   <url><loc>https://studioes.fr/tarifs/</loc><lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://studioes.fr/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/culture/</loc><lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://studioes.fr/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/affiche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/saisons-ellipse/img/s23.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/p1.webp</image:loc></image:image>
@@ -332,11 +334,10 @@
     <image:image><image:loc>https://studioes.fr/p/t/gael-faye-1.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/matmatah-10.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/helena-3.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/images/fill-site.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/images/fill-mobile.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/outils/</loc><lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://studioes.fr/og-web.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/tableau-800.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/d-maintenant-800.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/cover-800.webp</image:loc></image:image>
@@ -344,6 +345,7 @@
   </url>
   <url><loc>https://studioes.fr/metiers/photographie/</loc><lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://studioes.fr/og-photo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/matmatah-1.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/pub-petites-folies-1.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/philippe-katerine-1.webp</image:loc></image:image>
@@ -354,11 +356,10 @@
     <image:image><image:loc>https://studioes.fr/p/t/helena-1.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/gael-faye-1.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/fatal-bazooka-1.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/p/t/mentissa-1.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/p/t/bekar-1.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/sites/</loc><lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://studioes.fr/og-web.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/d-hero-800.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/d-accueil-800.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/d-accueil-800.webp</image:loc></image:image>

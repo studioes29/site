@@ -184,7 +184,7 @@ def nettoie(s):
     s = re.sub(r'<div class="qui rv">.*?</div></div>\s*', '', s, count=1, flags=re.S)
     s = re.sub(r'<div class="sec-t rv">.*?</div>\s*', '', s, count=1, flags=re.S)
     return s
-contact_p = nettoie(contact).replace('<div class="ct">', '<div class="sec-t rv"><h2 class="d" id="t-ct">Contact<span class="it">Votre projet, chiffré sous 48 heures.</span></h2><p class="lead">Réponse sous 48 h, devis gratuit et sans engagement.</p></div>\n    <div class="ct">', 1)
+contact_p = nettoie(contact).replace('<div class="ct">', '<div class="sec-t rv"><h2 class="d" id="t-ct">Contact<span class="it">Votre projet, chiffré sous 48 heures</span></h2><p class="lead">Réponse sous 48 h, devis gratuit et sans engagement.</p></div>\n    <div class="ct">', 1)
 exec(open(os.path.join(D, 'metiers.py'), encoding='utf8').read())
 exec(open(os.path.join(D, 'reportages.py'), encoding='utf8').read())
 exec(open(os.path.join(D, 'refonte.py'), encoding='utf8').read())

@@ -1,0 +1,156 @@
+/* Socle 2027 : menu rideau de l'accueil, pastille de menu au défilement, monogramme qui se retrace au survol,
+   et cartes de réalisations découpées par l'encoche de leur titre. Indépendant d'app.js. */
+(() => {
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R = document.documentElement, P = $('#panneau'), top = $('.top');
+  if (!P || !top) return;
+  const carte = $('main > section, main > .ag > section, main > .mh') || document.body;
+  // l'en-tête prend la couleur de la première carte
+  if (carte && !carte.hasAttribute('data-dark')) top.classList.add('clair');
+
+  // monogramme : son contour se retrace au survol
+  const sg = $('.sigle');
+  if (sg && !calme) sg.addEventListener('pointerenter', () => { const c = $('.ct', sg); if (c && c.animate) c.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1100, easing: 'cubic-bezier(.65,0,.35,1)' }); });
+
+  // menu rideau : le rideau descend, les traits se tirent, les rubriques montent dans leur ligne, l'aperçu se pose
+  const voile = $('#mvoile'), lis = $$('li', P), liens = $$('ol a', P);
+  lis.forEach(li => { const t = document.createElement('i'); t.className = 'trait'; li.appendChild(t); });
+  const mots = $$('ol a span', P), traits = $$('.trait', P), basMenu = $$('.contact', P);
+  const RID = 'cubic-bezier(.65,0,.35,1)', SORT = 'cubic-bezier(.16,1,.3,1)';
+  let ouvert = false, anims = [], apCourant = '', apVisible = $('#ap'), apCache = $('#ap2'), tx = 0, depuis = null;
+  const joue = (el, k, o) => { if (!el || !el.animate) return { finished: Promise.resolve() }; const a = el.animate(k, Object.assign({ fill: 'both' }, o)); anims.push(a); return a; };
+  const coupe = () => { anims.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); anims = []; };
+  const rayon = () => getComputedStyle(P).borderTopLeftRadius || '30px';
+  const boutons = $$('[data-menu]');
+  const ouvrir = () => {
+    if (ouvert) return; ouvert = true; depuis = document.activeElement; coupe(); clearTimeout(tx); R.classList.add('menu-ouvert');
+    P.style.visibility = 'visible'; P.setAttribute('aria-hidden', 'false'); boutons.forEach(b => b.setAttribute('aria-expanded', 'true'));
+    const r = rayon(), d = calme ? 0 : 1;
+    joue(P, [{ clipPath: `inset(0 0 100% 0 round ${r})` }, { clipPath: `inset(0 0 0% 0 round ${r})` }], { duration: 850 * d, easing: RID });
+    if (carte !== document.body && scrollY < innerHeight) joue(carte, [{ transform: 'none' }, { transform: 'translateY(2.5vh)' }], { duration: 850 * d, easing: RID });
+    joue(voile, [{ opacity: 0 }, { opacity: .5 }], { duration: 850 * d, easing: RID });
+    traits.forEach((t, i) => joue(t, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1100 * d, delay: (260 + i * 55) * d, easing: RID }));
+    mots.forEach((m, i) => joue(m, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 1100 * d, delay: (330 + i * 55) * d, easing: SORT }));
+    basMenu.forEach(el => joue(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 800 * d, delay: 700 * d, easing: 'ease-out' }));
+    tx = setTimeout(() => P.classList.add('x'), 380 * d);
+    apCourant = ''; if (liens[0]) montre(liens.find(a => a.hasAttribute('aria-current')) || liens[0], 520 * d);
+    setTimeout(() => { const f = $('#fermer'); if (f) f.focus({ preventScroll: true }); }, 400);
+  };
+  const fermer = () => {
+    if (!ouvert) return; ouvert = false; coupe(); clearTimeout(tx); P.classList.remove('x');
+    P.setAttribute('aria-hidden', 'true'); boutons.forEach(b => b.setAttribute('aria-expanded', 'false'));
+    const r = rayon(), d = calme ? 0 : 1;
+    mots.forEach((m, i) => joue(m, [{ transform: 'none' }, { transform: 'translateY(-105%)' }], { duration: 480 * d, delay: i * 28 * d, easing: 'cubic-bezier(.7,0,.84,0)' }));
+    traits.concat(basMenu, [apVisible]).forEach(el => el && joue(el, [{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 300 * d, easing: 'ease-in' }));
+    joue(P, [{ clipPath: `inset(0 0 0% 0 round ${r})` }, { clipPath: `inset(0 0 100% 0 round ${r})` }], { duration: 750 * d, delay: 260 * d, easing: RID });
+    if (carte !== document.body) joue(carte, [{ transform: getComputedStyle(carte).transform === 'none' ? 'none' : 'translateY(2.5vh)' }, { transform: 'none' }], { duration: 750 * d, delay: 260 * d, easing: RID });
+    const fin = joue(voile, [{ opacity: .5 }, { opacity: 0 }], { duration: 750 * d, delay: 260 * d, easing: RID });
+    fin.finished.then(() => { if (ouvert) return; coupe(); if (carte.style) carte.style.transform = ''; if (voile) voile.style.opacity = ''; P.style.cssText = ''; P.style.visibility = 'hidden';
+      mots.concat(traits, basMenu, [$('#ap'), $('#ap2')]).forEach(el => { if (!el) return; el.style.transform = ''; el.style.opacity = ''; el.style.clipPath = ''; }); R.classList.remove('menu-ouvert');
+      if (depuis && depuis.focus) depuis.focus({ preventScroll: true }); }).catch(() => {});
+  };
+  function montre(a, retard = 0) {
+    if (!a || !apVisible || apCourant === a.dataset.ap) return; apCourant = a.dataset.ap;
+    const i = liens.indexOf(a), r = i % 2 ? 2.5 : -2.5;
+    const entre = apCache, sort = apVisible; apVisible = entre; apCache = sort;
+    entre.src = a.dataset.ap; entre.style.zIndex = 2; sort.style.zIndex = 1;
+    entre.getAnimations().forEach(x => x.cancel());
+    entre.animate([{ opacity: 1, clipPath: 'inset(100% 0 0 0)', transform: `rotate(${r}deg) scale(1.08)` }, { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: `rotate(${r}deg)` }], { duration: calme ? 0 : 900, delay: retard, easing: SORT, fill: 'both' });
+    sort.animate([{ opacity: getComputedStyle(sort).opacity }, { opacity: 0 }], { duration: calme ? 0 : 500, delay: retard + 250, easing: 'ease-out', fill: 'both' });
+  }
+  boutons.forEach(b => b.addEventListener('click', ouvrir));
+  const f = $('#fermer'); if (f) f.addEventListener('click', fermer);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) fermer(); });
+  const va = a => { const h = a.getAttribute('href') || ''; if (h.startsWith('#')) { const t = document.querySelector(h); if (t) t.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); return; } if (a.target === '_blank') { window.open(a.href, '_blank', 'noopener'); return; } location.href = a.href; };
+  liens.forEach(a => {
+    a.addEventListener('pointerenter', () => montre(a)); a.addEventListener('focus', () => montre(a));
+    a.addEventListener('click', e => { e.preventDefault(); fermer(); setTimeout(() => va(a), calme ? 0 : 420); });
+  });
+  $$('.contact a', P).forEach(a => a.addEventListener('click', e => { e.preventDefault(); fermer(); setTimeout(() => va(a), calme ? 0 : 420); }));
+
+  // pastille de menu : visible dès que l'en-tête est sorti de l'écran
+  const bulle = $('.bulle');
+  if (bulle && 'IntersectionObserver' in window) new IntersectionObserver(es => bulle.classList.toggle('on', !es[0].isIntersecting)).observe(top);
+
+  // cartes : la fenêtre photo est découpée par les encoches (titre en bas à gauche, prix en haut à droite), tous les angles arrondis
+  const chemin = (W, H, r, g, d) => {
+    const A = (x, y, s) => `A${r} ${r} 0 0 ${s} ${x.toFixed(2)} ${y.toFixed(2)}`;
+    const ok = n => n && n.w > 2 * r && n.h > 2 * r;
+    let p = `M0 ${r}` + A(r, 0, 1);
+    if (ok(d)) p += `H${(W - d.w - r).toFixed(2)}` + A(W - d.w, r, 1) + `V${(d.h - r).toFixed(2)}` + A(W - d.w + r, d.h, 0) + `H${(W - r).toFixed(2)}` + A(W, d.h + r, 1);
+    else p += `H${W - r}` + A(W, r, 1);
+    p += `V${(H - r).toFixed(2)}` + A(W - r, H, 1);
+    if (ok(g)) p += `H${(g.w + r).toFixed(2)}` + A(g.w, H - r, 1) + `V${(H - g.h + r).toFixed(2)}` + A(g.w - r, H - g.h, 0) + `H${r}` + A(0, H - g.h - r, 1);
+    else p += `H${r}` + A(0, H - r, 1);
+    return `path('${p}Z')`;
+  };
+  const decoupe = c => {
+    const fen = $('.im', c), lg = $(':scope > .lab', c), ld = $(':scope > .lab-d', c); if (!fen) return;
+    const W = fen.offsetWidth, H = fen.offsetHeight, f = fen.offsetLeft, r = parseFloat(getComputedStyle(c).getPropertyValue('--r')) || 16;
+    if (!W || !H) return;
+    const t = el => el && { w: el.offsetWidth - f, h: el.offsetHeight - f };
+    fen.style.clipPath = chemin(W, H, r, t(lg), t(ld)); fen.style.borderRadius = '0';
+  };
+  // formules : le prix passe dans l'encoche du haut (« 550 € », puis « par jour »)
+  $$('.grp > .of').forEach(of => {
+    const px = $('.px', of); if (!px || !$('.im', of)) return;
+    const b = $('.prix', px), u = $('.u', px), sm = $('small', px);
+    const d = document.createElement('div'); d.className = 'lab-d';
+    const reste = u ? u.textContent.replace(/^\s*€\s*/, '').trim() : '';
+    const m = (of.dataset.fm || '').match(/(\d[\d\s\u00a0\u202f]*)\s*€/), n = m ? m[1].trim() : (b ? b.textContent.trim() : '');
+    d.innerHTML = (sm ? `<small>${sm.textContent}</small>` : '') + `<em>${n}&nbsp;€</em>` + (reste ? `<span>${reste}</span>` : '');
+    of.dataset.prix = n + '\u00a0€' + (reste ? ' ' + reste : ''); of.dataset.des = sm ? sm.textContent : '';
+    of.appendChild(d);
+  });
+  // formules : on choisit une carte, sa fiche (ce qui est compris, le bouton) s'affiche à côté
+  $$('.grp').forEach(grp => {
+    const cs = [...grp.children].filter(c => c.matches('.of') && $('.im', c)); if (!cs.length) return;
+    const w = grp.parentElement, st = $(':scope > .sec-t', w);
+    const fi = document.createElement('div'); fi.className = 'fiche-of'; fi.setAttribute('aria-live', 'polite');
+    fi.innerHTML = '<div class="fo-c"></div>'; (st ? st.after(fi) : w.prepend(fi));
+    const ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    // la mention de délai rejoint la liste de la fiche
+    const nt = $(':scope > .note', w), note = nt ? nt.textContent.trim().replace(/\.$/, '') : '';
+    if (nt) nt.hidden = true;
+    let cur = null;
+    const choisit = (c, doux) => {
+      if (c === cur) return; cur = c; grp.classList.add('a-choix');
+      cs.forEach(x => { x.classList.toggle('choisie', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      const remplit = () => {
+        const nom = $('h3', c).textContent, inc = $$('.inc li', c).map(li => li.textContent.trim()), bt = $('.pied .bt', c);
+        if (note) inc.push(note);
+        $('.fo-c', fi).innerHTML =
+          (inc.length ? `<ul>${inc.map(x => `<li>${ok}${x}</li>`).join('')}</ul>` : '') +
+          (bt ? `<button type="button" class="bt">${bt.textContent.trim()} <span class="ar"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>` : '');
+        const nb = $('.fo-c .bt', fi); if (nb && bt) nb.addEventListener('click', () => bt.click());
+      };
+      if (doux && !calme) { fi.classList.add('change'); setTimeout(() => { remplit(); fi.classList.remove('change'); }, 260); } else remplit();
+    };
+    cs.forEach(c => {
+      c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Choisir la formule ' + $('h3', c).textContent);
+      c.addEventListener('click', e => { if (e.target.closest('.pied')) return; choisit(c, true); if (matchMedia('(max-width:860px)').matches) c.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); });
+      c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisit(c, true); } });
+    });
+    choisit(cs[0], false);
+    // sur mobile, la carte qui passe au centre de la rangée devient la carte choisie
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (!matchMedia('(max-width:860px)').matches) return; es.forEach(e => { if (e.isIntersecting) choisit(e.target, true); }); }, { root: grp, threshold: .75 });
+      cs.forEach(c => io.observe(c));
+    }
+  });
+  // carte rare : le reflet suit la souris (ou le doigt), la carte s'incline à peine
+  $$('.grp > .of.rare').forEach(c => {
+    const rf = document.createElement('i'); rf.className = 'reflet'; rf.setAttribute('aria-hidden', 'true'); c.appendChild(rf);
+    let raf = 0, cible = null;
+    const pose = () => { raf = 0; if (!cible) { c.style.removeProperty('--tx'); c.style.removeProperty('--ty'); return; }
+      const { x, y } = cible; c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      c.style.setProperty('--bx', (20 + x * 60).toFixed(1) + '%'); c.style.setProperty('--by', (20 + y * 60).toFixed(1) + '%');
+      if (!calme) { c.style.setProperty('--tx', ((.5 - y) * 7).toFixed(2) + 'deg'); c.style.setProperty('--ty', ((x - .5) * 9).toFixed(2) + 'deg'); } };
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); cible = { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) }; if (!raf) raf = requestAnimationFrame(pose); });
+    c.addEventListener('pointerleave', () => { cible = null; if (!raf) raf = requestAnimationFrame(pose); });
+  });
+  const cartes = $$('.rc, .grp > .of');
+  if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); }); }
+  if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
+})();

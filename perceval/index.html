@@ -24,6 +24,7 @@
 <link rel="preload" href="/f/it.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/f/ur-i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/s.css?v=89">
+<link rel="stylesheet" href="/socle.css?v=1">
 <script>/* GoatCounter : mesure d'audience sans cookie, uniquement sur studioes.fr */if (/(^|\.)studioes\.fr$/.test(location.hostname) && !location.hostname.startsWith('dossiers')) { const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = 'https://studioes.goatcounter.com/count'; document.head.appendChild(g); }</script>
 </head>
 <body>
@@ -57,48 +58,35 @@
   <symbol id="fill" viewBox="0 0 1376 720"><g fill="currentColor"><path d="M100 700V262C100 158 168 90 274 90H300V214H282C246 214 224 236 224 274V700Z"/><rect x="18" y="330" width="282" height="104" rx="8"/><rect x="360" y="330" width="124" height="370" rx="8"/><circle cx="422" cy="178" r="72"/></g><g fill="none" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"><path stroke="#7052B3" d="M560 655C590 540 672 260 732 144C762 74 854 59 860 120C866 234 800 400 660 570C630 620 640 668 710 664C750 662 763 640 788 600"/><path stroke="#FF8A6B" d="M788 600C818 540 900 260 960 144C990 74 1082 59 1088 120C1094 234 1028 400 888 570C858 620 868 668 938 664C1038 660 1088 615 1188 612C1258 610 1288 600 1318 575"/></g></symbol>
 </svg>
 
-<header class="hd" id="hd">
-  <div class="w">
-    <div class="hd-g"><a class="ret" href="/" data-ret aria-label="Retour"><svg class="i"><use href="#al"/></svg></a><a class="lg" href="/" aria-label="Studio ES, accueil"><svg aria-hidden="true"><use href="#logo"/></svg><span>Studio ES</span></a></div>
-    <nav class="nav" aria-label="Menu principal">
-      <a href="/metiers/culture/">Culture</a>
-      <a href="/metiers/photographie/">Photographie</a>
-      <a href="/metiers/sites/">Sites</a>
-      <a href="/metiers/outils/">Outils</a>
-    </nav>
-    <button type="button" class="brg" data-mnu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnu"><span></span><span></span></button>
-  </div>
+<header class="top" id="hd">
+  <a class="ret" href="/" data-ret aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="sigle" href="/" aria-label="Studio ES, accueil"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" pathLength="1" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg></a>
+  <button class="burger" type="button" data-menu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="panneau"><i></i><i></i></button>
 </header>
-<div class="mnu" id="mnu" hidden>
-  <nav aria-label="Menu">
-    <ol class="mn-p">
-      <li><a href="/metiers/culture/"><b>Culture</b></a></li>
-      <li><a href="/metiers/photographie/"><b>Photographie</b></a></li>
-      <li><a href="/metiers/sites/"><b>Sites</b></a></li>
-      <li><a href="/metiers/outils/"><b>Outils</b></a></li>
-      <li><a href="/tarifs/"><b>Tarifs</b></a></li>
-    </ol>
-    <div class="mn-s">
-      <ul><li><a href="/">Accueil</a></li><li><a href="/#contact">Contact</a></li></ul>
-      <a class="mn-fill" href="https://fill.studioes.fr/"><svg aria-label="Fill" role="img"><use href="#fill"/></svg><span>Votre communication, tenue chaque mois</span></a>
+<button class="bulle" type="button" data-menu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="panneau"><i></i><i></i></button>
+<div class="mvoile" id="mvoile" aria-hidden="true"></div>
+<nav class="panneau" id="panneau" aria-label="Menu" aria-hidden="true">
+  <div class="haut"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg><button class="fermer" type="button" id="fermer" aria-label="Fermer le menu"><i></i><i></i></button></div>
+  <div class="corps">
+    <div>
+      <ol>
+        <li><a href="/metiers/photographie/" data-ap="/accueil/j_helena.webp"><span>Photographie</span></a></li>
+        <li><a href="/metiers/culture/" data-ap="/accueil/j_soute.webp"><span>Culture</span></a></li>
+        <li><a href="/metiers/sites/" data-ap="/accueil/j_soutesite.webp"><span>Sites</span></a></li>
+        <li><a href="/metiers/outils/" data-ap="/accueil/j_pilote.webp"><span>Outils</span></a></li>
+        <li><a href="/tarifs/" data-ap="/accueil/j_pass.webp"><span>Tarifs</span></a></li>
+      </ol>
+      <div class="contact"><a href="/#contact">Écrire au studio</a><a href="mailto:contact@studioes.fr">contact@studioes.fr</a><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-  </nav>
-</div>
-
-<nav class="dock" id="dock" aria-label="Navigation rapide">
-  <a href="/metiers/culture/"><svg class="i"><use href="#gr"/></svg><span>Culture</span></a>
-  <a href="/metiers/photographie/"><svg class="i"><use href="#ap"/></svg><span>Photo</span></a>
-  <a href="/metiers/sites/"><svg class="i"><use href="#ec"/></svg><span>Sites</span></a>
-  <a href="/metiers/outils/"><svg class="i"><use href="#pl"/></svg><span>Outils</span></a>
-  <a href="/tarifs/"><svg class="i"><use href="#cl"/></svg><span>Tarifs</span></a>
-  <span class="lens" aria-hidden="true"></span>
+    <figure class="apercu" aria-hidden="true"><img id="ap" src="/accueil/j_helena.webp" srcset="/accueil/j_helena-800.webp 800w, /accueil/j_helena.webp 967w" sizes="(max-width:860px) 92vw, 50vw" alt=""><img id="ap2" src="/accueil/j_helena.webp" srcset="/accueil/j_helena-800.webp 800w, /accueil/j_helena.webp 967w" sizes="(max-width:860px) 92vw, 50vw" alt=""></figure>
+  </div>
 </nav>
-<button type="button" class="haut-bt" data-haut aria-label="Revenir en haut de la page"><svg class="i"><use href="#up"/></svg></button>
+
 
 <main id="haut">
 <section class="mh u-noir mh-rp" data-dark aria-labelledby="h1"><span class="fg" style="right:-2vw;bottom:-.3em;font-size:calc(var(--fg-t) * .72)" aria-hidden="true">Concert</span><div class="w mh-g">
   <div class="mh-t"><p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/photographie/">Photographie</a><span>/</span><span>Perceval</span></p>
-  <h1 class="d" id="h1">Perceval<span class="it">Reportage photo de concert.</span></h1>
+  <h1 class="d" id="h1">Perceval<span class="it">Reportage photo de concert</span></h1>
   <p class="lead">Le concert de Perceval, photographié sur le vif : la scène, les lumières et le public, sans poses ni mise en scène.</p><p class="rp-s">Studio ES photographie concerts et festivals : une présence discrète près de la scène, puis une sélection resserrée et retouchée, prête à servir pour la communication de l’artiste ou de l’organisateur.</p><div class="mh-ac"><button type="button" class="bt" data-est data-k="evenement">Voir les formules <span class="ar"><svg class="i"><use href="#ar"/></svg></span></button><a class="bt ct" href="/metiers/photographie/#reportages">Tous les reportages</a></div></div>
 </div></section>
 <section class="sec feuille dk u-noir rp-f" data-dark id="photos" aria-label="Photos">
@@ -117,7 +105,7 @@
   <svg class="fg-m o" style="left:-6vw;top:-4vw;height:min(80vw,1100px);--vy:-160px" viewBox="101 57 98 186" aria-hidden="true"><use href="#logo"/></svg>
   <span class="fg" style="right:-2vw;bottom:-.2em;--vy:-70px;font-size:calc(var(--fg-t) * .62)" aria-hidden="true">Studio ES</span>
   <div class="w">
-    <div class="sec-t rv"><h2 class="d" id="t-ct">Contact<span class="it">Votre projet, chiffré sous 48 heures.</span></h2><p class="lead">Réponse sous 48 h, devis gratuit et sans engagement.</p></div>
+    <div class="sec-t rv"><h2 class="d" id="t-ct">Contact<span class="it">Votre projet, chiffré sous 48 heures</span></h2><p class="lead">Réponse sous 48 h, devis gratuit et sans engagement.</p></div>
     <div class="ct">
       <button type="button" class="ca rv" data-cal style="--i:1"><span class="ico"><svg class="i"><use href="#ca"/></svg></span><span class="tx"><b class="d">Réserver un appel</b><span>30 minutes en visio ou au téléphone, sans engagement.</span></span><span class="fl" aria-hidden="true"><svg class="i"><use href="#ar"/></svg></span></button>
       <button type="button" class="ca rv" data-msg style="--i:2"><span class="ico"><svg class="i"><use href="#ms"/></svg></span><span class="tx"><b class="d">Écrire un message</b><span>Votre projet en quelques lignes, à votre rythme.</span></span><span class="fl" aria-hidden="true"><svg class="i"><use href="#ar"/></svg></span></button>
@@ -127,14 +115,12 @@
 </section>
 </main>
 
-<footer class="ft">
-  <div class="w">
-    <div><a class="lg" href="/" aria-label="Studio ES, accueil"><svg aria-hidden="true"><use href="#logo"/></svg><span>Studio ES</span></a><p>Saisons culturelles, photographie, sites et outils, en Bretagne.</p></div>
-    <div><p class="h5">Studio</p><ul><li><a href="/metiers/culture/">Culture</a></li><li><a href="/metiers/photographie/">Photographie</a></li><li><a href="/metiers/sites/">Sites</a></li><li><a href="/metiers/outils/">Outils</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/apercu/">Votre site en aperçu</a></li></ul></div>
-    <div><p class="h5">Contact</p><ul><li><a href="mailto:contact@studioes.fr">contact@studioes.fr</a></li><li><a href="tel:+33651222107">06&nbsp;51&nbsp;22&nbsp;21&nbsp;07</a></li><li><button type="button" data-cal>Réserver un appel</button></li></ul></div>
-    <div><p class="h5">Suivre</p><ul><li><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://fill.studioes.fr">Fill, communication externalisée</a></li></ul></div>
-    <div class="bas"><span>© 2026 Studio ES</span><span><a href="/conditions/">Conditions générales</a> · <button type="button" data-legal>Mentions légales</button></span></div>
-  </div>
+<footer class="ftn">
+  <div class="marque"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg><p>Photographie, saisons culturelles, sites et outils, en Bretagne.</p></div>
+  <div><h4>Studio</h4><ul><li><a href="/metiers/photographie/">Photographie</a></li><li><a href="/metiers/culture/">Culture</a></li><li><a href="/metiers/sites/">Sites</a></li><li><a href="/metiers/outils/">Outils</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/apercu/">Votre site en aperçu</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="mailto:contact@studioes.fr">contact@studioes.fr</a></li><li><a href="tel:+33651222107">06&nbsp;51&nbsp;22&nbsp;21&nbsp;07</a></li><li><button type="button" data-cal>Réserver un appel</button></li></ul></div>
+  <div><h4>Suivre</h4><ul><li><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://fill.studioes.fr">Fill, communication externalisée</a></li></ul></div>
+  <div class="bas"><span>© 2026 Studio ES</span><span><a href="/conditions/">Conditions générales</a> · <button type="button" data-legal>Mentions légales</button></span></div>
 </footer>
 
 <div class="voile" id="voile"></div>
@@ -192,5 +178,6 @@
 <script src="/app.js?v=62"></script>
 <script src="/motion.js?v=21"></script>
 <script src="/physique.js?v=1" defer></script>
+<script src="/socle.js?v=1" defer></script>
 </body>
 </html>
