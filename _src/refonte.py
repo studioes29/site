@@ -146,10 +146,10 @@ cu = entete('Culture', 'La saison', 'avant la scène.', 'Brochures, affiches, d�
             ' u-papier mh-gr-s', FG('Saison', 'right:-2vw;font-size:calc(var(--fg-t) * 1.05)'), cu_droite, cu_act)
 cu += ('<section class="sec feuille dk u-noir" data-dark id="realisations" aria-labelledby="t-re">' + FG('Saisons', 'right:-2vw;bottom:-.3em;--vy:-80px;font-size:calc(var(--fg-t) * .72)') +
        '<div class="w"><div class="sec-t rv"><div><p class="pt"><i>01</i><span>Réalisations</span></p><h2 class="d" id="t-re">Réalisations<span class="it">Des lieux, des saisons</span></h2></div></div>'
-       '<div class="rail rv" id="reals" role="region" aria-label="Réalisations">' + real_cu + '</div></div></section>'
+       '<div class="rail rv" id="cu-reals" role="region" aria-label="Réalisations">' + real_cu + '</div></div></section>'
        '<section class="sec feuille ad-f u-papier" aria-labelledby="t-sc"><div class="w"><div class="sec-t rv"><div><p class="pt"><i>02</i><span>Sur scène</span></p>'
        '<h2 class="d" id="t-sc">Sur scène<span class="it">Les soirs de spectacle, photographiés</span></h2></div></div>'
-       '<div class="rail rv" id="usages" role="region" aria-label="Sur scène">' + sur_scene + '</div><p class="sc-ac rv"><a class="bt ct" href="/metiers/photographie/">Voir la photographie ' + ar() + '</a></p></div></section>'
+       '<div class="rail rv" id="cu-scene" role="region" aria-label="Sur scène">' + sur_scene + '</div><p class="sc-ac rv"><a class="bt ct" href="/metiers/photographie/">Voir la photographie ' + ar() + '</a></p></div></section>'
        + offre('03', 'saison', 'Saison', 'à partir de 1&nbsp;490' + E, '', saison, 'u-noir', FG('Saison', 'right:-3vw;top:-.38em;--vy:-70px;font-size:calc(var(--fg-t) * .62)'))
        + faq(FQ_CU, fill=('Et pendant la saison ?', 'Rédaction, publications, changements de dernière minute : Fill prend le relais, au mois.'))
        + contact_r('Votre saison, chiffrée sous 48 heures', 'Design graphique') + SCRIPT_OFFRE)

@@ -307,12 +307,13 @@
   const trouve = id => REPS.find(x => x.id === id) || GRAPH.find(x => x.id === id);
   const REPS = window.REPS || []; let filtre = 'tout';
   const railR = $('#rail'), chips = $('#chips');
+  const RARES = ['helena', 'franglish', 'rimk', 'la-fouine', 'philippe-katerine', 'gael-faye'];
   const dessine = () => {
     if (!railR) return;
     const L = filtre === 'tout' ? REPS : REPS.filter(r => CAT(r) === filtre);
     let h = '';
     L.forEach((r, i) => {
-      h += `<a class="rc" href="/${r.id}/" data-r="${r.id}"><span class="im"><img src="/p/t/${r.ph[0]}.webp" alt="" loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async"><span class="rafale" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></span><span class="lab"><b>${r.t}</b><span>${K[r.k] || ''}</span><small>${r.ph.length} photos</small></span></a>`;
+      h += `<a class="rc${RARES.includes(r.id) ? ' rare' : ''}" href="/${r.id}/" data-r="${r.id}"><span class="im"><img src="/p/t/${r.ph[0]}.webp" alt="" loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async"><span class="rafale" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></span><span class="lab"><b>${r.t}</b><span>${K[r.k] || ''}</span><small>${r.ph.length} photos</small></span></a>`;
     });
     railR.innerHTML = h; rangs(railR); if (railR.classList.contains('vu') && !reduit) { railR.classList.remove('vu'); void railR.offsetWidth; requestAnimationFrame(() => railR.classList.add('vu')); } railR.scrollLeft = 0; const R = rails.find(x => x.el === railR); if (R) { R.pos = 0; R.fin = 0; R.attente = performance.now() + 1500; }
   };

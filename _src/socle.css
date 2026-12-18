@@ -125,7 +125,7 @@ html body .grp>.of .lab-d small,html body .grp>.of .lab-d span{display:block;fon
 html body .grp>.of .lab-d em{display:block;margin:2px 0;font-style:normal;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(20px,1.6vw,24px);letter-spacing:-.04em;line-height:1.05;white-space:nowrap}
 /* sélection : la carte choisie se soulève et se redresse, les autres reculent un peu */
 html body .grp>.of.choisie{transform:perspective(900px) translateY(-12px) rotate(calc(var(--rot) * .25)) rotateX(var(--tx)) rotateY(var(--ty));box-shadow:0 2px 3px rgba(0,0,0,.25),0 38px 50px -26px rgba(0,0,0,.85)!important}
-html body .grp.a-choix>.of:not(.choisie){filter:saturate(.75) brightness(.82)}
+
 html body .grp>.of:focus-visible{outline:2px solid var(--sx-beige);outline-offset:5px}
 main section:not([data-dark]) .grp>.of:focus-visible{outline-color:var(--sx-noir)}
 @media (hover:hover){html body .grp>.of:not(.choisie):hover{filter:none;transform:perspective(900px) translateY(-6px) rotate(calc(var(--rot) * .6))}html body .grp>.of:hover .im img{transform:scale(1.04)}}
@@ -226,6 +226,8 @@ html body .tk{border-radius:23px;background:var(--sx-nuit),var(--sx-noir);backgr
 @keyframes pioche{from{opacity:0;transform:translateY(-40px) rotate(-12deg) scale(1.3)}}
 .tq.deck .tb>p{margin:0 auto 0 14px}
 @media (max-width:860px){.tq.deck .tl{width:46vw}.tq.deck .tq-r{margin:0 -18px -30px;padding:18px 18px 50px}.tq.deck .tb .main i{width:30px;height:46px;margin-left:-14px}.tq.deck .tb .main{height:48px}}
+/* ni flèche ni barre de rafale sur les cartes */
+.rc .im::after,.of .im::after{display:none!important}.rafale{display:none!important}
 /* fiche de la formule choisie */
 .fiche-of{margin-top:clamp(26px,3vw,40px);max-width:30em}
 .fiche-of ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
