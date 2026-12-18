@@ -118,19 +118,19 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 }
 
 /* projets : les mêmes cartes à collectionner, plus grandes, sur fond sombre ; on en voit trois et la suivante dépasse */
-.rangee.grande{grid-auto-columns:calc((100% - 2 * var(--g)) / 3.2)}
-.fiche.pj{aspect-ratio:.72;--r:18px;--f:12px;border-radius:29px}
-.fiche.pj .lab.g{width:78%}
-.fiche.pj b{font-size:clamp(28px,2.5vw,40px)}
-.fiche.pj .lab.g>span{font-size:14px}
-.fiche.pj .lab.d small{font-size:12.5px;opacity:.75;line-height:1.2;padding-bottom:1px}
+.rangee.grande{display:block;overflow:hidden;container-type:inline-size;touch-action:pan-y;scroll-snap-type:none;cursor:grab}
+.rangee.grande.tire{cursor:grabbing}
+.piste{display:flex;gap:var(--g);width:max-content;will-change:transform}
+.piste .fiche{flex:none;width:calc((100cqw - 3 * var(--g)) / 4)}
+.rangee.grande .fiche{--rot:0deg}
+.fiche.pj .lab.d small{opacity:.75;line-height:1.2;padding-bottom:1px}
 .fiche:nth-child(5){--rot:-1.6deg}.fiche:nth-child(6){--rot:1.2deg}
 /* sur la feuille claire, les cartes se fondent dans le papier : seule une ombre légère les détache */
 /* sur fond clair, les cartes passent en sombre (et en clair sur fond sombre) */
 .sec-pap .fiche{background:var(--nuit),var(--noir);background-blend-mode:screen;color:var(--beige);box-shadow:0 1px 1px rgba(20,20,20,.25),0 20px 30px -18px rgba(20,20,20,.55)}
 @media (hover:hover){.sec-pap .fiche[data-rv].vu:hover{box-shadow:0 2px 3px rgba(20,20,20,.25),0 34px 46px -26px rgba(20,20,20,.6)}}
 .tete .bouton{margin-bottom:.4em}
-@media (max-width:1100px){.rangee{grid-auto-columns:clamp(240px,36vw,300px)}.rangee.grande{grid-auto-columns:clamp(300px,44vw,400px)}}
+@media (max-width:1100px){.rangee{grid-auto-columns:clamp(240px,36vw,300px)}.piste .fiche{width:clamp(240px,36vw,300px)}}
 /* mise au point : à l'arrivée la photo est floue et légèrement plus grande, puis l'objectif fait le point ; ensuite, plus elle s'éloigne du centre de l'écran, plus elle sort de la profondeur de champ */
 .mp{transition:filter 1.8s cubic-bezier(.2,.7,.2,1),transform 2s cubic-bezier(.2,.7,.2,1)}
 .mp.flou{filter:blur(22px);transform:scale(1.14)}
@@ -235,7 +235,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .desc{font-size:14.5px;text-align:left;margin:0}
 .sec{padding:56px 18px 34px}
 .tete{grid-template-columns:1fr;gap:14px}.tete p{text-align:left;font-size:15.5px}
-.rangee{grid-auto-columns:74vw;margin:0 -18px;padding:22px 18px 30px;--g:12px}.fiche{--f:8px;--r:14px;border-radius:21px}.fiche.pj{--f:10px;border-radius:25px}.fiche b{font-size:28px}.rangee.grande{grid-auto-columns:80vw}.fiche.pj .lab.g{width:84%}.tete .bouton{justify-self:start}
+.rangee{grid-auto-columns:74vw;margin:0 -18px;padding:22px 18px 30px;--g:12px}.fiche{--f:8px;--r:14px;border-radius:21px}.fiche b{font-size:28px}.piste .fiche{width:74vw}.tete .bouton{justify-self:start}
 .fill-g{grid-template-columns:1fr;gap:30px}.faq{grid-template-columns:1fr;gap:26px}.q p{padding-right:0}.manif{font-size:27px}
 .choix{grid-template-columns:1fr}.choix a{padding:20px}
 .pied{grid-template-columns:1fr 1fr;margin:0;padding:36px 18px 20px}.pied .marque{grid-column:1/-1}
@@ -760,6 +760,30 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
   };
   const ecs = $$('.ec'), ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target)));
   ecs.forEach(c => { decoupe(c); ro.observe(c); });
+
+  // projets : la rangée défile seule, doucement, de droite à gauche, en boucle ; elle s'arrête au survol, se tire au doigt ou à la souris
+  const rgG = $('.rangee.grande');
+  if (rgG) {
+    const piste = document.createElement('div'); piste.className = 'piste';
+    const orig = [...rgG.children]; orig.forEach(c => piste.appendChild(c)); rgG.appendChild(piste);
+    orig.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; k.removeAttribute('data-rv'); k.classList.add('vu'); k.style.transitionDelay = ''; k.querySelectorAll('img').forEach(i => { i.classList.remove('flou'); i.loading = 'eager'; }); piste.appendChild(k); decoupe(k); ro.observe(k); });
+    const V = 26; let x = 0, boucle = 1, tenu = null, survol = false, vu = false, reprise = 0, avant = 0, tire = false;
+    const mesure = () => { boucle = piste.children[orig.length].offsetLeft - piste.children[0].offsetLeft || 1; };
+    mesure(); new ResizeObserver(mesure).observe(rgG);
+    const pose = () => { x = ((x % boucle) - boucle) % boucle; piste.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; };
+    const tour = t => { const dt = Math.min(.05, (t - (avant || t)) / 1000); avant = t; if (!tenu && !survol && vu && !calme && t > reprise) { x -= V * dt; pose(); } requestAnimationFrame(tour); };
+    requestAnimationFrame(tour);
+    new IntersectionObserver(es => { vu = es[0].isIntersecting; }).observe(rgG);
+    if (matchMedia('(hover:hover)').matches) { rgG.addEventListener('mouseenter', () => survol = true); rgG.addEventListener('mouseleave', () => { survol = false; avant = 0; }); }
+    rgG.addEventListener('pointerdown', e => { tenu = { x: e.clientX, y: e.clientY, x0: x, id: e.pointerId, actif: false }; tire = false; });
+    addEventListener('pointermove', e => { if (!tenu || e.pointerId !== tenu.id) return; const dx = e.clientX - tenu.x, dy = e.clientY - tenu.y;
+      if (!tenu.actif) { if (Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) { tenu.actif = true; tire = true; rgG.classList.add('tire'); } else if (Math.abs(dy) > 10) { tenu = null; return; } else return; }
+      x = tenu.x0 + dx; pose(); });
+    const lache = () => { if (!tenu) return; tenu = null; rgG.classList.remove('tire'); reprise = performance.now() + 1800; avant = 0; };
+    addEventListener('pointerup', lache); addEventListener('pointercancel', lache);
+    rgG.addEventListener('click', e => { if (tire) { e.preventDefault(); e.stopPropagation(); tire = false; } }, true);
+    rgG.addEventListener('dragstart', e => e.preventDefault());
+  }
   document.fonts && document.fonts.ready.then(() => ecs.forEach(decoupe));
 
   // le studio : le texte s'allume mot à mot au fil du défilement
@@ -785,7 +809,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
   const profondeur = () => { pdc = 0; const H = innerHeight; for (const m of mps) { if (!m.dataset.net) continue; const r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) continue; const d = Math.abs((r.top + r.height / 2) / H - .5) * 2; m.style.filter = `blur(${(Math.max(0, d - .45) * 5.5).toFixed(2)}px)`; m.style.transition = 'filter .25s linear, transform 1.4s cubic-bezier(.19,1,.22,1)'; } };
   addEventListener('scroll', () => { if (!pdc && !calme) pdc = requestAnimationFrame(profondeur); }, { passive: true });
   // la rangée de cartes se fait glisser à la souris
-  $$('.rangee').forEach(rg => {
+  $$('.rangee:not(.grande)').forEach(rg => {
     let gl = null;
     rg.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; gl = { x: e.clientX, s: rg.scrollLeft, bouge: false }; });
     addEventListener('pointermove', e => { if (!gl) return; const dx = e.clientX - gl.x; if (Math.abs(dx) > 5) { gl.bouge = true; rg.classList.add('tire'); } rg.scrollLeft = gl.s - dx; });
