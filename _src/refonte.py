@@ -328,6 +328,7 @@ LIGNES = [
     ('Audit', '/audit/', [('aud', 'Audit d’un service', 450, '', 0, 1, '', ''), ('syn', 'Synthèse et restitution, à partir de deux services', 450, '', 0, 0, 'aud', '')]),
 ]
 def _px(n): return ('{:,}'.format(n)).replace(',', '&nbsp;') + E
+_TQ_IM = {'Culture': '/accueil/m_culture.webp', 'Photographie': '/accueil/m_photo.webp', 'Sites': '/accueil/m_sites.webp', 'Outils': '/accueil/m_outils.webp', 'Audit': '/p/t/fl-auto-photo-4.webp'}
 def _ligne(k, lab, px, u, d, q, req, add):
     return ('<div class="tl" data-id="%s" data-p="%d" data-m="%d" data-d="%d" data-n="%s"%s%s%s>'
             '<button type="button" class="tl-b" aria-pressed="false"><span class="tl-k" aria-hidden="true"></span><span class="tl-n">%s</span><b>%s%s%s</b></button>%s</div>') % (
@@ -339,7 +340,8 @@ tf += ('<section class="sec feuille u-p2" aria-label="Tarifs"><div class="w tq" 
        '<p class="tk-t"><small data-lib>Total</small><b class="d" data-tot>0' + E + '</b><span data-mois hidden></span></p>'
        '<button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button><p class="tk-n">Identité d’un lieu, site de saison avec billetterie, outil sur mesure : sur devis, sous 48 heures. <a href="/conditions/"><u>Les conditions</u></a>.</p></aside>'
        '<div class="tb" data-barre hidden><p><small data-lib2>Total</small><b class="d" data-tot2>0' + E + '</b><span data-mois2></span></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div></div></section>') % ''.join(
-    '<div class="tq-g rv"><h2 class="d"><a href="%s">%s</a></h2><div class="tq-r">%s</div></div>' % (l, n, ''.join(_ligne(*x) for x in L)) for n, l, L in LIGNES)
+    '<div class="tq-g rv"><a class="rc tq-c" href="%s" aria-hidden="true" tabindex="-1"><span class="im"><img src="%s" alt="" loading="lazy"></span><span class="lab"><b>%s</b></span></a>'
+    '<div class="tq-d"><h2 class="d"><a href="%s">%s</a></h2><div class="tq-r">%s</div></div></div>' % (l, _TQ_IM.get(n, '/accueil/m_outils.webp'), n, l, n, ''.join(_ligne(*x) for x in L)) for n, l, L in LIGNES)
 tf += SCRIPT_OFFRE
 tf += contact_r('Votre projet, chiffré sous 48 heures')
 page('tarifs', 'Tarifs · Studio ES', 'Les tarifs de Studio ES : saison culturelle à partir de 1 490 €, photographie à partir de 350 €, sites et outils à partir de 490 €, audit à partir de 450 €.',

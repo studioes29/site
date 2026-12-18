@@ -206,6 +206,16 @@ div.ck{cursor:default}
 .ck-i:not(:checked)~.ck-t,.cz-au .ck.off~.ck-t{opacity:.38}
 /* texte d'appui qui s'allume mot à mot au défilement, comme sur l'accueil */
 .pv-c .m{opacity:.2;transition:opacity .5s cubic-bezier(.19,1,.22,1)}.pv-c .m.on{opacity:1}
+/* tarifs : chaque métier garde sa carte à collectionner à gauche de ses lignes ; le devis est une carte sombre */
+.tq-g{display:grid;grid-template-columns:clamp(120px,11vw,150px) minmax(0,1fr);column-gap:clamp(20px,2.4vw,36px);align-items:start}
+.tq-g .tq-c img{filter:none!important}
+.tq-g .tq-c{width:100%!important;--f:7px;--r:11px;border-radius:17px!important;transform:rotate(-2deg)}
+.tq-g:nth-child(even) .tq-c{transform:rotate(1.6deg)}
+.tq-g .tq-c .lab{width:auto;max-width:90%;padding:8px 12px calc(var(--f) + 8px) calc(var(--f) + 9px)!important}
+.tq-g .tq-c .lab b{font-size:15px!important;letter-spacing:-.04em}
+.tq-g h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tq-g .tq-r{border-top-color:rgba(20,20,20,.14)}
+html body .tk{border-radius:23px;background:var(--sx-nuit),var(--sx-noir);background-blend-mode:screen;color:var(--sx-beige);box-shadow:0 1px 1px rgba(20,20,20,.25),0 30px 44px -28px rgba(20,20,20,.6)}
 /* fiche de la formule choisie */
 .fiche-of{margin-top:clamp(26px,3vw,40px);max-width:30em}
 .fiche-of ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -222,6 +232,9 @@ div.ck{cursor:default}
   main section:has(> .w > .grp) > .w > .note{order:4}
   html body .grp.grp{overflow-x:auto!important;scroll-snap-type:x mandatory;overflow-y:hidden!important;overscroll-behavior-x:contain;margin:0 -18px!important;padding:26px 18px 32px!important;scrollbar-width:none}
   html body .grp.grp3>.of.of{width:68vw!important}
+  .tq-g{grid-template-columns:84px minmax(0,1fr);column-gap:14px}
+  .tq-g .tq-c{--f:5px;--r:8px;border-radius:13px!important}
+  .tq-g .tq-c .lab b{font-size:11.5px!important}
   .cz{display:flex;flex-direction:column}
   .cz-c{order:-1;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -18px;padding:26px 18px 30px;scrollbar-width:none}
   .cz-c::-webkit-scrollbar{display:none}
