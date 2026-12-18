@@ -177,6 +177,7 @@ def page(path, title, desc, canon, main, home=False, ld='', og=''):
     open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(h)
 
 page('', 'Studio ES · Saisons culturelles, photographie, sites et outils', 'Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.', 'https://studioes.fr/', HOME + '\n' + sect('contact'), True)
+exec(open(os.path.join(D, 'accueil.py'), encoding='utf8').read())  # accueil 2027 : remplace la page générée ci-dessus
 
 contact = sect('contact')
 def nettoie(s):

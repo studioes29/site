@@ -1,7 +1,7 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-5UQaPqQbwMuvTVOFrqu9i/B4RlcxxDyeQqFR33C31VA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio ES · Saisons culturelles, photographie, sites et outils</title>
 <meta name="description" content="Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.">
@@ -23,192 +23,827 @@
 <link rel="preload" href="/f/br.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/f/it.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/f/ur-i.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/s.css?v=89">
+
 <script>/* GoatCounter : mesure d'audience sans cookie, uniquement sur studioes.fr */if (/(^|\.)studioes\.fr$/.test(location.hostname) && !location.hostname.startsWith('dossiers')) { const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = 'https://studioes.goatcounter.com/count'; document.head.appendChild(g); }</script>
+<style>
+/* Plan : page noire ; la bannière est une carte beige texturée, arrondie et décollée des bords, qui porte le logo et le menu ; « Studio ES » défile en grand au milieu ; des objets de papier sont posés derrière et devant lui ; en bas, l'accroche à gauche, la présentation à droite, et l'appel à l'action dans un onglet noir découpé dans le coin. Le menu est une seconde carte qui descend par-dessus. Lavande pour Fill seul. */
+:root{--noir:#141414;--beige:#F7F4EC;--papier:#F1EBDF;--lav:#B9A6F5;--e:cubic-bezier(.72,0,.18,1);--dx:cubic-bezier(.22,1,.36,1);--titre:"Bricolage Grotesque",system-ui,sans-serif;--texte:"Inter Tight",system-ui,sans-serif;--ital:"Urbanist","Inter Tight",sans-serif;
+  --m:12px;--ray:26px;--rf:20px;--haut:72px;
+  --pap:url(/accueil/t_clair.webp) 0 0/1024px;--doux:url(/accueil/t_doux.webp) 0 0/1024px;--nuit:url(/accueil/t_sombre.webp) 0 0/1024px;--fond:url(/accueil/t_fond.webp) 0 0/1024px;--papier-t:#EBE5D9}
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(/f/br.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:100 900;font-display:swap;src:url(/f/it.woff2) format("woff2")}
+@font-face{font-family:"Urbanist";font-style:italic;font-weight:100 900;font-display:swap;src:url(/f/ur-i.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--noir);font-family:var(--texte);-webkit-font-smoothing:antialiased}
+body{background:var(--fond),var(--noir);background-blend-mode:screen;background-attachment:fixed}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.menu-ouvert{overflow:hidden}
+
+/* en-tête, sur la page */
+.top{position:absolute;left:0;right:0;top:0;z-index:40;height:var(--haut);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 30px;pointer-events:none}
+.top a,.top button{pointer-events:auto}
+.sigle{grid-column:2;display:block}
+.sigle svg,.panneau .haut svg{width:25px;height:48px;display:block;overflow:visible}
+.ct{fill:none;stroke:currentColor;stroke-width:2.2}.mg{fill:currentColor}
+.burger,.fermer{grid-column:3;justify-self:end;width:48px;height:48px;margin-right:-10px;position:relative}
+.burger i,.fermer i{position:absolute;right:10px;height:2px;background:currentColor;transition:transform .5s var(--e),width .5s var(--e)}
+.burger i{top:19px;width:28px}.burger i+i{top:27px;width:20px}
+@media (hover:hover){.burger:hover i+i{width:28px}.burger:hover i:first-child{transform:translateX(-4px)}}
+
+/* la carte de la bannière : beige texturée, arrondie, posée sur le noir */
+.scene{position:sticky;top:0;z-index:1;padding:var(--m);height:100svh;min-height:600px}
+.carte{position:relative;height:100%;display:flex;flex-direction:column;background:var(--pap),var(--papier);background-blend-mode:multiply;border-radius:var(--ray);overflow:hidden;isolation:isolate;transform-origin:50% 0;color:var(--noir)}
+.voile{position:absolute;inset:0;z-index:90;background:#0b0b0b;opacity:0;pointer-events:none;border-radius:inherit}
+.fenetre{position:relative;flex:1 1 auto;min-height:0;container-type:size}
+.nom{position:absolute;left:0;right:0;top:calc(50% + var(--haut) / 2);transform:translateY(-52%);z-index:5;overflow:hidden;pointer-events:none;user-select:none}
+.nom div{display:flex;width:max-content;font-size:clamp(100px,14vw,250px);line-height:.86;letter-spacing:-.055em;white-space:nowrap}
+.nom span{padding-right:.22em;font-family:var(--titre);font-weight:800}
+.nom span:nth-child(even){font-family:var(--ital);font-style:italic;font-weight:300;letter-spacing:-.04em}
+@keyframes file{to{transform:translateX(-50%)}}
+
+/* l'onglet : le noir de la page qui entre dans le coin de la carte, raccordé par deux angles rentrants */
+.onglet{position:absolute;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:17px 26px 16px 26px;background:var(--fond),var(--noir);background-blend-mode:screen;background-attachment:fixed;color:var(--beige);border-top-left-radius:var(--rf);font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:-.025em}
+.onglet::before,.onglet::after{content:"";position:absolute;width:var(--rf);height:var(--rf);background:radial-gradient(circle at 0 0,transparent calc(var(--rf) - .5px),var(--noir) var(--rf))}
+.onglet::before{right:100%;bottom:0}.onglet::after{right:0;bottom:100%}
+.onglet .fl{position:relative;width:15px;height:15px;overflow:hidden}
+.onglet .fl svg{position:absolute;inset:0;width:15px;height:15px;stroke:currentColor;stroke-width:2.2;fill:none;transition:transform .5s var(--e)}
+.onglet .fl svg+svg{transform:translateX(-120%)}
+.onglet b{font-weight:800;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .5s var(--e)}
+@media (hover:hover){.onglet:hover .fl svg{transform:translateX(120%)}.onglet:hover .fl svg+svg{transform:none}}
+
+.obj{--x:var(--ax);--y:var(--ay);--w:var(--aw);--r:var(--ar);--k:min(calc(100cqw / 1240),calc((100cqh - var(--haut)) / 470));
+  position:absolute;left:calc(var(--x) * 1%);top:calc(var(--haut) + (100% - var(--haut)) * var(--y) / 100);z-index:10;width:calc(var(--w) * var(--k));
+  transform:translate(-50%,-50%) rotate(calc(var(--r) * 1deg));will-change:transform;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;outline:none}
+.obj.fond{z-index:2}
+.obj img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none}
+.obj .ob{position:relative}
+.obj .om{position:absolute;left:-12%;top:-12%;width:124%!important;height:124%;opacity:0;will-change:transform,opacity}
+.obj.prise{cursor:grabbing}
+@media (pointer:coarse){.obj{touch-action:pan-y}}
+.js:not(.pose) .obj{visibility:hidden}
+
+/* le bas de la carte : l'accroche, et la présentation au-dessus de l'onglet */
+.bande{flex:none;position:relative;z-index:20;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;padding:6px 30px 28px;pointer-events:none}
+.titre{margin:0;font-family:var(--titre);font-weight:800;font-size:clamp(58px,7.6vw,136px);letter-spacing:-.05em;line-height:.86}
+.titre>span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.04em}
+.titre .in{display:block}
+.titre>.it{font-family:var(--ital);font-style:italic;font-weight:400;font-size:.5em;letter-spacing:-.015em;line-height:1.1;padding-top:.04em}
+.desc{margin:0 0 70px;font-size:16px;line-height:1.45;max-width:19em;text-align:right}
+
+/* la suite de la page, qu'on entrevoit */
+/* les feuilles qui suivent la bannière : elles glissent par-dessus, chacune avec le même papier */
+.sec{position:relative;z-index:2;margin:0 var(--m) var(--m);border-radius:var(--ray);padding:clamp(60px,8vw,120px) clamp(22px,3.4vw,48px) clamp(40px,5vw,72px)}
+.sec-noir{background:var(--nuit),#1b1b1b;background-blend-mode:screen;color:var(--beige);box-shadow:0 -24px 60px rgba(0,0,0,.35)}
+.sec-lav{background:var(--doux),var(--lav);background-blend-mode:multiply;color:var(--noir)}
+.sec-pap{background:var(--doux),var(--papier);background-blend-mode:multiply;color:var(--noir)}
+.t2{margin:0;font-family:var(--titre);font-weight:800;font-size:clamp(46px,6.2vw,108px);letter-spacing:-.05em;line-height:.9}
+.t2>span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.04em}
+.t2 .in{display:block}
+.t2>.it{font-family:var(--ital);font-style:italic;font-weight:300;font-size:.46em;letter-spacing:-.01em;line-height:1.15}
+.tete{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin-bottom:clamp(34px,4vw,56px)}
+.tete p{margin:0 0 .5em;max-width:24em;font-size:17px;line-height:1.5;text-align:right;opacity:.85}
+[data-rv]{opacity:0;transform:translateY(30px);filter:blur(10px);transition:opacity 1s var(--dx),transform 1.2s var(--dx),filter 1.2s var(--dx)}
+[data-rv].vu{opacity:1;transform:none;filter:none}
+.fiche[data-rv]{filter:none;transform:rotate(var(--rot));translate:0 40px;transition:opacity 1s var(--dx),translate 1.2s var(--dx),transform 1.1s var(--dx),box-shadow 1.1s var(--dx)}
+.fiche[data-rv].vu{transform:rotate(var(--rot));translate:0 0}
+.t2 .in{transform:translateY(108%);filter:blur(8px);transition:transform 1.2s cubic-bezier(.16,1,.3,1),filter 1.3s var(--dx)}
+.t2.vu .in{transform:none;filter:none}.t2.vu>span+span .in{transition-delay:.12s}
+
+/* les métiers : des cartes à collectionner, toutes au même format, posées de travers sur une seule ligne */
+.rangee{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--g)) / 4);gap:var(--g);--g:clamp(14px,1.6vw,24px);overflow-x:auto;align-items:start;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * clamp(22px,3.4vw,48px));padding:26px clamp(22px,3.4vw,48px) 34px;cursor:grab}
+.rangee::-webkit-scrollbar{display:none}
+.rangee.tire{cursor:grabbing;scroll-snap-type:none}
+.fiche{--f:10px;--r:16px;position:relative;display:block;aspect-ratio:.64;scroll-snap-align:center;background:var(--doux),var(--papier);background-blend-mode:multiply;color:var(--noir);border-radius:23px;box-shadow:0 1px 1px rgba(0,0,0,.3),0 18px 30px -18px rgba(0,0,0,.7);transform:rotate(var(--rot,0deg))}
+.fiche:nth-child(1){--rot:-2.2deg}.fiche:nth-child(2){--rot:1.4deg}.fiche:nth-child(3){--rot:-1deg}.fiche:nth-child(4){--rot:2deg}
+.fiche .lab.g{width:86%}
+
+/* fenêtres à encoches : la photo est découpée par un chemin calculé (clip-path), aux angles tous arrondis, et le texte se pose directement sur le papier de la carte ou de la feuille */
+.ec{position:relative;display:block}
+.ec .fen{position:absolute;inset:var(--f,0px);overflow:hidden;background:#222;border-radius:var(--r)}
+.ec .fen img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.ec .lab{position:absolute;z-index:2}
+.ec .lab.g{left:0;bottom:0;padding:13px 16px calc(var(--f) + 12px) calc(var(--f) + 13px)}
+.ec .lab.d{right:0;top:0;text-align:right;padding:calc(var(--f) + 9px) calc(var(--f) + 12px) 10px 15px}
+.ec b{display:block;font-family:var(--titre);font-weight:800;font-size:clamp(27px,2.3vw,36px);letter-spacing:-.05em;line-height:.95}
+.ec .lab.g>span{display:block;margin-top:6px;font-size:13px;line-height:1.35;opacity:.75}
+.ec small{display:block;font-size:11.5px;line-height:1;opacity:.65}
+.ec em{display:block;margin-top:2px;font-style:normal;font-family:var(--titre);font-weight:800;font-size:clamp(19px,1.5vw,23px);letter-spacing:-.04em;line-height:1.05;white-space:nowrap}
+
+/* survol : toute la carte se soulève et se redresse un peu, lentement, et la photo s'approche */
+.fiche[data-rv]{transition:opacity 1s var(--dx),translate 1.2s var(--dx),transform 1.1s cubic-bezier(.19,1,.22,1),box-shadow 1.1s cubic-bezier(.19,1,.22,1)}
+.ec .fen img.mp:not(.flou){transition:filter .25s linear,transform 1.4s cubic-bezier(.19,1,.22,1)}
+@media (hover:hover){
+  .fiche[data-rv].vu:hover{transform:translateY(-9px) rotate(calc(var(--rot) * .35)) scale(1.012);box-shadow:0 2px 3px rgba(0,0,0,.25),0 34px 46px -26px rgba(0,0,0,.8)}
+  .ec:hover .fen img.mp:not(.flou){transform:scale(1.045)}
+}
+
+/* projets : les mêmes cartes à collectionner, plus grandes, sur fond sombre ; on en voit trois et la suivante dépasse */
+.rangee.grande{grid-auto-columns:calc((100% - 2 * var(--g)) / 3.2)}
+.fiche.pj{aspect-ratio:.72;--r:18px;--f:12px;border-radius:29px}
+.fiche.pj .lab.g{width:78%}
+.fiche.pj b{font-size:clamp(28px,2.5vw,40px)}
+.fiche.pj .lab.g>span{font-size:14px}
+.fiche.pj .lab.d small{font-size:12.5px;opacity:.75;line-height:1.2;padding-bottom:1px}
+.fiche:nth-child(5){--rot:-1.6deg}.fiche:nth-child(6){--rot:1.2deg}
+/* sur la feuille claire, les cartes se fondent dans le papier : seule une ombre légère les détache */
+/* sur fond clair, les cartes passent en sombre (et en clair sur fond sombre) */
+.sec-pap .fiche{background:var(--nuit),var(--noir);background-blend-mode:screen;color:var(--beige);box-shadow:0 1px 1px rgba(20,20,20,.25),0 20px 30px -18px rgba(20,20,20,.55)}
+@media (hover:hover){.sec-pap .fiche[data-rv].vu:hover{box-shadow:0 2px 3px rgba(20,20,20,.25),0 34px 46px -26px rgba(20,20,20,.6)}}
+.tete .bouton{margin-bottom:.4em}
+@media (max-width:1100px){.rangee{grid-auto-columns:clamp(240px,36vw,300px)}.rangee.grande{grid-auto-columns:clamp(300px,44vw,400px)}}
+/* mise au point : à l'arrivée la photo est floue et légèrement plus grande, puis l'objectif fait le point ; ensuite, plus elle s'éloigne du centre de l'écran, plus elle sort de la profondeur de champ */
+.mp{transition:filter 1.8s cubic-bezier(.2,.7,.2,1),transform 2s cubic-bezier(.2,.7,.2,1)}
+.mp.flou{filter:blur(22px);transform:scale(1.14)}
+
+/* Fill, en rappel */
+.fill-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw;align-items:center}
+.fill-g .logo{display:block;width:clamp(120px,13vw,190px);margin-bottom:28px}
+.fill-g p.txt{margin:26px 0 30px;max-width:26em;font-size:17px;line-height:1.5}
+.bouton{display:inline-flex;align-items:center;gap:12px;padding:14px 20px 13px;border:1.5px solid currentColor;border-radius:14px;font-family:var(--titre);font-weight:800;font-size:18px;letter-spacing:-.02em;transition:background .4s,color .4s}
+.bouton svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.2;fill:none;transition:transform .5s var(--e)}
+@media (hover:hover){.bouton:hover{background:var(--noir);color:var(--lav)}.bouton:hover svg{transform:translate(3px,-3px)}}
+.ecrans{position:relative;aspect-ratio:1.45}
+.ecrans .site{position:absolute;left:0;top:4%;width:84%;border-radius:12px;box-shadow:0 2px 3px rgba(40,20,80,.18),0 30px 50px -26px rgba(40,20,80,.55);rotate:-1.5deg}
+.ecrans .mob{position:absolute;right:2%;bottom:-3%;width:24%;border-radius:22px;border:6px solid #111;box-shadow:0 2px 3px rgba(40,20,80,.2),0 30px 40px -20px rgba(40,20,80,.6);rotate:3deg}
+
+/* le studio : un texte qui s'allume mot à mot au défilement */
+.manif{margin:0;max-width:22em;font-family:var(--titre);font-weight:700;font-size:clamp(30px,3.6vw,58px);letter-spacing:-.035em;line-height:1.08}
+.manif .m{opacity:.2;transition:opacity .5s var(--dx)}.manif .m.on{opacity:1}
+
+/* questions fréquentes */
+.faq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4vw;align-items:start}
+.faq-n{margin:22px 0 0;font-size:15px;opacity:.75}.faq-n a{text-decoration:underline;text-underline-offset:3px}
+.qs{border-top:1px solid rgba(20,20,20,.14)}
+.q{border-bottom:1px solid rgba(20,20,20,.14)}
+.q button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;font-family:var(--titre);font-weight:700;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.02em;line-height:1.2}
+.q button:focus-visible{outline:2px solid var(--noir);outline-offset:4px;border-radius:4px}
+.q i{flex:none;position:relative;width:14px;height:14px}
+.q i::before,.q i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.8px;border-radius:2px;background:currentColor;transition:transform .7s cubic-bezier(.19,1,.22,1)}
+.q i::after{transform:rotate(90deg)}.q.ouvert i::after{transform:rotate(0deg)}
+.q .r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.19,1,.22,1)}
+.q.ouvert .r{grid-template-rows:1fr}
+.q .r>div{overflow:hidden}
+.q p{margin:0;padding:0 40px 24px 0;max-width:34em;font-size:16px;line-height:1.55;opacity:.8}
+.sec-noir .bouton:hover{background:var(--beige);color:var(--noir)}
+.sec-pap .bouton:hover{background:var(--noir);color:var(--beige)}
+
+/* contact */
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,20px)}
+.choix a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:26px 26px;border-radius:22px;background:var(--doux),var(--papier);background-blend-mode:multiply;color:var(--noir);transition:transform .6s var(--dx)}
+.choix svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.8;fill:none}
+.choix b{display:block;font-family:var(--titre);font-weight:800;font-size:clamp(24px,2.1vw,32px);letter-spacing:-.04em;line-height:1.05}
+.choix span span{display:block;margin-top:6px;font-size:15px;opacity:.72}
+.choix .fl2{width:20px;height:20px}
+/* survol des choix : rien ne bouge, la flèche fait un tour (elle sort à droite, revient par la gauche) */
+.choix a{position:relative;overflow:hidden}
+@keyframes tour{0%{transform:none;opacity:1}44%{transform:translateX(16px);opacity:0}45%{transform:translateX(-16px);opacity:0}100%{transform:none;opacity:1}}
+@media (hover:hover){.choix a:hover .fl2{animation:tour .8s cubic-bezier(.65,0,.35,1)}}
+.coord{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;font-size:16px}
+.coord a{opacity:.8}.coord a:hover{opacity:1}
+
+/* pied de page : discret, posé directement sur le noir */
+.pied{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px;margin:0 var(--m);padding:clamp(40px,4vw,56px) clamp(22px,3.4vw,48px) 22px;color:var(--beige);font-size:14px}
+.pied .marque svg{width:16px;height:31px;display:block;margin-bottom:14px;opacity:.75}
+.pied .marque p{margin:0;max-width:20em;line-height:1.5;opacity:.45}
+.pied h4{margin:0 0 12px;font-size:12.5px;font-weight:500;opacity:.38}
+.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pied a{opacity:.6;transition:opacity .3s}@media (hover:hover){.pied a:hover{opacity:1}}
+.bas-pied{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-top:18px;margin-top:14px;border-top:1px solid rgba(247,244,236,.09);font-size:12.5px;opacity:.4}
+
+
+
+/* petits secrets : l'éclair du flash, le contour du logo qui se retrace */
+.flash{position:absolute;inset:0;z-index:35;pointer-events:none;background:#fff;opacity:0;border-radius:inherit}
+.sigle .ct{stroke-dasharray:1;stroke-dashoffset:0}
+
+.note{position:fixed;left:50%;bottom:28px;z-index:95;transform:translate(-50%,20px);background:var(--noir);color:var(--beige);font-size:13px;padding:10px 14px;border-radius:8px;opacity:0;transition:opacity .3s,transform .4s var(--dx);pointer-events:none}
+.note.vue{opacity:1;transform:translate(-50%,0)}
+
+/* le menu : une seconde carte qui descend */
+.panneau{position:fixed;left:var(--m);right:var(--m);top:var(--m);height:calc(100svh - 2 * var(--m));z-index:60;border-radius:var(--ray);background:var(--nuit),#121212;background-blend-mode:screen;color:var(--beige);display:grid;grid-template-rows:var(--haut) 1fr;padding:0 30px;overflow:hidden;visibility:hidden;clip-path:inset(0 0 100% 0 round var(--ray))}
+.panneau .haut{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.panneau .haut svg{grid-column:2;color:var(--beige)}
+/* la croix part de la forme du menu et se referme en X */
+.fermer i{top:19px;width:28px;background:var(--beige);transition:top .45s var(--e),transform .45s var(--e),width .45s var(--e)}.fermer i+i{top:27px;width:20px}
+.panneau.x .fermer i{top:23px;width:28px}.panneau.x .fermer i:first-child{transform:rotate(45deg)}.panneau.x .fermer i+i{transform:rotate(-45deg)}
+.corps{min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5vw;align-items:center;padding-bottom:var(--haut)}
+.panneau ol{list-style:none;margin:0;padding:0}
+.panneau li{position:relative;overflow:hidden}
+.panneau .trait{position:absolute;left:0;right:0;bottom:0;height:.5px;background:rgba(247,244,236,.22);transform-origin:0 0}
+@media (max-resolution:1dppx){.panneau .trait{height:1px;background:rgba(247,244,236,.14)}}
+.panneau li a{display:block;overflow:hidden;padding:min(1.1svh,10px) 0 min(.9svh,8px);font-family:var(--titre);font-weight:800;font-size:clamp(32px,min(5.6vw,8svh),90px);letter-spacing:-.05em;line-height:.95;transition:opacity .5s var(--dx)}
+.panneau li a span{display:inline-block}
+.panneau li.fill a{color:var(--lav)}
+@media (hover:hover){.panneau ol:hover li:not(:hover) a{opacity:.32}}
+.contact{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:min(3.4svh,28px);font-size:15px}
+.contact a{opacity:.7;transition:opacity .3s}.contact a:hover{opacity:1}
+.contact a:first-child{opacity:1;font-weight:600;margin-right:auto}
+.apercu{position:relative;margin:0;height:min(62svh,560px);display:grid;place-items:center}
+.apercu img{position:absolute;max-width:70%;max-height:86%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.38)) drop-shadow(0 2px 3px rgba(0,0,0,.35));opacity:0}
+
+/* mobile : la carte, moins haute, laisse entrevoir la suite */
+@media (max-width:760px){
+:root{--m:8px;--ray:20px;--rf:15px;--haut:62px}
+.top{padding:0 16px}.sigle svg,.panneau .haut svg{width:22px;height:42px}
+.scene{height:calc(100svh - 84px);min-height:560px}
+.obj{--x:var(--bx);--y:var(--by);--w:var(--bw);--r:var(--br);--k:min(calc(100cqw / 390),calc((100cqh - var(--haut)) / 470))}
+.obj.ordi{display:none}
+.nom div{font-size:27vw}
+.onglet{font-size:16px;padding:13px 18px 12px 20px;gap:10px}
+.bande{grid-template-columns:1fr;gap:10px;padding:4px 16px 62px}
+.titre{font-size:clamp(48px,14.6vw,64px)}
+.desc{font-size:14.5px;text-align:left;margin:0}
+.sec{padding:56px 18px 34px}
+.tete{grid-template-columns:1fr;gap:14px}.tete p{text-align:left;font-size:15.5px}
+.rangee{grid-auto-columns:74vw;margin:0 -18px;padding:22px 18px 30px;--g:12px}.fiche{--f:8px;--r:14px;border-radius:21px}.fiche.pj{--f:10px;border-radius:25px}.fiche b{font-size:28px}.rangee.grande{grid-auto-columns:80vw}.fiche.pj .lab.g{width:84%}.tete .bouton{justify-self:start}
+.fill-g{grid-template-columns:1fr;gap:30px}.faq{grid-template-columns:1fr;gap:26px}.q p{padding-right:0}.manif{font-size:27px}
+.choix{grid-template-columns:1fr}.choix a{padding:20px}
+.pied{grid-template-columns:1fr 1fr;margin:0;padding:36px 18px 20px}.pied .marque{grid-column:1/-1}
+
+.panneau{padding:0 18px}
+.corps{grid-template-columns:1fr;align-items:center;padding-bottom:var(--haut)}
+.apercu{display:none}
+.panneau li a{font-size:clamp(34px,min(11vw,7.4svh),50px)}
+.contact a:first-child{flex-basis:100%}
+}
+
+/* feuilles : message et mentions légales, sur papier, par-dessus la page */
+.fvoile{position:fixed;inset:0;z-index:80;background:rgba(12,12,12,.55);opacity:0;transition:opacity .5s var(--dx)}
+.fvoile.on{opacity:1}
+.fvoile[hidden],.feuille[hidden]{display:none}
+.feuille{position:fixed;z-index:81;left:50%;top:50%;width:min(560px,calc(100vw - 28px));max-height:min(86vh,760px);display:flex;flex-direction:column;background:var(--doux),var(--papier);background-blend-mode:multiply;color:var(--noir);border-radius:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:translate(-50%,-46%);opacity:0;transition:transform .7s cubic-bezier(.19,1,.22,1),opacity .45s var(--dx)}
+.feuille.on{transform:translate(-50%,-50%);opacity:1}
+.f-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 26px 6px}
+.f-h h2{margin:0;font-family:var(--titre);font-weight:800;font-size:30px;letter-spacing:-.04em;line-height:1}
+.fx{all:unset;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1.4px solid rgba(20,20,20,.22)}
+.fx svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+.fx:focus-visible{outline:2px solid var(--noir);outline-offset:3px}
+.f-b{overflow:auto;padding:14px 26px 26px;display:grid;gap:14px}
+.f-b label{display:grid;gap:6px;font-size:13.5px;font-weight:600}
+.f-b input,.f-b textarea{font:inherit;font-weight:400;font-size:16px;color:var(--noir);background:rgba(255,255,255,.35);border:1.4px solid rgba(20,20,20,.18);border-radius:14px;padding:12px 14px;outline:none;transition:border-color .3s}
+.f-b textarea{resize:vertical;min-height:120px}
+.f-b input:focus,.f-b textarea:focus{border-color:var(--noir)}
+.f-ok{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px}
+.f-ok small{font-size:13px;opacity:.7}
+.bouton.plein{background:var(--noir);color:var(--beige);border-color:var(--noir)}
+.bouton.plein:hover{background:transparent;color:var(--noir)}
+.bouton.plein[disabled]{opacity:.5;pointer-events:none}
+.txt h3{margin:10px 0 0;font-family:var(--titre);font-size:18px;letter-spacing:-.02em}
+.txt p{margin:0;font-size:14.5px;line-height:1.55;opacity:.85}
+.txt a{text-decoration:underline;text-underline-offset:3px}
+.pied button{all:unset;cursor:pointer;opacity:.6;transition:opacity .3s}.pied button:hover{opacity:1}.pied button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (max-width:640px){.feuille{top:auto;bottom:0;left:0;width:100%;max-height:92vh;border-radius:26px 26px 0 0;transform:translateY(40px)}.feuille.on{transform:none}.f-h{padding:22px 20px 4px}.f-b{padding:12px 20px calc(22px + env(safe-area-inset-bottom))}}
+</style>
 </head>
 <body>
-<a class="evite" href="#h1">Aller au contenu</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo" viewBox="101 57 98 186"><path fill="currentColor" d="M103.01,59.34h93.97s0,181.31,0,181.31h-93.97V59.34ZM195.66,60.67h-91.32v178.6s.17.18.18.18h91.14V60.67Z"/><polygon fill="currentColor" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></symbol>
-  <symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="ne" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
-  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="al" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-  <symbol id="arr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="ap" viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
-  <symbol id="ec" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol>
-  <symbol id="ms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
-  <symbol id="ca" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
-  <symbol id="cl" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
-  <symbol id="us" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
-  <symbol id="cu" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5"/></symbol>
-  <symbol id="ins" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 12.5l2 2 4-4.5"/></symbol>
-  <symbol id="pl" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M9 9v11M14.5 9v11M3.5 14.5h17"/></symbol>
-  <symbol id="fo" viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M8 13.5h8"/></symbol>
-  <symbol id="ph" viewBox="0 0 24 24"><path d="M6.5 3.5l3 3.5-2 2.5a12 12 0 0 0 7 7l2.5-2 3.5 3-1.5 3.5C11 20 4 13 3 5z"/></symbol>
-  <symbol id="ma" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></symbol>
-  <symbol id="ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
-  <symbol id="gr" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
-  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-  <symbol id="s1" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></symbol>
-  <symbol id="s3" viewBox="0 0 24 24"><rect x="7" y="2.5" width="12" height="15" rx="2"/><path d="M5 6.5v12A2.5 2.5 0 0 0 7.5 21H15"/><path d="M10 7h6M10 10.5h6"/></symbol>
-  <symbol id="sx" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
-  <symbol id="fill" viewBox="0 0 1376 720"><g fill="currentColor"><path d="M100 700V262C100 158 168 90 274 90H300V214H282C246 214 224 236 224 274V700Z"/><rect x="18" y="330" width="282" height="104" rx="8"/><rect x="360" y="330" width="124" height="370" rx="8"/><circle cx="422" cy="178" r="72"/></g><g fill="none" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"><path stroke="#7052B3" d="M560 655C590 540 672 260 732 144C762 74 854 59 860 120C866 234 800 400 660 570C630 620 640 668 710 664C750 662 763 640 788 600"/><path stroke="#FF8A6B" d="M788 600C818 540 900 260 960 144C990 74 1082 59 1088 120C1094 234 1028 400 888 570C858 620 868 668 938 664C1038 660 1088 615 1188 612C1258 610 1288 600 1318 575"/></g></symbol>
-</svg>
 
-<header class="hd" id="hd">
-  <div class="w">
-    <div class="hd-g"><a class="ret" href="/" data-ret aria-label="Retour"><svg class="i"><use href="#al"/></svg></a><a class="lg" href="/" aria-label="Studio ES, accueil"><svg aria-hidden="true"><use href="#logo"/></svg><span>Studio ES</span></a></div>
-    <nav class="nav" aria-label="Menu principal">
-      <a href="/metiers/culture/">Culture</a>
-      <a href="/metiers/photographie/">Photographie</a>
-      <a href="/metiers/sites/">Sites</a>
-      <a href="/metiers/outils/">Outils</a>
-    </nav>
-    <button type="button" class="brg" data-mnu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnu"><span></span><span></span></button>
+<div class="colle">
+<main class="scene">
+<div class="carte" id="carte">
+  <header class="top">
+    <a class="sigle" href="/" aria-label="Studio ES, accueil"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" pathLength="1" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg></a>
+    <button class="burger" type="button" id="ouvrir" aria-label="Menu" aria-expanded="false" aria-controls="panneau"><i></i><i></i></button>
+  </header>
+  <div class="fenetre" id="table">
+    <div class="nom" aria-hidden="true"><div><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span></div></div>
+
+    <!-- data-o : nom des images ; --a* : ordinateur (centre en %, largeur pour 1240 px de fenêtre, rotation) ; --b* : mobile ; data-d : profondeur -->
+    <a class="obj fond" data-o="soute" href="/metiers/culture/" data-tag="Culture" data-d=".5" style="--ax:76;--ay:38;--aw:190;--ar:5;--bx:80;--by:66;--bw:116;--br:6"><img class="ob" src="/accueil/j_soute.webp" alt="Affiche de concert, pliée"></a>
+    <a class="obj" data-o="pilote" href="/metiers/outils/" data-tag="Outils" data-d="1.3" style="--ax:14;--ay:44;--aw:104;--ar:-8;--bx:13;--by:76;--bw:64;--br:-8"><img class="ob" src="/accueil/j_pilote.webp" alt="Autocollant : outil de suivi sur téléphone"></a>
+    <a class="obj" data-o="carte" href="#contact" data-tag="Contact" data-d="1.5" style="--ax:25;--ay:84;--aw:138;--ar:9;--bx:83;--by:13;--bw:84;--br:9"><img class="ob" src="/accueil/j_carte.webp" alt="Carte de visite Studio ES"></a>
+    <a class="obj" data-o="soutesite" href="/metiers/sites/" data-tag="Sites" data-d="1.1" style="--ax:84;--ay:72;--aw:255;--ar:-4;--bx:56;--by:88;--bw:176;--br:-4"><img class="ob" src="/accueil/j_soutesite.webp" alt="Autocollant : le site d'une salle de concert sur un ordinateur portable"></a>
+    <a class="obj grand" data-o="helena" href="/metiers/photographie/" data-tag="Photographie" data-d=".75" style="--ax:47;--ay:50;--aw:330;--ar:-3;--bx:44;--by:38;--bw:214;--br:-3"><img class="ob" src="/accueil/j_helena.webp" alt="Tirage : Helena sur scène, au micro"></a>
+
   </div>
-</header>
-<div class="mnu" id="mnu" hidden>
-  <nav aria-label="Menu">
-    <ol class="mn-p">
-      <li><a href="/metiers/culture/"><b>Culture</b></a></li>
-      <li><a href="/metiers/photographie/"><b>Photographie</b></a></li>
-      <li><a href="/metiers/sites/"><b>Sites</b></a></li>
-      <li><a href="/metiers/outils/"><b>Outils</b></a></li>
-      <li><a href="/tarifs/"><b>Tarifs</b></a></li>
-    </ol>
-    <div class="mn-s">
-      <ul><li><a href="/">Accueil</a></li><li><a href="/#contact">Contact</a></li></ul>
-      <a class="mn-fill" href="https://fill.studioes.fr/"><svg aria-label="Fill" role="img"><use href="#fill"/></svg><span>Votre communication, tenue chaque mois</span></a>
-    </div>
-  </nav>
+  <div class="bande">
+    <h1 class="titre"><span>Une agence</span><span class="it">sans les délais d'agence</span></h1>
+    <p class="desc">Photographie, saisons culturelles, sites et outils, conçus et produits en Bretagne.</p>
+  </div>
+  <a class="onglet" href="#contact"><b>Démarrer un projet</b><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg><svg viewBox="0 0 16 16"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg></span></a>
+  <div class="flash" id="flash"></div>
+  <div class="voile" id="couvre" style="z-index:89"></div>
+  <div class="voile" id="voile"></div>
 </div>
-
-<nav class="dock" id="dock" aria-label="Navigation rapide">
-  <a href="/metiers/culture/"><svg class="i"><use href="#gr"/></svg><span>Culture</span></a>
-  <a href="/metiers/photographie/"><svg class="i"><use href="#ap"/></svg><span>Photo</span></a>
-  <a href="/metiers/sites/"><svg class="i"><use href="#ec"/></svg><span>Sites</span></a>
-  <a href="/metiers/outils/"><svg class="i"><use href="#pl"/></svg><span>Outils</span></a>
-  <a href="/tarifs/"><svg class="i"><use href="#cl"/></svg><span>Tarifs</span></a>
-  <span class="lens" aria-hidden="true"></span>
-</nav>
-<button type="button" class="haut-bt" data-haut aria-label="Revenir en haut de la page"><svg class="i"><use href="#up"/></svg></button>
-
-<main id="haut">
-<section class="hv at" id="hx" data-dark aria-labelledby="h1">
-  <canvas class="at-c" aria-label="L’atelier de Studio ES : chaque coin de la pièce mène à un métier"></canvas>
-  <span class="at-vo" aria-hidden="true"></span>
-  <span class="at-eti" aria-hidden="true"></span>
-  <aside class="at-pan" hidden aria-label="Métiers du studio"><span class="at-poi" aria-hidden="true"></span><button type="button" class="at-x" data-ferme aria-label="Revenir à l’atelier"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="at-z" data-z="photo" hidden><h2 class="d">Photographie</h2><p class="at-p">Concerts et festivals : la scène, le public, les coulisses, puis une sélection livrée sous cinq jours.</p><p class="at-pr">À partir de 350&nbsp;€</p><div class="at-ac"><button type="button" class="bt" data-est data-k="evenement">Voir les formules <span class="ar"><svg class="i"><use href="#ar"/></svg></span></button><a class="bt ct" href="/metiers/photographie/">Voir les reportages</a></div></div><div class="at-z" data-z="web" hidden><h2 class="d">Sites et outils</h2><p class="at-p">Un site clair, mis en ligne sous dix jours, ou un outil de gestion à la place du tableur.</p><p class="at-pr">À partir de 490&nbsp;€</p><div class="at-ac"><a class="bt" href="/metiers/sites/">Voir les sites <span class="ar"><svg class="i"><use href="#ar"/></svg></span></a><a class="bt ct" href="/metiers/outils/">Voir les outils</a></div></div><div class="at-z" data-z="graph" hidden><h2 class="d">Culture</h2><p class="at-p">Brochures, affiches, déclinaisons et photographie de scène pour les salles, les festivals et les lieux culturels.</p><p class="at-pr">À partir de 1&nbsp;490&nbsp;€</p><div class="at-ac"><a class="bt" href="/metiers/culture/#saison">Composer ma saison <span class="ar"><svg class="i"><use href="#ar"/></svg></span></a><a class="bt ct" href="/metiers/culture/">Voir les réalisations</a></div></div><div class="at-z" data-z="fill" hidden><h2 class="d">Fill</h2><p class="at-p">Quand le projet est livré, Fill prend la suite au mois : rédaction, publications, mises à jour.</p><p class="at-pr">À prix fixe</p><div class="at-ac"><a class="bt" href="https://fill.studioes.fr/">Découvrir Fill <span class="ar"><svg class="i"><use href="#ar"/></svg></span></a></div></div><div class="at-z" data-z="contact" hidden><h2 class="d">Votre projet, chiffré sous 48 heures</h2><p class="at-p">Un seul interlocuteur, de la première idée au résultat final.</p><p class="at-pr">Devis gratuit, sans engagement</p><div class="at-ac"><button type="button" class="bt" data-est>Voir les formules <span class="ar"><svg class="i"><use href="#ar"/></svg></span></button><a class="bt ct" href="https://cal.com/studioes/30min">Réserver un appel</a></div><button type="button" class="at-m" data-msg>Ou écrire un message</button></div></aside>
-  <div class="w hv-t">
-    <h1 class="d" id="h1"><span class="hv-n">Studio ES</span><span class="it">Culture, photographie, sites et outils.</span></h1>
-  </div>
-  <script type="module" src="/js/atelier.js?v=19"></script>
-</section>
-
-<section class="sec feuille ac-s dk u-noir" data-dark id="services" aria-labelledby="t-d1">
-  <div class="w">
-    <div class="sec-t rv"><div><h2 class="d" id="t-d1">Une agence<span class="it">sans les délais d’agence</span></h2></div><p class="lead">Saisons culturelles, photographie, sites et outils, conçus et produits en Bretagne.</p></div>
-    <div class="grp grp4"><a class="of ph sv rv" style="--i:0" href="/metiers/culture/"><div class="im"><img src="/projets/la-soute/img/cover-800.webp" srcset="/projets/la-soute/img/cover-480.webp 480w, /projets/la-soute/img/cover-800.webp 800w" sizes="(max-width:860px) 72vw, 32vw" alt="" loading="lazy"></div><div class="lab"><h3 class="d">Culture</h3><p class="ds">Brochures, affiches, déclinaisons et photographie de scène.</p><p class="px"><small>à partir de</small><b class="prix">1&nbsp;490</b><span class="u">€</span></p></div></a><a class="of ph sv rv" style="--i:1" href="/metiers/photographie/"><div class="im"><img src="/p/t/philippe-katerine-2.webp" alt="" loading="lazy"></div><div class="lab"><h3 class="d">Photographie</h3><p class="ds">Concerts et festivals, sur le vif.</p><p class="px"><small>à partir de</small><b class="prix">350</b><span class="u">€</span></p></div></a><a class="of ph sv rv" style="--i:2" href="/metiers/sites/"><div class="im"><img src="/projets/pierceval-tattoo/img/cover-800.webp" srcset="/projets/pierceval-tattoo/img/cover-480.webp 480w, /projets/pierceval-tattoo/img/cover-800.webp 800w" sizes="(max-width:860px) 72vw, 32vw" alt="" loading="lazy"></div><div class="lab"><h3 class="d">Sites</h3><p class="ds">Sites vitrines et sites sur mesure.</p><p class="px"><small>à partir de</small><b class="prix">490</b><span class="u">€</span></p></div></a><a class="of ph sv rv" style="--i:3" href="/metiers/outils/"><div class="im"><img src="/projets/flouz/img/cover-800.webp" srcset="/projets/flouz/img/cover-480.webp 480w, /projets/flouz/img/cover-800.webp 800w" sizes="(max-width:860px) 72vw, 32vw" alt="" loading="lazy"></div><div class="lab"><h3 class="d">Outils</h3><p class="ds">Outils de gestion pour les entreprises et les collectivités.</p><p class="px"><small>à partir de</small><b class="prix">490</b><span class="u">€</span></p></div></a></div>
-  </div>
-</section>
-
-<section class="sec feuille fl-f" id="fill" aria-labelledby="t-fill">
-  <div class="w fl-g">
-    <div class="fl-t rv">
-      <svg class="fl-lg" viewBox="0 0 1376 720" role="img" aria-label="Fill"><g fill="#1A1A1A"><path d="M100 700V262C100 158 168 90 274 90H300V214H282C246 214 224 236 224 274V700Z"/><rect x="18" y="330" width="282" height="104" rx="8"/><rect x="360" y="330" width="124" height="370" rx="8"/><circle cx="422" cy="178" r="72"/></g><g fill="none" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"><path stroke="#7052B3" d="M560 655C590 540 672 260 732 144C762 74 854 59 860 120C866 234 800 400 660 570C630 620 640 668 710 664C750 662 763 640 788 600"/><path stroke="#FF8A6B" d="M788 600C818 540 900 260 960 144C990 74 1082 59 1088 120C1094 234 1028 400 888 570C858 620 868 668 938 664C1038 660 1088 615 1188 612C1258 610 1288 600 1318 575"/></g></svg>
-      <h2 class="d" id="t-fill">Et après le projet ?<span class="it">Fill prend la suite, au mois.</span></h2>
-    </div>
-    <div class="fl-x rv">
-      <p class="lead">Rédaction, publications, mises à jour : la communication courante, chaque mois à prix fixe.</p>
-      <div class="ds-ac"><a class="bt" href="https://fill.studioes.fr">Découvrir Fill <span class="ar"><svg class="i"><use href="#ne"/></svg></span></a></div>
-    </div>
-    <div class="fl-v rv" data-recompo aria-hidden="true">
-      <div class="fl-d" style="--dx:-6vw;--dy:10vh;--dr:-4deg"><span class="fl-b"><i></i><i></i><i></i><em>fill.studioes.fr</em></span><img src="/images/fill-site.webp" srcset="/images/fill-site-800.webp 800w, /images/fill-site.webp 1440w" sizes="(max-width:860px) 92vw, 50vw" alt="" loading="lazy" width="1440" height="900"></div>
-      <div class="fl-m" style="--dx:8vw;--dy:14vh;--dr:8deg"><img src="/images/fill-mobile.webp" alt="" loading="lazy" width="390" height="844"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec feuille ct-f dk u-encre" id="contact" data-dark aria-labelledby="t-ct">
-  <svg class="fg-m o" style="left:-6vw;top:-4vw;height:min(80vw,1100px);--vy:-160px" viewBox="101 57 98 186" aria-hidden="true"><use href="#logo"/></svg>
-  <span class="fg" style="right:-2vw;bottom:-.2em;--vy:-70px;font-size:calc(var(--fg-t) * .62)" aria-hidden="true">Studio ES</span>
-  <div class="w">
-    <div class="qui rv"><div><h2 class="d" id="t-ct">Contact<span class="it">Votre projet, chiffré sous 48 heures.</span></h2></div></div>
-    <div class="ct">
-      <button type="button" class="ca rv" data-cal style="--i:1"><span class="ico"><svg class="i"><use href="#ca"/></svg></span><span class="tx"><b class="d">Réserver un appel</b><span>30 minutes en visio ou au téléphone, sans engagement.</span></span><span class="fl" aria-hidden="true"><svg class="i"><use href="#ar"/></svg></span></button>
-      <button type="button" class="ca rv" data-msg style="--i:2"><span class="ico"><svg class="i"><use href="#ms"/></svg></span><span class="tx"><b class="d">Écrire un message</b><span>Votre projet en quelques lignes, à votre rythme.</span></span><span class="fl" aria-hidden="true"><svg class="i"><use href="#ar"/></svg></span></button>
-    </div>
-    <div class="dir rv"><a href="mailto:contact@studioes.fr"><svg class="i"><use href="#ma"/></svg>contact@studioes.fr</a><a href="tel:+33651222107"><svg class="i"><use href="#ph"/></svg>06&nbsp;51&nbsp;22&nbsp;21&nbsp;07</a><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener"><svg class="i"><use href="#ig"/></svg>@ewen.studioes</a></div>
-  </div>
-</section>
 </main>
 
-<footer class="ft">
-  <div class="w">
-    <div><a class="lg" href="/" aria-label="Studio ES, accueil"><svg aria-hidden="true"><use href="#logo"/></svg><span>Studio ES</span></a><p>Saisons culturelles, photographie, sites et outils, en Bretagne.</p></div>
-    <div><p class="h5">Studio</p><ul><li><a href="/metiers/culture/">Culture</a></li><li><a href="/metiers/photographie/">Photographie</a></li><li><a href="/metiers/sites/">Sites</a></li><li><a href="/metiers/outils/">Outils</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/apercu/">Votre site en aperçu</a></li></ul></div>
-    <div><p class="h5">Contact</p><ul><li><a href="mailto:contact@studioes.fr">contact@studioes.fr</a></li><li><a href="tel:+33651222107">06&nbsp;51&nbsp;22&nbsp;21&nbsp;07</a></li><li><button type="button" data-cal>Réserver un appel</button></li></ul></div>
-    <div><p class="h5">Suivre</p><ul><li><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://fill.studioes.fr">Fill, communication externalisée</a></li></ul></div>
-    <div class="bas"><span>© 2026 Studio ES</span><span><a href="/conditions/">Conditions générales</a> · <button type="button" data-legal>Mentions légales</button></span></div>
+<section class="sec sec-noir" id="projets">
+  <div class="tete"><h2 class="t2" data-t><span>Projets</span></h2><a class="bouton" href="/realisations/">Toutes les réalisations <svg viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12L12 3M5 3h7v7"/></svg></a></div>
+  <div class="rangee grande">
+    <a class="fiche ec pj" href="/la-fouine/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_fouine.webp" alt="La Fouine sur scène, bandana rouge, dans des faisceaux de lumière" loading="lazy" draggable="false" style="object-position:50% 30%"></span><span class="lab g"><b>La Fouine</b><span>Reportage de concert</span></span><span class="lab d"><small>Photographie</small></span></a>
+    <a class="fiche ec pj" href="/projets/la-soute/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_soute.webp" alt="L'agenda du site d'une salle de spectacle sur une tablette posée contre un mur" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>La Soute</b><span>Identité, saison, affiches et site</span></span><span class="lab d"><small>Culture</small></span></a>
+    <a class="fiche ec pj" href="/franglish/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_franglish.webp" alt="Franglish de dos, bras levés face à la foule d'un festival" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Franglish</b><span>Reportage de concert</span></span><span class="lab d"><small>Photographie</small></span></a>
+    <a class="fiche ec pj" href="/projets/plateforme-interne/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_plateforme.webp" alt="Une plateforme de gestion sur un ordinateur portable, à côté d'un vase" loading="lazy" draggable="false" style="object-position:40% 50%"></span><span class="lab g"><b>Plateforme interne</b><span>Application web de gestion</span></span><span class="lab d"><small>Outils</small></span></a>
+    <a class="fiche ec pj" href="/rimk/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_rimk.webp" alt="Rim'K au micro, lunettes noires, pointant le public" loading="lazy" draggable="false" style="object-position:50% 30%"></span><span class="lab g"><b>Rim'K</b><span>Reportage de concert</span></span><span class="lab d"><small>Photographie</small></span></a>
+    <a class="fiche ec pj" href="/projets/atrium/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_atrium.webp" alt="Une bâche de saison suspendue dans une salle" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Atrium</b><span>Saison culturelle</span></span><span class="lab d"><small>Culture</small></span></a>
   </div>
+</section>
+
+</div>
+
+<section class="sec sec-pap" id="metiers">
+  <div class="tete"><h2 class="t2" data-t><span>Savoir-faire</span></h2></div>
+  <div class="rangee">
+    <a class="fiche ec" href="/metiers/photographie/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_photo.webp" alt="Genezio au micro, dans des faisceaux bleus" loading="lazy" draggable="false" style="object-position:50% 30%"></span><span class="lab g"><b>Photographie</b><span>Concerts et festivals,<br>sur le vif.</span></span><span class="lab d"><small>à partir de</small><em data-n="350">350 €</em></span></a>
+    <a class="fiche ec" href="/metiers/culture/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_culture.webp" alt="Une affiche de concert encadrée, posée contre un mur" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Culture</b><span>Brochures, affiches<br>et déclinaisons.</span></span><span class="lab d"><small>à partir de</small><em data-n="1490">1 490 €</em></span></a>
+    <a class="fiche ec" href="/metiers/sites/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_sites.webp" alt="Le site d'une salle de concert sur un ordinateur portable" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Sites</b><span>Sites vitrines<br>et sur mesure.</span></span><span class="lab d"><small>à partir de</small><em data-n="490">490 €</em></span></a>
+    <a class="fiche ec" href="/metiers/outils/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_outils.webp" alt="Une application de suivi de budget, tenue en main" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Outils</b><span>Outils de gestion<br>pour les équipes.</span></span><span class="lab d"><small>à partir de</small><em data-n="490">490 €</em></span></a>
+  </div>
+</section>
+
+<section class="sec sec-lav" id="fill">
+  <div class="fill-g">
+    <div><svg class="logo" viewBox="0 0 1376 720" role="img" aria-label="Fill"><g fill="#1A1A1A"><path d="M100 700V262C100 158 168 90 274 90H300V214H282C246 214 224 236 224 274V700Z"/><rect x="18" y="330" width="282" height="104" rx="8"/><rect x="360" y="330" width="124" height="370" rx="8"/><circle cx="422" cy="178" r="72"/></g><g fill="none" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"><path stroke="#7052B3" d="M560 655C590 540 672 260 732 144C762 74 854 59 860 120C866 234 800 400 660 570C630 620 640 668 710 664C750 662 763 640 788 600"/><path stroke="#FF8A6B" d="M788 600C818 540 900 260 960 144C990 74 1082 59 1088 120C1094 234 1028 400 888 570C858 620 868 668 938 664C1038 660 1088 615 1188 612C1258 610 1288 600 1318 575"/></g></svg><h2 class="t2" data-t><span>Et après le projet ?</span><span class="it">Fill prend la suite, au mois</span></h2><p class="txt" data-rv>Rédaction, publications, mises à jour : la communication courante, chaque mois à prix fixe.</p><a class="bouton" href="https://fill.studioes.fr" data-rv>Découvrir Fill<svg viewBox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a></div>
+    <div class="ecrans" data-rv><img class="site mp flou" src="/accueil/f_site.webp" alt="L'accueil du site de Fill" loading="lazy"><img class="mob mp flou" src="/accueil/f_mobile.webp" alt="L'accueil du site de Fill sur mobile" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec sec-noir" id="studio">
+  <div class="tete"><h2 class="t2" data-t><span>Le studio</span></h2></div>
+  <p class="manif" id="manif">Studio ES est un studio de création basé en Bretagne. Nous photographions la scène, concevons les saisons culturelles et développons des sites et des outils sur mesure. Chaque projet est pensé, produit et suivi au même endroit, de la première idée à la livraison.</p>
+</section>
+
+<section class="sec sec-pap" id="questions">
+  <div class="faq">
+    <div><h2 class="t2" data-t><span>Questions</span><span class="it">fréquentes</span></h2><p class="faq-n" data-rv>Une autre question ? <a href="#contact">Écrivez-nous</a></p></div>
+    <div class="qs">
+    <div class="q ouvert" data-rv><button type="button" aria-expanded="true"><span>Travaillez-vous partout en France&nbsp;?</span><i aria-hidden="true"></i></button><div class="r"><div><p>Oui. Les sites et les outils se conçoivent à distance, et nous nous déplaçons partout en France pour la photographie.</p></div></div></div>
+    <div class="q" data-rv><button type="button" aria-expanded="false"><span>Comment se passe un premier échange&nbsp;?</span><i aria-hidden="true"></i></button><div class="r"><div><p>Par un appel de trente minutes, en visio ou au téléphone, sans engagement. Vous pouvez aussi nous écrire quelques lignes : nous revenons vers vous avec une proposition chiffrée.</p></div></div></div>
+    <div class="q" data-rv><button type="button" aria-expanded="false"><span>Peut-on régler en plusieurs fois&nbsp;?</span><i aria-hidden="true"></i></button><div class="r"><div><p>Oui pour les sites, en plusieurs mensualités sans frais. Pour les autres projets, un acompte de 30 % est demandé à la commande ; le détail figure dans nos <a href="/conditions/">conditions</a>.</p></div></div></div>
+    <div class="q" data-rv><button type="button" aria-expanded="false"><span>Pouvez-vous réunir plusieurs métiers sur un même projet&nbsp;?</span><i aria-hidden="true"></i></button><div class="r"><div><p>Oui. Une saison peut associer brochure, affiches, photographie et site, conçus ensemble et suivis par le même interlocuteur.</p></div></div></div>
+    <div class="q" data-rv><button type="button" aria-expanded="false"><span>Et une fois le projet livré&nbsp;?</span><i aria-hidden="true"></i></button><div class="r"><div><p>Il vous appartient. Si vous voulez déléguer la communication courante qui suit (publications, mises à jour, supports), Fill s'en charge au mois.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-noir" id="contact">
+  <div class="tete"><h2 class="t2" data-t><span>Contact</span><span class="it">Votre projet, chiffré sous 48 heures</span></h2></div>
+  <div class="choix">
+    <a href="https://cal.com/studioes/30min" target="_blank" rel="noopener" data-rv><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Réserver un appel</b><span>30 minutes en visio ou au téléphone, sans engagement.</span></span><svg class="fl2" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    <a href="#message" data-msg data-rv><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 4z"/></svg><span><b>Écrire un message</b><span>Votre projet en quelques lignes, à votre rythme.</span></span><svg class="fl2" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+  </div>
+  <div class="coord" data-rv><a href="mailto:contact@studioes.fr">contact@studioes.fr</a><a href="tel:+33651222107">06&nbsp;51&nbsp;22&nbsp;21&nbsp;07</a><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">@ewen.studioes</a></div>
+</section>
+
+<footer class="pied">
+  <div class="marque"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg><p>Photographie, saisons culturelles, sites et outils, en Bretagne.</p></div>
+  <div><h4>Studio</h4><ul><li><a href="/metiers/photographie/">Photographie</a></li><li><a href="/metiers/culture/">Culture</a></li><li><a href="/metiers/sites/">Sites</a></li><li><a href="/metiers/outils/">Outils</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/apercu/">Votre site en aperçu</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="mailto:contact@studioes.fr">contact@studioes.fr</a></li><li><a href="tel:+33651222107">06&nbsp;51&nbsp;22&nbsp;21&nbsp;07</a></li><li><a href="https://cal.com/studioes/30min" target="_blank" rel="noopener">Réserver un appel</a></li></ul></div>
+  <div><h4>Suivre</h4><ul><li><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://fill.studioes.fr">Fill, communication externalisée</a></li></ul></div>
+  <div class="bas-pied"><span>© 2026 Studio ES</span><span><a href="/conditions/">Conditions générales</a> · <button type="button" data-legal>Mentions légales</button></span></div>
 </footer>
 
-<div class="voile" id="voile"></div>
-<section data-nosnippet class="sheet" id="shE" role="dialog" aria-modal="true" aria-labelledby="shET" hidden>
-  <div class="sh-h"><div><h2 id="shET">Demander un devis</h2><div class="prog" id="estP" aria-hidden="true"><i></i><i></i><i></i></div><p class="etp" id="estL" aria-live="polite">Étape 1 sur 3 : votre projet</p></div><button type="button" class="x" data-close aria-label="Fermer"><svg class="i"><use href="#x"/></svg></button></div>
-  <div class="sh-b" id="estB"></div>
-  <div class="sh-f" id="estF"></div>
-</section>
-<section data-nosnippet class="sheet" id="shM" role="dialog" aria-modal="true" aria-labelledby="shMT" hidden>
-  <div class="sh-h"><h2 id="shMT">Écrire un message</h2><button type="button" class="x" data-close aria-label="Fermer"><svg class="i"><use href="#x"/></svg></button></div>
-  <form class="sh-b form" id="ecrire" novalidate>
+<nav class="panneau" id="panneau" aria-label="Menu" aria-hidden="true">
+  <div class="haut"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg><button class="fermer" type="button" id="fermer" aria-label="Fermer le menu"><i></i><i></i></button></div>
+  <div class="corps">
+    <div>
+      <ol>
+        <li><a href="/metiers/photographie/" data-ap="/accueil/j_helena.webp"><span>Photographie</span></a></li>
+        <li><a href="/metiers/culture/" data-ap="/accueil/j_soute.webp"><span>Culture</span></a></li>
+        <li><a href="/metiers/sites/" data-ap="/accueil/j_soutesite.webp"><span>Sites</span></a></li>
+        <li><a href="/metiers/outils/" data-ap="/accueil/j_pilote.webp"><span>Outils</span></a></li>
+        <li><a href="/tarifs/" data-ap="/accueil/j_pass.webp"><span>Tarifs</span></a></li>
+      </ol>
+      <div class="contact"><a href="#contact">Écrire au studio</a><a href="mailto:contact@studioes.fr">contact@studioes.fr</a><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <figure class="apercu" aria-hidden="true"><img id="ap" src="/accueil/j_helena.webp" alt=""><img id="ap2" src="/accueil/j_helena.webp" alt=""></figure>
+  </div>
+</nav>
+<div class="fvoile" id="fvoile" hidden></div>
+<section class="feuille" id="fMsg" role="dialog" aria-modal="true" aria-labelledby="fMsgT" hidden>
+  <div class="f-h"><h2 id="fMsgT">Écrire un message</h2><button type="button" class="fx" data-ferme aria-label="Fermer"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <form class="f-b" id="ecrire" novalidate>
     <label>Nom, structure<input type="text" name="nom" autocomplete="name" required></label>
     <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
     <label>Téléphone, si vous préférez être rappelé<input name="tel" type="tel" autocomplete="tel"></label>
-    <label>Votre projet<textarea name="message" required></textarea></label>
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
-    <div class="ok"><small>Réponse sous 48 h.</small><button class="bt" type="submit">Envoyer <span class="ar"><svg class="i"><use href="#ar"/></svg></span></button></div>
+    <label>Votre projet<textarea name="message" rows="5" required></textarea></label>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <div class="f-ok"><small>Réponse sous 48 heures</small><button class="bouton plein" type="submit">Envoyer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg></button></div>
   </form>
 </section>
-<section class="sheet sh-cal" id="shC" role="dialog" aria-modal="true" aria-labelledby="shCT" hidden>
-  <div class="sh-h"><div><h2 id="shCT">Réserver un appel</h2><p class="etp">30 minutes en visio ou au téléphone.</p></div><button type="button" class="x" data-close aria-label="Fermer"><svg class="i"><use href="#x"/></svg></button></div>
-  <div class="sh-b"><iframe id="calF" title="Agenda de Studio ES" loading="lazy"></iframe><p class="cal-s">L’agenda ne s’affiche pas&nbsp;? <a href="https://cal.com/studioes/30min" target="_blank" rel="noopener">Ouvrir l’agenda en grand</a></p></div>
-</section>
-<section data-nosnippet class="sheet" id="shL" role="dialog" aria-modal="true" aria-labelledby="shLT" hidden>
-  <div class="sh-h"><h2 id="shLT">Mentions légales</h2><button type="button" class="x" data-close aria-label="Fermer"><svg class="i"><use href="#x"/></svg></button></div>
-  <div class="sh-b txt">
+<section class="feuille" id="fLeg" role="dialog" aria-modal="true" aria-labelledby="fLegT" hidden>
+  <div class="f-h"><h2 id="fLegT">Mentions légales</h2><button type="button" class="fx" data-ferme aria-label="Fermer"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div class="f-b txt">
     <h3>Éditeur</h3><p>Studio ES, Ewen Soupault, entrepreneur individuel (EI). SIRET 834 922 486 00016. TVA non applicable, article 293 B du Code général des impôts. Contact : contact@studioes.fr, 06 51 22 21 07. Directeur de la publication : Ewen Soupault.</p>
     <h3>Hébergement</h3><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820.</p>
     <h3>Propriété intellectuelle</h3><p>Les photographies et créations présentées sur ce site sont la propriété d’Ewen Soupault, sauf mention contraire. Toute reproduction ou réutilisation, totale ou partielle, sans autorisation écrite est interdite. Les marques et logos des clients restent la propriété de leurs titulaires.</p>
     <h3>Données personnelles</h3><p>Les informations envoyées par les formulaires servent uniquement à répondre à votre demande. Elles ne sont ni cédées ni revendues. Les échanges sont conservés trois ans après le dernier contact, puis supprimés. Vous pouvez demander leur consultation, leur rectification ou leur suppression en écrivant à contact@studioes.fr, et adresser une réclamation à la CNIL (cnil.fr).</p><p>Prestataires qui traitent des données pour le compte du studio : GitHub, Inc. : hébergement du site, États-Unis. Supabase : réception et enregistrement des formulaires de devis et de message (serveurs à Paris, Union européenne). OVHcloud : envoi des courriels, France. Cal.com, Inc. : prise de rendez-vous ; données traitées aux États-Unis, transferts encadrés par le cadre de protection des données UE-États-Unis (Data Privacy Framework) et, à défaut, par les clauses contractuelles types de la Commission européenne. GoatCounter : mesure d’audience sans cookie. Stripe : paiement en ligne des acomptes.</p>
     <h3>Mesure d’audience et cookies</h3><p>Ce site ne dépose aucun cookie de mesure d’audience ni de publicité. La fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne collecte aucune donnée personnelle.</p>
-    <h3>Crédits</h3><p>Photographies, textes et conception du site : Studio ES.</p><p>Atelier en image de synthèse de la page d’accueil : modèle 3D « Diffuse Transmission Plant » © 2024 Darmstadt Graphics Group GmbH, par Eric Chadwick, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+    <h3>Crédits</h3><p>Photographies, textes et conception du site : Studio ES.</p>
   </div>
 </section>
+<div class="note" id="note" role="status" aria-live="polite"></div>
 
-<div class="gp" id="gp" role="dialog" aria-modal="true" aria-labelledby="gpT" hidden>
-  <div class="gp-h"><div class="w"><button type="button" class="x" id="gpB" aria-label="Fermer la galerie"><svg class="i"><use href="#al"/></svg></button><div class="t"><small id="gpK"></small><h2 class="d" id="gpT">Reportage</h2></div><span class="n" id="gpS"></span></div></div>
-  <div class="w">
-    <div class="gp-g" id="gpG"></div>
-    <div class="gp-f"><p class="d">Un événement à photographier&nbsp;?</p><button type="button" class="bt" id="gpGo">Voir les formules <span class="ar"><svg class="i"><use href="#ar"/></svg></span></button></div>
-    <div class="gp-s"><h3 class="d">Autres reportages</h3><div id="gpSim"></div></div>
-  </div>
-</div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo agrandie" hidden>
-  <img id="lbI" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
-  <button type="button" class="lb-x" id="lbX" aria-label="Fermer la photo"><svg class="i"><use href="#x"/></svg></button>
-  <button type="button" class="lb-n p" id="lbP" aria-label="Photo précédente"><svg class="i"><use href="#al"/></svg></button>
-  <button type="button" class="lb-n n" id="lbN" aria-label="Photo suivante"><svg class="i"><use href="#arr"/></svg></button>
-  <span class="lb-c" id="lbC"></span>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], R = document.documentElement, table = $('#table'), carte = $('#carte');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const borne = (v, a, b) => Math.min(b, Math.max(a, v)), rad = Math.PI / 180, DOUX = 'cubic-bezier(.22,1,.36,1)', E = 'cubic-bezier(.72,0,.18,1)';
+  R.classList.add('js');
 
-<script src="/reps.js?v=10"></script>
-<script src="/graph.js?v=1"></script>
-<script src="/app.js?v=62"></script>
-<script src="/motion.js?v=21"></script>
-<script src="/physique.js?v=1" defer></script>
+  $$('.titre > span, .t2 > span').forEach(b => { b.innerHTML = `<span class="in">${b.textContent}</span>`; });
+  const va = a => { const h = a.getAttribute('href') || ''; if (h.startsWith('#')) { if (a.hasAttribute('data-msg')) { ouvreF('#fMsg'); return; } const t = document.querySelector(h); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; } if (a.target === '_blank') { window.open(a.href, '_blank', 'noopener'); return; } location.href = a.href; };
+  let tn = 0; const note = t => { const n = $('#note'); n.textContent = t; n.classList.add('vue'); clearTimeout(tn); tn = setTimeout(() => n.classList.remove('vue'), 3200); };
+  $('.onglet').addEventListener('click', e => { e.preventDefault(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); });
+
+  /* ================= les objets =================
+     Trois ombres cuites par objet : contact (nette, collée), proche (douce), haute (diffuse).
+     Posé : surtout le contact. Soulevé : le contact s'efface, l'ombre s'élargit, pâlit et s'écarte un peu ; en vol, elle s'écarte davantage. */
+  const O = $$('.obj').map(el => {
+    const n = el.dataset.o, mk = p => { const i = document.createElement('img'); i.className = 'om'; i.alt = ''; i.src = `/accueil/${p}_${n}.webp`; el.prepend(i); return i; };
+    const l = mk('l'), s = mk('s'), c = mk('c');
+    return { el, c, s, l, d: +el.dataset.d || 1, fond: el.classList.contains('fond'), grand: el.classList.contains('grand'), x: 0, y: 0, vx: 0, vy: 0, h: 0, vh: 0, tilt: 0, vt: 0, spin: 0, q: 0, vq: 0, tenu: false, survol: false, chute: false, bx: 0, by: 0, r0: 0, vu: true, arr: null, fx: 1, rt: null, rv: null };
+  });
+  let W = 0, H = 0, haut = 40, mx = 0, my = 0, px = 0, py = 0, tourne = false, derniere = 0;
+  const G = 9;
+
+  function mesure() {
+    W = table.clientWidth; H = table.clientHeight;
+    O.forEach(o => { o.vu = getComputedStyle(o.el).display !== 'none'; o.bx = o.el.offsetLeft; o.by = o.el.offsetTop; o.r0 = parseFloat(getComputedStyle(o.el).getPropertyValue('--r')) || 0; o.taille = o.el.offsetWidth; });
+  }
+  const parallaxe = o => [px * o.d * 9, py * o.d * 6];
+
+  function dessine(o) {
+    const [ppx, ppy] = parallaxe(o), h = Math.max(0, o.h), s = (1 + .045 * h) * (1 - o.q), th = o.r0 + o.tilt + o.spin;
+    o.el.style.transform = `translate(-50%,-50%) translate(${(o.x + ppx).toFixed(2)}px,${(o.y + ppy).toFixed(2)}px) rotate(${th.toFixed(3)}deg)${o.ry ? ` perspective(900px) rotateY(${o.ry.toFixed(2)}deg)` : ''} scale(${(s * (1 + o.q * .4)).toFixed(4)},${s.toFixed(4)})`;
+    const f = o.fond ? .7 : 1, c = Math.cos(-th * rad), sn = Math.sin(-th * rad), u = Math.min(1, h), v = Math.min(h, 2.8);
+    const pose = (img, dx, dy, sc, op) => { img.style.transform = `translate(${((dx * c - dy * sn) / s).toFixed(2)}px,${((dx * sn + dy * c) / s).toFixed(2)}px) scale(${sc.toFixed(4)})`; img.style.opacity = Math.max(0, op).toFixed(3); };
+    pose(o.c, 0, 1.2 * f, 1, .62 * Math.max(0, 1 - h / .18));
+    pose(o.s, (.6 + 2 * u) * f, (2.2 + 5 * u) * f, 1 + .012 * u, (.26 - .17 * u) * f);
+    pose(o.l, (1.5 + 3 * v) * f, (5 + 9 * v) * f, 1 + .03 * v, .24 * u * f / (1 + .35 * Math.max(0, h - 1)));
+  }
+
+  /* une chute fait légèrement bouger ce qui est déjà posé autour */
+  function onde(o, force) {
+    const R0 = o.taille * 1.3 + 60, cx = o.bx, cy = o.by;
+    for (const p of O) {
+      if (p === o || !p.vu || p.arr || p.tenu) continue;
+      const dx = p.bx + p.x - cx, dy = p.by + p.y - cy, d = Math.hypot(dx, dy);
+      if (d > R0 || d < 1) continue;
+      const k = (1 - d / R0) * force * (p.fond === o.fond ? 1 : .5);
+      p.vx += dx / d * 130 * k; p.vy += dy / d * 130 * k; p.vt += (Math.random() < .5 ? -1 : 1) * 30 * k; p.vq += .25 * k;
+    }
+  }
+
+  function pas(t) {
+    const dt = derniere ? Math.min(.034, (t - derniere) / 1000) : .016; derniere = t;
+    let actif = false;
+    px += (mx - px) * (1 - Math.exp(-dt * 6)); py += (my - py) * (1 - Math.exp(-dt * 6));
+    if (Math.abs(mx - px) + Math.abs(my - py) > .0008) actif = true;
+    for (const o of O) {
+      if (!o.vu) continue;
+      if (o.arr) {
+        /* arrivée : lancé depuis le bord, l'objet vole (monte un peu puis redescend, tourne, flotte),
+           touche la table, s'écrase à peine, puis finit sa course en glissant et en freinant */
+        const a = o.arr, u = (t - a.t0) / a.T, TA = a.ta;
+        if (u < 0) { o.x = a.x; o.y = a.y; o.spin = a.sp; o.h = a.hp * .82; o.tilt = 0; dessine(o); actif = true; continue; }
+        let pos;
+        if (u < TA) {
+          const s = u / TA;
+          pos = a.air * s * (1.25 - .25 * s);
+          o.h = a.hp * (1 - ((s - .3) / .7) ** 2);
+          o.spin = a.sp * (1 - .8 * s);
+          o.tilt = Math.sin(s * a.fr + a.ph) * a.flot * (1 - s);
+        } else {
+          const s = Math.min(1, (u - TA) / (1 - TA)), e = 1 - (1 - s) ** 2;
+          pos = a.air + (1 - a.air) * e;
+          o.spin = a.sp * .2 * (1 - e); o.tilt = 0;
+          if (!a.touche) { a.touche = true; o.h = 0; o.vq += .55 + a.hp * .18; onde(o, o.fond ? .5 : o.grand ? 1.6 : .9); }
+        }
+        o.x = a.x * (1 - pos); o.y = a.y * (1 - pos);
+        if (u >= 1) { o.arr = null; o.x = o.y = o.spin = o.h = 0; }
+      } else if (o.tenu) {
+        o.vh += ((1 - o.h) * 300 - o.vh * 30) * dt; o.h += o.vh * dt;
+        const cible = borne(o.vxs * .009, -9, 9);
+        o.vt += ((cible - o.tilt) * 200 - o.vt * 22) * dt; o.tilt += o.vt * dt;
+        const s = 1 + .045 * Math.max(0, o.h), th = (o.r0 + o.tilt) * rad, c = Math.cos(th), sn = Math.sin(th), [ppx, ppy] = parallaxe(o);
+        o.x = o.px - (c * o.gx - sn * o.gy) * s - o.bx - ppx; o.y = o.py - (sn * o.gx + c * o.gy) * s - o.by - ppy;
+        o.q = o.vq = 0;
+      } else {
+        if (o.rt) {   // retournement de la carte de visite : on la soulève, elle pivote sur son axe, retombe de l'autre côté
+          const u = Math.min(1, (t - o.rt.t0) / 1100), e = u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2, a = 180 * e;
+          o.ry = a <= 90 ? a : a - 180; o.h = .9 * Math.sin(Math.PI * Math.min(1, u * 1.08)); o.vh = 0; o.tilt = 6 * Math.sin(Math.PI * u) * o.rt.sens;
+          if (a > 90 && !o.rt.bascule) { o.rt.bascule = true; o.dos = !o.dos; o.el.querySelector('.ob').src = o.dos ? '/accueil/j_cartedos.webp' : '/accueil/j_carte.webp'; }
+          if (u >= 1) { o.rt = null; o.ry = 0; o.h = 0; o.tilt = 0; o.vq += .45; }
+          actif = true;
+        }
+        if (o.rv) {   // retour à sa place
+          const u = Math.min(1, Math.max(0, (t - o.rv.t0) / 900)), e = u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+          o.x = o.rv.x * (1 - e); o.y = o.rv.y * (1 - e); o.h = .35 * Math.sin(Math.PI * u); o.vx = o.vy = 0; o.vh = 0;
+          if (u >= 1) { o.rv = null; o.x = o.y = o.h = 0; o.vq += .2; }
+          actif = true;
+        }
+        if (Math.abs(o.vx) + Math.abs(o.vy) > 2) {
+          o.x += o.vx * dt; o.y += o.vy * dt;
+          const fr = Math.exp(-dt * (o.h > .05 ? 2.6 : 7)); o.vx *= fr; o.vy *= fr; actif = true;
+        } else o.vx = o.vy = 0;
+        const cx = o.bx + o.x, cy = o.by + o.y, m = 24;
+        const ex = cx < m ? m - cx : cx > W - m ? W - m - cx : 0, ey = cy < 60 ? 60 - cy : cy > H - m ? H - m - cy : 0;
+        if (ex || ey) { o.x += ex * Math.min(1, dt * 9); o.y += ey * Math.min(1, dt * 9); o.vx *= .85; o.vy *= .85; actif = true; }
+        if (o.survol && !o.chute) { o.vh += ((.14 - o.h) * 240 - o.vh * 28) * dt; o.h += o.vh * dt; if (Math.abs(.14 - o.h) + Math.abs(o.vh) > .003) actif = true; }
+        else if (o.h > 0 || o.vh > 0) {
+          o.vh -= G * dt; o.vh *= Math.exp(-dt * 3); o.h += o.vh * dt;
+          if (o.h <= 0) { const v = -o.vh; o.h = 0; o.vh = 0; o.vq += Math.min(v, 5) * .08; o.chute = false; if (v > 1.2) onde(o, .25); }
+          actif = true;
+        }
+        o.vt += (-o.tilt * 160 - o.vt * 11) * dt; o.tilt += o.vt * dt;
+        if (Math.abs(o.tilt) + Math.abs(o.vt) > .01) actif = true; else o.tilt = o.vt = 0;
+      }
+      if (!o.tenu) { o.vq += (-o.q * 900 - o.vq * 30) * dt; o.q += o.vq * dt; if (Math.abs(o.q) + Math.abs(o.vq) > .0004) actif = true; else o.q = o.vq = 0; }
+      if (o.arr || o.tenu) actif = true;
+      dessine(o);
+    }
+    if (actif) requestAnimationFrame(pas); else { tourne = false; derniere = 0; }
+  }
+  const reveille = () => { if (!tourne) { tourne = true; derniere = 0; requestAnimationFrame(pas); } };
+
+  /* ---- petits secrets ----
+     un clic ouvre la rubrique ; un double clic (ou double toucher) : la carte de visite se retourne, le grand tirage prend un coup de flash,
+     les autres objets sautent ; un double clic sur la table vide remet tout en place ; le contour du logo se retrace au survol. */
+  function tape(o) {
+    const now = performance.now();
+    if (o.dern && now - o.dern < 330) { clearTimeout(o.tTape); o.dern = 0; secret(o); return; }
+    o.dern = now; clearTimeout(o.tTape); o.tTape = setTimeout(() => { o.dern = 0; va(o.el); }, 330);
+  }
+  function secret(o) {
+    if (o.el.dataset.o === 'carte') { if (!o.rt) { o.rt = { t0: performance.now(), sens: Math.random() < .5 ? -1 : 1 }; o.el.style.zIndex = ++haut; } }
+    else if (o.grand) {
+      $('#flash').animate([{ opacity: 0, background: '#000' }, { opacity: .28, background: '#000', offset: .08 }, { opacity: .92, background: '#fff', offset: .16 }, { opacity: 0, background: '#fff' }], { duration: 700, easing: 'ease-out' });
+      o.el.querySelector('.ob').animate([{ filter: 'brightness(1.9) saturate(.3) contrast(.7)' }, { filter: 'none' }], { duration: 1600, delay: 120, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' });
+      o.vh = 2.2; o.chute = true;
+    } else { o.vh = 3.2; o.chute = true; o.vt += (Math.random() < .5 ? -1 : 1) * 140; }
+    reveille();
+  }
+  function range() {
+    const t0 = performance.now();
+    O.filter(p => p.vu && !p.tenu && !p.arr).forEach((p, i) => { p.rv = { t0: t0 + i * 70, x: p.x, y: p.y }; p.tilt = 0; });
+    reveille();
+  }
+  table.addEventListener('dblclick', e => { if (!e.target.closest('.obj, .onglet')) range(); });
+  let tapTable = 0;
+  table.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || e.target.closest('.obj, .onglet')) return; const n = performance.now(); if (n - tapTable < 330) { tapTable = 0; range(); } else tapTable = n; });
+  $('.sigle').addEventListener('pointerenter', () => $('.sigle .ct').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1100, easing: 'cubic-bezier(.65,0,.35,1)' }));
+  console.log('%cStudio ES%c\nCe site est fait main, en Bretagne. Un projet ? contact@studioes.fr', 'font:800 22px sans-serif', 'font:13px sans-serif');
+
+  /* ---- prise en main : souris, doigt, clavier ---- */
+  const pt = e => { const r = table.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  O.forEach(o => {
+    const el = o.el;
+    // au doigt : un geste vertical fait défiler la page ; on attrape l'objet en le tirant de côté ou en appuyant un instant
+    const prendre = (cx, cy, id) => {
+      if (o.arr) { o.arr = null; o.r0 += o.spin; o.spin = 0; o.tilt = 0; }
+      const [x, y] = pt({ clientX: cx, clientY: cy }), [ppx, ppy] = parallaxe(o), s = 1 + .045 * Math.max(0, o.h), th = (o.r0 + o.tilt) * rad;
+      const dx = x - (o.bx + o.x + ppx), dy = y - (o.by + o.y + ppy), c = Math.cos(-th), sn = Math.sin(-th);
+      o.gx = (c * dx - sn * dy) / s; o.gy = (sn * dx + c * dy) / s;
+      o.px = x; o.py = y; o.ech = [[performance.now(), x, y]]; o.vxs = 0;
+      o.tenu = true; o.vx = o.vy = 0; o.chute = false; o.vh = Math.max(o.vh, 0);
+      el.style.zIndex = ++haut; el.classList.add('prise'); try { el.setPointerCapture(id); } catch (err) {} reveille();
+    };
+    el.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      const [x, y] = pt(e); o.x0 = x; o.y0 = y; o.t0 = performance.now(); o.bouge = false;
+      if (e.pointerType === 'touch') {
+        o.doigt = { id: e.pointerId, cx: e.clientX, cy: e.clientY };
+        clearTimeout(o.minut); o.minut = setTimeout(() => { if (o.doigt) { prendre(o.doigt.cx, o.doigt.cy, o.doigt.id); o.doigt = null; } }, 230);
+        return;
+      }
+      e.preventDefault(); prendre(e.clientX, e.clientY, e.pointerId);
+    });
+    el.addEventListener('pointermove', e => {
+      if (o.doigt && !o.tenu) {
+        const dx = e.clientX - o.doigt.cx, dy = e.clientY - o.doigt.cy;
+        if (Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) { clearTimeout(o.minut); o.doigt = null; prendre(e.clientX - dx, e.clientY - dy, e.pointerId); }
+        else if (Math.abs(dy) > 7) { clearTimeout(o.minut); o.doigt = null; }
+      }
+    });
+    el.addEventListener('touchmove', e => { if (o.tenu) e.preventDefault(); }, { passive: false });
+    el.addEventListener('pointermove', e => {
+      if (!o.tenu) return;
+      const evs = e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e];
+      for (const ev of evs) { const [x, y] = pt(ev); o.px = x; o.py = y; o.ech.push([performance.now(), x, y]); }
+      if (Math.hypot(o.px - o.x0, o.py - o.y0) > 4) o.bouge = true;
+      const now = performance.now(); o.ech = o.ech.filter(s => now - s[0] < 110);
+      const a = o.ech[0], b = o.ech[o.ech.length - 1]; o.vxs = (b[1] - a[1]) / (Math.max(12, b[0] - a[0]) / 1000);
+      reveille();
+    });
+    const lache = e => {
+      clearTimeout(o.minut);
+      if (o.doigt) { const tap = e.type === 'pointerup' && performance.now() - o.t0 < 450; o.doigt = null; if (tap) tape(o); return; }
+      if (!o.tenu) return; o.tenu = false; el.classList.remove('prise');
+      const now = performance.now(), recent = (o.ech || []).filter(s => now - s[0] < 80);
+      if (recent.length > 1) { const a = recent[0], b = recent[recent.length - 1], d = Math.max(16, b[0] - a[0]) / 1000; o.vx = borne((b[1] - a[1]) / d, -2400, 2400); o.vy = borne((b[2] - a[2]) / d, -2400, 2400); }
+      if (Math.hypot(o.vx, o.vy) < 60) o.vx = o.vy = 0;
+      o.chute = true;
+      if (!o.bouge && e.type === 'pointerup' && now - o.t0 < 450) tape(o);
+      reveille();
+    };
+    el.addEventListener('pointerup', lache); el.addEventListener('pointercancel', lache); el.addEventListener('lostpointercapture', lache);
+    el.addEventListener('click', e => e.preventDefault());
+    el.addEventListener('dragstart', e => e.preventDefault());
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { o.survol = true; reveille(); } });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { o.survol = false; o.chute = true; reveille(); } });
+    el.addEventListener('keydown', e => {
+      const p = e.shiftKey ? 48 : 12, k = { ArrowLeft: [-p, 0], ArrowRight: [p, 0], ArrowUp: [0, -p], ArrowDown: [0, p] }[e.key];
+      if (k) { e.preventDefault(); o.x += k[0]; o.y += k[1]; o.h = Math.max(o.h, .2); o.chute = true; el.style.zIndex = ++haut; reveille(); }
+      if (e.key === 'Enter') { e.preventDefault(); va(el); }
+    });
+  });
+  if (souris && !calme) addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; reveille(); });
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { mesure(); O.forEach(dessine); reveille(); }, 80); });
+
+  /* ---- arrivée : les affiches d'abord (elles flottent, plus lentes), puis les tirages et le reste, lancés depuis le bas et les côtés ---- */
+  function arrive(retard) {
+    mesure(); R.classList.add('pose');
+    const t0 = performance.now() + retard;
+    const fonds = O.filter(o => o.vu && o.fond), devants = [...O.filter(o => o.vu && !o.fond && !o.grand).sort(() => Math.random() - .5), ...O.filter(o => o.vu && o.grand)];
+    let t = 0;
+    [...fonds, ...devants].forEach((o, i) => {
+      // d'où vient l'objet : du bas surtout, un peu des côtés, selon sa place
+      const dx = (o.bx - W / 2) / W, dy = (o.by - H * .2) / H;
+      let ux = dx * 1.4 + (Math.random() - .5) * .3, uy = .9 + dy * .4; const n = Math.hypot(ux, uy); ux /= n; uy /= n;
+      const sx = ux ? ((ux > 0 ? W - o.bx : o.bx) + o.taille) / Math.abs(ux) : 1e9, sy = ((H - o.by) + o.taille * 1.4) / uy;
+      const dist = Math.min(sx, sy) + 40 + Math.random() * 60;
+      const T = o.fond ? 1500 + Math.random() * 200 : o.grand ? 1350 : 1050 + Math.random() * 250;
+      o.arr = { t0: t0 + t, T, ta: o.fond ? .7 : .58, air: o.fond ? .86 : .79, x: ux * dist, y: uy * dist,
+        sp: (ux > 0 ? 1 : -1) * (o.fond ? 14 + Math.random() * 10 : o.grand ? 12 + Math.random() * 6 : 28 + Math.random() * 40), hp: o.fond ? 1 + Math.random() * .3 : o.grand ? 1.5 : 1.9 + Math.random() * .8,
+        fr: 6 + Math.random() * 5, ph: Math.random() * 6.28, flot: o.fond ? 5 : 2.5, touche: false };
+      t += o.fond ? 220 : 170 + Math.random() * 60;
+      o.x = o.arr.x; o.y = o.arr.y; o.spin = o.arr.sp; o.h = o.arr.hp * .82; o.tilt = o.vt = o.q = o.vq = 0; o.vx = o.vy = 0; o.vh = 0;
+      o.el.style.zIndex = o.fond ? 2 + i : 10 + i;
+      dessine(o);
+    });
+    haut = 40; reveille();
+  }
+  function pose() { mesure(); O.forEach(o => { Object.assign(o, { x: 0, y: 0, h: 0, spin: 0, arr: null }); dessine(o); }); R.classList.add('pose'); }
+
+  function entree() {
+    if (calme) { pose(); return; }
+    R.classList.remove('pose'); O.forEach(o => { o.arr = null; });
+    const vient = (el, de, d, ms) => el.animate([de, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: ms, delay: d, easing: DOUX, fill: 'backwards' });
+    carte.animate([{ transform: 'translateY(24px) scale(.985)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, easing: DOUX, fill: 'backwards' });
+    $('.nom').animate([{ opacity: 0, transform: 'translate(6%,-52%)' }, { opacity: 1, transform: 'translate(0,-52%)' }], { duration: 1400, delay: 150, easing: DOUX, fill: 'backwards' });
+    $$('.titre .in').forEach((l, i) => l.animate([{ transform: 'translateY(108%)' }, { transform: 'none' }], { duration: 1200, delay: 300 + i * 120, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+    vient($('.desc'), { opacity: 0, transform: 'translateY(10px)' }, 750, 800);
+    $('.onglet').animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 800, delay: 600, easing: E, fill: 'backwards' });
+    const imgs = $$('.obj img').filter(i => getComputedStyle(i.closest('.obj')).display !== 'none');
+    Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]).then(() => arrive(120));
+  }
+
+  /* ================= le menu =================
+     Ouverture : un rideau noir se déroule depuis le haut (masque, le contenu ne bouge pas), la bannière s'enfonce à peine et s'assombrit,
+     les traits se tirent de gauche à droite, les rubriques montent dans leur ligne, la forme du menu se referme en croix.
+     Fermeture : les rubriques sortent par le haut, le rideau remonte. */
+  const P = $('#panneau'), voile = $('#voile'), lis = $$('.panneau li'), liens = $$('.panneau ol a');
+  lis.forEach(li => { const t = document.createElement('i'); t.className = 'trait'; li.appendChild(t); });
+  const mots = $$('.panneau ol a span'), traits = $$('.panneau .trait'), basMenu = $$('.panneau .contact');
+  const RID = 'cubic-bezier(.65,0,.35,1)', SORT = 'cubic-bezier(.16,1,.3,1)';
+  let ouvert = false, anims = [], apCourant = '', apVisible = $('#ap'), apCache = $('#ap2'), tx = 0;
+  const joue = (el, k, o) => { const a = el.animate(k, Object.assign({ fill: 'both' }, o)); anims.push(a); return a; };
+  const coupe = () => { anims.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); anims = []; };
+  const rayon = () => getComputedStyle(P).borderTopLeftRadius || '26px';
+  function ouvrir() {
+    if (ouvert) return; ouvert = true; coupe(); clearTimeout(tx); R.classList.add('menu-ouvert');
+    P.style.visibility = 'visible'; P.setAttribute('aria-hidden', 'false'); $('#ouvrir').setAttribute('aria-expanded', 'true');
+    const r = rayon();
+    joue(P, [{ clipPath: `inset(0 0 100% 0 round ${r})` }, { clipPath: `inset(0 0 0% 0 round ${r})` }], { duration: 850, easing: RID });
+    joue(carte, [{ transform: 'none' }, { transform: 'translateY(2.5vh)' }], { duration: 850, easing: RID });
+    joue(voile, [{ opacity: 0 }, { opacity: .5 }], { duration: 850, easing: RID });
+    traits.forEach((t, i) => joue(t, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1100, delay: 260 + i * 55, easing: RID }));
+    mots.forEach((m, i) => joue(m, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 1100, delay: 330 + i * 55, easing: SORT }));
+    basMenu.forEach(el => joue(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 700, easing: 'ease-out' }));
+    tx = setTimeout(() => P.classList.add('x'), 380);
+    apCourant = ''; montre(liens[0], 520);
+  }
+  function fermer() {
+    if (!ouvert) return; ouvert = false; coupe(); clearTimeout(tx); P.classList.remove('x');
+    P.setAttribute('aria-hidden', 'true'); $('#ouvrir').setAttribute('aria-expanded', 'false');
+    const r = rayon();
+    mots.forEach((m, i) => joue(m, [{ transform: 'none' }, { transform: 'translateY(-105%)' }], { duration: 480, delay: i * 28, easing: 'cubic-bezier(.7,0,.84,0)' }));
+    traits.concat(basMenu, [apVisible]).forEach(el => joue(el, [{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 300, easing: 'ease-in' }));
+    joue(P, [{ clipPath: `inset(0 0 0% 0 round ${r})` }, { clipPath: `inset(0 0 100% 0 round ${r})` }], { duration: 750, delay: 260, easing: RID });
+    joue(carte, [{ transform: 'translateY(2.5vh)' }, { transform: 'none' }], { duration: 750, delay: 260, easing: RID });
+    const fin = joue(voile, [{ opacity: .5 }, { opacity: 0 }], { duration: 750, delay: 260, easing: RID });
+    fin.finished.then(() => { if (ouvert) return; coupe(); carte.style.transform = ''; voile.style.opacity = ''; P.style.cssText = ''; P.style.visibility = 'hidden';
+      mots.concat(traits, basMenu, [$('#ap'), $('#ap2')]).forEach(el => { el.style.transform = ''; el.style.opacity = ''; el.style.clipPath = ''; }); R.classList.remove('menu-ouvert'); }).catch(() => {});
+  }
+  /* aperçu : la nouvelle image se dévoile de bas en haut en se posant, l'ancienne s'efface */
+  function montre(a, retard = 0) {
+    if (apCourant === a.dataset.ap) return; apCourant = a.dataset.ap;
+    const i = liens.indexOf(a), r = i % 2 ? 2.5 : -2.5;
+    const entre = apCache, sort = apVisible; apVisible = entre; apCache = sort;
+    entre.src = a.dataset.ap; entre.style.zIndex = 2; sort.style.zIndex = 1;
+    entre.getAnimations().forEach(x => x.cancel());
+    entre.animate([{ opacity: 1, clipPath: 'inset(100% 0 0 0)', transform: `rotate(${r}deg) scale(1.08)` }, { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: `rotate(${r}deg)` }], { duration: 900, delay: retard, easing: SORT, fill: 'both' });
+    sort.animate([{ opacity: getComputedStyle(sort).opacity }, { opacity: 0 }], { duration: 500, delay: retard + 250, easing: 'ease-out', fill: 'both' });
+  }
+  $('#ouvrir').addEventListener('click', ouvrir); $('#fermer').addEventListener('click', fermer);
+  addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
+  liens.forEach(a => {
+    a.addEventListener('pointerenter', () => montre(a)); a.addEventListener('focus', () => montre(a));
+    a.addEventListener('click', e => { e.preventDefault(); fermer(); setTimeout(() => va(a), 420); });
+  });
+  $('.contact').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); fermer(); setTimeout(() => va(a), 420); } });
+
+  const bande = $('.nom div'), defil = bande.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 42000, iterations: Infinity });
+  if (calme) defil.pause();
+  let vise = 1, vit = 1, yA = scrollY, tA = performance.now(), tourneNom = false;
+  const nomPas = () => { vise += (1 - vise) * .05; vit += (vise - vit) * .12; defil.playbackRate = vit; if (Math.abs(vit - 1) > .01 || Math.abs(vise - 1) > .01) requestAnimationFrame(nomPas); else { defil.playbackRate = 1; tourneNom = false; } };
+  const couvre = $('#couvre'), scene = $('.scene');
+  addEventListener('scroll', () => {
+    const t = performance.now(), v = (scrollY - yA) / Math.max(8, t - tA); yA = scrollY; tA = t;
+    if (!calme) { vise = borne(1 + v * 7, -6, 8); if (!tourneNom) { tourneNom = true; requestAnimationFrame(nomPas); } }
+    const p = Math.min(1, scrollY / innerHeight);
+    couvre.style.opacity = (p * .55).toFixed(3); scene.style.transform = p ? `scale(${(1 - .04 * p).toFixed(4)})` : '';
+    table.style.filter = p > .02 && !calme ? `blur(${(p * 5).toFixed(2)}px)` : '';
+  }, { passive: true });
+
+  const nbsp = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+  const compte = b => { const n = +b.dataset.n, t0 = performance.now(); (function f(t) { const u = Math.min(1, (t - t0) / 1300), e = 1 - (1 - u) ** 4; b.textContent = nbsp(Math.round(n * e / (n > 999 ? 10 : 1)) * (n > 999 ? 10 : 1)) + (b.tagName === 'EM' ? '\u00a0€' : ''); if (u < 1) requestAnimationFrame(f); })(t0); };
+  $$('.rangee').forEach(rg => [...rg.children].forEach((f, i) => f.style.transitionDelay = (Math.min(i, 4) * .1) + 's'));
+  
+
+  // encoches : la fenêtre photo est découpée par un chemin aux angles tous arrondis, recalculé à chaque changement de taille
+  const chemin = (W, H, r, g, d) => {
+    const A = (x, y, s) => `A${r} ${r} 0 0 ${s} ${x.toFixed(2)} ${y.toFixed(2)}`;
+    let p = `M0 ${r}` + A(r, 0, 1);
+    if (d) p += `H${(W - d.w - r).toFixed(2)}` + A(W - d.w, r, 1) + `V${(d.h - r).toFixed(2)}` + A(W - d.w + r, d.h, 0) + `H${(W - r).toFixed(2)}` + A(W, d.h + r, 1);
+    else p += `H${W - r}` + A(W, r, 1);
+    p += `V${(H - r).toFixed(2)}` + A(W - r, H, 1);
+    if (g) p += `H${(g.w + r).toFixed(2)}` + A(g.w, H - r, 1) + `V${(H - g.h + r).toFixed(2)}` + A(g.w - r, H - g.h, 0) + `H${r}` + A(0, H - g.h - r, 1);
+    else p += `H${r}` + A(0, H - r, 1);
+    return `path('${p}Z')`;
+  };
+  const decoupe = c => {
+    const fen = c.querySelector('.fen'), lg = c.querySelector('.lab.g'), ld = c.querySelector('.lab.d');
+    const W = fen.offsetWidth, H = fen.offsetHeight, f = fen.offsetLeft, r = parseFloat(getComputedStyle(c).getPropertyValue('--r')) || 16;
+    const g = lg && { w: lg.offsetWidth - f, h: lg.offsetHeight - f }, d = ld && { w: ld.offsetWidth - f, h: ld.offsetHeight - f };
+    fen.style.clipPath = chemin(W, H, r, g, d); fen.style.borderRadius = '0';
+  };
+  const ecs = $$('.ec'), ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target)));
+  ecs.forEach(c => { decoupe(c); ro.observe(c); });
+  document.fonts && document.fonts.ready.then(() => ecs.forEach(decoupe));
+
+  // le studio : le texte s'allume mot à mot au fil du défilement
+  const manif = $('#manif');
+  manif.innerHTML = manif.textContent.trim().split(/\s+/).map(w => `<span class="m">${w}</span>`).join(' ');
+  const motsM = [...manif.querySelectorAll('.m')]; let mPas = 0;
+  const allume = () => { mPas = 0; const r = manif.getBoundingClientRect(), H = innerHeight, p = calme ? 1 : Math.min(1, Math.max(0, (H * .82 - r.top) / (r.height + H * .35))), n = Math.round(p * motsM.length); motsM.forEach((m, i) => m.classList.toggle('on', i < n)); };
+  addEventListener('scroll', () => { if (!mPas) mPas = requestAnimationFrame(allume); }, { passive: true }); allume();
+
+  // questions : une seule ouverte à la fois
+  $$('.q button').forEach(b => b.addEventListener('click', () => {
+    const q = b.parentElement, ouvre = !q.classList.contains('ouvert');
+    $$('.q.ouvert').forEach(o => { o.classList.remove('ouvert'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+    if (ouvre) { q.classList.add('ouvert'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('vu'); io.unobserve(e.target); if (e.target.style.transitionDelay) setTimeout(() => e.target.style.transitionDelay = '', 1700); e.target.querySelectorAll('[data-n]').forEach(b => setTimeout(() => compte(b), 250)); }), { threshold: .2 });
+  $$('[data-rv], [data-t]').forEach(el => calme ? el.classList.add('vu') : io.observe(el));
+  const mps = $$('.mp');
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting || e.intersectionRatio < .29) return; const im = e.target; setTimeout(() => { im.classList.remove('flou'); im.dataset.net = '1'; }, 250 + (+im.dataset.i || 0) * 120); io2.unobserve(im); }), { threshold: [.3] });
+  mps.forEach((m, i) => { m.dataset.i = i % 4; calme ? m.classList.remove('flou') : io2.observe(m); });
+  // profondeur de champ : une fois nette, la photo se trouble un peu en s'éloignant du centre de l'écran
+  let pdc = 0;
+  const profondeur = () => { pdc = 0; const H = innerHeight; for (const m of mps) { if (!m.dataset.net) continue; const r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) continue; const d = Math.abs((r.top + r.height / 2) / H - .5) * 2; m.style.filter = `blur(${(Math.max(0, d - .45) * 5.5).toFixed(2)}px)`; m.style.transition = 'filter .25s linear, transform 1.4s cubic-bezier(.19,1,.22,1)'; } };
+  addEventListener('scroll', () => { if (!pdc && !calme) pdc = requestAnimationFrame(profondeur); }, { passive: true });
+  // la rangée de cartes se fait glisser à la souris
+  $$('.rangee').forEach(rg => {
+    let gl = null;
+    rg.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; gl = { x: e.clientX, s: rg.scrollLeft, bouge: false }; });
+    addEventListener('pointermove', e => { if (!gl) return; const dx = e.clientX - gl.x; if (Math.abs(dx) > 5) { gl.bouge = true; rg.classList.add('tire'); } rg.scrollLeft = gl.s - dx; });
+    addEventListener('pointerup', () => { if (!gl) return; setTimeout(() => { rg.classList.remove('tire'); }, 0); rg.dataset.bouge = gl.bouge ? '1' : ''; gl = null; });
+    rg.addEventListener('click', e => { if (rg.dataset.bouge) { e.preventDefault(); rg.dataset.bouge = ''; } }, true);
+  });
+
+  mesure();
+  entree();
+
+  // feuilles : écrire un message (même service d'envoi que le reste du site) et mentions légales
+  const fvoile = $('#fvoile'); let fOuverte = null, fDepuis = null;
+  const ouvreF = sel => { const f = $(sel); if (!f) return; if (fOuverte) fermeF(true); fDepuis = document.activeElement; fvoile.hidden = false; f.hidden = false; requestAnimationFrame(() => { fvoile.classList.add('on'); f.classList.add('on'); }); fOuverte = f; document.documentElement.style.overflow = 'hidden'; setTimeout(() => { const c = f.querySelector('input,textarea,button'); if (c) c.focus({ preventScroll: true }); }, 380); };
+  const fermeF = vite => { const f = fOuverte; if (!f) return; fOuverte = null; f.classList.remove('on'); fvoile.classList.remove('on'); document.documentElement.style.overflow = ''; setTimeout(() => { f.hidden = true; if (!fOuverte) fvoile.hidden = true; }, vite ? 0 : 500); if (fDepuis && fDepuis.focus) fDepuis.focus({ preventScroll: true }); };
+  fvoile.addEventListener('click', () => fermeF());
+  $$('[data-ferme]').forEach(b => b.addEventListener('click', () => fermeF()));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && fOuverte) fermeF(); });
+  document.addEventListener('click', e => { const m = e.target.closest('[data-msg]'); if (m) { e.preventDefault(); ouvreF('#fMsg'); } const l = e.target.closest('[data-legal]'); if (l) { e.preventDefault(); ouvreF('#fLeg'); } });
+  const form = $('#ecrire'), mailOk = m => /^\S+@\S+\.\S+$/.test(m || '');
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const d = Object.fromEntries(new FormData(form)); if (d._honey) return;
+    if (!d.nom) { note('Indiquez votre nom ou celui de votre structure.'); return; }
+    if (!mailOk(d.email)) { note('Cette adresse e-mail semble incomplète.'); return; }
+    if (!d.message) { note('Quelques mots sur votre projet, et c’est parti.'); return; }
+    const bt = form.querySelector('button[type=submit]'); bt.disabled = true;
+    try {
+      const r = await fetch('https://nfnbseonwgmtouxsaajd.supabase.co/functions/v1/formulaire', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _template: 'table', _captcha: 'false', _subject: 'Nouveau message depuis studioes.fr', Nom: d.nom, Email: d.email, 'Téléphone': d.tel || '', Message: d.message }) });
+      if (!r.ok) throw new Error('envoi');
+      form.reset(); fermeF(); note('Message envoyé. Réponse sous 48 heures.');
+      try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'message-envoye', title: 'Message envoyé', event: true }); } catch (er) {}
+    } catch (er) { note('L’envoi n’a pas abouti. Réessayez ou écrivez à contact@studioes.fr.'); }
+    bt.disabled = false;
+  });
+  if (location.hash === '#message') setTimeout(() => ouvreF('#fMsg'), 600);
+  if (location.hash === '#mentions') setTimeout(() => ouvreF('#fLeg'), 600);
+})();
+</script>
 </body>
 </html>
