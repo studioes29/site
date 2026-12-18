@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-qsWnPrEJPKlRLziO4wIwo03vAus3SE1yN46fUBMCqxM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-mVYJ7p9qJgB5jKa7egasdBJu72m4C6DcjJ5DcOJGddk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio ES · Saisons culturelles, photographie, sites et outils</title>
 <meta name="description" content="Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.">
@@ -64,9 +64,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 @keyframes file{to{transform:translateX(-50%)}}
 
 /* l'onglet : le noir de la page qui entre dans le coin de la carte, raccordé par deux angles rentrants */
-.onglet{position:absolute;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:17px 26px 16px 26px;background:var(--fond),var(--noir);background-blend-mode:screen;background-attachment:fixed;color:var(--beige);border-top-left-radius:var(--rf);font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:-.025em}
-.onglet::before,.onglet::after{content:"";position:absolute;width:var(--rf);height:var(--rf);background:radial-gradient(circle at 0 0,transparent calc(var(--rf) - .5px),var(--noir) var(--rf))}
-.onglet::before{right:100%;bottom:0}.onglet::after{right:0;bottom:100%}
+.onglet{position:absolute;right:-1px;bottom:-1px;z-index:30;display:flex;align-items:center;gap:12px;padding:17px 26px 16px 26px;background:var(--fond),var(--noir);background-blend-mode:screen;background-attachment:fixed;color:var(--beige);border-top-left-radius:var(--rf);font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:-.025em}
+.onglet::before,.onglet::after{content:"";position:absolute;width:calc(var(--rf) + 1px);height:calc(var(--rf) + 1px);background:radial-gradient(circle at 0 0,transparent calc(var(--rf) - .8px),var(--noir) calc(var(--rf) - .1px))}
+.onglet::before{right:calc(100% - 1px);bottom:0}.onglet::after{right:0;bottom:calc(100% - 1px)}
 .onglet .fl{position:relative;width:15px;height:15px;overflow:hidden}
 .onglet .fl svg{position:absolute;inset:0;width:15px;height:15px;stroke:currentColor;stroke-width:2.2;fill:none;transition:transform .5s var(--e)}
 .onglet .fl svg+svg{transform:translateX(-120%)}
@@ -112,7 +112,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .t2.vu .in{transform:none;filter:none}.t2.vu>span+span .in{transition-delay:.12s}
 
 /* les métiers : des cartes à collectionner, toutes au même format, posées de travers sur une seule ligne */
-.rangee{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--g)) / 4);gap:var(--g);--g:clamp(14px,1.6vw,24px);overflow-x:auto;align-items:start;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * clamp(22px,3.4vw,48px));padding:26px clamp(22px,3.4vw,48px) 34px;cursor:grab}
+.rangee{overflow-y:hidden;overscroll-behavior-x:contain;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--g)) / 4);gap:var(--g);--g:clamp(14px,1.6vw,24px);overflow-x:auto;align-items:start;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * clamp(22px,3.4vw,48px));padding:26px clamp(22px,3.4vw,48px) 34px;cursor:grab}
 .rangee::-webkit-scrollbar{display:none}
 .rangee.tire{cursor:grabbing;scroll-snap-type:none}
 .fiche{--f:10px;--r:16px;position:relative;display:block;aspect-ratio:.64;scroll-snap-align:center;background:var(--doux),var(--papier);background-blend-mode:multiply;color:var(--noir);border-radius:23px;box-shadow:0 1px 1px rgba(0,0,0,.3),0 18px 30px -18px rgba(0,0,0,.7);transform:rotate(var(--rot,0deg))}
@@ -152,6 +152,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .sec-pap .fiche{background:var(--nuit),var(--noir);background-blend-mode:screen;color:var(--beige);box-shadow:0 1px 1px rgba(20,20,20,.25),0 20px 30px -18px rgba(20,20,20,.55)}
 @media (hover:hover){.sec-pap .fiche[data-rv].vu:hover{box-shadow:0 2px 3px rgba(20,20,20,.25),0 34px 46px -26px rgba(20,20,20,.6)}}
 .tete .bouton{margin-bottom:.4em}
+.ctrl{display:flex;align-items:center;gap:10px;margin-bottom:.4em}.ctrl .bouton{margin:0 0 0 8px}
+.fle{all:unset;box-sizing:border-box;cursor:pointer;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;border:1.5px solid currentColor;transition:background .4s,color .4s}
+.fle svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (hover:hover){.sec-noir .fle:hover{background:var(--beige);color:var(--noir)}}
 @media (max-width:1100px){.rangee{grid-auto-columns:clamp(240px,36vw,300px)}.piste .fiche{width:clamp(240px,36vw,300px)}}
 /* mise au point : à l'arrivée la photo est floue et légèrement plus grande, puis l'objectif fait le point ; ensuite, plus elle s'éloigne du centre de l'écran, plus elle sort de la profondeur de champ */
 .mp{transition:filter 1.8s cubic-bezier(.2,.7,.2,1),transform 2s cubic-bezier(.2,.7,.2,1)}
@@ -257,7 +262,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .desc{font-size:14.5px;text-align:left;margin:0}
 .sec{padding:56px 18px 34px}
 .tete{grid-template-columns:1fr;gap:14px}.tete p{text-align:left;font-size:15.5px}
-.rangee{grid-auto-columns:74vw;margin:0 -18px;padding:22px 18px 30px;--g:12px}.fiche{--f:8px;--r:14px;border-radius:21px}.fiche b{font-size:28px}.piste .fiche{width:74vw}.tete .bouton{justify-self:start}
+.rangee{grid-auto-columns:74vw;margin:0 -18px;padding:22px 18px 30px;--g:12px}.fiche{--f:8px;--r:14px;border-radius:21px}.fiche b{font-size:28px}.piste .fiche{width:74vw}.tete .ctrl{justify-self:start}.fle{width:46px;height:46px}
 .fill-g{grid-template-columns:1fr;gap:30px}.faq{grid-template-columns:1fr;gap:26px}.q p{padding-right:0}.manif{font-size:27px}
 .choix{grid-template-columns:1fr}.choix a{padding:20px}
 .pied{grid-template-columns:1fr 1fr;margin:0;padding:36px 18px 20px}.pied .marque{grid-column:1/-1}
@@ -329,7 +334,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 </main>
 
 <section class="sec sec-noir" id="projets">
-  <div class="tete"><h2 class="t2" data-t><span>Projets</span></h2><a class="bouton" href="/realisations/">Toutes les réalisations <svg viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12L12 3M5 3h7v7"/></svg></a></div>
+  <div class="tete"><h2 class="t2" data-t><span>Projets</span></h2><div class="ctrl"><button type="button" class="fle" data-sens="-1" aria-label="Projet précédent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.5 8h-12M7 3L2 8l5 5"/></svg></button><button type="button" class="fle" data-sens="1" aria-label="Projet suivant"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg></button><a class="bouton" href="/realisations/">Toutes les réalisations <svg viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12L12 3M5 3h7v7"/></svg></a></div></div>
   <div class="rangee grande">
     <a class="fiche ec pj" href="/la-fouine/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_fouine.webp" alt="La Fouine sur scène, bandana rouge, dans des faisceaux de lumière" loading="lazy" draggable="false" style="object-position:50% 30%"></span><span class="lab g"><b>La Fouine</b><span>Reportage de concert</span></span><span class="lab d"><small>Photographie</small></span></a>
     <a class="fiche ec pj" href="/projets/la-soute/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_soute.webp" alt="L'agenda du site d'une salle de spectacle sur une tablette posée contre un mur" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>La Soute</b><span>Identité, saison, affiches et site</span></span><span class="lab d"><small>Culture</small></span></a>
@@ -793,11 +798,19 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
     const mesure = () => { boucle = piste.children[orig.length].offsetLeft - piste.children[0].offsetLeft || 1; };
     mesure(); new ResizeObserver(mesure).observe(rgG);
     const pose = () => { x = ((x % boucle) - boucle) % boucle; piste.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; };
-    const tour = t => { const dt = Math.min(.05, (t - (avant || t)) / 1000); avant = t; if (!tenu && !survol && vu && !calme && t > reprise) { x -= V * dt; pose(); } requestAnimationFrame(tour); };
+    let anim = null;
+    const pas = () => piste.children[1].offsetLeft - piste.children[0].offsetLeft;
+    const pousse = sens => { const t = performance.now(); anim = { de: anim ? anim.vers : x, vers: (anim ? anim.vers : x) - sens * pas(), t0: t }; reprise = t + 4000; };
+    $$('.fle').forEach(b => b.addEventListener('click', () => pousse(+b.dataset.sens)));
+    rgG.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); anim = null; x -= e.deltaX; pose(); reprise = performance.now() + 2500; }, { passive: false });
+    const tour = t => { const dt = Math.min(.05, (t - (avant || t)) / 1000); avant = t;
+      if (anim) { const k = Math.min(1, (t - anim.t0) / 750), e = 1 - Math.pow(1 - k, 4); x = anim.de + (anim.vers - anim.de) * e; pose(); if (k >= 1) anim = null; }
+      else if (!tenu && !survol && vu && !calme && t > reprise) { x -= V * dt; pose(); }
+      requestAnimationFrame(tour); };
     requestAnimationFrame(tour);
     new IntersectionObserver(es => { vu = es[0].isIntersecting; }).observe(rgG);
     if (matchMedia('(hover:hover)').matches) { rgG.addEventListener('mouseenter', () => survol = true); rgG.addEventListener('mouseleave', () => { survol = false; avant = 0; }); }
-    rgG.addEventListener('pointerdown', e => { tenu = { x: e.clientX, y: e.clientY, x0: x, id: e.pointerId, actif: false }; tire = false; });
+    rgG.addEventListener('pointerdown', e => { anim = null; tenu = { x: e.clientX, y: e.clientY, x0: x, id: e.pointerId, actif: false }; tire = false; });
     addEventListener('pointermove', e => { if (!tenu || e.pointerId !== tenu.id) return; const dx = e.clientX - tenu.x, dy = e.clientY - tenu.y;
       if (!tenu.actif) { if (Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) { tenu.actif = true; tire = true; rgG.classList.add('tire'); } else if (Math.abs(dy) > 10) { tenu = null; return; } else return; }
       x = tenu.x0 + dx; pose(); });
