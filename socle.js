@@ -150,21 +150,18 @@
       cs.forEach(c => io.observe(c));
     }
   });
-  // carte rare : le reflet suit la souris (ou le doigt), la carte s'incline à peine
-  $$('.grp > .of.rare, .rc.rare').forEach(c => {
-    const rf = document.createElement('i'); rf.className = 'reflet'; rf.setAttribute('aria-hidden', 'true'); c.appendChild(rf);
-    let raf = 0, cible = null;
-    const pose = () => { raf = 0; if (!cible) { c.style.removeProperty('--tx'); c.style.removeProperty('--ty'); return; }
-      const { x, y } = cible; c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-      c.style.setProperty('--bx', (20 + x * 60).toFixed(1) + '%'); c.style.setProperty('--by', (20 + y * 60).toFixed(1) + '%');
-      if (!calme) { c.style.setProperty('--tx', ((.5 - y) * 7).toFixed(2) + 'deg'); c.style.setProperty('--ty', ((x - .5) * 9).toFixed(2) + 'deg'); } };
-    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); cible = { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) }; if (!raf) raf = requestAnimationFrame(pose); });
-    c.addEventListener('pointerleave', () => { cible = null; if (!raf) raf = requestAnimationFrame(pose); });
-  });
   // l'encoche suit aussi le prix quand il change
   const cartes = $$('.rc, .grp > .of, .ck');
   if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target.matches('.lab, .lab-d') ? e.target.parentElement : e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); $$(':scope > .lab, :scope > .lab-d', c).forEach(x => ro.observe(x)); }); }
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
+  // « Voir tout » : toutes les cartes de la rangée, sur place, sans changer de page
+  $$('main .rail').forEach(r => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bt vt'; b.textContent = 'Voir tout';
+    const hote = r.closest('.w') ? r : r.parentElement; (r.closest('.w') ? r : r).after(b); if (!r.closest('.w')) { b.style.marginLeft = 'var(--side)'; }
+    const utile = () => { b.hidden = !r.classList.contains('sx-tout') && r.scrollWidth <= r.clientWidth + 4; };
+    b.addEventListener('click', () => { const o = r.classList.toggle('sx-tout'); b.textContent = o ? 'Voir moins' : 'Voir tout'; if (!o) r.scrollIntoView({ block: 'nearest' }); cartes.forEach(decoupe); });
+    new MutationObserver(utile).observe(r, { childList: true }); addEventListener('resize', utile); setTimeout(utile, 600);
+  });
   // texte d'appui : il s'allume mot à mot au fil du défilement, comme le texte du studio sur l'accueil
   $$('.pv-c').forEach(el => {
     el.innerHTML = el.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');

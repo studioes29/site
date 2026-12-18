@@ -333,7 +333,7 @@
         const c = e.target.closest('.rc'); if (!c || (raf && raf.c === c)) return; stop();
         const r = REPS.find(x => x.id === c.dataset.r); if (!r || r.ph.length < 2) return;
         const img = $('.im img', c), L = r.ph.slice(0, 4); L.forEach(p => { const x = new Image(); x.src = `/p/t/${p}.webp`; });
-        let j = 0; raf = { c, img, r, t: setInterval(() => { j = (j + 1) % L.length; img.src = `/p/t/${L[j]}.webp`; $$('.rafale i', c).forEach((x, q) => x.classList.toggle('on', q === j)); }, 420) }; c.classList.add('raf');
+        let j = 0; raf = { c, img, r, t: setInterval(() => { j = (j + 1) % L.length; img.src = `/p/t/${L[j]}.webp`; $$('.rafale i', c).forEach((x, q) => x.classList.toggle('on', q === j)); }, 1100) }; c.classList.add('raf');
       });
       railR.addEventListener('pointerleave', stop);
       railR.addEventListener('pointerout', e => { if (raf && !raf.c.contains(e.relatedTarget)) stop(); });

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--TETE-->
+<link rel="stylesheet" href="/rare.css?v=1">
 <style>
 /* Plan : page noire ; la bannière est une carte beige texturée, arrondie et décollée des bords, qui porte le logo et le menu ; « Studio ES » défile en grand au milieu ; des objets de papier sont posés derrière et devant lui ; en bas, l'accroche à gauche, la présentation à droite, et l'appel à l'action dans un onglet noir découpé dans le coin. Le menu est une seconde carte qui descend par-dessus. Lavande pour Fill seul. */
 :root{--noir:#141414;--beige:#F7F4EC;--papier:#F1EBDF;--lav:#B9A6F5;--e:cubic-bezier(.72,0,.18,1);--dx:cubic-bezier(.22,1,.36,1);--titre:"Bricolage Grotesque",system-ui,sans-serif;--texte:"Inter Tight",system-ui,sans-serif;--ital:"Urbanist","Inter Tight",sans-serif;
@@ -90,7 +91,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .t2.vu .in{transform:none;filter:none}.t2.vu>span+span .in{transition-delay:.12s}
 
 /* les métiers : des cartes à collectionner, toutes au même format, posées de travers sur une seule ligne */
-.rangee{overflow-y:hidden;overscroll-behavior-x:contain;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--g)) / 4);gap:var(--g);--g:clamp(14px,1.6vw,24px);overflow-x:auto;align-items:start;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * clamp(22px,3.4vw,48px));padding:26px clamp(22px,3.4vw,48px) 34px;cursor:grab}
+.rangee{overflow-y:hidden;overscroll-behavior-x:contain;padding-top:16px;padding-bottom:52px;margin-bottom:-36px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--g)) / 4);gap:var(--g);--g:clamp(14px,1.6vw,24px);overflow-x:auto;align-items:start;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * clamp(22px,3.4vw,48px));padding:26px clamp(22px,3.4vw,48px) 34px;cursor:grab}
 .rangee::-webkit-scrollbar{display:none}
 .rangee.tire{cursor:grabbing;scroll-snap-type:none}
 .fiche{--f:10px;--r:16px;position:relative;display:block;aspect-ratio:.64;scroll-snap-align:center;background:var(--doux),var(--papier);background-blend-mode:multiply;color:var(--noir);border-radius:23px;box-shadow:0 1px 1px rgba(0,0,0,.3),0 18px 30px -18px rgba(0,0,0,.7);transform:rotate(var(--rot,0deg))}
@@ -121,6 +122,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .rangee.grande{display:block;overflow:hidden;container-type:inline-size;touch-action:pan-y;scroll-snap-type:none;cursor:grab}
 .rangee.grande.tire{cursor:grabbing}
 .piste{display:flex;gap:var(--g);width:max-content;will-change:transform}
+.rangee.tout{overflow:visible}.rangee.tout .piste{transform:none!important;flex-wrap:wrap;width:auto;row-gap:var(--g)}.rangee.tout .fiche[aria-hidden]{display:none}.tete.tout .fle{display:none}
+button.bouton{font:inherit;cursor:pointer}
 .piste .fiche{flex:none;width:calc((100cqw - 3 * var(--g)) / 4)}
 .rangee.grande .fiche{--rot:0deg}
 .fiche.pj .lab.d small{opacity:.75;line-height:1.2;padding-bottom:1px}
@@ -240,7 +243,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .desc{font-size:14.5px;text-align:left;margin:0}
 .sec{padding:56px 18px 34px}
 .tete{grid-template-columns:1fr;gap:14px}.tete p{text-align:left;font-size:15.5px}
-.rangee{grid-auto-columns:74vw;margin:0 -18px;padding:22px 18px 30px;--g:12px}.fiche{--f:8px;--r:14px;border-radius:21px}.fiche b{font-size:28px}.piste .fiche{width:74vw}.tete .ctrl{justify-self:start}.fle{width:46px;height:46px}
+.rangee{grid-auto-columns:74vw;margin:0 -18px -22px;padding:22px 18px 52px;--g:12px}.fiche{--f:8px;--r:14px;border-radius:21px}.fiche b{font-size:28px}.piste .fiche{width:74vw}.tete .ctrl{justify-self:start}.fle{width:46px;height:46px}
 .fill-g{grid-template-columns:1fr;gap:30px}.faq{grid-template-columns:1fr;gap:26px}.q p{padding-right:0}.manif{font-size:27px}
 .choix{grid-template-columns:1fr}.choix a{padding:20px}
 .pied{grid-template-columns:1fr 1fr;margin:0;padding:36px 18px 20px}.pied .marque{grid-column:1/-1}
@@ -312,7 +315,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 </main>
 
 <section class="sec sec-noir" id="projets">
-  <div class="tete"><h2 class="t2" data-t><span>Projets</span></h2><div class="ctrl"><button type="button" class="fle" data-sens="-1" aria-label="Projet précédent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.5 8h-12M7 3L2 8l5 5"/></svg></button><button type="button" class="fle" data-sens="1" aria-label="Projet suivant"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg></button><a class="bouton" href="/realisations/">Toutes les réalisations <svg viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12L12 3M5 3h7v7"/></svg></a></div></div>
+  <div class="tete"><h2 class="t2" data-t><span>Projets</span></h2><div class="ctrl"><button type="button" class="fle" data-sens="-1" aria-label="Projet précédent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.5 8h-12M7 3L2 8l5 5"/></svg></button><button type="button" class="fle" data-sens="1" aria-label="Projet suivant"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg></button><button type="button" class="bouton" id="vtP" aria-expanded="false">Voir tout</button></div></div>
   <div class="rangee grande">
     <a class="fiche ec pj" href="/la-fouine/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_fouine.webp" alt="La Fouine sur scène, bandana rouge, dans des faisceaux de lumière" loading="lazy" draggable="false" style="object-position:50% 30%"></span><span class="lab g"><b>La Fouine</b><span>Reportage de concert</span></span><span class="lab d"><small>Photographie</small></span></a>
     <a class="fiche ec pj" href="/projets/la-soute/" data-rv><span class="fen"><img class="mp flou" src="/accueil/r_soute.webp" alt="L'agenda du site d'une salle de spectacle sur une tablette posée contre un mur" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>La Soute</b><span>Identité, saison, affiches et site</span></span><span class="lab d"><small>Culture</small></span></a>
@@ -328,10 +331,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 <section class="sec sec-pap" id="metiers">
   <div class="tete"><h2 class="t2" data-t><span>Savoir-faire</span></h2></div>
   <div class="rangee">
-    <a class="fiche ec" href="/metiers/photographie/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_photo.webp" alt="Genezio au micro, dans des faisceaux bleus" loading="lazy" draggable="false" style="object-position:50% 30%"></span><span class="lab g"><b>Photographie</b><span>Concerts et festivals,<br>sur le vif.</span></span><span class="lab d"><small>à partir de</small><em data-n="350">350 €</em></span></a>
-    <a class="fiche ec" href="/metiers/culture/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_culture.webp" alt="Une affiche de concert encadrée, posée contre un mur" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Culture</b><span>Brochures, affiches<br>et déclinaisons.</span></span><span class="lab d"><small>à partir de</small><em data-n="1490">1 490 €</em></span></a>
-    <a class="fiche ec" href="/metiers/sites/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_sites.webp" alt="Le site d'une salle de concert sur un ordinateur portable" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Sites</b><span>Sites vitrines<br>et sur mesure.</span></span><span class="lab d"><small>à partir de</small><em data-n="490">490 €</em></span></a>
-    <a class="fiche ec" href="/metiers/outils/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_outils.webp" alt="Une application de suivi de budget, tenue en main" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Outils</b><span>Outils de gestion<br>pour les équipes.</span></span><span class="lab d"><small>à partir de</small><em data-n="490">490 €</em></span></a>
+    <a class="fiche ec rare" href="/metiers/photographie/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_photo.webp" alt="Genezio au micro, dans des faisceaux bleus" loading="lazy" draggable="false" style="object-position:50% 30%"></span><span class="lab g"><b>Photographie</b><span>Concerts et festivals,<br>sur le vif.</span></span><span class="lab d"><small>à partir de</small><em data-n="350">350 €</em></span></a>
+    <a class="fiche ec rare" href="/metiers/culture/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_culture.webp" alt="Une affiche de concert encadrée, posée contre un mur" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Culture</b><span>Brochures, affiches<br>et déclinaisons.</span></span><span class="lab d"><small>à partir de</small><em data-n="1490">1 490 €</em></span></a>
+    <a class="fiche ec rare" href="/metiers/sites/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_sites.webp" alt="Le site d'une salle de concert sur un ordinateur portable" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Sites</b><span>Sites vitrines<br>et sur mesure.</span></span><span class="lab d"><small>à partir de</small><em data-n="490">490 €</em></span></a>
+    <a class="fiche ec rare" href="/metiers/outils/" data-rv><span class="fen"><img class="mp flou" src="/accueil/m_outils.webp" alt="Une application de suivi de budget, tenue en main" loading="lazy" draggable="false" style="object-position:50% 50%"></span><span class="lab g"><b>Outils</b><span>Outils de gestion<br>pour les équipes.</span></span><span class="lab d"><small>à partir de</small><em data-n="490">490 €</em></span></a>
   </div>
 </section>
 
@@ -809,6 +812,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
   }
   document.fonts && document.fonts.ready.then(() => ecs.forEach(decoupe));
 
+  // projets : « Voir tout » les pose tous sur place, en grille
+  { const b = $('#vtP'), r = $('.rangee.grande'); if (b && r) b.addEventListener('click', () => { const o = r.classList.toggle('tout'); b.closest('.tete').classList.toggle('tout', o); b.textContent = o ? 'Voir moins' : 'Voir tout'; b.setAttribute('aria-expanded', o); ecs.forEach(decoupe); }); }
   // le studio : le texte s'allume mot à mot au fil du défilement
   const manif = $('#manif');
   manif.innerHTML = manif.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');
@@ -870,5 +875,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
   if (location.hash === '#mentions') setTimeout(() => ouvreF('#fLeg'), 600);
 })();
 </script>
+<script src="/rare.js?v=1" defer></script>
 </body>
 </html>
