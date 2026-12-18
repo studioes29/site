@@ -244,6 +244,40 @@ html body .gp-f p{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-we
 .rp-sim{display:flex!important;gap:clamp(10px,1.1vw,14px)!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--side));padding:16px var(--side) 48px;margin-bottom:-34px;background:none!important}
 .rp-sim .rc{width:clamp(220px,19vw,270px)!important;flex:none}
 @media (max-width:760px){.rp-sim .rc{width:64vw!important}}
+.rail{scroll-snap-type:none!important}
+.mh-rp .lead{display:none}
+/* contact : la carte à remplir */
+.ct.ct-cc{display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(24px,3vw,44px)}
+.cc{--f:12px;--r:18px;width:clamp(300px,31vw,420px);aspect-ratio:.7;position:relative;margin:10px 0 10px 8px;perspective:1400px}
+.cc-i{position:absolute;inset:0;transform:rotate(-3deg);transition:transform .9s cubic-bezier(.19,1,.22,1)}
+.cc:focus-within .cc-i{transform:rotate(0)}
+.cc-r{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,.1,.2,1)}
+.cc.envoyee .cc-r{transform:rotateY(180deg)}
+.cc-f,.cc-d{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--sx-doux),var(--sx-papier);background-blend-mode:multiply;color:var(--sx-noir);box-shadow:0 1px 1px rgba(0,0,0,.3),0 40px 60px -30px rgba(0,0,0,.9)}
+.cc-w{position:absolute;inset:var(--f);border-radius:var(--r);background:var(--sx-nuit),#171717;background-blend-mode:screen;color:var(--sx-beige);display:flex;flex-direction:column;gap:12px;padding:clamp(62px,5.6vw,76px) 18px clamp(96px,8.6vw,116px)}
+.cc-m{display:flex;flex-wrap:wrap;gap:7px}
+.cc-m button{font:inherit;font-size:13px;padding:7px 12px;border-radius:9px;border:0;background:none;color:inherit;box-shadow:inset 0 0 0 1.5px rgba(247,244,236,.34);cursor:pointer;transform:rotate(-1.5deg);transition:transform .5s cubic-bezier(.19,1,.22,1),background .3s,color .3s}
+.cc-m button:nth-child(even){transform:rotate(1.2deg)}
+.cc-m button[aria-pressed=true]{background:var(--sx-beige);color:var(--sx-noir);box-shadow:none;transform:rotate(0) scale(1.04)}
+.cc textarea,.cc input{font:inherit;color:inherit;background:none;border:0;outline:0;width:100%;resize:none}
+.cc textarea{flex:1;min-height:0;font-size:16px;line-height:1.45}
+.cc ::placeholder{color:inherit;opacity:.45}
+.cc-l{display:grid;gap:0;border-top:1px solid rgba(247,244,236,.16)}
+.cc-l input{padding:10px 0;font-size:15px;border-bottom:1px solid rgba(247,244,236,.16)}
+.cc-l input:last-child{border-bottom:0}
+.cc-f>.lab{position:absolute;left:0;bottom:0;z-index:2;width:72%;padding:14px 16px calc(var(--f) + 14px) calc(var(--f) + 14px)}
+.cc-f>.lab input{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.05em;line-height:1.05}
+.cc-f>.lab-d{position:absolute;right:0;top:0;z-index:2;text-align:right;padding:calc(var(--f) + 10px) calc(var(--f) + 14px) 12px 18px}
+.cc-f>.lab-d small{display:block;font-size:11.5px;opacity:.65}.cc-f>.lab-d em{display:block;font-style:normal;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.04em;white-space:nowrap}
+.cc-b{position:absolute;right:calc(var(--f) + 14px);bottom:calc(var(--f) + 14px);z-index:3;width:58px;height:58px;border-radius:50%;border:0;background:var(--sx-beige);color:var(--sx-noir);cursor:pointer;display:grid;place-items:center;transition:transform .5s cubic-bezier(.19,1,.22,1)}
+.cc-b:hover{transform:scale(1.08) rotate(-8deg)}
+.cc-b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-d{transform:rotateY(180deg);display:grid;place-content:center;text-align:center;gap:8px;background:linear-gradient(118deg,#f3e7ee,#e6eef6 25%,#eaf5ec 45%,#f7f1df 62%,#f1e6f3 82%,#e6eef6),#f4efe6}
+.cc-d b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(40px,4vw,60px);letter-spacing:-.06em;line-height:.9}
+.cc-a{display:grid;gap:22px;align-content:center;max-width:30em}
+.cc-a .ca{width:100%}
+.cc-a .dir{display:grid!important;gap:8px;margin:0!important}
+@media (max-width:860px){html body .ct.ct-cc{grid-template-columns:minmax(0,1fr)!important}.cc{width:100%;max-width:400px;margin:6px auto;justify-self:center}.cc-i{transform:rotate(-1.5deg)}.cc-w{padding-top:64px;padding-bottom:100px}}
 /* fiche de la formule choisie */
 .fiche-of{margin-top:clamp(26px,3vw,40px);max-width:30em}
 .fiche-of ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}

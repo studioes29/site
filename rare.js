@@ -2,6 +2,7 @@
    À la souris ou au doigt, c'est le pointeur qui incline la carte. Les cartes ajoutées plus tard (rangées redessinées) sont prises en compte. */
 (() => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const v = /[?&]rare=(\w+)/.exec(location.search); if (v) document.documentElement.dataset.rare = v[1];  // essai : ?rare=or
   const C = new Map(); let n = 0;
   const io = calme ? null : new IntersectionObserver(es => es.forEach(e => { const c = C.get(e.target); if (c) c.vu = e.isIntersecting; }), { rootMargin: '80px' });
   const prends = el => {

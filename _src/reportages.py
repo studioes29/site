@@ -47,7 +47,7 @@ def textes(r, gal):
         return (t, 'Galerie de design graphique', lead, desc_t, t)
     if r['k'] == 'scene':
         f = FEST.get(i)
-        sous = 'Reportage photo de concert' + (', ' + f if f else '')
+        sous = 'Reportage photo de concert'
         lead = 'Le concert %s, photographié sur le vif%s : la scène, les lumières et le public, sans poses ni mise en scène.' % (de(t), ' au festival ' + lien_fest(f) if f else '')
         desc = 'Photos du concert %s%s par Studio ES : %d images prises sur le vif. Photographe de concert et de festival en Bretagne.' % (de(t), ' (' + f + ')' if f else '', n)
         return (t, sous, lead, desc, t + ' en concert' + (', ' + f if f else ''))

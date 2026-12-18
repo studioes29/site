@@ -74,7 +74,8 @@
   const va = a => { const h = a.getAttribute('href') || ''; if (h.startsWith('#')) { const t = document.querySelector(h); if (t) t.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); return; } if (a.target === '_blank') { window.open(a.href, '_blank', 'noopener'); return; } location.href = a.href; };
   liens.forEach(a => {
     a.addEventListener('pointerenter', () => montre(a)); a.addEventListener('focus', () => montre(a));
-    a.addEventListener('click', e => { e.preventDefault(); fermer(); setTimeout(() => va(a), calme ? 0 : 420); });
+    // vers une autre page : on part tout de suite, le menu reste en place jusqu'à l'arrivée (ni fermeture ni attente)
+    a.addEventListener('click', e => { const h = a.getAttribute('href') || ''; if (!h.startsWith('#') && a.target !== '_blank') return; e.preventDefault(); fermer(); setTimeout(() => va(a), calme ? 0 : 420); });
   });
   $$('.contact a', P).forEach(a => a.addEventListener('click', e => { e.preventDefault(); fermer(); setTimeout(() => va(a), calme ? 0 : 420); }));
 
@@ -96,7 +97,7 @@
     return `path('${p}Z')`;
   };
   const decoupe = c => {
-    const fen = $(':scope > .im', c) || $('.im', c), lg = $(':scope > .lab', c), ld = $(':scope > .lab-d', c); if (!fen) return;
+    const fen = $(':scope > .im', c) || $(':scope > .cc-w', c) || $('.im', c), lg = $(':scope > .lab', c), ld = $(':scope > .lab-d', c); if (!fen) return;
     const W = fen.offsetWidth, H = fen.offsetHeight, f = fen.offsetLeft, r = parseFloat(getComputedStyle(c).getPropertyValue('--r')) || 16;
     if (!W || !H) return;
     const t = el => el && { w: el.offsetWidth - f, h: el.offsetHeight - f };
@@ -161,7 +162,7 @@
     new MutationObserver(maj).observe(tq, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'hidden'] }); maj();
   }
   // l'encoche suit aussi le prix quand il change
-  const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b');  // (les cartes des rangées redessinées sont reprises plus bas)
+  const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b, .cc-f');  // (les cartes des rangées redessinées sont reprises plus bas)
   if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target.matches('.lab, .lab-d') ? e.target.parentElement : e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); $$(':scope > .lab, :scope > .lab-d', c).forEach(x => ro.observe(x)); }); }
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
   // « Voir tout » : toutes les cartes de la rangée, sur place, sans changer de page
@@ -172,6 +173,31 @@
     b.addEventListener('click', () => { const o = r.classList.toggle('sx-tout'); b.textContent = o ? 'Voir moins' : 'Voir tout'; if (!o) r.scrollIntoView({ block: 'nearest' }); cartes.forEach(decoupe); });
     new MutationObserver(utile).observe(r, { childList: true }); addEventListener('resize', utile); setTimeout(utile, 600);
   });
+  // contact : une carte à remplir. Elle s'appuie sur le formulaire de message du site (mêmes contrôles, même envoi).
+  const ct = $('#contact .ct'), src = $('#ecrire');
+  if (ct && src) {
+    const M = ['Photographie', 'Culture', 'Sites', 'Outils'];
+    const f = document.createElement('form'); f.className = 'cc'; f.noValidate = true; f.setAttribute('aria-label', 'Écrire au studio');
+    f.innerHTML = `<div class="cc-i"><div class="cc-r"><span class="cc-f">
+        <span class="cc-w"><span class="cc-m" role="group" aria-label="Votre projet concerne">${M.map(m => `<button type="button" aria-pressed="false">${m}</button>`).join('')}</span>
+        <textarea name="message" placeholder="Votre projet, en quelques lignes" aria-label="Votre projet" required></textarea>
+        <span class="cc-l"><input name="email" type="email" autocomplete="email" placeholder="Votre e-mail" aria-label="E-mail" required><input name="tel" type="tel" autocomplete="tel" placeholder="Téléphone (facultatif)" aria-label="Téléphone"></span></span>
+        <span class="lab"><input name="nom" type="text" autocomplete="name" placeholder="Votre nom" aria-label="Nom ou structure" required></span>
+        <span class="lab-d"><small>Réponse</small><em>sous 48&nbsp;h</em></span>
+        <button type="submit" class="cc-b" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </span><span class="cc-d" aria-hidden="true"><b>Bien reçu</b><span>Réponse sous 48&nbsp;heures.</span></span></div></div>`;
+    const cal = $('[data-cal]', ct), msg = $('[data-msg]', ct); if (msg) msg.remove();
+    ct.classList.add('ct-cc'); ct.prepend(f);
+    const dir = $('#contact .dir'); if (dir && cal) { const col = document.createElement('div'); col.className = 'cc-a'; ct.appendChild(col); col.appendChild(cal); col.appendChild(dir); }
+    $$('.cc-m button', f).forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+    let attente = false;
+    f.addEventListener('submit', e => { e.preventDefault();
+      const d = Object.fromEntries(new FormData(f)), m = $$('.cc-m [aria-pressed=true]', f).map(b => b.textContent);
+      src.nom.value = d.nom || ''; src.email.value = d.email || ''; src.tel.value = d.tel || ''; src.message.value = (m.length && d.message ? 'Projet : ' + m.join(', ') + '.\n\n' : '') + (d.message || '');
+      attente = true; src.requestSubmit(); setTimeout(() => { attente = false; }, 15000); });
+    src.addEventListener('reset', () => { if (!attente) return; attente = false; f.reset(); $$('.cc-m button', f).forEach(b => b.setAttribute('aria-pressed', 'false')); f.classList.add('envoyee'); setTimeout(() => f.classList.remove('envoyee'), 9000); });
+    const face = $('.cc-f', f); decoupe(face); if ('ResizeObserver' in window) new ResizeObserver(() => decoupe(face)).observe(face); if (document.fonts) document.fonts.ready.then(() => decoupe(face));
+  }
   // texte d'appui : il s'allume mot à mot au fil du défilement, comme le texte du studio sur l'accueil
   $$('.pv-c').forEach(el => {
     el.innerHTML = el.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');

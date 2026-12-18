@@ -19,6 +19,16 @@ html .rc.rare,html .fiche.rare{transform:perspective(1000px) rotate(var(--rot,0d
   background:conic-gradient(from var(--ang,0deg),rgba(255,255,255,.95),rgba(255,180,220,.75),rgba(255,230,150,.8),rgba(150,240,210,.75),rgba(150,190,255,.8),rgba(220,160,255,.75),rgba(255,255,255,.95));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* marqueur des cartes rares : les encoches du nom et du prix sont en nacre, quelle que soit la couleur des autres cartes de la rangée */
-html body .rare{color:#141414!important;
+html body .rare.rare.rare{color:#141414!important;
   background:linear-gradient(var(--dir,108deg),#f3e7ee,#e6eef6 22%,#eaf5ec 42%,#f7f1df 60%,#f1e6f3 80%,#e6eef6) var(--bx,40%) var(--by,40%)/320% 320%,#f4efe6!important;background-blend-mode:normal!important}
 html body .rare .lab *,html body .rare .lab-d *{color:#141414!important}
+/* sur une rubrique claire, la carte rare reste sombre : nacre noire */
+html body :is(section:not([data-dark]),.sec-pap) .rare.rare.rare{color:#F7F4EC!important;
+  background:linear-gradient(var(--dir,108deg),#201a22,#161b22 22%,#18211b 42%,#24201a 60%,#211a24 80%,#161b22) var(--bx,40%) var(--by,40%)/320% 320%,#151515!important}
+html body :is(section:not([data-dark]),.sec-pap) .rare :is(.lab,.lab-d) *{color:#F7F4EC!important}
+/* variante à comparer : encoches noires, texte or, liseré doré */
+html[data-rare=or] body :is(section,div) .rare.rare.rare{color:#E2C27A!important;background:#121212!important}
+html[data-rare=or] body .rare :is(.lab,.lab-d) *{color:#E2C27A!important}
+html[data-rare=or] body .rare :is(.lab b,.lab h3,.lab-d em){background:linear-gradient(var(--dir,108deg),#B8923E,#F4E3A6 calc(var(--mx,30%) - 8%),#FFF6D0 var(--mx,30%),#D9B25C calc(var(--mx,30%) + 14%),#A9822F) ;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important}
+html[data-rare=or] .rare>.reflet{background:conic-gradient(from var(--ang,0deg),#FFF2C4,#C79A3D,#F6DE9A,#9C7426,#FFE9A8,#C79A3D,#FFF2C4)}
+html[data-rare=or] .rare::after{opacity:.3}
