@@ -96,7 +96,7 @@
     return `path('${p}Z')`;
   };
   const decoupe = c => {
-    const fen = $('.im', c), lg = $(':scope > .lab', c), ld = $(':scope > .lab-d', c); if (!fen) return;
+    const fen = $(':scope > .im', c) || $('.im', c), lg = $(':scope > .lab', c), ld = $(':scope > .lab-d', c); if (!fen) return;
     const W = fen.offsetWidth, H = fen.offsetHeight, f = fen.offsetLeft, r = parseFloat(getComputedStyle(c).getPropertyValue('--r')) || 16;
     if (!W || !H) return;
     const t = el => el && { w: el.offsetWidth - f, h: el.offsetHeight - f };
@@ -150,8 +150,18 @@
       cs.forEach(c => io.observe(c));
     }
   });
+  // tarifs, essai « deck » : /tarifs/?deck ; les cartes choisies rejoignent la main, en éventail
+  const tq = $('.tq[data-tq]');
+  if (tq && /[?&]deck\b/.test(location.search)) {
+    tq.classList.add('deck');
+    const tb = $('.tb', tq), main = document.createElement('span'); main.className = 'main'; tb.prepend(main);
+    const maj = () => { tb.hidden = false; const L = $$('.tl-b[aria-pressed=true]', tq); main.style.setProperty('--n', L.length - 1);
+      const clef = L.map(b => b.parentElement.dataset.id).join(); if (clef === main.dataset.c) return; const avant = (main.dataset.c || '').split(','); main.dataset.c = clef;
+      main.innerHTML = L.length ? L.map((b, k) => `<i style="--k:${k};background-image:url(${$('img', b).getAttribute('src')})${avant.includes(b.parentElement.dataset.id) ? ';animation:none' : ''}"></i>`).join('') : '<em>Choisissez vos cartes</em>'; };
+    new MutationObserver(maj).observe(tq, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'hidden'] }); maj();
+  }
   // l'encoche suit aussi le prix quand il change
-  const cartes = $$('.rc, .grp > .of, .ck');
+  const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b');
   if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target.matches('.lab, .lab-d') ? e.target.parentElement : e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); $$(':scope > .lab, :scope > .lab-d', c).forEach(x => ro.observe(x)); }); }
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
   // « Voir tout » : toutes les cartes de la rangée, sur place, sans changer de page

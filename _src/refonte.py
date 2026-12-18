@@ -329,9 +329,13 @@ LIGNES = [
 ]
 def _px(n): return ('{:,}'.format(n)).replace(',', '&nbsp;') + E
 _TQ_IM = {'Culture': '/accueil/m_culture.webp', 'Photographie': '/accueil/m_photo.webp', 'Sites': '/accueil/m_sites.webp', 'Outils': '/accueil/m_outils.webp', 'Audit': '/p/t/fl-auto-photo-4.webp'}
+_TL_IM = {'bro': '/p/t/atrium-4.webp', 'cah': '/p/t/atrium-2.webp', 'dec': '/p/t/affiches-15.webp', 'evt': '/p/t/affiches-12.webp', 'pie': '/p/t/editions-1.webp',
+          'soi': '/p/t/danakil-2.webp', 'jou': '/p/t/pub-petites-folies-1.webp', 'vit': '/accueil/m_vitrine.webp', 'mes': '/accueil/m_sites.webp', 'sui': '/accueil/r_soute.webp',
+          'out': '/accueil/m_outils.webp', 'suo': '/accueil/r_plateforme.webp', 'aud': '/p/t/fl-auto-photo-4.webp', 'syn': '/accueil/m_synthese.webp'}
 def _ligne(k, lab, px, u, d, q, req, add):
     return ('<div class="tl" data-id="%s" data-p="%d" data-m="%d" data-d="%d" data-n="%s"%s%s%s>'
-            '<button type="button" class="tl-b" aria-pressed="false"><span class="tl-k" aria-hidden="true"></span><span class="tl-n">%s</span><b>%s%s%s</b></button>%s</div>') % (
+            '<button type="button" class="tl-b" aria-pressed="false"><span class="im" aria-hidden="true"><img src="' + _TL_IM.get(k, '/accueil/m_outils.webp') + '" alt="" loading="lazy"></span>'
+            '<span class="tl-k" aria-hidden="true"></span><span class="tl-n lab">%s</span><b class="lab-d">%s%s%s</b></button>%s</div>') % (
         k, px, 1 if u == 'par mois' else 0, d, lab.split(' :')[0].split(',')[0], ' data-req="%s"' % req if req else '', ' data-add="%s"' % add if add else '', ' data-q' if q else '',
         lab, 'dès ' if d else '', _px(px), ' ' + u if u else '',
         '<span class="tl-q" hidden><button type="button" data-d="-1" aria-label="Un de moins">−</button><output>1</output><button type="button" data-d="1" aria-label="Un de plus">+</button></span>' if q else '')
