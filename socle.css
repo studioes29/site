@@ -125,27 +125,28 @@ main section:not([data-dark]) .grp>.of:focus-visible{outline-color:var(--sx-noir
 @media (hover:hover){html body .grp>.of:not(.choisie):hover{filter:none;transform:perspective(900px) translateY(-6px) rotate(calc(var(--rot) * .6))}html body .grp>.of:hover .im img{transform:scale(1.04)}}
 
 /* carte rare : pleine image (la photo va jusqu'au bord), reflet holographique qui suit le doigt ou la souris, liseré brillant */
-html body .grp>.of.rare .im{inset:0!important;border-radius:23px!important}
-html body .grp>.of.rare .lab-d,html body .grp>.of.rare .lab{z-index:4}
-html body .grp>.of.rare::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;
+html body :is(.grp>.of,.rc).rare .im{inset:0!important;border-radius:23px!important}
+.rc.rare .lab{z-index:4}
+html body :is(.grp>.of,.rc).rare .lab-d,html body :is(.grp>.of,.rc).rare .lab{z-index:4}
+html body :is(.grp>.of,.rc).rare::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;
   box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 0 0 5px rgba(255,255,255,.08);
   background:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.42),rgba(255,255,255,.12) 22%,rgba(255,255,255,0) 52%);
   mix-blend-mode:soft-light}
-html body .grp>.of.rare::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:.65;mix-blend-mode:color-dodge;
+html body :is(.grp>.of,.rc).rare::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:.65;mix-blend-mode:color-dodge;
   background:repeating-linear-gradient(118deg,rgba(255,110,190,.0) 0%,rgba(255,110,190,.22) 6%,rgba(255,220,120,.2) 12%,rgba(120,240,200,.2) 18%,rgba(120,170,255,.22) 24%,rgba(200,130,255,.18) 30%,rgba(255,110,190,0) 36%);
   background-size:300% 300%;background-position:var(--bx,40%) var(--by,40%);
   -webkit-mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),#000 10%,rgba(0,0,0,.35) 55%,transparent 90%);mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),#000 10%,rgba(0,0,0,.35) 55%,transparent 90%);
   transition:opacity .6s}
-html body .grp>.of.rare:hover::after,html body .grp>.of.rare.choisie::after{opacity:.75}
-@media (hover:none){html body .grp>.of.rare::after{animation:holo 7s ease-in-out infinite alternate}html body .grp>.of.rare::before{animation:lueur 7s ease-in-out infinite alternate}}
+html body :is(.grp>.of,.rc).rare:hover::after,html body :is(.grp>.of,.rc).rare.choisie::after{opacity:.75}
+@media (hover:none){html body :is(.grp>.of,.rc).rare::after{animation:holo 7s ease-in-out infinite alternate}html body :is(.grp>.of,.rc).rare::before{animation:lueur 7s ease-in-out infinite alternate}}
 @keyframes holo{from{background-position:10% 10%}to{background-position:90% 90%}}
 @keyframes lueur{from{--mx:15%;--my:10%}to{--mx:85%;--my:70%}}
 /* liseré irisé qui tourne lentement autour de la carte rare */
-html body .grp>.of.rare .reflet{position:absolute;inset:0;z-index:5;border-radius:inherit;padding:2px;pointer-events:none;
+html body :is(.grp>.of,.rc).rare .reflet{position:absolute;inset:0;z-index:5;border-radius:inherit;padding:2px;pointer-events:none;
   background:conic-gradient(from var(--ang,0deg),rgba(255,255,255,.95),rgba(255,180,220,.75),rgba(255,230,150,.8),rgba(150,240,210,.75),rgba(150,190,255,.8),rgba(220,160,255,.75),rgba(255,255,255,.95));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
   animation:tourne 9s linear infinite;opacity:.9}
-html body .grp>.of.rare .reflet::after{content:"";position:absolute;inset:-6px;border-radius:inherit;filter:blur(10px);opacity:.35;background:inherit;-webkit-mask:none;mask:none}
+html body :is(.grp>.of,.rc).rare .reflet::after{content:"";position:absolute;inset:-6px;border-radius:inherit;filter:blur(10px);opacity:.35;background:inherit;-webkit-mask:none;mask:none}
 @keyframes tourne{to{--ang:360deg}}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @property --mx{syntax:"<percentage>";inherits:true;initial-value:30%}
@@ -155,28 +156,54 @@ html body .grp>.of.rare .reflet::after{content:"";position:absolute;inset:-6px;b
 html body .grp.grp3>.of.of{width:clamp(200px,15.5vw,236px)!important}
 html body .grp.grp3>.of h3{font-size:clamp(22px,1.8vw,26px)!important}
 html body .grp.grp3>.of .ds{font-size:12.5px!important}
-html body .grp>.of .im img[src*="pierceval-tattoo"]{object-position:90% 50%}
-/* carte Audit : une fiche de diagnostic en guise d'image */
-html body .grp>.of .im.im-au{background:var(--sx-nuit),#1b1b1a;background-blend-mode:screen;display:flex;align-items:flex-start;color:var(--sx-beige)}
-.im-au .fd{width:100%;padding:clamp(16px,1.4vw,20px) clamp(14px,1.3vw,18px) 0;font-size:11.5px;line-height:1.3}
-.im-au .fd p{margin:0}
-.im-au .fd-t{max-width:52%;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(14px,1.12vw,16px);letter-spacing:-.03em;line-height:1.05;padding-bottom:12px}
-.im-au .fd-t span{display:block;margin-top:4px;font-family:inherit;font-weight:400;font-size:11px;letter-spacing:0;opacity:.6}
-.im-au .fd-n{margin-top:clamp(14px,1.3vw,20px)!important;padding-top:12px;border-top:1px solid rgba(247,244,236,.16);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(40px,3.4vw,50px);letter-spacing:-.06em;line-height:.9;white-space:nowrap}
-.im-au .fd-n span{display:block;margin-top:8px;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:11.5px;letter-spacing:0;line-height:1.3;opacity:.7;white-space:normal}
-/* modules de chiffrage (Culture, Audit) : des cartes claires sur fond sombre, celles qu'on ne prend pas s'éteignent comme les formules */
-html body .sn-c.sn-c{border-radius:23px;background:var(--sx-doux),var(--sx-papier);background-blend-mode:multiply;color:var(--sx-noir);box-shadow:0 1px 1px rgba(0,0,0,.25),0 22px 34px -24px rgba(0,0,0,.8);transition:filter .5s var(--sx-dx),transform .6s var(--sx-dx),box-shadow .6s var(--sx-dx)}
-html body .sn-c.sn-c:not(:has(input:checked)){filter:saturate(.75) brightness(.72)}
-html body .sn-c.sn-c:has(input:checked){transform:translateY(-8px);box-shadow:0 2px 3px rgba(0,0,0,.25),0 34px 46px -26px rgba(0,0,0,.85)}
-html body .sn-c .sn-x{box-shadow:inset 0 0 0 1.5px currentColor}
-html body .sn-c .stp.sm button,html body .sn-c:has(input:checked) .stp.sm button{background:var(--sx-noir);color:var(--sx-beige)}
-html body .sn-c :is(.sn-p,.sn-s){border-color:rgba(20,20,20,.14)!important}
-html body .sn-c:has(input:focus-visible){outline:2px solid var(--sx-beige);outline-offset:5px}
-html body .sz-tot{border-radius:23px!important;background:var(--sx-doux),var(--sx-papier)!important;background-blend-mode:multiply!important;color:var(--sx-noir)!important}
-html body .ag .sz-au .sz-c,html body .sz-au .sz-c{border-radius:18px;background:var(--sx-doux),var(--sx-papier);background-blend-mode:multiply;color:var(--sx-noir);box-shadow:0 1px 1px rgba(0,0,0,.25),0 18px 28px -22px rgba(0,0,0,.8);transition:filter .5s var(--sx-dx)}
-html body .ag .sz-au .sz-c.off,html body .sz-au .sz-c.off{background:var(--sx-doux),var(--sx-papier);color:var(--sx-noir);box-shadow:none;filter:saturate(.75) brightness(.62)}
 /* rail posé dans le contenu : il déborde jusqu'aux bords de la section, la première carte reste calée sur le titre */
 main .w > .rail{margin-inline:calc(-1 * var(--side))}
+/* chiffrage en cartes (Saison, Audit) : compteurs et total à gauche, une carte par bloc à droite */
+.cz{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(10px,1.5vw,24px)}
+.cz-g{display:flex;flex-direction:column;gap:0;max-width:30em;padding-top:30px}
+.cz-q{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid rgba(247,244,236,.14)}
+.cz-q:first-child{border-top:1px solid rgba(247,244,236,.14)}
+.cz-q .d{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:clamp(18px,1.45vw,21px);letter-spacing:-.03em}
+.cz .stp{display:flex;align-items:center;gap:8px}
+.cz .stp button{width:38px;height:38px;border-radius:50%;border:0;background:var(--sx-beige);color:var(--sx-noir);font-size:18px;line-height:1;cursor:pointer;transition:transform .3s var(--sx-dx)}
+.cz .stp button:active{transform:scale(.92)}
+.cz .stp input{width:2.4em;border:0;background:none;color:inherit;text-align:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(28px,2.4vw,36px);letter-spacing:-.05em;-moz-appearance:textfield}
+.cz .stp input::-webkit-inner-spin-button,.cz .stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.cz-tot{margin-top:26px;padding:clamp(20px,1.8vw,26px);border-radius:23px;background:var(--sx-doux),var(--sx-papier);background-blend-mode:multiply;color:var(--sx-noir);display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.cz-tot p{margin:0}.cz-tot small{display:block;font-size:13px;opacity:.65;margin-bottom:4px}
+.cz-tot b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(40px,3.6vw,56px);letter-spacing:-.06em;line-height:.9;white-space:nowrap}
+.cz-tot .bt{background:var(--sx-noir)!important;color:var(--sx-beige)!important;border-color:var(--sx-noir)!important}
+.cz-n{margin:14px 0 0;font-size:13px;opacity:.6}
+.cz-c{display:flex;gap:clamp(16px,1.8vw,26px);padding:30px 8px 10px;align-items:flex-start}
+.ck-w{position:relative;flex:none;width:clamp(200px,15.5vw,236px)}
+.ck-w:nth-child(1){--rot:-2.2deg}.ck-w:nth-child(2){--rot:1.6deg}.ck-w:nth-child(3){--rot:-1deg}
+.ck{--f:10px;--r:16px;display:block;position:relative;aspect-ratio:.64;border-radius:23px;background:var(--sx-doux),var(--sx-papier);background-blend-mode:multiply;color:var(--sx-noir);cursor:pointer;
+  transform:rotate(var(--rot));box-shadow:0 1px 1px rgba(0,0,0,.25),0 22px 34px -24px rgba(0,0,0,.8);transition:transform .7s cubic-bezier(.19,1,.22,1),filter .6s cubic-bezier(.19,1,.22,1),box-shadow .7s cubic-bezier(.19,1,.22,1)}
+div.ck{cursor:default}
+.ck .im{position:absolute;inset:var(--f);border-radius:var(--r);overflow:hidden;background:#222}
+.ck .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ck .lab{position:absolute;left:0;bottom:0;z-index:2;width:86%;padding:13px 16px calc(var(--f) + 12px) calc(var(--f) + 13px)}
+.ck .lab b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(21px,1.75vw,25px);letter-spacing:-.05em;line-height:.95}
+.ck .lab>span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;opacity:.75}
+.ck .lab-d{position:absolute;right:0;top:0;z-index:2;text-align:right;padding:calc(var(--f) + 9px) calc(var(--f) + 12px) 10px 15px}
+.ck .lab-d small{display:block;font-size:11px;line-height:1.2;opacity:.65}
+.ck .lab-d em{display:block;font-style:normal;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(19px,1.55vw,23px);letter-spacing:-.04em;line-height:1.05;white-space:nowrap}
+.ck-x{position:absolute;left:calc(var(--f) + 10px);top:calc(var(--f) + 10px);z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(20,20,20,.5);box-shadow:inset 0 0 0 1.5px rgba(247,244,236,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .4s,box-shadow .4s}
+.ck-x::before,.ck-x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:var(--sx-beige);transition:transform .45s cubic-bezier(.19,1,.22,1),background .4s}
+.ck-x::after{transform:rotate(90deg)}
+.ck-i{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.ck-i:checked+.ck .ck-x{background:var(--sx-beige);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ck-i:checked+.ck .ck-x::before{width:7px;margin:1px 0 0 -6px;transform:rotate(45deg);background:var(--sx-noir)}
+.ck-i:checked+.ck .ck-x::after{width:12px;margin:-1px 0 0 -3px;transform:rotate(-50deg);background:var(--sx-noir)}
+.ck-i:focus-visible+.ck{outline:2px solid var(--sx-beige);outline-offset:5px}
+/* dans le devis : la carte se redresse et monte ; dehors, elle s'éteint */
+.ck-i:checked+.ck,.cz-au .ck:not(.off){transform:translateY(-12px) rotate(calc(var(--rot) * .25));box-shadow:0 2px 3px rgba(0,0,0,.25),0 38px 50px -26px rgba(0,0,0,.85)}
+.ck-i:not(:checked)+.ck,.cz-au .ck.off{filter:saturate(.7) brightness(.66)}
+@media (hover:hover){.ck-i:not(:checked)+.ck:hover{filter:saturate(.85) brightness(.85);transform:translateY(-5px) rotate(calc(var(--rot) * .6))}}
+.ck-t{margin:18px 4px 0;font-size:13px;line-height:1.5;opacity:.7;transition:opacity .5s}
+.ck-i:not(:checked)~.ck-t,.cz-au .ck.off~.ck-t{opacity:.38}
+/* texte d'appui qui s'allume mot à mot au défilement, comme sur l'accueil */
+.pv-c .m{opacity:.2;transition:opacity .5s cubic-bezier(.19,1,.22,1)}.pv-c .m.on{opacity:1}
 /* fiche de la formule choisie */
 .fiche-of{margin-top:clamp(26px,3vw,40px);max-width:30em}
 .fiche-of ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -193,10 +220,16 @@ main .w > .rail{margin-inline:calc(-1 * var(--side))}
   main section:has(> .w > .grp) > .w > .note{order:4}
   html body .grp.grp{overflow-x:auto!important;scroll-snap-type:x mandatory;overflow-y:hidden!important;overscroll-behavior-x:contain;margin:0 -18px!important;padding:26px 18px 32px!important;scrollbar-width:none}
   html body .grp.grp3>.of.of{width:68vw!important}
+  .cz{display:flex;flex-direction:column}
+  .cz-c{order:-1;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -18px;padding:26px 18px 30px;scrollbar-width:none}
+  .cz-c::-webkit-scrollbar{display:none}
+  .ck-w{width:64vw;scroll-snap-align:start;scroll-margin-left:18px}
+  .ck{--f:8px;--r:14px;border-radius:21px}
+  .cz-g{max-width:none;padding-top:6px}
   html body .grp>.of.of{width:68vw!important;--f:8px;--r:14px;border-radius:21px!important;scroll-snap-align:start;scroll-margin-left:18px}
-  html body .grp>.of.rare .im{border-radius:21px!important}
+  html body :is(.grp>.of,.rc).rare .im{border-radius:21px!important}
 }
-@media (prefers-reduced-motion:reduce){html body .grp>.of.rare::after,html body .grp>.of.rare::before,html body .grp>.of.rare .reflet{animation:none}}
+@media (prefers-reduced-motion:reduce){.ck,.pv-c .m{transition:none}html body :is(.grp>.of,.rc).rare::after,html body :is(.grp>.of,.rc).rare::before,html body :is(.grp>.of,.rc).rare .reflet{animation:none}}
 
 [data-dark] .ct .ca{background:var(--sx-doux),var(--sx-papier)!important;background-blend-mode:multiply!important;color:var(--sx-noir)!important;border:0!important;border-radius:20px!important}
 [data-dark] .ct .ca .tx span{color:rgba(20,20,20,.7)!important}

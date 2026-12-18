@@ -38,7 +38,7 @@ TR = [
     ('Matmatah', '#r=matmatah', '/p/t/matmatah-10.webp', 'photo', 'Concert'),
     ('La Soute', '/projets/la-soute/', '/projets/la-soute/img/cover-800.webp', 'web graph photo', 'Identité, saison culturelle et site'),
     ('Les Petites Folies', '#r=pub-petites-folies', '/p/t/pub-petites-folies-1.webp', 'photo', 'Festival'),
-    ('MJC La Marelle', '/projets/mjc-la-marelle/', '/projets/mjc-la-marelle/img/cover-800.webp', 'graph', 'Brochure de saison'),
+    ('MJC La Marelle', '/projets/mjc-la-marelle/', '/projets/mjc-la-marelle/img/cover-800.webp', 'graph', 'Saison culturelle 26/27'),
     ('L’Ellipse', '/projets/saisons-ellipse/', '/projets/saisons-ellipse/img/cover-800.webp', 'graph', 'Campagne, saison culturelle'),
     ('Campagnes de recrutement', '/projets/campagnes-de-recrutement/', '/projets/campagnes-de-recrutement/img/cover-800.webp', 'graph', 'Campagne, recrutement'),
     ('Budget participatif', '/projets/budget-participatif/', '/projets/budget-participatif/img/cover-800.webp', 'graph', 'Campagne, participation citoyenne'),

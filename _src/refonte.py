@@ -92,8 +92,8 @@ def _img(src):
 grands = '<div class="du rv">%s</div>' % ''.join('<a class="du-c" href="%s"><span class="du-i"><img src="%s" alt="%s, %s" loading="lazy"></span><span class="du-l"><b class="d">%s</b><span>%s</span><small>%s</small></span></a>' % (
     l, _img(im), t, k.lower(), t, k, liv) for t, l, im, k, liv in GRANDS)
 PETITS = [
-    ('MJC La Marelle', '/projets/mjc-la-marelle/', 'mjc-la-marelle', '#1F4A33', 'Maison des jeunes et de la culture', 'Brochure de saison'),
-    ('Atrium', '#r=atrium', 't/atrium-1', '#1F2A52', 'Scène de musiques actuelles', 'Brochure de saison et bâche'),
+    ('MJC La Marelle', '/projets/mjc-la-marelle/', 'mjc-la-marelle', '#1F4A33', 'Maison des jeunes et de la culture', 'Saison culturelle 26/27'),
+    ('Atrium', '#r=atrium', 't/atrium-1', '#1F2A52', 'Scène de musiques actuelles', 'Saison culturelle 25/26'),
     ('Fest’in d’mouettes', '/projets/festin-d-mouettes/', 'festin-d-mouettes', '#E5397B', 'Festival', 'Affiches, dépliant et réseaux'),
     ('Affiches', '#r=affiches', 't/affiches-6', '#2E2B28', 'Sélection', 'Galerie'),
 ]
@@ -102,33 +102,41 @@ def _ix(t, lien, img, coul, k, liv):
     return '<a class="ix-r rv" href="%s"%s><b class="d">%s</b><span>%s</span><span>%s</span><span class="ix-i"><img src="%s" alt="" loading="lazy"></span></a>' % (
         '/%s/' % g if g else lien, ' data-r="%s"' % g if g else '', t, k, liv, '/p/%s.webp' % img if '/' in img else '/p/n/%s.webp' % img)
 index_cu = '<div class="ix">%s</div>' % ''.join(_ix(*x) for x in PETITS)
-SCENE_CU = [('helena', 'Helena', '/p/t/helena-2.webp'), ('franglish', 'Franglish', '/p/t/franglish-5.webp'), ('rimk', 'Rim’K', '/p/t/rimk-1.webp'),
-            ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp')]
-_rc = lambda l, r, im, t, k: '<a class="rc" href="%s"%s><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (l, ' data-r="%s"' % r if r else '', im, t, k)
-sur_scene = ''.join(_rc('/%s/' % r, r, im, t, 'Concert') for r, t, im in SCENE_CU)
+SCENE_CU = [('helena', 'Helena', '/p/t/helena-2.webp', 1), ('franglish', 'Franglish', '/p/t/franglish-5.webp', 0), ('rimk', 'Rim’K', '/p/t/rimk-1.webp', 1),
+            ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp', 0)]
+_rc = lambda l, r, im, t, k, rare=0: '<a class="rc%s" href="%s"%s><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (' rare' if rare else '', l, ' data-r="%s"' % r if r else '', im, t, k)
+sur_scene = ''.join(_rc('/%s/' % r, r, im, t, 'Concert', ra) for r, t, im, ra in SCENE_CU)
 
 _li = lambda L: '<ul class="sn-l">' + ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in L) + '</ul>'
 def _col(k, titre, ds, prix, extra='', coche=False):
     # une colonne du module : toute la carte se coche, la case en haut à droite montre l'état
     return ('<div class="sn-c"><label class="sn-h"><input type="checkbox" id="sz-%s" data-b="%s"%s><span class="sn-x" aria-hidden="true"></span><b class="d">%s</b><span>%s</span></label>%s'
             '<p class="sn-p"><em data-px="%s">%s</em></p></div>') % (k, k, ' checked' if coche else '', titre, ds, extra, k, prix)
-saison = ('<div class="sn rv" data-sz>'
-  '<div class="sn-q"><p class="d"><label for="sz-n">Événements à annoncer</label></p>' + regle('sz-n', 10, 1, 60, 'Nombre d’événements') + '</div>'
-  '<div class="sn-b">'
-  + _col('bro', 'Brochure de saison', 'Jusqu’à 28 pages, puis 180' + E + ' par cahier de 4 pages.', '1&nbsp;490' + E,
-         _li(['Mise en page complète', 'Vos relectures comprises', 'Fichier aux normes de votre imprimeur', 'Suivi du bon à tirer']), True)
-  + _col('dec', 'Déclinaisons', '10 événements compris, puis 75' + E + ' par événement.', '1&nbsp;490' + E,
-         '<div class="sn-d"><p>Pour la saison</p>' + _li(['Affiche', 'Programme de poche', 'Annonce sur vos réseaux', 'Habillage de vos comptes', 'Bannières du site et de la billetterie', 'Gabarits'])
-         + '<p>Pour chaque événement</p>' + _li(['Affiche', 'Publication', 'Story', 'Vignette pour le site', 'Visuel pour écran']) + '</div>')
-  + _col('ph', 'Photographie de scène', '350' + E + ' la soirée.', '0' + E,
-         _li(['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Sélection livrée sous trois jours'])
-         + '<div class="sn-s"><span>Soirées</span>' + regle('sz-p', 0, 0, 24, 'Nombre de soirées photographiées', ' sm') + '</div>')
-  + '</div>'
-  '<div class="sz-tot"><p><small>Votre saison</small><b class="d" data-tot>1&nbsp;490' + E + '</b></p><button type="button" class="bt" data-est data-g="Design graphique">Demander ce devis ' + AR + '</button></div>'
-  '</div>')
+def carte_ck(k, titre, ds, prix, img, txt='', coche=None, px_avant='', attr=''):
+    # carte de chiffrage : la photo, le nom dans l'encoche du bas, le prix dans celle du haut ; cochée, elle entre dans le devis
+    if coche is None:
+        tete, fin, tag = '<div class="ck"%s>' % attr, '</div>', ''
+    else:
+        tete = '<input type="checkbox" class="ck-i" id="sz-%s" data-b="%s"%s><label class="ck" for="sz-%s">' % (k, k, ' checked' if coche else '', k)
+        fin, tag = '</label>', '<span class="ck-x" aria-hidden="true"></span>'
+    return ('<div class="ck-w">' + tete + '<span class="im"><img src="%s" alt="" loading="lazy"></span>%s'
+            '<span class="lab"><b class="d">%s</b><span>%s</span></span><span class="lab-d">%s<em data-px="%s">%s</em></span>' + fin
+            + ('<p class="ck-t">%s</p>' % txt if txt else '') + '</div>') % (img, tag, titre, ds, '<small>%s</small>' % px_avant if px_avant else '', k, prix)
+saison = ('<div class="cz rv" data-sz><div class="cz-g">'
+  '<div class="cz-q"><p class="d"><label for="sz-n">Événements à annoncer</label></p>' + regle('sz-n', 10, 1, 60, 'Nombre d’événements') + '</div>'
+  '<div class="cz-q"><p class="d"><label for="sz-p">Soirées photographiées</label></p>' + regle('sz-p', 0, 0, 24, 'Nombre de soirées photographiées') + '</div>'
+  '<div class="cz-tot"><p><small>Votre saison</small><b class="d" data-tot>1&nbsp;490' + E + '</b></p><button type="button" class="bt" data-est data-g="Design graphique">Demander ce devis ' + AR + '</button></div>'
+  '</div><div class="cz-c">'
+  + carte_ck('bro', 'Brochure de saison', 'Jusqu’à 28 pages.', '1&nbsp;490' + E, '/p/t/atrium-4.webp',
+             'Au-delà de 28 pages, 180' + E + ' par cahier de 4 pages. Mise en page complète, vos relectures comprises, fichier aux normes de votre imprimeur et suivi du bon à tirer.', True)
+  + carte_ck('dec', 'Déclinaisons', '10 événements compris.', '1&nbsp;490' + E, '/p/t/affiches-15.webp',
+             'Puis 75' + E + ' par événement. Pour la saison : affiche, programme de poche, annonce sur vos réseaux, habillage de vos comptes, bannières du site et de la billetterie, gabarits. Pour chaque événement : affiche, publication, story, vignette pour le site, visuel pour écran.', False)
+  + carte_ck('ph', 'Photographie de scène', '350' + E + ' la soirée.', '0' + E, '/p/t/danakil-2.webp',
+             'Prise de vue, traitement et trajet, droits d’utilisation inclus, sélection livrée sous trois jours.', False)
+  + '</div></div>')
 
 REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/affiche.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/saisons-ellipse/', '', '/projets/saisons-ellipse/img/s23.webp', 'Centre culturel'),
-           ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/p1.webp', 'Brochure de saison'), ('Atrium', '/projets/atrium/', '', '/p/t/atrium-4.webp', 'Brochure et bâche'),
+           ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/p1.webp', 'Saison culturelle 26/27'), ('Atrium', '/projets/atrium/', '', '/p/t/atrium-5.webp', 'Saison culturelle 25/26'),
            ('Fest’in d’mouettes', '/projets/festin-d-mouettes/', '', '/projets/festin-d-mouettes/img/f23.webp', 'Festival'), ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
 real_cu = ''.join(_rc(l, r, im, t, k) for t, l, r, im, k in REAL_CU)
 cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets/la-soute/img/affiche.webp" alt=""><img class="b" src="/projets/mjc-la-marelle/img/p1.webp" alt="">'
@@ -202,7 +210,7 @@ vit_outils = vitrine()
 VITRINE = _VIT
 apercu = re.search(r'<div class="ae rv" id="apercu".*?<script src="/apercu.js[^>]*></script>\s*</div>', wb, re.S).group(0).replace('de la formule Essentiel', 'de la formule Vitrine').replace('href="#web"', 'href="#offre"')
 cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois : hébergement et nom de domaine, un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
-    carte_of('Vitrine', 'Une page à votre identité. Le prix monte avec le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/projets/pierceval-tattoo/img/cover-800.webp', '', 'Démarrer mon site', 'data-est data-k="site"', 'dès'),
+    carte_of('Vitrine', 'Une page à votre identité. Le prix monte avec le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/projets/pierceval-tattoo/img/id-vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"', 'dès'),
     carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/m_sites.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
 _V = {v[0]: v for v in _VIT}
 def _pj(k, ar_, ims):
@@ -235,8 +243,8 @@ FQ_OU = [
 real_ou = projets([_pj('flouz', '4/5', ['/projets/flouz/img/%s-800.webp' % x for x in ('tableau', 'budget', 'objectifs')]),
                    _pj('plateforme', '16/10', _d('plateforme-interne', ['maintenant', 'prospection', 'clients', 'argent']))])
 # l'audit : une troisième carte, en négatif des deux autres
-carte_au = ('<article class="of ph au rv" data-fm="Audit (dès 450 € par service)"><div class="im im-au" aria-hidden="true"><div class="fd"><p class="fd-t">Diagnostic<span>Service RH</span></p>'
-            '<p class="fd-n">13&nbsp;h<span>par mois, sur trois tâches</span></p></div></div><div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Avant l’outil : une demi-journée dans chaque service pour dire lesquels en ont besoin.</p>'
+carte_au = ('<article class="of ph au rv" data-fm="Audit (dès 450 € par service)"><div class="im"><img src="/p/t/fl-auto-photo-4.webp" alt="" loading="lazy"></div>'
+            '<div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Avant l’outil : une demi-journée dans chaque service pour dire lesquels en ont besoin.</p>'
             '<p class="px"><small>dès</small><b class="prix">450</b><span class="u">€ par service</span></p><ul class="inc">%s</ul>'
             '<div class="pied"><a class="bt sm" href="/audit/">Voir l’audit %s</a></div></div></article>') % (
     ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in ['Sur place, avec les agents', 'Une fiche de diagnostic par service', 'Une synthèse à partir de deux services']), AR)
@@ -276,11 +284,16 @@ recu = ('<div class="rcv rv"><ol class="rcv-l">%s</ol>'
     ('Une demi-journée par service', 'Sur place, avec les agents qui font le travail.'),
     ('Une fiche de diagnostic', 'Par service : tâches relevées, temps passé, outil proposé et son prix.'),
     ('Une synthèse', 'À partir de deux services, une restitution à la direction.')])
-audit = ('<div class="sz sz-au rv" data-au><div class="sz-g"><div class="sz-q"><p class="d"><label for="au-n">Services à auditer</label></p>' + regle('au-n', 1, 1, 30, 'Nombre de services') + '</div>'
-         '<div class="sz-b"><div class="sz-c"><span class="sz-t"><b class="d">Audit des services</b><span>450' + E + ' par service : une demi-journée sur place et sa fiche de diagnostic.</span></span><em data-px="sv">450' + E + '</em></div>'
-         '<div class="sz-c" data-syn><span class="sz-t"><b class="d">Synthèse et restitution</b><span>À partir de deux services.</span></span><em data-px="sy">0' + E + '</em></div></div></div>'
-         '<div class="sz-r"><div class="sz-tot"><p><small>Votre audit</small><b class="d" data-tot>450' + E + '</b></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div>'
-         '<ul class="sz-n"><li>Les outils retenus sont chiffrés à part, à partir de 490' + E + '.</li></ul></div></div>')
+audit = ('<div class="cz cz-au rv" data-au><div class="cz-g">'
+         '<div class="cz-q"><p class="d"><label for="au-n">Services à auditer</label></p>' + regle('au-n', 1, 1, 30, 'Nombre de services') + '</div>'
+         '<div class="cz-tot"><p><small>Votre audit</small><b class="d" data-tot>450' + E + '</b></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div>'
+         '<p class="cz-n">Les outils retenus sont chiffrés à part, à partir de 490' + E + '.</p>'
+         '</div><div class="cz-c">'
+         + carte_ck('sv', 'Audit des services', 'Une demi-journée sur place et sa fiche de diagnostic.', '450' + E, '/p/t/fl-auto-photo-4.webp',
+                    '450' + E + ' par service : les tâches relevées avec ceux qui les font, le temps passé, l’outil proposé et son prix.')
+         + carte_ck('sy', 'Synthèse et restitution', 'À partir de deux services.', '0' + E, '/p/t/fl-auto-photo-8.webp',
+                    'Une restitution à la direction : ce qui revient d’un service à l’autre, et par où commencer.', attr=' data-syn')
+         + '</div></div>')
 au_act = '<div class="mh-ac"><a class="bt" href="#offre">Chiffrer mon audit %s</a></div>' % AR
 au = entete('Audit', 'L’audit', 'avant l’outil.', 'Une demi-journée dans chaque service pour relever les tâches répétitives et dire, par écrit, lesquelles un outil peut alléger.',
             ' u-noir mh-wb-s', FG('Audit', 'right:-3vw;font-size:calc(var(--fg-t) * 1.15)'), '', au_act, True)

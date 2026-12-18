@@ -141,7 +141,7 @@
     }
   });
   // carte rare : le reflet suit la souris (ou le doigt), la carte s'incline à peine
-  $$('.grp > .of.rare').forEach(c => {
+  $$('.grp > .of.rare, .rc.rare').forEach(c => {
     const rf = document.createElement('i'); rf.className = 'reflet'; rf.setAttribute('aria-hidden', 'true'); c.appendChild(rf);
     let raf = 0, cible = null;
     const pose = () => { raf = 0; if (!cible) { c.style.removeProperty('--tx'); c.style.removeProperty('--ty'); return; }
@@ -151,7 +151,15 @@
     c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); cible = { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) }; if (!raf) raf = requestAnimationFrame(pose); });
     c.addEventListener('pointerleave', () => { cible = null; if (!raf) raf = requestAnimationFrame(pose); });
   });
-  const cartes = $$('.rc, .grp > .of');
-  if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); }); }
+  // l'encoche suit aussi le prix quand il change
+  const cartes = $$('.rc, .grp > .of, .ck');
+  if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target.matches('.lab, .lab-d') ? e.target.parentElement : e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); $$(':scope > .lab, :scope > .lab-d', c).forEach(x => ro.observe(x)); }); }
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
+  // texte d'appui : il s'allume mot à mot au fil du défilement, comme le texte du studio sur l'accueil
+  $$('.pv-c').forEach(el => {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="m">${w}</span>`).join(' ');
+    const mots = $$('.m', el); let pas = 0;
+    const allume = () => { pas = 0; const r = el.getBoundingClientRect(), H = innerHeight, p = calme ? 1 : Math.min(1, Math.max(0, (H * .82 - r.top) / (r.height + H * .35))), n = Math.round(p * mots.length); mots.forEach((m, i) => m.classList.toggle('on', i < n)); };
+    addEventListener('scroll', () => { if (!pas) pas = requestAnimationFrame(allume); }, { passive: true }); allume();
+  });
 })();
