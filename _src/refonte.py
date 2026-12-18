@@ -210,7 +210,7 @@ vit_outils = vitrine()
 VITRINE = _VIT
 apercu = re.search(r'<div class="ae rv" id="apercu".*?<script src="/apercu.js[^>]*></script>\s*</div>', wb, re.S).group(0).replace('de la formule Essentiel', 'de la formule Vitrine').replace('href="#web"', 'href="#offre"')
 cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois : hébergement et nom de domaine, un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
-    carte_of('Vitrine', 'Une page à votre identité. Le prix monte avec le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/m_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"', 'dès'),
+    carte_of('Vitrine', 'Une page à votre identité. Le prix évolue selon le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/m_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"', 'dès'),
     carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/m_sites.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
 _V = {v[0]: v for v in _VIT}
 def _pj(k, ar_, ims):
@@ -291,7 +291,7 @@ audit = ('<div class="cz cz-au rv" data-au><div class="cz-g">'
          '</div><div class="cz-c">'
          + carte_ck('sv', 'Audit des services', 'Une demi-journée sur place et sa fiche de diagnostic.', '450' + E, '/p/t/fl-auto-photo-4.webp',
                     '450' + E + ' par service : les tâches relevées avec ceux qui les font, le temps passé, l’outil proposé et son prix.')
-         + carte_ck('sy', 'Synthèse et restitution', 'À partir de deux services.', '0' + E, '/p/t/fl-auto-photo-11.webp',
+         + carte_ck('sy', 'Synthèse et restitution', 'À partir de deux services.', '0' + E, '/accueil/m_synthese.webp',
                     'Une restitution à la direction : ce qui revient d’un service à l’autre, et par où commencer.', attr=' data-syn')
          + '</div></div>')
 au_act = '<div class="mh-ac"><a class="bt" href="#offre">Chiffrer mon audit %s</a></div>' % AR

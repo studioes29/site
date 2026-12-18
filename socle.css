@@ -202,7 +202,7 @@ div.ck{cursor:default}
 .ck-i:checked+.ck,.cz-au .ck:not(.off){transform:translateY(-12px) rotate(calc(var(--rot) * .25));box-shadow:0 2px 3px rgba(0,0,0,.25),0 38px 50px -26px rgba(0,0,0,.85)}
 .ck-i:not(:checked)+.ck,.cz-au .ck.off{filter:saturate(.7) brightness(.66)}
 @media (hover:hover){.ck-i:not(:checked)+.ck:hover{filter:saturate(.85) brightness(.85);transform:translateY(-5px) rotate(calc(var(--rot) * .6))}}
-.ck-t{margin:18px 4px 0;font-size:13px;line-height:1.5;opacity:.7;transition:opacity .5s}
+.ck-t{text-wrap:pretty;margin:18px 4px 0;font-size:13px;line-height:1.5;opacity:.7;transition:opacity .5s}
 .ck-i:not(:checked)~.ck-t,.cz-au .ck.off~.ck-t{opacity:.38}
 /* texte d'appui qui s'allume mot à mot au défilement, comme sur l'accueil */
 .pv-c .m{opacity:.2;transition:opacity .5s cubic-bezier(.19,1,.22,1)}.pv-c .m.on{opacity:1}

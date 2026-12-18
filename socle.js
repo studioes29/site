@@ -3,6 +3,15 @@
 (() => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // typographie : un petit mot (de, et, à, ou…) ne reste jamais seul en fin de ligne, il suit le mot d'après
+  {
+    const RE = /(^|[\s(«])((?:de|des|du|d’un|d’une|et|ou|à|au|aux|en|la|le|les|un|une|sur|par|pour|avec|sans|dès|puis|vos|votre|nos|notre|sa|son|ses|ce|ces|qui|que|il|est|ne|se)) (?=\S)/gi;
+    const lie = n => { let t = n.nodeValue, u; do { u = t; t = t.replace(RE, '$1$2\u00a0'); } while (t !== u); if (t !== n.nodeValue) n.nodeValue = t; };
+    document.querySelectorAll('h1, h2, h3, .lab, .ds, .inc li, .ck-t, .cz-q label, .lead, .manif, .note, .fq-i summary, .q button, .sec-t, .obj, .fiche, .ca, .mh p, .hero p, summary').forEach(el => {
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) lie(n);
+    });
+  }
   const R = document.documentElement, P = $('#panneau'), top = $('.top');
   if (!P || !top) return;
   const carte = $('main > section, main > .ag > section, main > .mh') || document.body;
@@ -158,7 +167,7 @@
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
   // texte d'appui : il s'allume mot à mot au fil du défilement, comme le texte du studio sur l'accueil
   $$('.pv-c').forEach(el => {
-    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="m">${w}</span>`).join(' ');
+    el.innerHTML = el.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');
     const mots = $$('.m', el); let pas = 0;
     const allume = () => { pas = 0; const r = el.getBoundingClientRect(), H = innerHeight, p = calme ? 1 : Math.min(1, Math.max(0, (H * .82 - r.top) / (r.height + H * .35))), n = Math.round(p * mots.length); mots.forEach((m, i) => m.classList.toggle('on', i < n)); };
     addEventListener('scroll', () => { if (!pas) pas = requestAnimationFrame(allume); }, { passive: true }); allume();

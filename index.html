@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-VKhFd1rftqTBvcG6yR7avSs0dFx6FP2MgQtsTB5DI/Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-dIoyT45HQVNTlZWYk+enheNUPa1/NmmV1gOfui13pmo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio ES · Saisons culturelles, photographie, sites et outils</title>
 <meta name="description" content="Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.">
@@ -445,6 +445,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], R = document.documentElement, table = $('#table'), carte = $('#carte');
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // typographie : un petit mot (de, et, à, ou…) ne reste jamais seul en fin de ligne, il suit le mot d'après
+  {
+    const RE = /(^|[\s(«])((?:de|des|du|d’un|d’une|et|ou|à|au|aux|en|la|le|les|un|une|sur|par|pour|avec|sans|dès|puis|vos|votre|nos|notre|sa|son|ses|ce|ces|qui|que|il|est|ne|se)) (?=\S)/gi;
+    document.querySelectorAll('h1, h2, h3, p, .lab, li, button, a').forEach(el => {
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { let s = n.nodeValue, u; do { u = s; s = s.replace(RE, '$1$2\u00a0'); } while (s !== u); if (s !== n.nodeValue) n.nodeValue = s; }
+    });
+  }
   const borne = (v, a, b) => Math.min(b, Math.max(a, v)), rad = Math.PI / 180, DOUX = 'cubic-bezier(.22,1,.36,1)', E = 'cubic-bezier(.72,0,.18,1)';
   R.classList.add('js');
 
@@ -826,7 +834,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 
   // le studio : le texte s'allume mot à mot au fil du défilement
   const manif = $('#manif');
-  manif.innerHTML = manif.textContent.trim().split(/\s+/).map(w => `<span class="m">${w}</span>`).join(' ');
+  manif.innerHTML = manif.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');
   const motsM = [...manif.querySelectorAll('.m')]; let mPas = 0;
   const allume = () => { mPas = 0; const r = manif.getBoundingClientRect(), H = innerHeight, p = calme ? 1 : Math.min(1, Math.max(0, (H * .82 - r.top) / (r.height + H * .35))), n = Math.round(p * motsM.length); motsM.forEach((m, i) => m.classList.toggle('on', i < n)); };
   addEventListener('scroll', () => { if (!mPas) mPas = requestAnimationFrame(allume); }, { passive: true }); allume();
