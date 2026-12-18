@@ -2,15 +2,14 @@
 .rare .im,.rare .fen{inset:0!important;border-radius:inherit!important}
 .rare .lab,.rare .lab-d{z-index:4}
 html .rc.rare,html .fiche.rare{transform:perspective(1000px) rotate(var(--rot,0deg)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))!important;transition:box-shadow .6s!important;will-change:transform}
-/* reflet spéculaire : une large nappe douce et son cœur vif, plus un halo */
-.rare::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:.7;
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.62),inset 0 0 0 5px rgba(255,255,255,.07),inset 0 14px 22px -16px rgba(255,255,255,.5);
+/* reflet spéculaire : une nappe très large et douce, sans arête, plus un halo diffus */
+.rare::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),inset 0 14px 22px -16px rgba(255,255,255,.35);
   background:
-    linear-gradient(108deg,transparent calc(var(--sx,-40%) - 34%),rgba(255,255,255,.07) calc(var(--sx,-40%) - 20%),rgba(255,255,255,.26) calc(var(--sx,-40%) - 5%),rgba(255,255,255,.74) var(--sx,-40%),rgba(255,255,255,.2) calc(var(--sx,-40%) + 6%),rgba(255,255,255,.05) calc(var(--sx,-40%) + 18%),transparent calc(var(--sx,-40%) + 30%)),
-    linear-gradient(108deg,transparent calc(var(--sx,-40%) + 33%),rgba(255,255,255,.2) calc(var(--sx,-40%) + 36%),transparent calc(var(--sx,-40%) + 40%)),
-    radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.36),rgba(255,255,255,.08) 26%,rgba(255,255,255,0) 58%)}
+    linear-gradient(var(--dir,108deg),transparent calc(var(--sx,-60%) - 62%),rgba(255,255,255,.05) calc(var(--sx,-60%) - 44%),rgba(255,255,255,.16) calc(var(--sx,-60%) - 24%),rgba(255,255,255,.34) calc(var(--sx,-60%) - 6%),rgba(255,255,255,.4) var(--sx,-60%),rgba(255,255,255,.3) calc(var(--sx,-60%) + 8%),rgba(255,255,255,.12) calc(var(--sx,-60%) + 28%),rgba(255,255,255,.04) calc(var(--sx,-60%) + 46%),transparent calc(var(--sx,-60%) + 62%)),
+    radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.26),rgba(255,255,255,.07) 30%,rgba(255,255,255,0) 64%)}
 /* film holographique : l'arc-en-ciel couvre toute la carte et se décale avec l'inclinaison, sur une trame fine de feuille métallisée */
-.rare::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:.8;mix-blend-mode:color-dodge;
+.rare::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:.55;mix-blend-mode:color-dodge;
   background:
     repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
     repeating-linear-gradient(118deg,rgba(255,90,180,.0) 0%,rgba(255,90,180,.2) 5%,rgba(255,215,110,.2) 10%,rgba(110,240,190,.2) 15%,rgba(110,165,255,.22) 20%,rgba(195,120,255,.2) 25%,rgba(255,90,180,0) 30%);
@@ -19,3 +18,7 @@ html .rc.rare,html .fiche.rare{transform:perspective(1000px) rotate(var(--rot,0d
 .rare>.reflet{position:absolute;inset:0;z-index:5;border-radius:inherit;padding:2px;pointer-events:none;opacity:.95;
   background:conic-gradient(from var(--ang,0deg),rgba(255,255,255,.95),rgba(255,180,220,.75),rgba(255,230,150,.8),rgba(150,240,210,.75),rgba(150,190,255,.8),rgba(220,160,255,.75),rgba(255,255,255,.95));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* marqueur des cartes rares : les encoches du nom et du prix sont en nacre, quelle que soit la couleur des autres cartes de la rangée */
+html body .rare{color:#141414!important;
+  background:linear-gradient(var(--dir,108deg),#f3e7ee,#e6eef6 22%,#eaf5ec 42%,#f7f1df 60%,#f1e6f3 80%,#e6eef6) var(--bx,40%) var(--by,40%)/320% 320%,#f4efe6!important;background-blend-mode:normal!important}
+html body .rare .lab *,html body .rare .lab-d *{color:#141414!important}

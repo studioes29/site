@@ -161,7 +161,7 @@
     new MutationObserver(maj).observe(tq, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'hidden'] }); maj();
   }
   // l'encoche suit aussi le prix quand il change
-  const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b');
+  const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b');  // (les cartes des rangées redessinées sont reprises plus bas)
   if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target.matches('.lab, .lab-d') ? e.target.parentElement : e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); $$(':scope > .lab, :scope > .lab-d', c).forEach(x => ro.observe(x)); }); }
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
   // « Voir tout » : toutes les cartes de la rangée, sur place, sans changer de page

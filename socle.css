@@ -228,6 +228,22 @@ html body .tk{border-radius:23px;background:var(--sx-nuit),var(--sx-noir);backgr
 @media (max-width:860px){.tq.deck .tl{width:46vw}.tq.deck .tq-r{margin:0 -18px -30px;padding:18px 18px 50px}.tq.deck .tb .main i{width:30px;height:46px;margin-left:-14px}.tq.deck .tb .main{height:48px}}
 /* ni flèche ni barre de rafale sur les cartes */
 .rc .im::after,.of .im::after{display:none!important}.rafale{display:none!important}
+/* d'une page à l'autre : pas de fondu enchaîné (le menu se superposait à la page suivante) */
+@view-transition{navigation:none}
+/* galeries de reportage : photos aux coins arrondis, « Autres reportages » en rangée de cartes */
+.gp-g{column-gap:clamp(10px,1.1vw,16px)!important;padding-top:clamp(14px,2vw,28px)!important}
+.gp-g a,.gp-g button{display:block;border-radius:18px!important;overflow:hidden;margin-bottom:clamp(10px,1.1vw,16px)!important;break-inside:avoid;box-shadow:0 1px 1px rgba(0,0,0,.3),0 22px 30px -22px rgba(0,0,0,.8)}
+.gp-g a img,.gp-g a:hover img,.gp-g a:hover{border-radius:18px!important}
+.gp-g .une,.gp-g a.une img{border-radius:23px!important}
+.gp-g .une{background:none!important;box-shadow:none!important;overflow:visible!important}
+.gp-g .une img{background:none!important;border-radius:23px!important;display:block;box-shadow:0 1px 1px rgba(0,0,0,.3),0 26px 36px -24px rgba(0,0,0,.85)}
+html body .gp-f{background:none!important;color:inherit!important;padding:clamp(26px,3vw,44px) 0 0!important;margin:0!important;border-top:1px solid rgba(247,244,236,.14);border-radius:0!important;margin-top:clamp(20px,2.5vw,36px)!important}
+html body .gp-f p{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,48px)!important;letter-spacing:-.05em;line-height:1}
+.rp-a .sous{display:block!important;margin-bottom:clamp(18px,2vw,30px)}
+.rp-a .sous h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(44px,6vw,88px)!important;letter-spacing:-.06em;line-height:.9;margin:0}
+.rp-sim{display:flex!important;gap:clamp(10px,1.1vw,14px)!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--side));padding:16px var(--side) 48px;margin-bottom:-34px;background:none!important}
+.rp-sim .rc{width:clamp(220px,19vw,270px)!important;flex:none}
+@media (max-width:760px){.rp-sim .rc{width:64vw!important}}
 /* fiche de la formule choisie */
 .fiche-of{margin-top:clamp(26px,3vw,40px);max-width:30em}
 .fiche-of ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
