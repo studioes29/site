@@ -47,13 +47,13 @@
       if (c.p) { ca = (c.p.x - .5) * 2; cb = (c.p.y - .5) * 2; }
       ca = Math.max(-1.2, Math.min(1.2, ca)); cb = Math.max(-1.2, Math.min(1.2, cb));
       const k = c.p ? .14 : .06; c.a += (ca - c.a) * k; c.b += (cb - c.b) * k;
-      const fort = c.p ? 1.6 : 1;
+      const fort = c.p ? 1.5 : 1;
       s.setProperty('--dir', (108 + c.b * 16).toFixed(1) + 'deg');
       s.setProperty('--ty', (c.a * 4.5 * fort).toFixed(2) + 'deg'); s.setProperty('--tx', (-c.b * 3.2 * fort).toFixed(2) + 'deg');
       s.setProperty('--sx', (50 + c.a * 78).toFixed(1) + '%');
       s.setProperty('--mx', (50 + c.a * 44).toFixed(1) + '%'); s.setProperty('--my', (38 + c.b * 34).toFixed(1) + '%');
       s.setProperty('--bx', (50 + c.a * 46).toFixed(1) + '%'); s.setProperty('--by', (50 + c.b * 40).toFixed(1) + '%');
-      s.setProperty('--gx', (c.a * 26).toFixed(1) + 'px'); s.setProperty('--cx', (c.a * 90).toFixed(1) + 'px'); s.setProperty('--cy', (c.b * 60).toFixed(1) + 'px'); s.setProperty('--gy', (c.b * 22).toFixed(1) + 'px');
+      s.setProperty('--ang', ((T * 36) % 360).toFixed(1) + 'deg');
     });
     requestAnimationFrame(pas);
   };

@@ -1,37 +1,28 @@
-/* Carte rare : pleine image dans un cadre chromé holographique, comme une carte à collectionner brillante.
-   Le cadre et les encoches sont en métal poli irisé (argent sur fond sombre, acier sombre sur fond clair) ;
-   la photo est couverte d'un film holographique à trame fine et paillettes. Tout bouge avec l'inclinaison de la carte. */
-.rare{--chr:repeating-linear-gradient(calc(var(--dir,108deg) + 22deg),#959ba3 0,#fafbfc 26px,#c3c7cd 44px,#ffffff 64px,#8c929a 94px,#e6e8eb 120px,#aab0b7 140px,#959ba3 158px);
-  --iri:linear-gradient(calc(var(--dir,108deg) + 40deg),rgba(255,120,190,.75),rgba(255,214,100,.7) 18%,rgba(110,236,190,.7) 36%,rgba(110,170,255,.75) 54%,rgba(200,130,255,.72) 72%,rgba(255,120,190,.75) 90%);--bm:overlay;
-  --rc:#141414}
+/* Carte rare : pleine image sous un film irisé. La carte oscille lentement comme tenue en main, et la lumière glisse dessus en conséquence ; elle suit la souris ou le doigt quand il y en a un. */
 .rare .im,.rare .fen{inset:0!important;border-radius:inherit!important}
-.rare .lab,.rare .lab-d{z-index:6}
+.rare .lab,.rare .lab-d{z-index:4}
 html .rc.rare,html .fiche.rare{transform:perspective(1000px) rotate(var(--rot,0deg)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))!important;transition:box-shadow .6s!important;will-change:transform}
-/* reflet spéculaire : une nappe large et douce qui glisse, plus un point chaud là où la lumière frappe */
-.rare::before{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:.62;
+/* reflet spéculaire : une nappe très large et douce, sans arête, plus un halo diffus */
+.rare::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),inset 0 14px 22px -16px rgba(255,255,255,.35);
   background:
-    linear-gradient(var(--dir,108deg),transparent calc(var(--sx,-60%) - 56%),rgba(255,255,255,.06) calc(var(--sx,-60%) - 38%),rgba(255,255,255,.2) calc(var(--sx,-60%) - 18%),rgba(255,255,255,.46) calc(var(--sx,-60%) - 4%),rgba(255,255,255,.54) var(--sx,-60%),rgba(255,255,255,.38) calc(var(--sx,-60%) + 6%),rgba(255,255,255,.14) calc(var(--sx,-60%) + 24%),rgba(255,255,255,.04) calc(var(--sx,-60%) + 42%),transparent calc(var(--sx,-60%) + 58%)),
-    radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.34),rgba(255,255,255,.1) 26%,rgba(255,255,255,0) 58%)}
-/* film holographique : bandes arc-en-ciel saturées en diagonale, trame gravée et paillettes, concentrés là où la lumière frappe */
-.rare::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:.72;mix-blend-mode:color-dodge;
+    linear-gradient(var(--dir,108deg),transparent calc(var(--sx,-60%) - 62%),rgba(255,255,255,.05) calc(var(--sx,-60%) - 44%),rgba(255,255,255,.16) calc(var(--sx,-60%) - 24%),rgba(255,255,255,.34) calc(var(--sx,-60%) - 6%),rgba(255,255,255,.4) var(--sx,-60%),rgba(255,255,255,.3) calc(var(--sx,-60%) + 8%),rgba(255,255,255,.12) calc(var(--sx,-60%) + 28%),rgba(255,255,255,.04) calc(var(--sx,-60%) + 46%),transparent calc(var(--sx,-60%) + 62%)),
+    radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.26),rgba(255,255,255,.07) 30%,rgba(255,255,255,0) 64%)}
+/* film holographique : l'arc-en-ciel couvre toute la carte et se décale avec l'inclinaison, sur une trame fine de feuille métallisée */
+.rare::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:.55;mix-blend-mode:color-dodge;
   background:
-    url(/accueil/t_paillettes.webp) var(--gx,0px) var(--gy,0px)/240px 240px,
-    repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),
-    repeating-linear-gradient(calc(var(--dir,108deg) + 12deg),rgba(255,70,170,.0) 0%,rgba(255,70,170,.34) 4%,rgba(255,205,70,.34) 8%,rgba(70,235,170,.34) 12%,rgba(70,150,255,.36) 16%,rgba(180,90,255,.34) 20%,rgba(255,70,170,0) 24%);
-  background-size:240px 240px,auto,300% 300%;background-position:var(--gx,0px) var(--gy,0px),0 0,var(--bx,40%) var(--by,40%);
-  -webkit-mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),#000 0%,rgba(0,0,0,.7) 30%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.18) 100%);mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),#000 0%,rgba(0,0,0,.7) 30%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.18) 100%)}
-/* cadre chromé tout autour de la photo, du même métal que les encoches */
-.rare>.reflet{position:absolute;inset:0;z-index:5;border-radius:inherit;padding:var(--cad,6px);pointer-events:none;
-  background:var(--iri) var(--bx,40%) var(--by,40%)/240% 240%,var(--chr) var(--cx,0px) var(--cy,0px);background-blend-mode:var(--bm),normal;
-  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7);
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(118deg,rgba(255,90,180,.0) 0%,rgba(255,90,180,.2) 5%,rgba(255,215,110,.2) 10%,rgba(110,240,190,.2) 15%,rgba(110,165,255,.22) 20%,rgba(195,120,255,.2) 25%,rgba(255,90,180,0) 30%);
+  background-size:auto,260% 260%;background-position:0 0,var(--bx,40%) var(--by,40%);
+  -webkit-mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),#000 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.22) 100%);mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),#000 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.22) 100%)}
+.rare>.reflet{position:absolute;inset:0;z-index:5;border-radius:inherit;padding:2px;pointer-events:none;opacity:.95;
+  background:conic-gradient(from var(--ang,0deg),rgba(255,255,255,.95),rgba(255,180,220,.75),rgba(255,230,150,.8),rgba(150,240,210,.75),rgba(150,190,255,.8),rgba(220,160,255,.75),rgba(255,255,255,.95));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-/* marqueur des cartes rares : encoches en métal poli irisé (argent sur fond sombre) */
-html body .rare.rare.rare{color:var(--rc)!important;
-  background:var(--iri) var(--bx,40%) var(--by,40%)/240% 240%,var(--chr) var(--cx,0px) var(--cy,0px)!important;background-blend-mode:var(--bm),normal!important}
-html body .rare.rare.rare :is(.lab,.lab-d) *{color:var(--rc)!important}
-html body .rare.rare.rare :is(.lab,.lab-d){text-shadow:0 1px 0 rgba(255,255,255,.35)}
-/* sur une rubrique claire, la carte rare reste sombre : acier sombre irisé, texte clair */
-html body :is(section:not([data-dark]),.sec-pap) .rare.rare.rare{--rc:#F7F4EC;--bm:screen;
-  --iri:linear-gradient(calc(var(--dir,108deg) + 40deg),rgba(255,80,170,.42),rgba(255,190,50,.36) 18%,rgba(50,220,150,.36) 36%,rgba(60,140,255,.42) 54%,rgba(160,80,255,.4) 72%,rgba(255,80,170,.42) 90%);
-  --chr:repeating-linear-gradient(calc(var(--dir,108deg) + 22deg),#121315 0,#3c4047 30px,#191b1e 52px,#565b63 72px,#111214 100px,#2f3237 126px,#1a1c1f 144px,#121315 158px)}html body :is(section:not([data-dark]),.sec-pap) .rare.rare.rare :is(.lab,.lab-d){text-shadow:0 1px 2px rgba(0,0,0,.6)}
-@media (max-width:760px){.rare{--cad:5px}}
+/* marqueur des cartes rares : les encoches du nom et du prix sont en nacre, quelle que soit la couleur des autres cartes de la rangée */
+html body .rare.rare.rare{color:#141414!important;
+  background:linear-gradient(var(--dir,108deg),#f7cfe2,#fbe6b4 20%,#c9f0dc 40%,#c8dcfa 60%,#e2cbf7 80%,#f7cfe2) var(--bx,40%) var(--by,40%)/300% 300%,#f4efe6!important;background-blend-mode:normal!important}
+html body .rare .lab *,html body .rare .lab-d *{color:#141414!important}
+/* sur une rubrique claire, la carte rare reste sombre : nacre noire */
+html body :is(section:not([data-dark]),.sec-pap) .rare.rare.rare{color:#F7F4EC!important;
+  background:linear-gradient(var(--dir,108deg),#4a2238,#4d3d17 20%,#17402f 40%,#1b3157 60%,#3a2456 80%,#4a2238) var(--bx,40%) var(--by,40%)/300% 300%,#151515!important}
+html body :is(section:not([data-dark]),.sec-pap) .rare :is(.lab,.lab-d) *{color:#F7F4EC!important}
