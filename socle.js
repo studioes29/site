@@ -173,34 +173,6 @@
     b.addEventListener('click', () => { const o = r.classList.toggle('sx-tout'); b.textContent = o ? 'Voir moins' : 'Voir tout'; if (!o) r.scrollIntoView({ block: 'nearest' }); cartes.forEach(decoupe); });
     new MutationObserver(utile).observe(r, { childList: true }); addEventListener('resize', utile); setTimeout(utile, 600);
   });
-  // contact : une carte à remplir. Elle s'appuie sur le formulaire de message du site (mêmes contrôles, même envoi).
-  const ct = $('#contact .ct'), src = $('#ecrire');
-  if (ct && src) {
-    const M = ['Photographie', 'Culture', 'Sites', 'Outils'];
-    const f = document.createElement('form'); f.className = 'cc'; f.noValidate = true; f.setAttribute('aria-label', 'Écrire au studio');
-    f.innerHTML = `<div class="cc-i"><div class="cc-r"><span class="cc-f">
-        <span class="cc-w"><span class="cc-m" role="group" aria-label="Votre projet concerne">${M.map(m => `<button type="button" aria-pressed="false">${m}</button>`).join('')}</span>
-        <textarea name="message" placeholder="Votre projet, en quelques lignes" aria-label="Votre projet" required></textarea>
-        <span class="cc-l"><input name="email" type="email" autocomplete="email" placeholder="Votre e-mail" aria-label="E-mail" required><input name="tel" type="tel" autocomplete="tel" placeholder="Téléphone (facultatif)" aria-label="Téléphone"></span></span>
-        <span class="lab"><input name="nom" type="text" autocomplete="name" placeholder="Votre nom" aria-label="Nom ou structure" required></span>
-        <span class="lab-d"><small>Réponse</small><em>sous 48&nbsp;h</em></span>
-        <button type="submit" class="cc-b" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </span><span class="cc-d" aria-hidden="true"><b>Bien reçu</b><span>Réponse sous 48&nbsp;heures.</span></span></div></div>`;
-    const cal = $('[data-cal]', ct), msg = $('[data-msg]', ct); if (msg) msg.remove();
-    ct.classList.add('ct-cc'); ct.prepend(f);
-    // composition : titre, coordonnées et appel à gauche ; la carte, en grand, à droite, sur deux cartes vierges
-    const w = ct.closest('.w'), dir = $('#contact .dir'), col = document.createElement('div'); col.className = 'cc-a';
-    if (dir) col.appendChild(dir); if (cal) col.appendChild(cal);
-    if (w) { w.classList.add('cx'); w.appendChild(col); w.appendChild(f); ct.hidden = true; } else ct.appendChild(col);
-    $$('.cc-m button', f).forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
-    let attente = false;
-    f.addEventListener('submit', e => { e.preventDefault();
-      const d = Object.fromEntries(new FormData(f)), m = $$('.cc-m [aria-pressed=true]', f).map(b => b.textContent);
-      src.nom.value = d.nom || ''; src.email.value = d.email || ''; src.tel.value = d.tel || ''; src.message.value = (m.length && d.message ? 'Projet : ' + m.join(', ') + '.\n\n' : '') + (d.message || '');
-      attente = true; src.requestSubmit(); setTimeout(() => { attente = false; }, 15000); });
-    src.addEventListener('reset', () => { if (!attente) return; attente = false; f.reset(); $$('.cc-m button', f).forEach(b => b.setAttribute('aria-pressed', 'false')); f.classList.add('envoyee'); setTimeout(() => f.classList.remove('envoyee'), 9000); });
-    const face = $('.cc-f', f); decoupe(face); if ('ResizeObserver' in window) new ResizeObserver(() => decoupe(face)).observe(face); if (document.fonts) document.fonts.ready.then(() => decoupe(face));
-  }
   // texte d'appui : il s'allume mot à mot au fil du défilement, comme le texte du studio sur l'accueil
   $$('.pv-c').forEach(el => {
     el.innerHTML = el.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');

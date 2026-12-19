@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-dIoyT45HQVNTlZWYk+enheNUPa1/NmmV1gOfui13pmo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-YOdUNAcRSlZVclmMEPRBD6wvZ+Dno4GaNw9ERbeL9mU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio ES · Saisons culturelles, photographie, sites et outils</title>
 <meta name="description" content="Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.">
@@ -26,7 +26,7 @@
 
 
 <script>/* GoatCounter : mesure d'audience sans cookie, uniquement sur studioes.fr */if (/(^|\.)studioes\.fr$/.test(location.hostname) && !location.hostname.startsWith('dossiers')) { const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = 'https://studioes.goatcounter.com/count'; document.head.appendChild(g); }</script>
-<link rel="stylesheet" href="/rare.css?v=6">
+<link rel="stylesheet" href="/rare.css?v=7"><link rel="stylesheet" href="/carte.css?v=1">
 <style>
 /* Plan : page noire ; la bannière est une carte beige texturée, arrondie et décollée des bords, qui porte le logo et le menu ; « Studio ES » défile en grand au milieu ; des objets de papier sont posés derrière et devant lui ; en bas, l'accroche à gauche, la présentation à droite, et l'appel à l'action dans un onglet noir découpé dans le coin. Le menu est une seconde carte qui descend par-dessus. Lavande pour Fill seul. */
 :root{--noir:#141414;--beige:#F7F4EC;--papier:#F1EBDF;--lav:#B9A6F5;--e:cubic-bezier(.72,0,.18,1);--dx:cubic-bezier(.22,1,.36,1);--titre:"Bricolage Grotesque",system-ui,sans-serif;--texte:"Inter Tight",system-ui,sans-serif;--ital:"Urbanist","Inter Tight",sans-serif;
@@ -240,9 +240,8 @@ button.bouton{font:inherit;cursor:pointer}
 .corps{min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5vw;align-items:center;padding-bottom:var(--haut)}
 .panneau ol{list-style:none;margin:0;padding:0}
 .panneau li{position:relative;overflow:hidden}
-.panneau .trait{position:absolute;left:0;right:0;bottom:0;height:.5px;background:rgba(247,244,236,.22);transform-origin:0 0}
-@media (max-resolution:1dppx){.panneau .trait{height:1px;background:rgba(247,244,236,.14)}}
-.panneau li a{display:block;overflow:hidden;padding:min(1.1svh,10px) 0 min(.9svh,8px);font-family:var(--titre);font-weight:800;font-size:clamp(32px,min(5.6vw,8svh),90px);letter-spacing:-.05em;line-height:.95;transition:opacity .5s var(--dx)}
+.panneau .trait{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(247,244,236,.15);transform-origin:0 0}
+.panneau li a{display:block;overflow:hidden;padding:min(1.3svh,12px) 0 min(1.1svh,10px);font-family:var(--titre);font-weight:800;font-size:clamp(32px,min(5.6vw,8svh),90px);letter-spacing:-.05em;line-height:1.02;transition:opacity .5s var(--dx)}
 .panneau li a span{display:inline-block}
 .panneau li.fill a{color:var(--lav)}
 @media (hover:hover){.panneau ol:hover li:not(:hover) a{opacity:.32}}
@@ -822,7 +821,8 @@ button.bouton{font:inherit;cursor:pointer}
       else if (!tenu && !survol && vu && !calme && t > reprise) { x -= V * dt; pose(); }
       requestAnimationFrame(tour); };
     requestAnimationFrame(tour);
-    new IntersectionObserver(es => { vu = es[0].isIntersecting; }).observe(rgG);
+    // la rangée apparaît d'un bloc : toutes ses cartes sont déjà là quand on la fait défiler
+    new IntersectionObserver(es => { vu = es[0].isIntersecting; if (vu) orig.forEach(c => { c.classList.add('vu'); c.querySelectorAll('img.flou').forEach(i => { i.classList.remove('flou'); i.dataset.net = '1'; }); }); }, { threshold: .15 }).observe(rgG);
     if (matchMedia('(hover:hover)').matches) { rgG.addEventListener('mouseenter', () => survol = true); rgG.addEventListener('mouseleave', () => { survol = false; avant = 0; }); }
     rgG.addEventListener('pointerdown', e => { anim = null; tenu = { x: e.clientX, y: e.clientY, x0: x, id: e.pointerId, actif: false }; tire = false; });
     addEventListener('pointermove', e => { if (!tenu || e.pointerId !== tenu.id) return; const dx = e.clientX - tenu.x, dy = e.clientY - tenu.y;
@@ -849,7 +849,7 @@ button.bouton{font:inherit;cursor:pointer}
     if (ouvre) { q.classList.add('ouvert'); b.setAttribute('aria-expanded', 'true'); }
   }));
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('vu'); io.unobserve(e.target); if (e.target.style.transitionDelay) setTimeout(() => e.target.style.transitionDelay = '', 1700); e.target.querySelectorAll('[data-n]').forEach(b => setTimeout(() => compte(b), 250)); }), { threshold: .2 });
-  $$('[data-rv], [data-t]').forEach(el => calme ? el.classList.add('vu') : io.observe(el));
+  $$('[data-rv], [data-t]').forEach(el => calme ? el.classList.add('vu') : el.closest('.piste') || io.observe(el));
   const mps = $$('.mp');
   const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting || e.intersectionRatio < .29) return; const im = e.target; setTimeout(() => { im.classList.remove('flou'); im.dataset.net = '1'; }, 250 + (+im.dataset.i || 0) * 120); io2.unobserve(im); }), { threshold: [.3] });
   mps.forEach((m, i) => { m.dataset.i = i % 4; calme ? m.classList.remove('flou') : io2.observe(m); });
@@ -896,6 +896,6 @@ button.bouton{font:inherit;cursor:pointer}
   if (location.hash === '#mentions') setTimeout(() => ouvreF('#fLeg'), 600);
 })();
 </script>
-<script src="/rare.js?v=4" defer></script>
+<script src="/rare.js?v=5" defer></script><script src="/carte.js?v=1" defer></script>
 </body>
 </html>
