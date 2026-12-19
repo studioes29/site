@@ -1,5 +1,6 @@
-/* Génère conditions/index.html à partir de conditions/cgv.js (source unique).
-   Usage, depuis la racine du dépôt : node conditions/build.js */
+/* Ancien générateur. La page conditions/index.html est désormais produite par _src/build.py (_src/conditions.py),
+   toujours à partir de conditions/cgv.js. Ce script ne fait plus rien. */
+console.log("conditions/index.html est généré par _src/build.py"); process.exit(0);
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const D = __dirname, ctx = {window: {}};
 vm.runInNewContext(fs.readFileSync(path.join(D, "cgv.js"), "utf8"), ctx);

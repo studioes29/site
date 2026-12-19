@@ -72,10 +72,12 @@
   const f = $('#fermer'); if (f) f.addEventListener('click', fermer);
   addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) fermer(); });
   const va = a => { const h = a.getAttribute('href') || ''; if (h.startsWith('#')) { const t = document.querySelector(h); if (t) t.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); return; } if (a.target === '_blank') { window.open(a.href, '_blank', 'noopener'); return; } location.href = a.href; };
+  // départ vers une autre page : toutes les animations du menu sont menées à leur terme et figées, aucun survol ne grise les rubriques pendant le chargement
+  const part = a => { anims.forEach(x => { try { x.finish(); } catch (e) {} }); P.getAnimations({ subtree: true }).forEach(x => { try { x.finish(); } catch (e) {} }); P.classList.add('part'); location.href = a.href; };
   liens.forEach(a => {
     a.addEventListener('pointerenter', () => montre(a)); a.addEventListener('focus', () => montre(a));
     // vers une autre page : on part tout de suite, le menu reste en place jusqu'à l'arrivée (ni fermeture ni attente)
-    a.addEventListener('click', e => { const h = a.getAttribute('href') || ''; if (!h.startsWith('#') && a.target !== '_blank') return; e.preventDefault(); fermer(); setTimeout(() => va(a), calme ? 0 : 420); });
+    a.addEventListener('click', e => { const h = a.getAttribute('href') || ''; e.preventDefault(); if (!h.startsWith('#') && a.target !== '_blank') { part(a); return; } fermer(); setTimeout(() => va(a), calme ? 0 : 420); });
   });
   $$('.contact a', P).forEach(a => a.addEventListener('click', e => { e.preventDefault(); fermer(); setTimeout(() => va(a), calme ? 0 : 420); }));
 
@@ -162,7 +164,7 @@
     new MutationObserver(maj).observe(tq, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'hidden'] }); maj();
   }
   // l'encoche suit aussi le prix quand il change
-  const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b, .cc-f');  // (les cartes des rangées redessinées sont reprises plus bas)
+  const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b, .cs-hero');  // (les cartes des rangées redessinées sont reprises plus bas)
   if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target.matches('.lab, .lab-d') ? e.target.parentElement : e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); $$(':scope > .lab, :scope > .lab-d', c).forEach(x => ro.observe(x)); }); }
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
   // « Voir tout » : toutes les cartes de la rangée, sur place, sans changer de page
@@ -173,6 +175,18 @@
     b.addEventListener('click', () => { const o = r.classList.toggle('sx-tout'); b.textContent = o ? 'Voir moins' : 'Voir tout'; if (!o) r.scrollIntoView({ block: 'nearest' }); cartes.forEach(decoupe); });
     new MutationObserver(utile).observe(r, { childList: true }); addEventListener('resize', utile); setTimeout(utile, 600);
   });
+  // études de cas : les images glissent doucement dans leur cadre au défilement et font leur mise au point en entrant
+  const px = $$('.cs-im, .cs-hero .im');
+  if (px.length && !calme) {
+    $$('.cs-im').forEach(f => f.classList.add('flou'));
+    const iof = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .25) { setTimeout(() => e.target.classList.remove('flou'), 200); iof.unobserve(e.target); } }), { threshold: [.26] });
+    $$('.cs-im').forEach(f => iof.observe(f));
+    let pp = 0; const glisse = () => { pp = 0; const H = innerHeight; px.forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom < -50 || r.top > H + 50) return; const k = ((r.top + r.height / 2) / H - .5); $('img', f).style.setProperty('--py', (-k * r.height * .08).toFixed(1) + 'px'); }); };
+    addEventListener('scroll', () => { if (!pp) pp = requestAnimationFrame(glisse); }, { passive: true }); glisse();
+  }
+  // conditions : le sommaire signale l'article en cours de lecture
+  const cgL = $$('.cg-s a');
+  if (cgL.length) { const vus = new Map(); const ioc = new IntersectionObserver(es => { es.forEach(e => vus.set(e.target.id, e.isIntersecting)); const id = [...vus].find(([, v]) => v); if (!id) return; cgL.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + id[0])); }, { rootMargin: '-20% 0px -60% 0px' }); $$('.cg-a').forEach(x => ioc.observe(x)); }
   // texte d'appui : il s'allume mot à mot au fil du défilement, comme le texte du studio sur l'accueil
   $$('.pv-c').forEach(el => {
     el.innerHTML = el.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');

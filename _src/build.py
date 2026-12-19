@@ -188,6 +188,8 @@ contact_p = nettoie(contact).replace('<div class="ct">', '<div class="sec-t rv">
 exec(open(os.path.join(D, 'metiers.py'), encoding='utf8').read())
 exec(open(os.path.join(D, 'reportages.py'), encoding='utf8').read())
 exec(open(os.path.join(D, 'refonte.py'), encoding='utf8').read())
+exec(open(os.path.join(D, 'etudes.py'), encoding='utf8').read())
+exec(open(os.path.join(D, 'conditions.py'), encoding='utf8').read())
 
 # ---------- Réalisations : toutes disciplines, plusieurs étiquettes par projet ----------
 n = {k: sum(1 for t in TR if k in t[3].split()) for k in NOM}

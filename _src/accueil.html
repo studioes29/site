@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--TETE-->
-<link rel="stylesheet" href="/rare.css?v=8"><link rel="stylesheet" href="/carte.css?v=1">
+<link rel="stylesheet" href="/rare.css?v=8"><link rel="stylesheet" href="/carte.css?v=2">
 <style>
 /* Plan : page noire ; la bannière est une carte beige texturée, arrondie et décollée des bords, qui porte le logo et le menu ; « Studio ES » défile en grand au milieu ; des objets de papier sont posés derrière et devant lui ; en bas, l'accroche à gauche, la présentation à droite, et l'appel à l'action dans un onglet noir découpé dans le coin. Le menu est une seconde carte qui descend par-dessus. Lavande pour Fill seul. */
 :root{--noir:#141414;--beige:#F7F4EC;--papier:#F1EBDF;--lav:#B9A6F5;--e:cubic-bezier(.72,0,.18,1);--dx:cubic-bezier(.22,1,.36,1);--titre:"Bricolage Grotesque",system-ui,sans-serif;--texte:"Inter Tight",system-ui,sans-serif;--ital:"Urbanist","Inter Tight",sans-serif;
@@ -222,6 +222,7 @@ button.bouton{font:inherit;cursor:pointer}
 .panneau li a span{display:inline-block}
 .panneau li.fill a{color:var(--lav)}
 @media (hover:hover){.panneau ol:hover li:not(:hover) a{opacity:.32}}
+.panneau.part ol a,.panneau.part ol:hover li:not(:hover) a{opacity:1!important;transition:none!important}
 .contact{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:min(3.4svh,28px);font-size:15px}
 .contact a{opacity:.7;transition:opacity .3s}.contact a:hover{opacity:1}
 .contact a:first-child{opacity:1;font-weight:600;margin-right:auto}
@@ -734,7 +735,10 @@ button.bouton{font:inherit;cursor:pointer}
   addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
   liens.forEach(a => {
     a.addEventListener('pointerenter', () => montre(a)); a.addEventListener('focus', () => montre(a));
-    a.addEventListener('click', e => { e.preventDefault(); fermer(); setTimeout(() => va(a), 420); });
+    a.addEventListener('click', e => { e.preventDefault(); const h = a.getAttribute('href') || '';
+      // vers une autre page : on part tout de suite, menu figé (animations menées à leur terme, aucun survol qui grise les rubriques)
+      if (!h.startsWith('#') && a.target !== '_blank') { P.getAnimations({ subtree: true }).forEach(x => { try { x.finish(); } catch (er) {} }); P.classList.add('part'); location.href = a.href; return; }
+      fermer(); setTimeout(() => va(a), 420); });
   });
   $('.contact').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); fermer(); setTimeout(() => va(a), 420); } });
 
@@ -873,6 +877,6 @@ button.bouton{font:inherit;cursor:pointer}
   if (location.hash === '#mentions') setTimeout(() => ouvreF('#fLeg'), 600);
 })();
 </script>
-<script src="/rare.js?v=6" defer></script><script src="/carte.js?v=1" defer></script>
+<script src="/rare.js?v=7" defer></script><script src="/carte.js?v=1" defer></script>
 </body>
 </html>

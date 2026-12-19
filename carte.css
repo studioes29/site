@@ -6,12 +6,7 @@
 .cx>.cc{grid-column:2;grid-row:1 / span 2;align-self:center}
 .ct[hidden],.cx [hidden]{display:none!important}
 
-.cc{--f:12px;--r:18px;width:clamp(320px,34vw,470px);aspect-ratio:.7;position:relative;margin:clamp(10px,2vw,30px) clamp(26px,4.5vw,76px) clamp(10px,2vw,30px) 0;perspective:1400px;color:var(--cc-noir);font-family:"Inter Tight",system-ui,sans-serif}
-/* deux cartes vierges derrière : la prochaine est déjà prête */
-.cc::before,.cc::after{content:"";position:absolute;inset:0;border-radius:26px;background:var(--cc-pap),var(--cc-papier);background-blend-mode:multiply;box-shadow:0 30px 50px -30px rgba(0,0,0,.9);transition:transform .9s var(--cc-e)}
-.cc::before{transform:rotate(7deg) translate(7%,2%);filter:brightness(.5)}
-.cc::after{transform:rotate(2.5deg) translate(3.5%,1%);filter:brightness(.72)}
-.cc:focus-within::before{transform:rotate(10deg) translate(10%,3%)}.cc:focus-within::after{transform:rotate(5deg) translate(5.5%,1.5%)}
+.cc{--f:12px;--r:18px;width:clamp(320px,34vw,470px);aspect-ratio:.7;position:relative;margin:clamp(10px,2vw,30px) clamp(6px,1.5vw,24px) clamp(10px,2vw,30px) 0;perspective:1400px;color:var(--cc-noir);font-family:"Inter Tight",system-ui,sans-serif}
 .cc-i{position:absolute;inset:0;z-index:1;transform:rotate(-3deg);transition:transform .9s var(--cc-e)}
 .cc:focus-within .cc-i{transform:rotate(0)}
 .cc-r{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,.1,.2,1)}
@@ -51,9 +46,7 @@
   .cx{display:flex;flex-direction:column;align-items:stretch}
   .cx>.cc-a{order:3;align-self:stretch;max-width:none}
   /* la carte et ses deux cartes vierges restent loin des bords */
-  .cc{order:2;width:min(calc(100% - 46px),380px);margin:26px auto 46px 6px;--f:10px;--r:15px}
-  .cc::before{transform:rotate(5deg) translate(6%,2%)}.cc::after{transform:rotate(2deg) translate(3%,1%)}
-  .cc:focus-within::before{transform:rotate(6deg) translate(7%,2.5%)}.cc:focus-within::after{transform:rotate(3deg) translate(4%,1.2%)}
+  .cc{order:2;width:min(calc(100% - 20px),380px);margin:26px auto 40px;--f:10px;--r:15px}
   .cc-i{transform:rotate(-1.5deg)}
   .cc-w{padding:70px 22px 104px;gap:14px}
   .cc-f>.lab{padding:14px 14px calc(var(--f) + 16px) calc(var(--f) + 20px)}

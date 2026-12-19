@@ -25,9 +25,19 @@
   if (calme) return;
   // inclinaison du téléphone (Android et autres navigateurs qui la donnent sans demander) : écart par rapport à la tenue de départ
   let G = null, g0 = null;
-  if ('DeviceOrientationEvent' in window && typeof DeviceOrientationEvent.requestPermission !== 'function') {
-    addEventListener('deviceorientation', e => { if (e.gamma == null) return; if (!g0) g0 = { a: e.gamma, b: e.beta }; g0.a += (e.gamma - g0.a) * .004; g0.b += (e.beta - g0.b) * .004;
+  const ecoute = () => addEventListener('deviceorientation', e => { if (e.gamma == null) return; if (!g0) g0 = { a: e.gamma, b: e.beta }; g0.a += (e.gamma - g0.a) * .004; g0.b += (e.beta - g0.b) * .004;
       G = { a: Math.max(-1, Math.min(1, (e.gamma - g0.a) / 18)), b: Math.max(-1, Math.min(1, (e.beta - g0.b) / 18)) }; });
+  if ('DeviceOrientationEvent' in window) {
+    if (typeof DeviceOrientationEvent.requestPermission !== 'function') ecoute();
+    else if (C.size) {
+      // iPhone : Safari exige l'accord du visiteur, demandé au premier toucher de la page (une fois par visite ; un refus n'est pas redemandé)
+      let st = ''; try { st = sessionStorage.getItem('rare-gyro') || ''; } catch (e) {}
+      if (st !== 'non') {
+        const demande = () => { removeEventListener('click', demande, true);
+          DeviceOrientationEvent.requestPermission().then(r => { try { sessionStorage.setItem('rare-gyro', r === 'granted' ? 'ok' : 'non'); } catch (e) {} if (r === 'granted') ecoute(); }).catch(() => {}); };
+        addEventListener('click', demande, true);
+      }
+    }
   }
   const tactile = matchMedia('(hover: none)').matches;
   const pas = now => {
