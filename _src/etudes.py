@@ -4,7 +4,7 @@
 # ETUDES : projets déjà passés au nouveau gabarit (essai sur Atrium d'abord, les autres après validation).
 import html as _h
 
-ETUDES = []
+ETUDES = ['atrium', 'festin-d-mouettes', 'saisons-ellipse', 'mjc-la-marelle', 'la-soute', 'fill', 'pierceval-tattoo', 'flouz', 'plateforme-interne']
 _RUB = {'culture': ('Culture', 'Votre saison, chiffrée sous 48 heures', 'Design graphique'), 'sites': ('Sites', 'Votre site, chiffré sous 48 heures', ''),
         'outils': ('Outils', 'Votre outil, chiffré sous 48 heures', '')}
 
@@ -32,10 +32,14 @@ def _lit(slug):
     br = re.search(r'<section class="bref.*?</section>', m, re.S)
     d['bref'] = [(_t(a), _t(b)) for a, b in re.findall(r'<dt>(.*?)</dt><dd[^>]*>(.*?)</dd>', br.group(0), re.S)] if br else []
     d['ch'] = []
-    for s in re.findall(r'<section class="ch[ "].*?</section>', m, re.S):
+    # chapitres : sections ch, et les sections particulières (carte cadeau, écrans sur téléphone) qui ont un titre
+    for s in re.findall(r'<section class="(?:ch|w|mob)[ "].*?</section>', m, re.S):
         t = re.search(r'<h2[^>]*>(.*?)(?:<span class="se">(.*?)</span>)?</h2>', s, re.S)
+        if not t: continue
         ps = [x.strip() for x in re.findall(r'<p>(.*?)</p>', s, re.S)]
-        ims = [(_abs(slug, _attr(i, 'src')), _attr(i, 'class'), _attr(i, 'width'), _attr(i, 'height'), _attr(i, 'alt')) for i in re.findall(r'<img [^>]*>', s)]
+        ims = []
+        for x in re.finditer(r'(<div class="phn">)?(<img [^>]*>)', s):
+            i = x.group(2); ims.append((_abs(slug, _attr(i, 'src')), _attr(i, 'class') + (' tel' if x.group(1) else ''), _attr(i, 'width'), _attr(i, 'height'), _attr(i, 'alt')))
         d['ch'].append((_t(t.group(1)).rstrip(','), _t(t.group(2) or ''), ps, ims))
     cq = re.search(r'<section class="cqd.*?</section>', m, re.S)
     d['sup'] = [(_abs(slug, _attr(f, 'src')), _t(b), _t(sp)) for f, b, sp in re.findall(r'<figure>(<img [^>]*>)<figcaption><b>(.*?)</b><span>(.*?)</span></figcaption></figure>', cq.group(0), re.S)] if cq else []
@@ -43,39 +47,46 @@ def _lit(slug):
     d['vois'] = [(l, _abs(slug, i), _t(b), _t(sp)) for l, i, b, sp in re.findall(r'<a href="([^"]+)"><img src="([^"]+)"[^>]*><span><b>(.*?)</b><span>(.*?)</span></span></a>', vo.group(0), re.S)] if vo else []
     return d
 
-def _ch(i, c, teinte, inv):
-    titre, se, ps, ims = c
-    sombre = teinte == 'u-noir'
-    larges = [x for x in ims if 'wide' in x[1] or len(ims) == 1]
-    figs = ''.join('<figure class="cs-im%s"><img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async"></figure>' % (
-        ' w' if (x in larges or len(ims) % 2 and k == len(ims) - 1) else '', x[0], x[4], x[2], x[3]) for k, x in enumerate(ims))
-    return ('<section class="sec feuille cs-ch %s"%s aria-labelledby="c%d"><div class="w cs-g%s">'
-            '<div class="cs-tx"><h2 class="d rv" id="c%d">%s%s</h2>%s</div>'
-            '<div class="cs-fg">%s</div></div></section>') % (
-        teinte, ' data-dark' if sombre else '', i, ' inv' if inv else '', i, titre, '<span class="it">%s</span>' % se if se else '',
-        ''.join('<p class="rv">%s</p>' % p for p in ps), figs)
+def _pile(chs, t0):
+    # le dossier du projet : chaque chapitre est une feuille à onglet qui vient se poser sur la précédente au défilement
+    n = len(chs); h = ''
+    for i, (titre, se, ps, ims) in enumerate(chs):
+        t = ['u-papier', 'u-noir'][(i + t0) % 2]
+        im = ims[0] if ims else None
+        tels = bool(ims) and all('tel' in x[1] for x in ims)
+        ims = ims[:4] if tels else ims[:5]
+        figs = ''.join('<figure class="cs-im%s%s"><img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async"></figure>' % (
+            ' a' if k == 0 else ' b', ' tel' if 'tel' in x[1] else '', x[0], x[4], x[2], x[3]) for k, x in enumerate(ims))
+        x = i / (n - 1) if n > 1 else 0
+        h += ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span>'
+              '<div class="cs-fi%s%s"><div class="cs-tx"><h2 class="d" id="c%d">%s%s</h2>%s</div>%s</div></section>') % (
+            t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', '' if ims else ' seul', i + 1, titre,
+            '<span class="it">%s</span>' % se if se else '', ''.join('<p>%s</p>' % p for p in ps),
+            '<div class="cs-fg %s">%s</div>' % ('tels' if tels else 'n%d' % len(ims), figs) if ims else '')
+    return '<div class="cs-pile" style="--n:%d">%s</div>' % (n, h)
 
 def etude(slug):
     d = _lit(slug); rub, contact_t, g = _RUB.get(d['rub'], _RUB['culture'])
-    # teintes : la dernière feuille avant le contact (noir) est claire, et les feuilles alternent en remontant jusqu'à l'en-tête
-    corps = ['ch'] * len(d['ch']) + (['sup'] if d['sup'] else []) + (['vois'] if d['vois'] else [])
-    T = ['u-papier' if (len(corps) - 1 - k) % 2 == 0 else 'u-noir' for k in range(len(corps))]
-    tete = 'u-noir' if (not T or T[0] == 'u-papier') else 'u-papier'
     bref = dict(d['bref']); ctx = bref.get('Contexte', ''); nb = bref.get('Supports produits', '')
     meta = d['meta'] + ([('Supports', nb)] if nb else [])
     k = d['k']
-    h = ('<section class="sec feuille cs-hs %s"%s aria-labelledby="h1"><div class="w">'
+    # teintes : en remontant depuis le contact (noir), autres projets clair, supports sombre, puis le dossier en alternance ;
+    # si la première feuille du dossier est sombre, le contexte prend une feuille claire à lui, sinon il reste sous la carte d'en-tête
+    apres = (['sup'] if d['sup'] else []) + (['vois'] if d['vois'] else [])
+    n = len(d['ch']); ordre = ['ch'] * n + apres
+    C = ['u-papier' if (len(ordre) - 1 - i) % 2 == 0 else 'u-noir' for i in range(len(ordre))]
+    seul = n and C[0] == 'u-noir'
+    ctx_h = '<div class="w cs-b"><p class="pv-c">%s</p><dl class="cs-m">%s</dl></div>' % (ctx, ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % x for x in meta))
+    h = ('<section class="sec feuille cs-hs u-noir" data-dark aria-labelledby="h1"><div class="w">'
          '<p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/%s/">%s</a></p>'
          '<div class="cs-hero"><span class="im"><img src="%s" alt="%s" fetchpriority="high" decoding="async"></span>'
          '<span class="lab"><h1 class="d" id="h1">%s<span class="it">%s</span></h1></span>'
-         '<span class="lab-d"><small>%s</small><em>%s</em></span></div>'
-         '<div class="cs-b"><p class="pv-c">%s</p><dl class="cs-m">%s</dl></div>'
-         '</div></section>') % (
-        tete, ' data-dark' if tete == 'u-noir' else '', d['rub'], rub, d['cover'][0], d['cover'][1], d['nom'], d['se'],
-        k[1] if len(k) > 1 else rub, k[0] if k else '', ctx, ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % x for x in meta))
+         '<span class="lab-d"><small>%s</small><em>%s</em></span></div></div>%s</section>') % (
+        d['rub'], rub, d['cover'][0], d['cover'][1], d['nom'], d['se'], k[1] if len(k) > 1 else rub, k[0] if k else '', '' if seul else ctx_h)
+    if seul: h += '<section class="sec feuille cs-ct u-papier" aria-label="Le projet en bref">%s</section>' % ctx_h
+    if n: h += _pile(d['ch'], 0 if C[0] == 'u-papier' else 1)
+    T = C[n:]
     j = 0
-    for i, c in enumerate(d['ch']):
-        h += _ch(i + 1, c, T[j], i % 2 == 1); j += 1
     if d['sup']:
         sombre = T[j] == 'u-noir'
         h += ('<section class="sec feuille cs-sp %s"%s aria-labelledby="t-sp"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-sp">Les supports<span class="it">produits</span></h2></div></div>'

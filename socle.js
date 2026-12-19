@@ -181,7 +181,11 @@
     $$('.cs-im').forEach(f => f.classList.add('flou'));
     const iof = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .25) { setTimeout(() => e.target.classList.remove('flou'), 200); iof.unobserve(e.target); } }), { threshold: [.26] });
     $$('.cs-im').forEach(f => iof.observe(f));
-    let pp = 0; const glisse = () => { pp = 0; const H = innerHeight; px.forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom < -50 || r.top > H + 50) return; const k = ((r.top + r.height / 2) / H - .5); $('img', f).style.setProperty('--py', (-k * r.height * .08).toFixed(1) + 'px'); }); };
+    // dossier : la feuille recouverte recule à peine et s'assombrit, comme sous la suivante
+    const fs = $$('.cs-f');
+    let pp = 0; const glisse = () => { pp = 0; const H = innerHeight; px.forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom < -50 || r.top > H + 50) return; const k = ((r.top + r.height / 2) / H - .5); $('img', f).style.setProperty('--py', (-k * r.height * .06).toFixed(1) + 'px'); });
+      fs.forEach((f, i) => { const s = fs[i + 1]; if (!s) return; const a = f.getBoundingClientRect(), b = s.getBoundingClientRect(); const p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height)));
+        f.style.transform = p > 0 ? `scale(${(1 - p * .035).toFixed(4)})` : ''; f.style.filter = p > 0 ? `brightness(${(1 - p * .35).toFixed(3)})` : ''; }); };
     addEventListener('scroll', () => { if (!pp) pp = requestAnimationFrame(glisse); }, { passive: true }); glisse();
   }
   // conditions : le sommaire signale l'article en cours de lecture
