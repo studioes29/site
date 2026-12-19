@@ -3,26 +3,22 @@
 .rare .lab,.rare .lab-d{z-index:4}
 html .rc.rare,html .fiche.rare{transform:perspective(1000px) rotate(var(--rot,0deg)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))!important;transition:box-shadow .6s!important;will-change:transform}
 /* reflet spéculaire : une nappe très large et douce, sans arête, plus un halo diffus */
-.rare::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:.5;
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),inset 0 14px 22px -16px rgba(255,255,255,.35);
-  background:
-    linear-gradient(var(--dir,108deg),transparent calc(var(--sx,-60%) - 62%),rgba(255,255,255,.05) calc(var(--sx,-60%) - 44%),rgba(255,255,255,.16) calc(var(--sx,-60%) - 24%),rgba(255,255,255,.34) calc(var(--sx,-60%) - 6%),rgba(255,255,255,.4) var(--sx,-60%),rgba(255,255,255,.3) calc(var(--sx,-60%) + 8%),rgba(255,255,255,.12) calc(var(--sx,-60%) + 28%),rgba(255,255,255,.04) calc(var(--sx,-60%) + 46%),transparent calc(var(--sx,-60%) + 62%)),
-    radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.26),rgba(255,255,255,.07) 30%,rgba(255,255,255,0) 64%)}
-/* film holographique : l'arc-en-ciel couvre toute la carte et se décale avec l'inclinaison, sur une trame fine de feuille métallisée */
-.rare::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:.55;mix-blend-mode:color-dodge;
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
-    repeating-linear-gradient(118deg,rgba(255,90,180,.0) 0%,rgba(255,90,180,.2) 5%,rgba(255,215,110,.2) 10%,rgba(110,240,190,.2) 15%,rgba(110,165,255,.22) 20%,rgba(195,120,255,.2) 25%,rgba(255,90,180,0) 30%);
-  background-size:auto,260% 260%;background-position:0 0,var(--bx,40%) var(--by,40%);
-  -webkit-mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),#000 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.22) 100%);mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),#000 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.22) 100%)}
+/* vernis brillant : trois larges bandes de lumière parallèles, très douces, qui glissent en diagonale avec l'inclinaison (aucune texture) */
+/* vernis brillant : un seul reflet, très large et très doux, qui traverse la carte en diagonale avec l'inclinaison */
+.rare::before{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:.42;
+  background:linear-gradient(var(--dir,118deg),transparent calc(var(--sx,-60%) - 46%),rgba(255,255,255,.12) calc(var(--sx,-60%) - 30%),rgba(255,255,255,.5) calc(var(--sx,-60%) - 10%),rgba(255,255,255,.62) var(--sx,-60%),rgba(255,255,255,.5) calc(var(--sx,-60%) + 10%),rgba(255,255,255,.12) calc(var(--sx,-60%) + 30%),transparent calc(var(--sx,-60%) + 46%))}
+.rare::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:.7;mix-blend-mode:soft-light;
+  background:linear-gradient(calc(var(--dir,118deg) - 20deg),#ff6fb5,#ff9a7a 18%,#ffd27a 34%,#f3a6ff 52%,#c99bff 66%,#ff6fb5 84%,#ffd27a) var(--bx,40%) var(--by,40%)/320% 320%;
+  -webkit-mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),rgba(0,0,0,.75),rgba(0,0,0,.35) 45%,rgba(0,0,0,.12) 100%);mask:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),rgba(0,0,0,.75),rgba(0,0,0,.35) 45%,rgba(0,0,0,.12) 100%)}
 .rare>.reflet{position:absolute;inset:0;z-index:5;border-radius:inherit;padding:2px;pointer-events:none;opacity:.95;
-  background:conic-gradient(from var(--ang,0deg),rgba(255,255,255,.95),rgba(255,180,220,.75),rgba(255,230,150,.8),rgba(150,240,210,.75),rgba(150,190,255,.8),rgba(220,160,255,.75),rgba(255,255,255,.95));
+  background:conic-gradient(from var(--ang,0deg),rgba(255,255,255,.95),rgba(255,170,210,.8),rgba(255,214,150,.85),rgba(240,180,255,.8),rgba(255,190,170,.8),rgba(255,255,255,.95));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-/* marqueur des cartes rares : les encoches du nom et du prix sont en nacre, quelle que soit la couleur des autres cartes de la rangée */
-html body .rare.rare.rare{color:#141414!important;
-  background:linear-gradient(var(--dir,108deg),#f7cfe2,#fbe6b4 20%,#c9f0dc 40%,#c8dcfa 60%,#e2cbf7 80%,#f7cfe2) var(--bx,40%) var(--by,40%)/300% 300%,#f4efe6!important;background-blend-mode:normal!important}
-html body .rare .lab *,html body .rare .lab-d *{color:#141414!important}
-/* sur une rubrique claire, la carte rare reste sombre : nacre noire */
-html body :is(section:not([data-dark]),.sec-pap) .rare.rare.rare{color:#F7F4EC!important;
-  background:linear-gradient(var(--dir,108deg),#4a2238,#4d3d17 20%,#17402f 40%,#1b3157 60%,#3a2456 80%,#4a2238) var(--bx,40%) var(--by,40%)/300% 300%,#151515!important}
-html body :is(section:not([data-dark]),.sec-pap) .rare :is(.lab,.lab-d) *{color:#F7F4EC!important}
+/* marqueur des cartes rares, nacre et onyx : la nacre est faite de plusieurs nappes de couleur douces (rose, pêche, lilas, ivoire) qui se déplacent avec la lumière ;
+   un cadre nacré de 5 px entoure toute la carte rare, ce que les cartes classiques n'ont pas */
+html .rare{--nacre:radial-gradient(60% 50% at calc(var(--mx,30%) + 10%) calc(var(--my,20%) - 6%),rgba(255,190,214,.95),transparent 70%),radial-gradient(55% 60% at calc(100% - var(--mx,30%)) calc(var(--my,20%) + 30%),rgba(214,190,255,.9),transparent 72%),radial-gradient(50% 45% at calc(var(--mx,30%) - 14%) calc(100% - var(--my,20%)),rgba(255,222,178,.95),transparent 70%),radial-gradient(40% 40% at 70% 90%,rgba(255,206,232,.8),transparent 70%),linear-gradient(var(--dir,108deg),#fbf6f1,#f3e8f1 40%,#fdf3e6 70%,#f1e6f6)}
+html body .rare.rare.rare{color:#1a1416!important;background:var(--nacre)!important;background-blend-mode:normal!important}
+html body .rare :is(.lab,.lab-d) *{color:#1a1416!important}
+html body :is(section:not([data-dark]),.sec-pap) .rare.rare.rare{color:#f6ecdc!important;
+  background:radial-gradient(70% 55% at var(--mx,30%) var(--my,20%),rgba(255,160,200,.42),transparent 70%),radial-gradient(60% 60% at calc(100% - var(--mx,30%)) calc(var(--my,20%) + 40%),rgba(190,150,255,.34),transparent 72%),radial-gradient(50% 50% at calc(var(--mx,30%) - 10%) 95%,rgba(255,205,150,.3),transparent 70%),linear-gradient(var(--dir,108deg),#0c0b0c,#221d20 22%,#0a090a 44%,#1c181b 66%,#0b0a0b 88%)!important}
+html body :is(section:not([data-dark]),.sec-pap) .rare :is(.lab,.lab-d) *{color:#f6ecdc!important}
+html body .rare>.reflet{padding:5px;background:var(--nacre)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),0 0 0 .5px rgba(0,0,0,.12)}
