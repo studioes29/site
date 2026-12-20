@@ -77,7 +77,7 @@ def _film(i, n, t, titre, se, ps, fl):
     m = ''
     if nav: m += '<div class="cs-nav"><span class="cs-bar"><i></i><i></i><i></i></span><div class="cs-ec">%s</div></div>' % v(*nav[0][:3])
     if tel: m += '<div class="cs-tel"><div class="cs-ec">%s</div></div>' % v(*tel[0][:3])
-    k = 'duo' if nav and tel else ('nav' if nav else 'tel')
+    k = 'v-duo' if nav and tel else ('v-nav' if nav else 'v-tel')
     x = i / (n - 1) if n > 1 else 0
     return ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span>'
             '<div class="cs-fi cs-vi%s"><div class="cs-tx"><h2 class="d" id="c%d" style="--l:%d">%s%s</h2>%s</div><div class="cs-vt %s">%s</div></div></section>') % (

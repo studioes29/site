@@ -92,7 +92,7 @@ def rp_page(r, gal):
     if not gal and k == 'scene' and FEST.get(i):  # d'abord les concerts du même festival
         f0 = FEST[i].rsplit(' ', 1)[0]
         autres = sorted(autres, key=lambda x: (not FEST.get(x['id'], '').startswith(f0), x['k'] != k))
-    autres = autres[:6]
+    # tous les autres reportages, les plus proches d'abord
     gk = {'ident': 'identite', 'camp': 'campagne', 'edit': 'edition'}.get(k, 'evenement')
     act = ''  # pas de bouton dans l'en-tête : les autres reportages et l'offre sont proposés en fin de page
     tete = ('<section class="mh u-noir mh-rp" data-dark aria-labelledby="h1">%s<div class="w mh-g">\n  <div class="mh-t"><p class="fil"><a href="/">Studio ES</a><span>/</span><a href="%s">%s</a><span>/</span><span>%s</span></p>\n'
