@@ -209,8 +209,13 @@ VITRINE = [v for v in _VIT if v[0] in ('flouz', 'plateforme')]
 vit_outils = vitrine()
 VITRINE = _VIT
 apercu = re.search(r'<div class="ae rv" id="apercu".*?<script src="/apercu.js[^>]*></script>\s*</div>', wb, re.S).group(0).replace('de la formule Essentiel', 'de la formule Vitrine').replace('href="#web"', 'href="#offre"')
+# refonte du module : le titre en tête de rubrique, les étapes dans la colonne du titre, le formulaire dans une carte sombre (carte sombre sur fond clair)
+apercu = apercu.replace('<h3 class="d" id="t-ae">', '<h2 class="d" id="t-ae">').replace('avant même d’en parler.</span></h3>', 'avant même d’en parler.</span></h2>')
+_pas = re.search(r'<ol class="ae-pas".*?</ol>', apercu, re.S).group(0)
+apercu = apercu.replace(_pas, '').replace('aussi envoyé par e-mail<input', 'aussi envoyé par <span class="nw">e-mail</span><input')
+apercu = apercu.replace('</p>\n      </div>\n      <div class="ae-c"', '</p>\n' + re.sub(r'(<li[^>]*>)', r'\1<i></i>', _pas) + '\n      </div>\n      <div class="ae-c"', 1)
 cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois : hébergement et nom de domaine, un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
-    carte_of('Vitrine', 'Une page à votre identité. Le prix évolue selon le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/m_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"', 'dès'),
+    carte_of('Vitrine', 'Une page à votre identité. Le prix évolue selon le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/m_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"'),
     carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/m_sites.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
 _V = {v[0]: v for v in _VIT}
 def _pj(k, ar_, ims):

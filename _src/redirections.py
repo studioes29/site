@@ -11,7 +11,7 @@ CIBLES = {
     'la-soute-saison-culturelle-2627': '/projets/la-soute/', 'soute': '/projets/la-soute/', 'marelle': '/projets/mjc-la-marelle/',
     'recrutement': '/', 'voeux': '/',
     'digue': '/', 'square': '/', 'forum': '/',
-    'covering-camion-frigorifique': '/metiers/culture/', 'signaletique-aire-de-carenage': '/metiers/culture/', 'un-sac-qui-a-la-cote': '/editions/',
+    'covering-camion-frigorifique': '/metiers/culture/', 'signaletique-aire-de-carenage': '/metiers/culture/', 'un-sac-qui-a-la-cote': '/metiers/culture/', 'editions': '/metiers/culture/',
     # refonte 2027 : pages remplacées ou retirées
     'metiers/sites-et-outils': '/metiers/sites/', 'metiers/graphisme': '/metiers/culture/', 'offres': '/tarifs/', 'realisations': '/',
     'identites': '/metiers/culture/', 'atrium': '/projets/atrium/', 'signaletique': '/metiers/culture/',

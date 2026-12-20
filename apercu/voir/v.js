@@ -20,12 +20,12 @@
   }
   if (q.has('demo') || !id) {
     fetch('demo.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(rendre)
-      .catch(function () { etat('Aperçu introuvable', 'Ce lien ne correspond à aucun aperçu.', ['Préparer un aperçu', '/metiers/sites-et-outils/#apercu']); });
+      .catch(function () { etat('Aperçu introuvable', 'Ce lien ne correspond à aucun aperçu.', ['Préparer un aperçu', '/metiers/sites/#apercu']); });
     return;
   }
   fetch(FN + '?a=' + encodeURIComponent(id)).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j, st: r.status }; }); }).then(function (x) {
     if (x.ok && x.j && x.j.site) return rendre(x.j);
     if (x.st === 410) return etat('Cet aperçu a expiré', 'Les aperçus restent visibles trente jours. Le site, lui, peut toujours être réalisé.', ['Contacter Studio ES', 'https://studioes.fr/#contact']);
-    etat('Aperçu introuvable', 'Ce lien ne correspond à aucun aperçu. Vérifiez qu’il est complet.', ['Préparer un aperçu', '/metiers/sites-et-outils/#apercu']);
+    etat('Aperçu introuvable', 'Ce lien ne correspond à aucun aperçu. Vérifiez qu’il est complet.', ['Préparer un aperçu', '/metiers/sites/#apercu']);
   }).catch(function () { etat('Connexion interrompue', 'L’aperçu n’a pas pu être chargé. Réessayez dans un instant.', ['Recharger', location.href]); });
 })();

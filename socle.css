@@ -272,10 +272,11 @@ html body .gp-f p{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-we
   .tq-g{grid-template-columns:84px minmax(0,1fr);column-gap:14px}
   .tq-g .tq-c{--f:5px;--r:8px;border-radius:13px!important}
   .tq-g .tq-c .lab b{font-size:11.5px!important}
-  .cz{display:flex;flex-direction:column}
-  .cz-c{order:-1;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -18px;padding:26px 18px 30px;scrollbar-width:none}
+  .cz{display:flex;flex-direction:column;align-items:stretch}
+  .cz>*{min-width:0}
+  .cz-c{order:-1;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -18px;padding:26px 18px 30px;scrollbar-width:none}
   .cz-c::-webkit-scrollbar{display:none}
-  .ck-w{width:64vw;scroll-snap-align:start;scroll-margin-left:18px}
+  .ck-w{flex:none;width:64vw;scroll-snap-align:start;scroll-margin-left:18px}
   .ck{--f:8px;--r:14px;border-radius:21px}
   .cz-g{max-width:none;padding-top:6px}
   html body .grp>.of.of{width:68vw!important;--f:8px;--r:14px;border-radius:21px!important;scroll-snap-align:start;scroll-margin-left:18px}
@@ -449,3 +450,56 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 .cs-vt.v-tel .cs-tel{width:clamp(220px,46%,330px);border-radius:40px;padding:9px}
 .cs-tel .cs-ec{aspect-ratio:390/844;border-radius:23px}.cs-vt.v-tel .cs-tel .cs-ec{border-radius:31px}
 @media (max-width:860px){.cs-clip{width:72%;border-radius:18px}.cs-vt.v-duo{padding:0 22% 26px 0}.cs-tel{width:34%;border-radius:22px;padding:5px}.cs-tel .cs-ec{border-radius:17px}.cs-vt.v-tel .cs-tel{width:68%;border-radius:34px;padding:7px}.cs-vt.v-tel .cs-tel .cs-ec{border-radius:27px}.cs-nav{border-radius:11px}.cs-bar{padding:7px 9px;gap:5px}.cs-bar i{width:7px;height:7px}}
+
+/* « Votre site, avant même d'en parler » : titre en tête de rubrique, étapes dans la colonne du titre,
+   formulaire dans une carte sombre (carte sombre sur fond clair) */
+.ap-f .ae{padding-top:0!important;border-top:0!important;margin:0!important;align-items:start;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.ap-f .ae-g .pt{display:none}
+.ap-f .ae-g h2{margin:0;font-size:clamp(44px,5.4vw,84px);letter-spacing:-.06em;line-height:.92}
+.ap-f .ae-g h2 .it{display:block;font-size:clamp(21px,2.2vw,31px);margin-top:.2em;letter-spacing:-.02em}
+.ap-f .ae-g .lead{margin-top:22px;max-width:28em;color:rgba(20,20,20,.68)}
+.ap-f .ae-pas{counter-reset:p;display:block;margin:clamp(30px,3.4vw,46px) 0 0;max-width:24em}
+.ap-f .ae-pas li{counter-increment:p;display:flex;align-items:center;gap:16px;padding:15px 0;border-top:1px solid rgba(20,20,20,.13);font-size:16px;color:rgba(20,20,20,.42);transition:color .4s}
+.ap-f .ae-pas li:last-child{border-bottom:1px solid rgba(20,20,20,.13)}
+.ap-f .ae-pas li::before{content:counter(p,decimal-leading-zero);position:static;height:auto;width:1.6em;background:none!important;animation:none!important;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:14px;letter-spacing:-.02em}
+.ap-f .ae-pas li i{order:3;margin-left:auto;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .4s,transform .5s var(--sx-dx,ease)}
+.ap-f .ae-pas li.on{color:var(--sx-noir);font-weight:600}
+.ap-f .ae-pas li.on i{background:var(--sx-noir);transform:scale(1.15)}
+.ap-f .ae-pas li.ok:not(.on){color:rgba(20,20,20,.7)}
+.ap-f .ae-pas li.ok:not(.on) i{background:currentColor}
+.ap-f .ae-c{background:var(--sx-nuit),var(--sx-noir)!important;background-blend-mode:screen!important;color:var(--sx-beige)!important;border:0!important;border-radius:28px!important;min-height:0!important;padding:clamp(24px,3vw,42px)!important;
+  box-shadow:0 2px 3px rgba(20,20,20,.22),0 42px 64px -36px rgba(20,20,20,.62)!important}
+.ap-f .ae-c h4{color:var(--sx-beige)}
+.ap-f .ae-c h4 .it,.ap-f .ae-c .ae-s,.ap-f .ae-c .ae-f label{color:rgba(247,244,236,.66)}
+.ap-f .ae-c .ae-f label{margin-top:4px}
+.ap-f .ae-c .ae-e h4{margin-bottom:22px}
+.ap-f .ae-c .ae-e h4:has(+ .ae-s){margin-bottom:0}
+.ap-f .ae-c input[type=text],.ap-f .ae-c input[type=email]{background:rgba(247,244,236,.07)!important;box-shadow:inset 0 0 0 1px rgba(247,244,236,.2)!important;color:var(--sx-beige)!important;border:0!important}
+.ap-f .ae-c input:focus{background:rgba(247,244,236,.12)!important;box-shadow:inset 0 0 0 1.6px var(--sx-beige)!important}
+.ap-f .ae-c .bt{background:var(--sx-beige)!important;color:var(--sx-noir)!important;border-color:var(--sx-beige)!important;margin-top:10px}
+.ap-f .ae-c .bt.ct{background:none!important;color:var(--sx-beige)!important}
+.ap-f .ae-res button{background:rgba(247,244,236,.07);color:var(--sx-beige)}
+@media (hover:hover){.ap-f .ae-res button:hover{background:rgba(247,244,236,.13)}}
+.ap-f .ae-res .pin{background:var(--sx-beige);color:var(--sx-noir)}
+.ap-f .ae-res small,.ap-f .ae-res .fl,.ap-f .ae-ret,.ap-f .ae-rgpd,.ap-f .ae-logo button{color:rgba(247,244,236,.62)}
+.ap-f .ae-rgpd a{color:var(--sx-beige)}
+.ap-f .ae-vide{background:rgba(247,244,236,.07);color:rgba(247,244,236,.75)}
+.ap-f .ae-logo label{box-shadow:inset 0 0 0 1px rgba(247,244,236,.3);color:var(--sx-beige)}
+.ap-f .ae-logo img{background:var(--sx-beige)}
+.ap-f .ae-prog{background:rgba(247,244,236,.08)}
+.ap-f .ae.vu{grid-template-columns:1fr}
+.ap-f .ae.vu .ae-pas{display:none}
+@media (max-width:860px){
+  .ap-f .ae{gap:28px;grid-template-columns:minmax(0,1fr)}
+  .ap-f .ae-pas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:none;margin-top:28px}
+  .ap-f .ae-pas li,.ap-f .ae-pas li:last-child{position:relative;display:block;padding:12px 0 0;border:0;font-size:12.5px;white-space:nowrap;overflow:visible;color:transparent}
+  .ap-f .ae-pas li::before{content:"";position:absolute;left:0;right:0;top:0;width:auto;height:4px;border-radius:2px;background:rgba(20,20,20,.14)!important}
+  .ap-f .ae-pas li.ok::before,.ap-f .ae-pas li.on::before{background:var(--sx-noir)!important}
+  .ap-f .ae-pas li.on{color:var(--sx-noir)}
+  .ap-f .ae-pas li.ok:not(.on){color:transparent}
+  .ap-f .ae-pas li i{display:none}
+  .ap-f .ae-c{padding:24px 20px 26px!important;border-radius:23px!important}
+}
+.nw{white-space:nowrap}
+/* titres de reportage : le plus long groupe insécable (« Les Ramoneurs ») tient dans la largeur du téléphone */
+@media (max-width:760px){.mh-rp h1[style]{font-size:min(58px,calc((100vw - 48px) / (var(--l) * .56)))!important}}

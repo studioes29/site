@@ -79,6 +79,15 @@ def carte(x):
     return ('<a class="rc%s" href="/%s/"><span class="im"><img src="/p/t/%s.webp" alt="" loading="lazy" decoding="async" width="640" height="800"></span>'
             '<span class="lab"><b>%s</b><span>%s</span><small>%d photos</small></span></a>') % (' rare' if x['id'] in RARES_ART else '', x['id'], x['ph'][0], nom(x), KLAB.get(x['k'], ''), len(x['ph']))
 
+def _groupe(t):
+    # les petits mots (de, le, l’…) restent avec le mot suivant (comme le fait socle.js) : on mesure le plus long groupe
+    m = t.split(); g = []; i = 0
+    while i < len(m):
+        x = m[i]
+        while len(m[i].rstrip('’\'')) <= 3 and i + 1 < len(m): i += 1; x += ' ' + m[i]
+        g.append(x); i += 1
+    return max(len(x) for x in g) if g else 9
+
 RP_PAGES = []
 def rp_page(r, gal):
     i, n = r['id'], len(r['ph'])
@@ -96,8 +105,9 @@ def rp_page(r, gal):
     gk = {'ident': 'identite', 'camp': 'campagne', 'edit': 'edition'}.get(k, 'evenement')
     act = ''  # pas de bouton dans l'en-tête : les autres reportages et l'offre sont proposés en fin de page
     tete = ('<section class="mh u-noir mh-rp" data-dark aria-labelledby="h1">%s<div class="w mh-g">\n  <div class="mh-t"><p class="fil"><a href="/">Studio ES</a><span>/</span><a href="%s">%s</a><span>/</span><span>%s</span></p>\n'
-            '  <h1 class="d" id="h1">%s</h1>%s</div>\n</div></section>') % (
-        FG(KLAB.get(k, 'Reportage'), 'right:-2vw;bottom:-.3em;font-size:calc(var(--fg-t) * .72)'), rub_url, rub, titre, titre, act)
+            '  <h1 class="d" id="h1" style="--l:%d">%s</h1>%s</div>\n</div></section>') % (
+        FG(KLAB.get(k, 'Reportage'), 'right:-2vw;bottom:-.3em;font-size:calc(var(--fg-t) * .72)'), rub_url, rub, titre,
+        max(9, _groupe(_h.unescape(titre))), titre, act)  # --l : le plus long groupe insécable, pour que le titre tienne sur téléphone
     # galeries : ni sous-titre ni introduction générique, les photos parlent d'elles-mêmes (le titre de page et la description restent pour le référencement)
     ph = []
     for j, p in enumerate(r['ph']):
@@ -122,6 +132,7 @@ def rp_page(r, gal):
 </section>
 ''' % ('Photos' if not gal else 'Réalisations', i, ''.join(ph), 'Un projet graphique ?' if gal else 'Un événement à photographier ?', '/metiers/culture/#saison' if gal else '/metiers/photographie/#formules',
        'Voir l’offre' if gal else 'Voir les formules', AR, 'Autres galeries' if gal else 'Autres reportages', ''.join(carte(x) for x in autres)))
+    if not autres: corps = re.sub(r'\n<section class="sec feuille u-papier rp-a".*?</section>\n', '\n', corps, flags=re.S)  # une seule galerie : pas de rubrique « Autres galeries » vide
     corps += contact_m('Identité, campagne ou édition : décrivez le projet, le devis suit.' if gal else 'Concert, festival, événement ou entreprise : quelques choix, une estimation immédiate.', 'Design graphique' if gal else 'Photographie')
     imgs = []
     for j, p in enumerate(r['ph']):

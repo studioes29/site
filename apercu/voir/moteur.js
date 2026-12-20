@@ -644,7 +644,7 @@
     el.appendChild(toastEl);
     if (o.commande !== false) {
       var exp = D.expire ? dateFr(D.expire) : '';
-      el.appendChild(h('aside', 'es', [h('p', null, [h('b', null, 'Aperçu préparé par Studio ES' + (exp ? ', visible jusqu’au ' + exp : '')), h('span', null, 'Ce site en ligne sous 10 jours : 490 €, en une fois ou en plusieurs.')]), h('a', null, 'Le commander →', { href: o.commande || 'https://studioes.fr/metiers/sites-et-outils/#web', target: '_blank', rel: 'noopener' })], { 'aria-label': 'Studio ES' }));
+      el.appendChild(h('aside', 'es', [h('p', null, [h('b', null, 'Aperçu préparé par Studio ES' + (exp ? ', visible jusqu’au ' + exp : '')), h('span', null, 'Ce site en ligne sous 10 jours : 490 €, en une fois ou en plusieurs.')]), h('a', null, 'Le commander →', { href: o.commande || 'https://studioes.fr/metiers/sites/#offre', target: '_blank', rel: 'noopener' })], { 'aria-label': 'Studio ES' }));
     }
     ajusterTitres(el); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajusterTitres(el); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { ajusterTitres(el); }, 150); });

@@ -23,7 +23,10 @@ for f in pages(sys.argv[1:]):
     h = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', h)
     h = h.replace(REF, '')
     hs = ''.join(" 'sha256-%s'" % base64.b64encode(hashlib.sha256(s.encode('utf8')).digest()).decode() for s in re.findall(r'<script>(.*?)</script>', h, re.S))
-    meta = '<meta http-equiv="Content-Security-Policy" content="%s">%s' % (BASE.format(h=hs), REF)
+    pol = BASE.format(h=hs)
+    if 'fonts.googleapis.com' in h:  # page écrite à la main qui charge ses polices chez Google (dossier de candidature)
+        pol = pol.replace("style-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com").replace("font-src 'self'", "font-src 'self' https://fonts.gstatic.com")
+    meta = '<meta http-equiv="Content-Security-Policy" content="%s">%s' % (pol, REF)
     if '<meta charset="utf-8">' not in h: print('pas de meta charset :', f); continue
     h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + meta, 1)
     open(f, 'w', encoding='utf8').write(h); n += 1

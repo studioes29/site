@@ -170,10 +170,12 @@
   // « Voir tout » : toutes les cartes de la rangée, sur place, sans changer de page
   $$('main .rail').forEach(r => { if (r.closest('.cs-sp, .cs-vo')) return;  // études de cas : un seul bouton, celui de la rubrique
     const b = document.createElement('button'); b.type = 'button'; b.className = 'bt vt'; b.textContent = 'Voir tout';
-    const hote = r.closest('.w') ? r : r.parentElement; (r.closest('.w') ? r : r).after(b); if (!r.closest('.w')) { b.style.marginLeft = 'var(--side)'; }
+    const hote = r.closest('.w') ? r : r.parentElement; (r.closest('.w') ? r : r).after(b);
+    // le bouton se cale sur la marge du titre de la rubrique (ou, à défaut, sur la première carte)
+    const cale = () => { if (b.hidden) return; b.style.marginLeft = '0px'; const t = r.closest('section') && r.closest('section').querySelector('h2'); const ref = t ? t.getBoundingClientRect().left : r.getBoundingClientRect().left + parseFloat(getComputedStyle(r).paddingLeft); const d = Math.round(ref - b.getBoundingClientRect().left); if (d) b.style.marginLeft = d + 'px'; };
     const utile = () => { b.hidden = !r.classList.contains('sx-tout') && r.scrollWidth <= r.clientWidth + 4; };
     b.addEventListener('click', () => { const o = r.classList.toggle('sx-tout'); b.textContent = o ? 'Voir moins' : 'Voir tout'; if (!o) r.scrollIntoView({ block: 'nearest' }); cartes.forEach(decoupe); });
-    new MutationObserver(utile).observe(r, { childList: true }); addEventListener('resize', utile); setTimeout(utile, 600);
+    new MutationObserver(utile).observe(r, { childList: true }); addEventListener('resize', () => { utile(); cale(); }); setTimeout(() => { utile(); cale(); }, 600); cale();
   });
   // études de cas : la couverture glisse doucement dans sa carte (ordinateur) ; les visuels font leur mise au point en entrant
   const hero = $('.cs-hero .im');
