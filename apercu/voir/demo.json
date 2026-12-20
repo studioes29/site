@@ -1,0 +1,44 @@
+{
+  "id": "demo",
+  "site": {
+    "nom": "Maison Gwenn",
+    "activite": "boulangerie",
+    "categorie": "Boulangerie",
+    "adresse": "4 rue du Port",
+    "commune": "Quimper",
+    "ville": "Quimper",
+    "cp": "29000",
+    "tel": "+33199001234",
+    "telAffiche": "01 99 00 12 34",
+    "horaires": ["Fermé", "7h à 19h", "7h à 19h", "7h à 19h", "7h à 19h", "7h à 19h", "7h à 13h"],
+    "statut": "OPERATIONAL",
+    "photos": [],
+    "avis": [],
+    "note": null,
+    "nbAvis": 0
+  },
+  "textes": {
+    "h1": ["Boulangerie", "au levain", "à Quimper"],
+    "cta": "Nous appeler",
+    "sous": "Pains au levain, viennoiseries et gâteaux du week-end, préparés chaque matin dans le fournil.",
+    "appel": ["Passer à la", "boulangerie"],
+    "ruban": ["Pains au levain", "Farines locales", "Viennoiseries du matin", "Gâteaux du week-end", "Commandes la veille"],
+    "services": [
+      {"titre": "Les", "it": "pains", "tag": "Levain naturel", "texte": "Campagne, seigle, petit épeautre : des pains à longue fermentation, cuits plusieurs fois par jour.", "cta": "Nous appeler"},
+      {"titre": "Les", "it": "commandes", "tag": "La veille avant 17h", "texte": "Pièces pour un repas, plateaux de viennoiseries, gâteaux d'anniversaire : à commander par téléphone.", "cta": "Nous appeler"}
+    ],
+    "servicesTitre": ["Du fournil,", "chaque matin"],
+    "galerieTitre": ["Au", "fournil"],
+    "presentation": {
+      "titre": ["Maison Gwenn", "à Quimper"],
+      "sous": ["Aperçu de démonstration,", "établissement fictif."],
+      "legende": "Le fournil",
+      "faits": [
+        {"t": "Horaires", "d": "Mardi à samedi, de 7h à 19h. Dimanche, de 7h à 13h."},
+        {"t": "Accès", "d": "4 rue du Port, à Quimper. Stationnement sur le quai."},
+        {"t": "Commandes", "d": "Par téléphone, la veille avant 17h."}
+      ]
+    }
+  },
+  "style": {"fond": "#1d1a16", "clair": "#f1ebe1", "accent": "#c8863a", "logo": null, "origine": "démonstration"}
+}

@@ -2,7 +2,7 @@ import asyncio, glob, os, json, sys
 from playwright.async_api import async_playwright
 os.chdir('/home/claude/site')
 ps=[p for p in glob.glob('**/index.html',recursive=True) if not p.startswith(('_src','node_modules'))]
-RED={'/'+os.path.dirname(p)+'/' if os.path.dirname(p) else '/' for p in ps if 'location.replace' in open(p).read()[:3000]}
+RED={'/'+os.path.dirname(p)+'/' if os.path.dirname(p) else '/' for p in ps if (lambda t:'location.replace' in t or 'http-equiv="refresh"' in t)(open(p).read()[:3000])}
 pages=sorted({'/'+os.path.dirname(p)+'/' if os.path.dirname(p) else '/' for p in ps} - RED)
 JS=r"""(red)=>{const W=innerWidth,o={};
 o.over=document.documentElement.scrollWidth-W;
@@ -17,9 +17,9 @@ o.titre=[];document.querySelectorAll('main h1, main h2, main h3').forEach(h=>{co
 // rangées : défilables si plus larges que l'écran
 o.rail=[];document.querySelectorAll('main .rail, main .grp, main .cz-c').forEach(r=>{const s=getComputedStyle(r);if(r.scrollWidth>r.clientWidth+4&&!/(auto|scroll)/.test(s.overflowX)&&!r.classList.contains('sx-tout'))o.rail.push(r.className);if(r.clientWidth>W+2)o.rail.push('trop large:'+r.className+' '+r.clientWidth)});
 // cibles tactiles trop petites
-o.petit=[];if(W<500)document.querySelectorAll('main a, main button, main input, main summary').forEach(b=>{const r=b.getBoundingClientRect();if(!r.width||b.closest('[hidden],.ae-e:not(.on)')||getComputedStyle(b).visibility==='hidden')return;if(b.closest('p,li')&&b.tagName==='A'&&!b.classList.contains('bt'))return;if(r.height<32||r.width<32)o.petit.push((b.textContent||b.getAttribute('aria-label')||b.tagName).trim().slice(0,24)+' '+Math.round(r.width)+'x'+Math.round(r.height))});
+o.petit=[];if(W<500)document.querySelectorAll('main a, main button, main input, main summary').forEach(b=>{const r=b.getBoundingClientRect();if(!r.width||b.closest('[hidden],.ae-e:not(.on)')||getComputedStyle(b).visibility==='hidden')return;if(b.closest('p,li')&&b.tagName==='A'&&!b.classList.contains('bt'))return;if(b.tagName==='INPUT'){const l=b.closest('label')||(b.id&&document.querySelector('label[for="'+b.id+'"]'));if(l){const q=l.getBoundingClientRect();if(q.width>=32&&q.height>=32)return}}if(r.height<32||r.width<32)o.petit.push((b.textContent||b.getAttribute('aria-label')||b.tagName).trim().slice(0,24)+' '+Math.round(r.width)+'x'+Math.round(r.height))});
 // images étirées
-o.etire=[];document.querySelectorAll('main img').forEach(i=>{const r=i.getBoundingClientRect();if(!i.naturalWidth||r.width<40||r.height<40)return;const c=getComputedStyle(i);if(c.objectFit!=='fill')return;if(i.closest('.obj,.fl-m'))return;const a=i.naturalWidth/i.naturalHeight,b=r.width/r.height;if(Math.abs(a/b-1)>.04)o.etire.push(i.getAttribute('src').slice(-40))});
+o.etire=[];document.querySelectorAll('main img').forEach(i=>{const r=i.getBoundingClientRect();if(!i.naturalWidth||r.width<40||r.height<40)return;const c=getComputedStyle(i);if(c.objectFit!=='fill')return;if(i.closest('.obj,.fl-m'))return;const a=i.naturalWidth/i.naturalHeight,b=i.offsetWidth/i.offsetHeight;/* boîte de mise en page : une image pivotée n'est pas étirée */if(Math.abs(a/b-1)>.04)o.etire.push(i.getAttribute('src').slice(-40))});
 // textes vides de lien/bouton
 o.vide=[...document.querySelectorAll('main a, main button')].filter(b=>!b.closest('[hidden]')&&!(b.textContent.trim()||b.getAttribute('aria-label')||b.querySelector('img[alt]:not([alt=""])')||b.title)).length;
 return o}"""

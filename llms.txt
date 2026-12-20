@@ -1,32 +1,36 @@
 # Studio ES
 
-> Studio de photographie de reportage et de création web basé en Bretagne, qui intervient partout en France : reportages photo d'événements, de concerts, de festivals, d'entreprises et de mariages ; sites internet et applications web sur mesure ; design graphique (identités visuelles, campagnes, éditions). Studio ES a aussi conçu Fill, un service de communication externalisée par abonnement pour les communes, les collectivités et les entreprises (https://fill.studioes.fr).
+> Studio basé en Bretagne, qui intervient partout en France. Quatre services : saisons culturelles (brochure de saison et ses déclinaisons pour les salles, festivals et lieux culturels), photographie de concerts et de festivals, sites internet, outils de gestion sur mesure. Positionnement : une agence, sans les délais d'agence. Studio ES a aussi conçu Fill, un service de communication externalisée par abonnement pour les collectivités et les entreprises (https://fill.studioes.fr).
 
-Prix de départ publics : reportage photo d'événement dès 250 € ; mariage et suivi photo annuel dès 1 290 € ; sites internet 490 € (Essentiel), 990 € (Vitrine), dès 1 990 € (Sur mesure), payables en plusieurs fois sans frais ; applications web dès 490 € ; design graphique sur devis. Devis gratuit, réponse sous 48 h. Contact : contact@studioes.fr.
+Prix d'entrée publics : saison culturelle dès 1 490 € (brochure jusqu'à 28 pages ; déclinaisons de la saison et de 10 événements 1 490 €) ; photographie 350 € la soirée ou la demi-journée, 550 € la journée ou le jour de festival ; site vitrine d'une page 490 €, site sur mesure dès 990 €, suivi du site 9 € par mois ; outil sur mesure dès 490 €, suivi dès 9 € par mois ; audit 450 € par service. Devis sous 48 heures. Contact : contact@studioes.fr.
 
-## Métiers
+## Services
 
-- [Photographie](https://studioes.fr/metiers/photographie/) : reportage sur le vif, sans poses ni mise en scène, puis une sélection resserrée et retouchée. Concerts, festivals, institutions, entreprises, mariages.
-- [Sites et applications](https://studioes.fr/metiers/sites/) : sites rédigés, référencés et mis en ligne ; applications web et outils sur mesure (gestion, réservation, devis en ligne).
-- [Design graphique](https://studioes.fr/metiers/culture/) : identités visuelles, campagnes et directions artistiques, éditions, signalétique.
-- [Offres et tarifs](https://studioes.fr/tarifs/) : toutes les formules, prix de départ et options.
+- [Culture](https://studioes.fr/metiers/culture/) : brochure de saison, affiches, déclinaisons pour chaque rendez-vous, photographie de scène en option.
+- [Photographie](https://studioes.fr/metiers/photographie/) : concerts et festivals, la scène, le public, les coulisses ; reportage sur le vif, sélection resserrée et retouchée.
+- [Sites](https://studioes.fr/metiers/sites/) : sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels, mis en ligne sous dix jours.
+- [Outils](https://studioes.fr/metiers/outils/) : outils de gestion sur mesure pour les entreprises et les collectivités (suivi de clients, de budget, de demandes, de planning), précédés si besoin d'un audit des tâches répétitives, service par service.
+- [Tarifs](https://studioes.fr/tarifs/) : toutes les formules et leurs prix, avec un devis à composer.
 
 ## Réalisations
 
-- [Toutes les réalisations](https://studioes.fr/realisations/)
+- [La Soute](https://studioes.fr/projets/la-soute/) : identité visuelle, brochure de saison, affiches et site avec billetterie d'une salle de spectacle.
+- [MJC La Marelle](https://studioes.fr/projets/mjc-la-marelle/) : brochure de saison.
+- [Atrium](https://studioes.fr/projets/atrium/) : couverture et mise en page de la brochure de saison, bâche.
+- [L'Ellipse](https://studioes.fr/projets/saisons-ellipse/) : trois saisons culturelles : affiches, grand format, brochures, programmes, kakémono, réseaux sociaux.
+- [Fest'in d'mouettes](https://studioes.fr/projets/festin-d-mouettes/) : affiches, grand format, bâche, programmes et réseaux sociaux d'un événement estival.
 - [Pierceval Tattoo](https://studioes.fr/projets/pierceval-tattoo/) : site avec réservation en ligne et carte cadeau.
-- [La Soute](https://studioes.fr/projets/la-soute/) : identité, saison culturelle et site avec billetterie.
+- [Fill](https://studioes.fr/projets/fill/) : nom, identité, site, simulateur de tarifs et organisation du service.
 - [flouz.](https://studioes.fr/projets/flouz/) : application mobile de gestion de budget.
 - [Plateforme interne](https://studioes.fr/projets/plateforme-interne/) : application web de gestion d'un cabinet de conseil.
-- [Fill](https://studioes.fr/projets/fill/) : conception de la marque, du site et du simulateur du service.
-- [FL Auto](https://studioes.fr/projets/fl-auto/) : identité, signalétique et reportage photo d'un garage.
+- [Affiches](https://studioes.fr/affiches/) : galerie d'affiches de spectacles et d'événements.
 
 ## Reportages photo
 
-- [Le Chant de l'Eucalyptus](https://studioes.fr/pub-eucalyptus/), [Les Petites Folies](https://studioes.fr/pub-petites-folies/), [Festidreuz](https://studioes.fr/pub-festidreuz/) : festivals.
-- Concerts : [Matmatah](https://studioes.fr/matmatah/), [Philippe Katerine](https://studioes.fr/philippe-katerine/), [Gaël Faye](https://studioes.fr/gael-faye/), [Fatal Bazooka](https://studioes.fr/fatal-bazooka/), [La Fouine](https://studioes.fr/la-fouine/), [Danakil](https://studioes.fr/danakil/), [Rim'K](https://studioes.fr/rimk/), [Mentissa](https://studioes.fr/mentissa/) et d'autres sur la [page Photographie](https://studioes.fr/metiers/photographie/).
-- Institutions et entreprises : [inauguration](https://studioes.fr/inauguration/), [cérémonie des vœux](https://studioes.fr/voeux-ph/), [forum des associations](https://studioes.fr/forum-asso/), [atelier FL Auto](https://studioes.fr/fl-auto-photo/).
+- Festivals : [Le Chant de l'Eucalyptus](https://studioes.fr/pub-eucalyptus/), [Les Petites Folies](https://studioes.fr/pub-petites-folies/), [Festidreuz](https://studioes.fr/pub-festidreuz/).
+- Concerts : [Matmatah](https://studioes.fr/matmatah/), [Philippe Katerine](https://studioes.fr/philippe-katerine/), [Gaël Faye](https://studioes.fr/gael-faye/), [La Fouine](https://studioes.fr/la-fouine/), [Genezio](https://studioes.fr/genezio/), [Helena](https://studioes.fr/helena/), [Danakil](https://studioes.fr/danakil/), [Fatal Bazooka](https://studioes.fr/fatal-bazooka/), [Rim'K](https://studioes.fr/rimk/), [Mentissa](https://studioes.fr/mentissa/), [Bekar](https://studioes.fr/bekar/), [Biga Ranx](https://studioes.fr/biga-ranx/) et les autres sur la [page Photographie](https://studioes.fr/metiers/photographie/).
 
 ## Informations
 
 - [Conditions générales de vente](https://studioes.fr/conditions/)
+- [Résilier un suivi](https://studioes.fr/resilier/)
