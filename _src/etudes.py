@@ -40,7 +40,8 @@ def _lit(slug):
         ims = []
         for x in re.finditer(r'(<div class="phn">)?(<img [^>]*>)', s):
             i = x.group(2); ims.append((_abs(slug, _attr(i, 'src')), _attr(i, 'class') + (' tel' if x.group(1) else ''), _attr(i, 'width'), _attr(i, 'height'), _attr(i, 'alt')))
-        d['ch'].append((_t(t.group(1)).rstrip(','), _t(t.group(2) or ''), ps, ims))
+        li = [(_t(b), _t(x)) for b, x in re.findall(r'<li><b>(.*?)</b><span>(.*?)</span></li>', s, re.S)]
+        d['ch'].append((_t(t.group(1)).rstrip(','), _t(t.group(2) or ''), ps, ims, li))
     cq = re.search(r'<section class="cqd.*?</section>', m, re.S)
     d['sup'] = [(_abs(slug, _attr(f, 'src')), _t(b), _t(sp)) for f, b, sp in re.findall(r'<figure>(<img [^>]*>)<figcaption><b>(.*?)</b><span>(.*?)</span></figcaption></figure>', cq.group(0), re.S)] if cq else []
     vo = re.search(r'<section class="vois.*?</section>', m, re.S)
@@ -50,7 +51,7 @@ def _lit(slug):
 def _pile(chs, t0):
     # le dossier du projet : chaque chapitre est une feuille à onglet qui vient se poser sur la précédente au défilement
     n = len(chs); h = ''
-    for i, (titre, se, ps, ims) in enumerate(chs):
+    for i, (titre, se, ps, ims, li) in enumerate(chs):
         t = ['u-papier', 'u-noir'][(i + t0) % 2]
         im = ims[0] if ims else None
         tels = bool(ims) and all('tel' in x[1] for x in ims)
@@ -60,9 +61,10 @@ def _pile(chs, t0):
         x = i / (n - 1) if n > 1 else 0
         h += ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span>'
               '<div class="cs-fi%s%s"><div class="cs-tx"><h2 class="d" id="c%d">%s%s</h2>%s</div>%s</div></section>') % (
-            t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', '' if ims else ' seul', i + 1, titre,
+            t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', '' if (ims or li) else ' seul', i + 1, titre,
             '<span class="it">%s</span>' % se if se else '', ''.join('<p>%s</p>' % p for p in ps),
-            '<div class="cs-fg %s">%s</div>' % ('tels' if tels else 'n%d' % len(ims), figs) if ims else '')
+            '<div class="cs-fg %s">%s</div>' % ('tels' if tels else 'n%d' % len(ims), figs) if ims else
+            ('<ul class="cs-li">%s</ul>' % ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li) if li else ''))
     return '<div class="cs-pile" style="--n:%d">%s</div>' % (n, h)
 
 def etude(slug):

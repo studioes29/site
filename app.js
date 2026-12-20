@@ -339,7 +339,7 @@
       railR.addEventListener('pointerleave', stop);
       railR.addEventListener('pointerout', e => { if (raf && !raf.c.contains(e.relatedTarget)) stop(); });
     }
-    railR.addEventListener('click', e => { const c = e.target.closest('[data-r]'); if (c) { e.preventDefault(); ouvreGal(REPS.find(r => r.id === c.dataset.r)); } });
+    railR.addEventListener('click', e => { const c = e.target.closest('[data-r]'); if (!c) return; const hr = c.getAttribute('href') || ''; if (hr && !hr.startsWith('#')) return; e.preventDefault(); ouvreGal(REPS.find(r => r.id === c.dataset.r)); });
   }
   rail($('#usages')); rail($('#reals'));
   /* toutes les cartes de rail arrivent de la même façon, l'une après l'autre, dès que le rail entre à l'écran */
@@ -476,6 +476,8 @@
   }
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-r]'); if (!c || c.closest('#rail') || c.closest('#gpSim') || !gp) return;
+    // une carte qui mène à la page du reportage y mène : même présentation partout (galerie, contact, pied de page)
+    const hr = c.getAttribute('href') || ''; if (hr && !hr.startsWith('#')) return;
     const r = trouve(c.dataset.r); if (!r) return; e.preventDefault(); ouvreGal(r);
   });
   /* page d'un reportage : les photos s'ouvrent en grand dans la même visionneuse */

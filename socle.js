@@ -68,7 +68,7 @@
     entre.animate([{ opacity: 1, clipPath: 'inset(100% 0 0 0)', transform: `rotate(${r}deg) scale(1.08)` }, { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: `rotate(${r}deg)` }], { duration: calme ? 0 : 900, delay: retard, easing: SORT, fill: 'both' });
     sort.animate([{ opacity: getComputedStyle(sort).opacity }, { opacity: 0 }], { duration: calme ? 0 : 500, delay: retard + 250, easing: 'ease-out', fill: 'both' });
   }
-  boutons.forEach(b => b.addEventListener('click', ouvrir));
+  boutons.forEach(b => b.addEventListener('click', () => ouvert ? fermer() : ouvrir()));  // la pastille ouvre et referme
   const f = $('#fermer'); if (f) f.addEventListener('click', fermer);
   addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) fermer(); });
   const va = a => { const h = a.getAttribute('href') || ''; if (h.startsWith('#')) { const t = document.querySelector(h); if (t) t.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); return; } if (a.target === '_blank') { window.open(a.href, '_blank', 'noopener'); return; } location.href = a.href; };
@@ -168,29 +168,28 @@
   if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target.matches('.lab, .lab-d') ? e.target.parentElement : e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); $$(':scope > .lab, :scope > .lab-d', c).forEach(x => ro.observe(x)); }); }
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
   // « Voir tout » : toutes les cartes de la rangée, sur place, sans changer de page
-  $$('main .rail').forEach(r => {
+  $$('main .rail').forEach(r => { if (r.closest('.cs-sp, .cs-vo')) return;  // études de cas : un seul bouton, celui de la rubrique
     const b = document.createElement('button'); b.type = 'button'; b.className = 'bt vt'; b.textContent = 'Voir tout';
     const hote = r.closest('.w') ? r : r.parentElement; (r.closest('.w') ? r : r).after(b); if (!r.closest('.w')) { b.style.marginLeft = 'var(--side)'; }
     const utile = () => { b.hidden = !r.classList.contains('sx-tout') && r.scrollWidth <= r.clientWidth + 4; };
     b.addEventListener('click', () => { const o = r.classList.toggle('sx-tout'); b.textContent = o ? 'Voir moins' : 'Voir tout'; if (!o) r.scrollIntoView({ block: 'nearest' }); cartes.forEach(decoupe); });
     new MutationObserver(utile).observe(r, { childList: true }); addEventListener('resize', utile); setTimeout(utile, 600);
   });
-  // études de cas : les images glissent doucement dans leur cadre au défilement et font leur mise au point en entrant
-  const px = $$('.cs-im, .cs-hero .im');
-  if (px.length && !calme) {
-    $$('.cs-im').forEach(f => f.classList.add('flou'));
-    const iof = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .25) { setTimeout(() => e.target.classList.remove('flou'), 200); iof.unobserve(e.target); } }), { threshold: [.26] });
-    $$('.cs-im').forEach(f => iof.observe(f));
-    // dossier : la feuille recouverte recule à peine et s'assombrit, comme sous la suivante
-    const fs = $$('.cs-f');
-    let pp = 0; const glisse = () => { pp = 0; const H = innerHeight; px.forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom < -50 || r.top > H + 50) return; const k = ((r.top + r.height / 2) / H - .5); $('img', f).style.setProperty('--py', (-k * r.height * .06).toFixed(1) + 'px'); });
-      fs.forEach((f, i) => { const s = fs[i + 1]; if (!s) return; const a = f.getBoundingClientRect(), b = s.getBoundingClientRect(); const p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height)));
-        f.style.transform = p > 0 ? `scale(${(1 - p * .035).toFixed(4)})` : ''; f.style.filter = p > 0 ? `brightness(${(1 - p * .35).toFixed(3)})` : ''; }); };
+  // études de cas : la couverture glisse doucement dans sa carte (ordinateur) ; les visuels font leur mise au point en entrant
+  const hero = $('.cs-hero .im');
+  if (hero && !calme && matchMedia('(min-width: 861px)').matches) {
+    let pp = 0; const glisse = () => { pp = 0; const r = hero.getBoundingClientRect(); $('img', hero).style.setProperty('--py', (Math.min(0, r.top) * -.12).toFixed(1) + 'px'); };
     addEventListener('scroll', () => { if (!pp) pp = requestAnimationFrame(glisse); }, { passive: true }); glisse();
   }
-  // conditions : le sommaire signale l'article en cours de lecture
-  const cgL = $$('.cg-s a');
-  if (cgL.length) { const vus = new Map(); const ioc = new IntersectionObserver(es => { es.forEach(e => vus.set(e.target.id, e.isIntersecting)); const id = [...vus].find(([, v]) => v); if (!id) return; cgL.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + id[0])); }, { rootMargin: '-20% 0px -60% 0px' }); $$('.cg-a').forEach(x => ioc.observe(x)); }
+  const flous = $$('.cs-im');
+  if (flous.length && !calme) {
+    flous.forEach(f => f.classList.add('flou'));
+    const net = f => setTimeout(() => f.classList.remove('flou'), 150);
+    const iof = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { net(e.target); iof.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    flous.forEach(f => iof.observe(f));
+    // filet de sécurité : au repos, rien de visible ne reste flou
+    let tf = 0; addEventListener('scroll', () => { clearTimeout(tf); tf = setTimeout(() => $$('.flou').forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) f.classList.remove('flou'); }), 250); }, { passive: true });
+  }
   // texte d'appui : il s'allume mot à mot au fil du défilement, comme le texte du studio sur l'accueil
   $$('.pv-c').forEach(el => {
     el.innerHTML = el.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');

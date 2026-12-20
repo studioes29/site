@@ -343,7 +343,7 @@ tf += ('<section class="sec feuille u-p2" aria-label="Tarifs"><div class="w tq" 
        '<aside class="tk rv" aria-live="polite"><p class="tk-h d">Votre devis</p><p class="tk-v" data-vide hidden></p><ul class="tk-u" data-liste></ul>'
        '<p class="tk-t"><small data-lib>Total</small><b class="d" data-tot>0' + E + '</b><span data-mois hidden></span></p>'
        '<button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button><p class="tk-n">Identité d’un lieu, site de saison avec billetterie, outil sur mesure : sur devis, sous 48 heures. <a href="/conditions/"><u>Les conditions</u></a>.</p></aside>'
-       '<div class="tb" data-barre hidden><p><small data-lib2>Total</small><b class="d" data-tot2>0' + E + '</b><span data-mois2></span></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div></div></section>') % ''.join(
+       '<div class="tb" data-barre hidden><p><small data-lib2>Total</small><b class="d" data-tot2>0' + E + '</b><span data-mois2></span></p><button type="button" class="bt" data-est>Demander<span class="tb-l"> ce devis</span> ' + AR + '</button></div></div></section>') % ''.join(
     '<div class="tq-g rv"><a class="rc tq-c" href="%s" aria-hidden="true" tabindex="-1"><span class="im"><img src="%s" alt="" loading="lazy"></span><span class="lab"><b>%s</b></span></a>'
     '<div class="tq-d"><h2 class="d"><a href="%s">%s</a></h2><div class="tq-r">%s</div></div></div>' % (l, _TQ_IM.get(n, '/accueil/m_outils.webp'), n, l, n, ''.join(_ligne(*x) for x in L)) for n, l, L in LIGNES)
 tf += SCRIPT_OFFRE

@@ -43,6 +43,12 @@ main>section:not([data-dark]) h2 .it,main>.ag>section:not([data-dark]) h2 .it{co
 .bulle i{top:21px;width:24px}.bulle i+i{top:29px;width:17px}
 @media (hover:hover){.bulle:hover i+i{width:24px}}
 .bulle:focus-visible{outline:2px solid var(--sx-beige);outline-offset:3px}
+@media (max-width:860px){
+  .bulle{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);right:16px;width:58px;height:58px;opacity:1;transform:none;pointer-events:auto;z-index:62;box-shadow:inset 0 0 0 1px rgba(247,244,236,.22),0 10px 26px -8px rgba(0,0,0,.55)}
+  .bulle i{left:16px}.bulle i{top:24px;width:26px}.bulle i+i{top:32px;width:18px}
+  html.menu-ouvert .bulle i{width:24px!important;top:28px}html.menu-ouvert .bulle i:first-child{transform:rotate(45deg)}html.menu-ouvert .bulle i+i{transform:rotate(-45deg)}
+  .top .burger{visibility:hidden}
+}
 
 /* menu rideau, identique à l'accueil */
 .mvoile{position:fixed;inset:0;z-index:59;background:#0b0b0b;opacity:0;pointer-events:none}
@@ -327,44 +333,51 @@ html body [data-dark] .cs-hero h1,html body [data-dark] .cs-hero h1 .it{color:va
 .cs-m{margin:0;display:grid;border-top:1px solid rgba(127,127,127,.3)}
 .cs-m div{display:grid;grid-template-columns:8.5em 1fr;gap:16px;padding:13px 0;border-bottom:1px solid rgba(127,127,127,.3)}
 .cs-m dt{font-size:13px;opacity:.6;padding-top:2px}.cs-m dd{margin:0;font-size:15.5px;line-height:1.4}
-/* le dossier */
-.cs-pile{--tab:46px;--haut:calc(var(--sx-m) + 10px);position:relative;margin-top:calc(-1 * var(--tab));padding-top:var(--tab)}
-.cs-f{position:sticky;top:calc(var(--haut) + var(--k) * 12px);height:calc(100svh - var(--haut) - var(--k) * 12px - var(--sx-m) - 6px);min-height:520px;margin:calc(var(--tab) + 8px) 0 0;border-radius:0 var(--sx-ray) var(--sx-ray) var(--sx-ray);
-  background:var(--sx-doux),var(--sx-papier);background-blend-mode:multiply;color:var(--sx-noir);transform-origin:50% 0;box-shadow:0 -24px 40px -30px rgba(0,0,0,.55)}
+/* le dossier : une feuille à onglet par chapitre, les feuilles se suivent (sans empilement), les visuels gardent leurs proportions */
+.cs-pile{--tab:46px;position:relative}
+.cs-f{position:relative;margin:calc(var(--tab) + 10px) 0 0;border-radius:0 var(--sx-ray) var(--sx-ray) var(--sx-ray);
+  background:var(--sx-doux),var(--sx-papier);background-blend-mode:multiply;color:var(--sx-noir)}
 .cs-f[data-dark]{background:var(--sx-nuit),#141414;background-blend-mode:screen;color:var(--sx-beige)}
-.cs-f:first-child{margin-top:0}
 .cs-f .cs-o{position:absolute;bottom:100%;left:calc(var(--x) * (100% - 260px));height:var(--tab);display:flex;align-items:center;padding:0 26px;border-radius:18px 18px 0 0;background:inherit;background-blend-mode:inherit;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:-.02em;white-space:nowrap}
-.cs-f .cs-o::after{content:"";position:absolute;bottom:0;right:-18px;width:18px;height:18px;background:radial-gradient(circle at 100% 0,transparent 17.5px,currentColor 18px);color:inherit;opacity:0}
-.cs-fi{height:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,70px);padding:clamp(26px,3.2vw,50px);box-sizing:border-box;align-items:stretch}
+.cs-fi{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,70px);padding:clamp(30px,3.6vw,56px);align-items:start}
 .cs-fi.inv{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}.cs-fi.inv .cs-tx{order:2}
-.cs-tx{align-self:end;padding-bottom:clamp(4px,1vw,14px)}
+.cs-tx{position:sticky;top:clamp(90px,12vh,130px)}
 .cs-tx h2{margin:0 0 .55em;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(42px,5vw,88px);letter-spacing:-.065em;line-height:.9}
 html body .cs-f .cs-tx h2,html body .cs-f .cs-tx h2 .it{color:inherit!important}
 .cs-tx h2 .it{display:block;font-family:"Urbanist","Inter Tight",sans-serif;font-style:italic;font-weight:300;font-size:.44em;letter-spacing:-.01em;line-height:1.15;margin-top:.14em}
 .cs-tx p{margin:0 0 .9em;max-width:28em;font-size:17px;line-height:1.55}
-.cs-fg{min-height:0;display:grid;gap:clamp(10px,1.2vw,16px)}
-.cs-fg.n2{grid-template-columns:1fr 1fr}.cs-fg.n3{grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr}.cs-fg.n3 .a{grid-row:1 / span 2}
-.cs-fg.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.cs-fg.n5{grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:1fr 1fr}.cs-fg.n5 .a{grid-row:1 / span 2}
-.cs-fg.tels{display:flex;gap:clamp(8px,1vw,14px)}.cs-fg.tels .cs-im{flex:1}
-.cs-im.tel{background:rgba(127,127,127,.12)}.cs-im.tel img{object-fit:contain;top:0;height:100%;padding:7% 6%;box-sizing:border-box;filter:drop-shadow(0 14px 20px rgba(0,0,0,.35))}
-.cs-fi.seul{grid-template-columns:minmax(0,1fr)!important;align-items:end}.cs-fi.seul .cs-tx h2{font-size:clamp(56px,8vw,140px)}.cs-fi.seul .cs-tx p{font-size:clamp(18px,1.6vw,24px);max-width:34em}
-.cs-im{position:relative;margin:0;min-height:0;border-radius:22px;overflow:hidden;background:rgba(127,127,127,.15)}
-.cs-im img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;display:block;transform:translate3d(0,var(--py,0px),0);transition:filter 1.2s cubic-bezier(.19,1,.22,1)}
+.cs-fg{display:grid;gap:clamp(10px,1.2vw,16px);align-items:start}
+.cs-fg.n2,.cs-fg.n4{grid-template-columns:1fr 1fr}
+.cs-fg.n3,.cs-fg.n5{display:block;columns:2;column-gap:clamp(10px,1.2vw,16px)}.cs-fg.n3 .cs-im,.cs-fg.n5 .cs-im{break-inside:avoid;margin-bottom:clamp(10px,1.2vw,16px)}
+.cs-fg.tels{display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,16px)}.cs-fg.tels .cs-im{flex:1 1 150px;max-width:260px}
+.cs-im{margin:0;border-radius:20px;overflow:hidden;background:rgba(127,127,127,.12)}
+.cs-im img{display:block;width:100%;height:auto;transition:filter 1.2s cubic-bezier(.19,1,.22,1)}
+.cs-im.tel{background:none;border-radius:0}.cs-im.tel img{filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
 .cs-im.flou img{filter:blur(14px)}
+.cs-fi.seul{grid-template-columns:minmax(0,1fr)!important}.cs-fi.seul .cs-tx{position:static}.cs-fi.seul .cs-tx h2{font-size:clamp(56px,8vw,140px)}.cs-fi.seul .cs-tx p{font-size:clamp(18px,1.6vw,24px);max-width:34em}
+.cs-li{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,44px)}
+.cs-li li{padding:16px 0;border-top:1px solid rgba(127,127,127,.3)}
+.cs-li b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.03em;margin-bottom:6px}
+.cs-li span{display:block;font-size:15px;line-height:1.5;opacity:.8}
 .cs-pile+.sec{margin-top:0}
 .cs-sp .rc,.cs-vo .rc{cursor:default}.cs-vo a.rc{cursor:pointer}
 @media (max-width:860px){
-  .cs-hero{height:calc(100svh - 150px);min-height:440px;--f:10px;--r:16px;border-radius:24px}
-  .cs-hero .lab{max-width:94%}.cs-hero h1{font-size:clamp(54px,17vw,84px)}
+  /* sur mobile, la carte d'en-tête montre la couverture entière (sans recadrage), le titre dessous */
+  .cs-hero{height:auto;min-height:0;--f:10px;--r:16px;border-radius:24px;display:flex;flex-direction:column}
+  .cs-hero .im{position:relative;inset:auto;margin:var(--f) var(--f) 0;clip-path:none!important;border-radius:var(--r)!important}
+  .cs-hero .im img{position:static;height:auto;transform:none}
+  .cs-hero .lab{position:relative;max-width:none;padding:16px 18px 20px}.cs-hero .lab-d{display:none}
+  .cs-hero h1{font-size:clamp(50px,15vw,76px)}
   .cs-b{grid-template-columns:1fr}.cs-m div{grid-template-columns:7.5em 1fr}
   .cs-pile{--tab:40px}
-  .cs-f{top:calc(var(--haut) + var(--k) * 8px);height:calc(100svh - var(--haut) - var(--k) * 8px - var(--sx-m));border-radius:0 22px 22px 22px}
+  .cs-f{border-radius:0 22px 22px 22px}
   .cs-f .cs-o{left:calc(var(--xm) * 31%);padding:0 16px;font-size:13.5px;border-radius:14px 14px 0 0}
-  .cs-fg.n3,.cs-fg.n4,.cs-fg.n5{grid-template-columns:1fr 1fr;grid-template-rows:1.5fr 1fr}.cs-fg .a{grid-column:1 / -1;grid-row:auto!important}.cs-fg>.cs-im:nth-child(n+4){display:none}.cs-fg.tels>.cs-im:nth-child(n+3){display:none}
-  .cs-fi,.cs-fi.inv{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:20px 18px 18px;gap:16px}.cs-fi.inv .cs-tx{order:0}
-  .cs-tx{align-self:start;padding:0}.cs-tx h2{font-size:clamp(36px,11vw,52px)}.cs-tx p{font-size:15.5px;margin-bottom:.4em}
+  .cs-fi,.cs-fi.inv{grid-template-columns:1fr;padding:24px 18px 20px;gap:18px}.cs-fi.inv .cs-tx{order:0}
+  .cs-tx{position:static}.cs-tx h2{font-size:clamp(36px,11vw,52px)}.cs-tx p{font-size:15.5px;margin-bottom:.4em}
+  .cs-fg.n4{grid-template-columns:1fr 1fr}.cs-fg.n3,.cs-fg.n5{columns:2}.cs-fg.tels .cs-im{flex:1 1 40%}
+  .cs-li{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.cs-im.flou img{filter:none}.cs-im img,.cs-hero .im img{transform:none}.cs-f{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.cs-im.flou img{filter:none}.cs-hero .im img{transform:none}}
 
 /* ---------- conditions générales : en-tête sombre, texte sur feuille claire, sommaire qui suit la lecture ---------- */
 .cg-h .fil{display:flex;gap:8px;font-size:14px;opacity:.7;margin:0 0 clamp(22px,2.4vw,34px)}.cg-h .fil a{color:inherit}
@@ -386,3 +399,14 @@ html body .cs-f .cs-tx h2,html body .cs-f .cs-tx h2 .it{color:inherit!important}
 .cg-a h2{margin:0 0 .7em;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,2.2vw,34px);letter-spacing:-.045em;line-height:1.02}
 .cg-a p{margin:0 0 .9em;max-width:44em;font-size:16px;line-height:1.65}
 @media (max-width:860px){.cg-g{grid-template-columns:1fr}.cg-s{position:static}.cg-s ol{columns:1}}
+
+/* barre du devis (Tarifs) sur mobile : elle laisse la place à la pastille de menu, le bouton tient sur une ligne */
+@media (max-width:860px){
+  html body .tb{left:12px!important;right:86px!important;transform:none!important;width:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 18px)!important;padding:10px 10px 10px 16px!important;gap:10px!important;border-radius:22px!important;min-height:58px;box-sizing:border-box}
+  html body .tb p{flex-direction:column;gap:0!important;min-width:0}
+  html body .tb b{font-size:22px!important}html body .tb small,html body .tb span[data-mois2]{font-size:12px!important;white-space:nowrap}
+  html body .tb .bt{flex:none;padding:12px 14px!important;font-size:15px!important;white-space:nowrap}
+}
+@media (max-width:420px){html body .tb .tb-l{display:none}}
+/* galerie en surcouche : de l'air entre l'appel et les autres reportages */
+.gp-s{margin-top:clamp(44px,6vw,80px)!important;padding-bottom:clamp(40px,5vw,70px)}

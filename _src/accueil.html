@@ -281,6 +281,17 @@ button.bouton{font:inherit;cursor:pointer}
 .txt a{text-decoration:underline;text-underline-offset:3px}
 .pied button{all:unset;cursor:pointer;opacity:.6;transition:opacity .3s}.pied button:hover{opacity:1}.pied button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media (max-width:640px){.feuille{top:auto;bottom:0;left:0;width:100%;max-height:92vh;border-radius:26px 26px 0 0;transform:translateY(40px)}.feuille.on{transform:none}.f-h{padding:22px 20px 4px}.f-b{padding:12px 20px calc(22px + env(safe-area-inset-bottom))}}
+.bulle{all:unset;cursor:pointer;position:fixed;z-index:45;top:calc(var(--m) + 10px + env(safe-area-inset-top,0px));right:calc(var(--m) + 14px);width:52px;height:52px;border-radius:50%;background:var(--nuit),var(--noir);background-blend-mode:screen;color:var(--beige);box-shadow:inset 0 0 0 1px rgba(247,244,236,.18),0 8px 24px -8px rgba(0,0,0,.5);opacity:0;transform:translateY(-12px) scale(.9);pointer-events:none;transition:opacity .5s var(--dx),transform .6s var(--dx)}
+.bulle.on{opacity:1;transform:none;pointer-events:auto}
+.bulle i{position:absolute;left:14px;height:2px;background:currentColor;transition:width .5s var(--e),transform .5s var(--e),top .5s var(--e)}
+.bulle i{top:21px;width:24px}.bulle i+i{top:29px;width:17px}
+@media (hover:hover){.bulle:hover i+i{width:24px}}
+@media (max-width:860px){
+  .bulle{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);right:16px;width:58px;height:58px;opacity:1;transform:none;pointer-events:auto;z-index:62;box-shadow:inset 0 0 0 1px rgba(247,244,236,.22),0 10px 26px -8px rgba(0,0,0,.55)}
+  .bulle i{left:16px}.bulle i{top:24px;width:26px}.bulle i+i{top:32px;width:18px}
+  html.menu-ouvert .bulle i{width:24px!important;top:28px}html.menu-ouvert .bulle i:first-child{transform:rotate(45deg)}html.menu-ouvert .bulle i+i{transform:rotate(-45deg)}
+  .top .burger{visibility:hidden}
+}
 </style>
 </head>
 <body>
@@ -380,6 +391,7 @@ button.bouton{font:inherit;cursor:pointer}
   <div class="bas-pied"><span>© 2026 Studio ES</span><span><a href="/conditions/">Conditions générales</a> · <button type="button" data-legal>Mentions légales</button></span></div>
 </footer>
 
+<button class="bulle" type="button" id="bulle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="panneau"><i></i><i></i></button>
 <nav class="panneau" id="panneau" aria-label="Menu" aria-hidden="true">
   <div class="haut"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg><button class="fermer" type="button" id="fermer" aria-label="Fermer le menu"><i></i><i></i></button></div>
   <div class="corps">
@@ -732,6 +744,10 @@ button.bouton{font:inherit;cursor:pointer}
     sort.animate([{ opacity: getComputedStyle(sort).opacity }, { opacity: 0 }], { duration: 500, delay: retard + 250, easing: 'ease-out', fill: 'both' });
   }
   $('#ouvrir').addEventListener('click', ouvrir); $('#fermer').addEventListener('click', fermer);
+  // pastille de menu : toujours sous le pouce sur mobile (elle ouvre et referme) ; sur ordinateur, elle apparaît quand l'en-tête est sorti de l'écran
+  const bulle = $('#bulle');
+  bulle.addEventListener('click', () => ouvert ? fermer() : ouvrir());
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => bulle.classList.toggle('on', !es[0].isIntersecting)).observe($('.top'));
   addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
   liens.forEach(a => {
     a.addEventListener('pointerenter', () => montre(a)); a.addEventListener('focus', () => montre(a));
@@ -832,12 +848,11 @@ button.bouton{font:inherit;cursor:pointer}
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('vu'); io.unobserve(e.target); if (e.target.style.transitionDelay) setTimeout(() => e.target.style.transitionDelay = '', 1700); e.target.querySelectorAll('[data-n]').forEach(b => setTimeout(() => compte(b), 250)); }), { threshold: .2 });
   $$('[data-rv], [data-t]').forEach(el => calme ? el.classList.add('vu') : el.closest('.piste') || io.observe(el));
   const mps = $$('.mp');
+  // filet de sécurité : toute photo visible finit nette, même si l'observateur ne l'a pas vue entrer (rangées déplacées, retour arrière)
+  setInterval(() => document.querySelectorAll('img.flou').forEach(im => { const r = im.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) { im.classList.remove('flou'); im.dataset.net = '1'; } }), 900);
   const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting || e.intersectionRatio < .29) return; const im = e.target; setTimeout(() => { im.classList.remove('flou'); im.dataset.net = '1'; }, 250 + (+im.dataset.i || 0) * 120); io2.unobserve(im); }), { threshold: [.3] });
   mps.forEach((m, i) => { m.dataset.i = i % 4; calme ? m.classList.remove('flou') : io2.observe(m); });
-  // profondeur de champ : une fois nette, la photo se trouble un peu en s'éloignant du centre de l'écran
-  let pdc = 0;
-  const profondeur = () => { pdc = 0; const H = innerHeight; for (const m of mps) { if (!m.dataset.net) continue; const r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) continue; const d = Math.abs((r.top + r.height / 2) / H - .5) * 2; m.style.filter = `blur(${(Math.max(0, d - .45) * 5.5).toFixed(2)}px)`; m.style.transition = 'filter .25s linear, transform 1.4s cubic-bezier(.19,1,.22,1)'; } };
-  addEventListener('scroll', () => { if (!pdc && !calme) pdc = requestAnimationFrame(profondeur); }, { passive: true });
+  // (profondeur de champ au défilement retirée : une photo visible doit toujours être nette)
   // la rangée de cartes se fait glisser à la souris
   $$('.rangee:not(.grande)').forEach(rg => {
     let gl = null;
