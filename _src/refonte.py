@@ -75,10 +75,11 @@ def regle(id, val, mn, mx, lab, cls=''):
             '<input id="%s" type="number" inputmode="numeric" min="%d" max="%d" value="%d" aria-label="%s">'
             '<button type="button" data-d="1" aria-label="Un de plus">+</button></span>') % (cls, id, mn, mx, val, lab)
 
-SCRIPT_OFFRE = '<script src="/offre.js?v=10" defer></script>'
+SCRIPT_OFFRE = '<script src="/offre.js?v=11" defer></script>'
 
 # ---------- Culture ----------
 FQ_CU = [
+    ('Comment se passe une commande ?', 'Vous composez votre saison ou vous nous écrivez : le devis arrive sous 48 heures. Le travail démarre à votre accord et au versement d’un acompte de 30&nbsp;%, le solde se règle à la livraison. Pour une structure publique, un bon de commande suffit et la facture est déposée sur Chorus Pro. Deux allers-retours de corrections sont compris pour chaque support.'),
     ('Quand vous contacter pour une saison qui ouvre en septembre ?', 'Le plus tôt est le mieux, idéalement entre mars et mai : cela laisse le temps de bien faire, et votre brochure part à l’impression en juillet. Si vous êtes plus tard dans l’année, écrivez-nous quand même, nous regarderons ce qui reste possible.'),
     ('Que devons-nous fournir ?', 'Ce que vous avez déjà : la programmation (titres, dates, horaires, tarifs), vos textes, les photographies avec leurs crédits, l’édito et les logos de vos partenaires. S’il manque quelque chose, nous vous le disons dès le départ.'),
     ('Quel délai entre nos éléments et le fichier prêt à imprimer ?', 'Comptez quatre semaines, vos relectures comprises.'),
@@ -123,14 +124,14 @@ def carte_ck(k, titre, ds, prix, img, txt='', coche=None, px_avant='', attr=''):
             '<span class="lab"><b class="d">%s</b><span>%s</span></span><span class="lab-d">%s<em data-px="%s">%s</em></span>' + fin
             + ('<p class="ck-t">%s</p>' % txt if txt else '') + '</div>') % (img, tag, titre, ds, '<small>%s</small>' % px_avant if px_avant else '', k, prix)
 saison = ('<div class="cz rv" data-sz><div class="cz-g">'
-  '<div class="cz-q"><p class="d"><label for="sz-n">Événements à annoncer</label></p>' + regle('sz-n', 10, 1, 60, 'Nombre d’événements') + '</div>'
+  '<div class="cz-q" data-evt><p class="d"><label for="sz-n">Événements à annoncer</label></p>' + regle('sz-n', 10, 1, 60, 'Nombre d’événements') + '</div>'
   '<div class="cz-q"><p class="d"><label for="sz-p">Soirées photographiées</label></p>' + regle('sz-p', 0, 0, 24, 'Nombre de soirées photographiées') + '</div>'
   '<div class="cz-tot"><p><small>Votre saison</small><b class="d" data-tot>1&nbsp;490' + E + '</b></p><button type="button" class="bt" data-est data-g="Design graphique">Demander ce devis ' + AR + '</button></div>'
   '</div><div class="cz-c">'
   + carte_ck('bro', 'Brochure de saison', 'Jusqu’à 28 pages.', '1&nbsp;490' + E, '/p/t/atrium-4.webp',
              'Au-delà de 28 pages, 180' + E + ' par cahier de 4 pages. Mise en page complète, vos relectures comprises, fichier aux normes de votre imprimeur et suivi du bon à tirer.', True)
   + carte_ck('dec', 'Déclinaisons', '10 événements compris.', '1&nbsp;490' + E, '/p/t/affiches-15.webp',
-             'Puis 75' + E + ' par événement. Pour la saison : affiche, programme de poche, annonce sur vos réseaux, habillage de vos comptes, bannières du site et de la billetterie, gabarits. Pour chaque événement : affiche, publication, story, vignette pour le site, visuel pour écran.', False)
+             'Votre saison déclinée sur tous vos supports. Pour la saison : affiche, programme de poche, annonce sur vos réseaux, habillage de vos comptes, bannières du site et de la billetterie, gabarits. Pour chaque événement : affiche, publication, story, vignette pour le site, visuel pour écran. <span class="nw">Au-delà</span> de 10&nbsp;événements, 75' + E + ' par événement.', False)
   + carte_ck('ph', 'Photographie de scène', '350' + E + ' la soirée.', '0' + E, '/p/t/danakil-2.webp',
              'Prise de vue, traitement et trajet, droits d’utilisation inclus, sélection livrée sous trois jours.', False)
   + '</div></div>')
@@ -158,6 +159,7 @@ page('metiers/culture', 'Brochures et communication de saison culturelle · Stud
 
 # ---------- Photographie ----------
 FQ_PH = [
+    ('Comment se passe une commande ?', 'Vous nous donnez la date et le lieu : le devis arrive sous 48 heures. La date est réservée à votre accord et au versement d’un acompte de 30&nbsp;%, le solde se règle à la livraison des photos. Pour une structure publique, un bon de commande suffit et la facture est déposée sur Chorus Pro.'),
     ('Combien de photos recevons-nous ?', 'Une sélection resserrée plutôt qu’un nombre : nous gardons les images qui comptent, chacune traitée une à une. Vous n’avez rien à trier.'),
     ('Quand recevons-nous les photos ?', 'Sous trois jours. Si vous avez besoin d’images le soir même pour vos réseaux, dites-le à la commande.'),
     ('Pouvons-nous utiliser les photos pour toute notre communication ?', 'Oui, les droits d’utilisation sont inclus. Le détail figure dans <a href="/conditions/">nos conditions</a>.'),
@@ -196,6 +198,7 @@ page('metiers/photographie', 'Photographe de concerts et de festivals · Studio 
 
 # ---------- Sites ----------
 FQ_SI = [
+    ('Comment se passe une commande ?', 'Vous décrivez votre activité : le devis arrive sous 48 heures. Le site démarre à votre accord et au versement d’un acompte de 30&nbsp;%. Vous relisez une première version, deux allers-retours de corrections sont compris, puis le site est mis en ligne avec votre validation. Le solde se règle à la mise en ligne.'),
     ('Que devons-nous fournir ?', 'Votre logo, vos photos et vos textes si vous en avez. S’il manque quelque chose, nous vous aidons à le réunir.'),
     ('À qui appartient le site ?', 'À vous. Le site et son contenu vous sont remis, et vous pouvez partir quand vous voulez.'),
     ('Pourrons-nous le modifier ?', 'Vous nous écrivez, nous le faisons. Pour des mises à jour régulières, Fill s’en charge au mois.'),
@@ -214,9 +217,9 @@ apercu = apercu.replace('<h3 class="d" id="t-ae">', '<h2 class="d" id="t-ae">').
 _pas = re.search(r'<ol class="ae-pas".*?</ol>', apercu, re.S).group(0)
 apercu = apercu.replace(_pas, '').replace('aussi envoyé par e-mail<input', 'aussi envoyé par <span class="nw">e-mail</span><input')
 apercu = apercu.replace('</p>\n      </div>\n      <div class="ae-c"', '</p>\n' + re.sub(r'(<li[^>]*>)', r'\1<i></i>', _pas) + '\n      </div>\n      <div class="ae-c"', 1)
-cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois : hébergement et nom de domaine, un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
+cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois avec chaque site : hébergement et nom de domaine. Un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
     carte_of('Vitrine', 'Une page à votre identité. Le prix évolue selon le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/m_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"'),
-    carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Sur devis', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/m_sites.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
+    carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Chiffré sur devis, sous 48 heures', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/m_sites.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
 _V = {v[0]: v for v in _VIT}
 def _pj(k, ar_, ims):
     v = _V[k]; return (v[1], v[2], v[3], ar_, [(e[0], e[1], im) for e, im in zip(v[5], ims)])
@@ -241,6 +244,7 @@ page('metiers/sites', 'Création de sites internet · Studio ES', 'Sites vitrine
 
 # ---------- Outils ----------
 FQ_OU = [
+    ('Comment se passe une commande ?', 'Le devis arrive sous 48 heures. L’outil démarre à votre accord et au versement d’un acompte de 30&nbsp;%, ou à réception du bon de commande pour une structure publique. Vous l’essayez avant la livraison, deux allers-retours de corrections sont compris, et le solde se règle à la livraison.'),
     ('Comment savoir quel outil il nous faut ?', 'Décrivez-nous ce qui vous prend du temps. Nous revenons vers vous avec une proposition d’outil et son prix.'),
     ('Faut-il installer quelque chose ?', 'Non. L’outil s’ouvre dans un navigateur, sur ordinateur comme sur téléphone.'),
     ('Où sont nos données ?', 'En France, sur un hébergement ouvert à votre nom. Elles vous appartiennent et vous sont remises sur simple demande.'),
@@ -256,9 +260,9 @@ carte_au = ('<article class="of ph au rv rare" data-fm="Audit (dès 450 € par 
             '<p class="px"><small>dès</small><b class="prix">450</b><span class="u">€ par service</span></p><ul class="inc">%s</ul>'
             '<div class="pied"><a class="bt sm" href="/audit/">Voir l’audit %s</a></div></div></article>') % (
     ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in ['Une demi-journée sur place, avec vos équipes', 'Par service : tâches relevées, temps passé, outil proposé et son prix', 'Dès deux services, une synthèse remise à la direction']), AR)
-cartes_ou = ('<div class="grp grp3">%s%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois selon l’outil : hébergement et maintenance.</p>') % (
-    carte_of('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Vos données à votre nom', 'Pris en main avec vous'], '/accueil/m_outils.webp', '', 'Décrire mon besoin', 'data-est data-k="app"', 'dès'),
-    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Repris et documenté'], '/accueil/r_plateforme.webp', '', 'Décrire mon projet', 'data-est data-k="app"'), carte_au, E)
+cartes_ou = ('<div class="grp grp3">%s%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois avec chaque outil, précisé au devis : hébergement et maintenance.</p>') % (
+    carte_of('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Hébergement ouvert à votre nom', 'Pris en main avec vous'], '/accueil/m_outils.webp', '', 'Décrire mon besoin', 'data-est data-k="app"', 'dès'),
+    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Documenté, donc reprenable par un autre prestataire'], '/accueil/r_plateforme.webp', '', 'Décrire mon projet', 'data-est data-k="app"'), carte_au, E)
 ou_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 ou = entete('Outils', 'Un outil', 'à la place du tableur.', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning.',
             ' u-noir mh-wb-s', '', '', ou_act, True)
@@ -272,6 +276,7 @@ page('metiers/outils', 'Outils de gestion sur mesure · Studio ES', 'Outils de g
 
 # ---------- Audit (hors menu, page d'arrivée des messages aux directions générales) ----------
 FQ_AU = [
+    ('Comment se passe une commande ?', 'Vous indiquez les services concernés : le devis arrive sous 48 heures. Pour une collectivité, un bon de commande suffit pour fixer les dates, et la facture est déposée sur Chorus Pro après la remise des fiches. Pour une entreprise, les dates sont fixées à votre accord et au versement d’un acompte de 30&nbsp;%.'),
     ('Faut-il passer par un marché public ?', 'En dessous de 60&nbsp;000' + E + ' HT, la commande peut se faire sans publicité ni mise en concurrence préalables. Un audit complet reste très en dessous de ce seuil.'),
     ('Où sont hébergées les données ?', 'En France, sur un hébergement ouvert au nom de la collectivité.'),
     ('Qui est responsable des données ?', 'La collectivité reste responsable de traitement. Nous intervenons comme sous-traitant, avec un contrat qui le précise.'),
@@ -303,7 +308,7 @@ audit = ('<div class="cz cz-au rv" data-au><div class="cz-g">'
                     'Une restitution à la direction : ce qui revient d’un service à l’autre, et par où commencer.', attr=' data-syn')
          + '</div></div>')
 au_act = '<div class="mh-ac"><a class="bt" href="#offre">Chiffrer mon audit %s</a></div>' % AR
-au = entete('Audit', 'L’audit', 'avant l’outil.', 'Une demi-journée dans chaque service pour relever les tâches répétitives et dire, par écrit, lesquelles un outil peut alléger.',
+au = entete('Audit', 'L’audit', 'avant l’outil.', 'Pour les collectivités et les entreprises : une demi-journée dans chaque service pour relever les tâches répétitives et dire, par écrit, lesquelles un outil peut alléger.',
             ' u-noir mh-wb-s', FG('Audit', 'right:-3vw;font-size:calc(var(--fg-t) * 1.15)'), '', au_act, True)
 au += ('<section class="sec feuille u-papier" aria-labelledby="t-rc"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-rc">Ce que vous recevez<span class="it">Par écrit, service par service</span></h2></div></div>' + recu + '</div></section>'
        + offre('02', 'offre', 'Audit', 'à partir de 450' + E, '', audit + '<div class="pv pv-n rv"><p class="pv-c d">Dans un service administratif où ce dispositif est en place, les tâches récurrentes prennent jusqu’à quatre fois moins de temps.</p>'
@@ -316,19 +321,19 @@ open(_f, 'w', encoding='utf8').write(_h2.replace('<meta name="robots" content="%
 
 # ---------- Tarifs ----------
 TARIFS = [
-    ('Culture', '/metiers/culture/', [('Brochure de saison, jusqu’à 28 pages', '1&nbsp;490' + E), ('Cahier de 4 pages supplémentaire', '180' + E), ('Déclinaisons : kit de saison et 10 événements', '1&nbsp;490' + E),
+    ('Culture', '/metiers/culture/', [('Brochure de saison, jusqu’à 28 pages', '1&nbsp;490' + E), ('Cahier de 4 pages supplémentaire', '180' + E), ('Déclinaisons : supports de la saison et de 10&nbsp;événements', '1&nbsp;490' + E),
                                     ('Événement supplémentaire', '75' + E), ('Pièce à l’unité : dossier de presse, encart, bâche, invitation, carte d’abonné', '35' + E)]),
     ('Photographie', '/metiers/photographie/', [('Soirée ou demi-journée', '350' + E), ('Journée ou festival', '550' + E + ' par jour')]),
     ('Sites', '/metiers/sites/', [('Vitrine', 'À partir de 490' + E), ('Sur mesure', 'Sur devis, à partir de 990' + E), ('Suivi', '9' + E + ' par mois')]),
     ('Outils', '/metiers/outils/', [('Outil', 'À partir de 490' + E), ('Suivi', '9, 19 ou 39' + E + ' par mois')]),
     ('Audit', '/audit/', [('Par service', '450' + E), ('Synthèse et restitution, à partir de deux services', '450' + E)]),
 ]
-tf = entete('Tarifs', 'Les tarifs', '', 'Un prix d’entrée pour chaque service, et le sur-mesure sur devis.', ' u-noir', FG('Tarifs', 'right:-2vw;bottom:-.42em;font-size:calc(var(--fg-t) * .95)'), '', '', True)
+tf = entete('Tarifs', 'Les tarifs', '', 'Un prix d’entrée pour chaque service, et le <span class="nw">sur-mesure</span> sur devis.', ' u-noir', FG('Tarifs', 'right:-2vw;bottom:-.42em;font-size:calc(var(--fg-t) * .95)'), '', '', True)
 # Tarifs : on touche les lignes dont on a besoin, le devis se compose à côté. (libellé, prix, unité, « à partir de »)
 # (identifiant, libellé, prix, unité, « à partir de », quantité possible, ligne exigée, ligne ajoutée d'office)
 LIGNES = [
     ('Culture', '/metiers/culture/', [('bro', 'Brochure de saison, jusqu’à 28 pages', 1490, '', 0, 0, '', ''), ('cah', 'Cahier de 4 pages supplémentaire', 180, '', 0, 1, 'bro', ''),
-                                    ('dec', 'Déclinaisons : kit de saison et 10 événements', 1490, '', 0, 0, '', ''), ('evt', 'Événement supplémentaire', 75, '', 0, 1, 'dec', ''),
+                                    ('dec', 'Déclinaisons : supports de la saison et de 10&nbsp;événements', 1490, '', 0, 0, '', ''), ('evt', 'Événement supplémentaire', 75, '', 0, 1, 'dec', ''),
                                     ('pie', 'Pièce à l’unité : dossier de presse, encart, bâche, invitation, carte d’abonné', 35, '', 0, 1, '', '')]),
     ('Photographie', '/metiers/photographie/', [('soi', 'Soirée ou demi-journée', 350, '', 0, 1, '', ''), ('jou', 'Journée ou festival', 550, 'par jour', 0, 1, '', '')]),
     ('Sites', '/metiers/sites/', [('vit', 'Site vitrine', 490, '', 1, 0, '', 'sui'), ('mes', 'Site sur mesure', 990, '', 1, 0, '', 'sui'), ('sui', 'Suivi du site', 9, 'par mois', 0, 0, 'vit|mes', '')]),

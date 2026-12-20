@@ -25,6 +25,7 @@
       // la photographie se coche comme les autres blocs : cochée, elle part d'une soirée ; à zéro, elle se décoche
       if (e && e.target === phc) { p.value = phc.checked ? Math.max(1, +p.value) : 0 } else phc.checked = +p.value > 0
       if (!bro.checked && !dec.checked && !phc.checked) { (e && e.target === bro ? dec : bro).checked = true }
+      var qe = sz.querySelector('[data-evt]'); if (qe) qe.hidden = !dec.checked
       var d = 1490 + Math.max(0, +n.value - 10) * 75, ph = +p.value * 350
       px('dec').textContent = nb(d); px('ph').textContent = nb(ph)
       sz.querySelector('[data-tot]').textContent = nb((bro.checked ? 1490 : 0) + (dec.checked ? d : 0) + ph)

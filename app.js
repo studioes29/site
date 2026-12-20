@@ -881,7 +881,7 @@
     const m = b && b.closest('[data-sz],[data-au],[data-tq],.bl,.of[data-fm]');
     if (!m) return '';
     if (m.matches('[data-sz]')) {
-      const n = +m.querySelector('#sz-n').value, s = +m.querySelector('#sz-p').value, l = ['Saison, ' + n + ' événement' + (n > 1 ? 's' : '') + ' à annoncer :'];
+      const n = +m.querySelector('#sz-n').value, s = +m.querySelector('#sz-p').value, dc = m.querySelector('[data-b=dec]').checked, l = [dc ? 'Saison, ' + n + ' événement' + (n > 1 ? 's' : '') + ' à annoncer :' : 'Saison :'];
       if (m.querySelector('[data-b=bro]').checked) l.push('- Brochure de saison, ' + t(m, '[data-px=bro]'));
       if (m.querySelector('[data-b=dec]').checked) l.push('- Déclinaisons, ' + t(m, '[data-px=dec]'));
       if (s) l.push('- Photographie de scène, ' + s + ' soirée' + (s > 1 ? 's' : '') + ', ' + t(m, '[data-px=ph]'));
