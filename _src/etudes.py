@@ -60,6 +60,12 @@ MOTION = {'pierceval-tattoo': {
               ('tel', 'soins-m', 'Le suivi de cicatrisation sur téléphone')],
     'Passer': [('nav', 'contact', 'Une question de la FAQ s’ouvre, puis le plan, les horaires et les contacts en pied de page')],
     'Pensé pour': [('tel', 'mobile', 'Le site parcouru sur téléphone : menu, métiers, galerie, prise de rendez-vous, carte cadeau et questions')],
+},
+ 'fill': {
+    'Un accueil': [('nav', 'accueil', 'Les questions de l’accueil défilent, puis la bascule entre commune et entreprise change les exemples de la page')],
+    'Estimer': [('nav', 'simu', 'Le simulateur : cinq questions sur la structure, les canaux et le rythme, puis la formule proposée et justifiée'),
+                ('tel', 'simu-m', 'Le même simulateur sur téléphone, jusqu’à la proposition')],
+    'Le fonctionnement': [('nav', 'fonct', 'Les quatre étapes d’une demande, puis le calendrier du trimestre : temps forts cochés, un temps fort ajouté, unités recalculées mois par mois')],
 }}
 
 def _film(i, n, t, titre, se, ps, fl):
@@ -74,8 +80,8 @@ def _film(i, n, t, titre, se, ps, fl):
     k = 'duo' if nav and tel else ('nav' if nav else 'tel')
     x = i / (n - 1) if n > 1 else 0
     return ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span>'
-            '<div class="cs-fi cs-vi%s"><div class="cs-tx"><h2 class="d" id="c%d">%s%s</h2>%s</div><div class="cs-vt %s">%s</div></div></section>') % (
-        t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', i + 1, titre,
+            '<div class="cs-fi cs-vi%s"><div class="cs-tx"><h2 class="d" id="c%d" style="--l:%d">%s%s</h2>%s</div><div class="cs-vt %s">%s</div></div></section>') % (
+        t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', i + 1, max(len(titre), 9), titre,
         '<span class="it">%s</span>' % se if se else '', ''.join('<p>%s</p>' % p for p in ps), k, m)
 
 def _pile(chs, t0):
@@ -92,8 +98,8 @@ def _pile(chs, t0):
             ' a' if k == 0 else ' b', ' tel' if 'tel' in x[1] else '', x[0], x[4], x[2], x[3]) for k, x in enumerate(ims))
         x = i / (n - 1) if n > 1 else 0
         h += ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span>'
-              '<div class="cs-fi%s%s"><div class="cs-tx"><h2 class="d" id="c%d">%s%s</h2>%s</div>%s</div></section>') % (
-            t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', '' if (ims or li) else ' seul', i + 1, titre,
+              '<div class="cs-fi%s%s"><div class="cs-tx"><h2 class="d" id="c%d" style="--l:%d">%s%s</h2>%s</div>%s</div></section>') % (
+            t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', '' if (ims or li) else ' seul', i + 1, max(len(titre), 9), titre,
             '<span class="it">%s</span>' % se if se else '', ''.join('<p>%s</p>' % p for p in ps),
             '<div class="cs-fg %s">%s</div>' % ('tels' if tels else 'n%d' % len(ims), figs) if ims else
             ('<ul class="cs-li">%s</ul>' % ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li) if li else ''))
