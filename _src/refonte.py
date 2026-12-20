@@ -75,7 +75,7 @@ def regle(id, val, mn, mx, lab, cls=''):
             '<input id="%s" type="number" inputmode="numeric" min="%d" max="%d" value="%d" aria-label="%s">'
             '<button type="button" data-d="1" aria-label="Un de plus">+</button></span>') % (cls, id, mn, mx, val, lab)
 
-SCRIPT_OFFRE = '<script src="/offre.js?v=11" defer></script>'
+SCRIPT_OFFRE = '<script src="/offre.js?v=12" defer></script>'
 
 # ---------- Culture ----------
 FQ_CU = [
@@ -218,7 +218,7 @@ _pas = re.search(r'<ol class="ae-pas".*?</ol>', apercu, re.S).group(0)
 apercu = apercu.replace(_pas, '').replace('aussi envoyé par e-mail<input', 'aussi envoyé par <span class="nw">e-mail</span><input')
 apercu = apercu.replace('</p>\n      </div>\n      <div class="ae-c"', '</p>\n' + re.sub(r'(<li[^>]*>)', r'\1<i></i>', _pas) + '\n      </div>\n      <div class="ae-c"', 1)
 cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois avec chaque site : hébergement et nom de domaine. Un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
-    carte_of('Vitrine', 'Une page à votre identité. Le prix évolue selon le nombre de pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/m_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"'),
+    carte_of('Vitrine', 'Une page à votre identité. 120' + E + ' par page supplémentaire, jusqu’à quatre pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/m_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"'),
     carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Chiffré sur devis, sous 48 heures', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/m_sites.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
 _V = {v[0]: v for v in _VIT}
 def _pj(k, ar_, ims):
@@ -244,6 +244,7 @@ page('metiers/sites', 'Création de sites internet · Studio ES', 'Sites vitrine
 
 # ---------- Outils ----------
 FQ_OU = [
+    ('Combien coûte le suivi ?', '9' + E + ' par mois pour un outil sans compte ni base de données. 19' + E + ' avec des comptes utilisateurs et des données enregistrées. 39' + E + ' avec plusieurs profils aux droits différents, des automatisations ou des envois de <span class="nw">e-mails</span>. Le montant figure sur votre devis.'),
     ('Comment se passe une commande ?', 'Le devis arrive sous 48 heures. L’outil démarre à votre accord et au versement d’un acompte de 30&nbsp;%, ou à réception du bon de commande pour une structure publique. Vous l’essayez avant la livraison, deux allers-retours de corrections sont compris, et le solde se règle à la livraison.'),
     ('Comment savoir quel outil il nous faut ?', 'Décrivez-nous ce qui vous prend du temps. Nous revenons vers vous avec une proposition d’outil et son prix.'),
     ('Faut-il installer quelque chose ?', 'Non. L’outil s’ouvre dans un navigateur, sur ordinateur comme sur téléphone.'),
@@ -336,20 +337,20 @@ LIGNES = [
                                     ('dec', 'Déclinaisons : supports de la saison et de 10&nbsp;événements', 1490, '', 0, 0, '', ''), ('evt', 'Événement supplémentaire', 75, '', 0, 1, 'dec', ''),
                                     ('pie', 'Pièce à l’unité : dossier de presse, encart, bâche, invitation, carte d’abonné', 35, '', 0, 1, '', '')]),
     ('Photographie', '/metiers/photographie/', [('soi', 'Soirée ou demi-journée', 350, '', 0, 1, '', ''), ('jou', 'Journée ou festival', 550, 'par jour', 0, 1, '', '')]),
-    ('Sites', '/metiers/sites/', [('vit', 'Site vitrine', 490, '', 1, 0, '', 'sui'), ('mes', 'Site sur mesure', 990, '', 1, 0, '', 'sui'), ('sui', 'Suivi du site', 9, 'par mois', 0, 0, 'vit|mes', '')]),
+    ('Sites', '/metiers/sites/', [('vit', 'Site vitrine, une page', 490, '', 0, 0, '', 'sui'), ('pag', 'Page supplémentaire, jusqu’à quatre pages', 120, '', 0, 1, 'vit', ''), ('mes', 'Site sur mesure', 990, '', 1, 0, '', 'sui'), ('sui', 'Suivi du site', 9, 'par mois', 0, 0, 'vit|mes', '')]),
     ('Outils', '/metiers/outils/', [('out', 'Outil', 490, '', 1, 1, '', 'suo'), ('suo', 'Suivi de l’outil', 9, 'par mois', 1, 0, 'out', '')]),
     ('Audit', '/audit/', [('aud', 'Audit d’un service', 450, '', 0, 1, '', ''), ('syn', 'Synthèse et restitution, à partir de deux services', 450, '', 0, 0, 'aud', '')]),
 ]
 def _px(n): return ('{:,}'.format(n)).replace(',', '&nbsp;') + E
 _TQ_IM = {'Culture': '/accueil/m_culture.webp', 'Photographie': '/accueil/m_photo.webp', 'Sites': '/accueil/m_sites.webp', 'Outils': '/accueil/m_outils.webp', 'Audit': '/p/t/fl-auto-photo-4.webp'}
 _TL_IM = {'bro': '/p/t/atrium-4.webp', 'cah': '/p/t/atrium-2.webp', 'dec': '/p/t/affiches-15.webp', 'evt': '/p/t/affiches-12.webp', 'pie': '/p/t/editions-1.webp',
-          'soi': '/p/t/danakil-2.webp', 'jou': '/p/t/pub-petites-folies-1.webp', 'vit': '/accueil/m_vitrine.webp', 'mes': '/accueil/m_sites.webp', 'sui': '/accueil/r_soute.webp',
+          'soi': '/p/t/danakil-2.webp', 'jou': '/p/t/pub-petites-folies-1.webp', 'vit': '/accueil/m_vitrine.webp', 'pag': '/accueil/m_vitrine.webp', 'mes': '/accueil/m_sites.webp', 'sui': '/accueil/r_soute.webp',
           'out': '/accueil/m_outils.webp', 'suo': '/accueil/r_plateforme.webp', 'aud': '/p/t/fl-auto-photo-4.webp', 'syn': '/accueil/m_synthese.webp'}
 def _ligne(k, lab, px, u, d, q, req, add):
     return ('<div class="tl" data-id="%s" data-p="%d" data-m="%d" data-d="%d" data-n="%s"%s%s%s>'
             '<button type="button" class="tl-b" aria-pressed="false"><span class="im" aria-hidden="true"><img src="' + _TL_IM.get(k, '/accueil/m_outils.webp') + '" alt="" loading="lazy"></span>'
             '<span class="tl-k" aria-hidden="true"></span><span class="tl-n lab">%s</span><b class="lab-d">%s%s%s</b></button>%s</div>') % (
-        k, px, 1 if u == 'par mois' else 0, d, lab.split(' :')[0].split(',')[0], ' data-req="%s"' % req if req else '', ' data-add="%s"' % add if add else '', ' data-q' if q else '',
+        k, px, 1 if u == 'par mois' else 0, d, lab.split(' :')[0].split(',')[0], ' data-req="%s"' % req if req else '', ' data-add="%s"' % add if add else '', (' data-q data-max="3"' if k == 'pag' else ' data-q') if q else '',
         lab, 'dès ' if d else '', _px(px), ' ' + u if u else '',
         '<span class="tl-q" hidden><button type="button" data-d="-1" aria-label="Un de moins">−</button><output>1</output><button type="button" data-d="1" aria-label="Un de plus">+</button></span>' if q else '')
 tf += ('<section class="sec feuille u-p2" aria-label="Tarifs"><div class="w tq" data-tq><div class="tq-l">%s</div>'

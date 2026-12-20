@@ -506,3 +506,13 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 /* accessibilité : le focus clavier se voit aussi sur les champs de la carte contact et sur les objets de l'accueil */
 .cc input:focus-visible,.cc textarea:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
 .obj:focus-visible,.rc:focus-visible,.cz-c:focus-visible,.rail:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+
+/* confirmation d'envoi dans la feuille du message : coche tracée, suite étape par étape */
+.sheet .fin-m{padding:10px 22px 26px}
+.fin-m h3 .it{color:var(--ink)}
+.fin-m .ok-i svg{stroke-dasharray:24;stroke-dashoffset:24;animation:trace .55s var(--e) .45s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.fin-m .suite:before{transform-origin:top;animation:filet 1s var(--e) .5s both}
+@keyframes filet{from{transform:scaleY(0)}}
+.fin-m .act2{margin-top:14px}
+@media (prefers-reduced-motion:reduce){.fin-m .ok-i svg{stroke-dashoffset:0;animation:none}.fin-m .suite:before{animation:none}}

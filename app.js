@@ -488,13 +488,23 @@
 
   /* feuilles */
   const voile = $('#voile'); let ouverte = null, avant = null;
-  const ouvreF = id => { const s = $(id); if (!s) return; if (ouverte && ouverte !== s) { ouverte.classList.remove('on'); ouverte.hidden = true; } else avant = document.activeElement; s.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.add('on'); voile.classList.add('on'); })); ouverte = s; document.documentElement.style.overflow = 'hidden'; if (dock) dock.classList.add('cache'); setTimeout(() => { const f = $('.x', s); if (f) f.focus({ preventScroll: true }); }, 80); };
+  const ouvreF = id => { const s = $(id); if (!s) return; { const fm = $('.fin-m', s), f0 = $('form', s); if (fm && !fm.hidden) { fm.hidden = true; if (f0) f0.hidden = false; } } if (ouverte && ouverte !== s) { ouverte.classList.remove('on'); ouverte.hidden = true; } else avant = document.activeElement; s.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.add('on'); voile.classList.add('on'); })); ouverte = s; document.documentElement.style.overflow = 'hidden'; if (dock) dock.classList.add('cache'); setTimeout(() => { const f = $('.x', s); if (f) f.focus({ preventScroll: true }); }, 80); };
   const fermeF = () => { if (!ouverte) return; const s = ouverte; s.classList.remove('on'); voile.classList.remove('on'); document.documentElement.style.overflow = ''; if (dock) dock.classList.remove('cache'); setTimeout(() => { if (!s.classList.contains('on')) s.hidden = true; }, 600); ouverte = null; if (avant) avant.focus({ preventScroll: true }); };
   voile.addEventListener('click', fermeF); $$('[data-close]').forEach(b => b.addEventListener('click', fermeF));
   addEventListener('keydown', e => { if (e.key === 'Escape' && ouverte) fermeF(); });
   $$('[data-legal]').forEach(b => b.addEventListener('click', () => ouvreF('#shL')));
   $$('[data-msg]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); ouvreF('#shM'); setTimeout(() => $('#ecrire [name=nom]').focus({ preventScroll: true }), 450); }));
 
+  /* après l'envoi : la feuille reste ouverte et montre la suite, étape par étape */
+  const merci = (form, mail) => {
+    const s = form.closest('.sheet'); let m = $('.fin-m', s);
+    if (!m) { m = document.createElement('div'); m.className = 'sh-b fin2 fin-m'; m.setAttribute('aria-live', 'polite'); s.appendChild(m); }
+    const e = String(mail || '').replace(/[<>&"]/g, '');
+    const etapes = [['Accusé de réception', 'Envoyé à ' + e], ['Sous 48 heures', 'Notre réponse, avec un devis si votre projet s’y prête.'], ['À votre accord', 'Le projet démarre.']];
+    m.innerHTML = `<span class="ok-i">${ico('ok')}</span><h3 class="d">Message envoyé<span class="it">La suite, étape par étape</span></h3><ol class="suite">${etapes.map((x, k) => `<li class="${k ? '' : 'on'}" style="--k:${k}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol><div class="act2"><button type="button" class="bt" data-fin>Fermer</button></div>`;
+    form.hidden = true; m.hidden = false; $('[data-fin]', m).addEventListener('click', fermeF);
+    const x = $('.x', s); if (x) x.focus({ preventScroll: true });
+  };
   /* envoi par le service de formulaires (Supabase) */
   const envoie = async champs => {
     const r = await fetch('https://nfnbseonwgmtouxsaajd.supabase.co/functions/v1/formulaire', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({ _template: 'table', _captcha: 'false' }, champs)) });
@@ -918,7 +928,7 @@
     if (!mailOk(d.email)) { toast('Cette adresse e-mail semble incomplète.'); return; }
     if (!d.message) { toast('Quelques mots sur votre projet, et c’est parti.'); return; }
     const bt = $('button[type=submit]', form); bt.disabled = true; bt.classList.add('charge');
-    try { await envoie({ _subject: form.dataset.sujet || 'Nouveau message depuis studioes.fr', Nom: d.nom, Email: d.email, 'Téléphone': d.tel || '', Message: d.message }); form.reset(); fermeF(); toast('Message envoyé. Réponse sous 48 h.'); compte('message-envoye', 'Message envoyé'); }
+    try { await envoie({ _subject: form.dataset.sujet || 'Nouveau message depuis studioes.fr', Nom: d.nom, Email: d.email, 'Téléphone': d.tel || '', Message: d.message }); form.reset(); merci(form, d.email); compte('message-envoye', 'Message envoyé'); }
     catch (er) { toast('L’envoi n’a pas abouti. Réessayez ou écrivez à contact@studioes.fr.'); }
     bt.disabled = false; bt.classList.remove('charge');
   });

@@ -103,7 +103,7 @@
       var q = l.querySelector('.tl-q')
       if (q) q.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return
-        l._q = Math.max(0, Math.min(99, (l._q || 1) + +b.dataset.d))
+        l._q = Math.max(0, Math.min(+l.dataset.max || 99, (l._q || 1) + +b.dataset.d))
         if (!l._q) pose(l, false); else q.querySelector('output').textContent = l._q
         regles(); majT()
       })
