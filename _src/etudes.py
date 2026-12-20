@@ -68,6 +68,15 @@ MOTION = {'pierceval-tattoo': {
     'Le site': [('nav', 'site', 'Le site : le menu de l’agenda, le filtre par style, la page d’un concert puis le panier de la billetterie'),
                 ('tel', 'site-m', 'Le site sur téléphone : accueil, menu, agenda, concert et réservation')],
  },
+ 'plateforme-interne': {
+    'Une chose': [('nav', 'seance', 'La journée traitée en séance : une étape à la fois, remise à plus tard ou faite, jusqu’au message validé'),
+                  ('tel', 'seance-m', 'Les étapes du jour sur téléphone, puis la séance')],
+    'La prospection': [('nav', 'prosp', 'La sélection du jour, filtrée, puis la fiche d’un prospect et son message prêt'),
+                       ('tel', 'prosp-m', 'La fiche d’un prospect sur téléphone, jusqu’au premier message')],
+    'Chaque client': [('nav', 'clients', 'Les clients en cours, puis la fiche d’un client avec son parcours et sa prochaine action'),
+                      ('tel', 'clients-m', 'La fiche d’un client sur téléphone')],
+    'L’argent': [('nav', 'argent', 'Ce qui est encaissé, ce qui est attendu et les dépenses du mois')],
+ },
  'fill': {
     'Un accueil': [('nav', 'accueil', 'Les questions de l’accueil défilent, puis la bascule entre commune et entreprise change les exemples de la page')],
     'Estimer': [('nav', 'simu', 'Le simulateur : cinq questions sur la structure, les canaux et le rythme, puis la formule proposée et justifiée'),
