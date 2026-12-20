@@ -112,6 +112,17 @@ def _film(i, n, t, titre, se, ps, fl):
         t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', i + 1, max(len(titre), 9), titre,
         '<span class="it">%s</span>' % se if se else '', ''.join('<p>%s</p>' % p for p in ps), k, m)
 
+def _tel(im):  # une capture d'écran de téléphone se présente dans un téléphone, pas à nu
+    try:
+        from PIL import Image
+        w, h = Image.open(os.path.join(D, '..', im.lstrip('/'))).size
+        return ' tel' if w / h < .6 else ''
+    except Exception: return ''
+
+def _carte(im):  # aperçu en 4:5 à dominante photo ou maquette, s'il existe
+    c = re.sub(r'cover-480\.webp$', 'carte-480.webp', im)
+    return c if os.path.exists(os.path.join(D, '..', c.lstrip('/'))) else im
+
 def _pile(chs, t0):
     # le dossier du projet : chaque chapitre est une feuille à onglet qui vient se poser sur la précédente au défilement
     n = len(chs); h = ''
@@ -163,7 +174,7 @@ def etude(slug):
         h += ('<section class="sec feuille cs-sp %s"%s aria-labelledby="t-sp"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-sp">Les supports<span class="it">produits</span></h2></div></div>'
               '<div class="cs-sr rv" role="region" aria-label="Supports produits" tabindex="0">%s</div></div></section>') % (
             T[j], ' data-dark' if sombre else '',
-            ''.join('<figure class="cs-s"><img src="%s" alt="" loading="lazy" decoding="async"><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (im, b, s.rstrip('.')) for im, b, s in d['sup']))
+            ''.join('<figure class="cs-s%s"><img src="%s" alt="" loading="lazy" decoding="async"><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (_tel(im), im, b, s.rstrip('.')) for im, b, s in d['sup']))
         j += 1
     if d['vois']:
         sombre = T[j] == 'u-noir'
@@ -171,7 +182,7 @@ def etude(slug):
               '<div class="rail rv" role="region" aria-label="Autres projets">%s</div>'
               '<p class="sc-ac rv"><a class="bt ct" href="/metiers/%s/">Voir %s %s</a></p></div></section>') % (
             T[j], ' data-dark' if sombre else '', {'culture': 'Des lieux, des saisons', 'sites': 'D’autres sites', 'outils': 'D’autres outils'}.get(d['rub'], ''),
-            ''.join('<a class="rc" href="%s"><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % x for x in d['vois']),
+            ''.join('<a class="rc" href="%s"><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (l, _carte(i), b, sp) for l, i, b, sp in d['vois']),
             d['rub'], {'culture': 'la culture', 'sites': 'les sites', 'outils': 'les outils'}.get(d['rub'], ''), ar())
     h += contact_r(contact_t, g)
     page('projets/' + slug, d['title'], d['desc'], 'https://studioes.fr/projets/%s/' % slug, AG(h), ld=d['ld'], og='projets/%s/img/og.jpg' % slug)

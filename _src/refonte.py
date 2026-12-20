@@ -135,8 +135,8 @@ saison = ('<div class="cz rv" data-sz><div class="cz-g">'
              'Prise de vue, traitement et trajet, droits d’utilisation inclus, sélection livrée sous trois jours.', False)
   + '</div></div>')
 
-REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/affiche.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/saisons-ellipse/', '', '/projets/saisons-ellipse/img/s23.webp', 'Centre culturel'),
-           ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/p1.webp', 'Saison culturelle 26/27'), ('Atrium', '/projets/atrium/', '', '/p/t/atrium-5.webp', 'Saison culturelle 25/26'),
+REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/carte.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/saisons-ellipse/', '', '/projets/saisons-ellipse/img/s23.webp', 'Centre culturel'),
+           ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/carte.webp', 'Saison culturelle 26/27'), ('Atrium', '/projets/atrium/', '', '/p/t/atrium-5.webp', 'Saison culturelle 25/26'),
            ('Fest’in d’mouettes', '/projets/festin-d-mouettes/', '', '/projets/festin-d-mouettes/img/f23.webp', 'Festival'), ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
 real_cu = ''.join(_rc(l, r, im, t, k) for t, l, r, im, k in REAL_CU)
 cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets/la-soute/img/affiche.webp" alt=""><img class="b" src="/projets/mjc-la-marelle/img/p1.webp" alt="">'
@@ -216,9 +216,11 @@ _V = {v[0]: v for v in _VIT}
 def _pj(k, ar_, ims):
     v = _V[k]; return (v[1], v[2], v[3], ar_, [(e[0], e[1], im) for e, im in zip(v[5], ims)])
 _d = lambda p, L: ['/projets/%s/img/d-%s-800.webp' % (p, x) for x in L]
-real_si = projets([_pj('pierceval', '16/10', _d('pierceval-tattoo', ['hero', 'rdv-type', 'cadeau-ok', 'real'])),
-                   _pj('soute', '16/10', _d('la-soute', ['accueil', 'agenda', 'billetterie', 'menu'])),
-                   _pj('fill', '16/10', _d('fill', ['accueil', 'simulateur', 'fonctionnement', 'calendrier']))])
+# réalisations en cartes, comme la culture et la photographie : un aperçu à dominante photo ou maquette par projet
+real_si = '<div class="rail rv" role="region" aria-label="Réalisations">' + ''.join(_rc(l, '', im, t, k) for t, l, im, k in [
+    ('Pierceval Tattoo', '/projets/pierceval-tattoo/', '/projets/pierceval-tattoo/img/carte.webp', 'Site, réservation et carte cadeau'),
+    ('La Soute', '/projets/la-soute/', '/projets/la-soute/img/carte.webp', 'Site et billetterie'),
+    ('Fill', '/projets/fill/', '/projets/fill/img/carte.webp', 'Marque, site et simulateur')]) + '</div>'
 si_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 si = entete('Sites', 'Un site', 'sans le chantier.', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels.',
             ' u-papier mh-wb-s', '', wb_droite, si_act)
@@ -240,8 +242,9 @@ FQ_OU = [
     ('L’outil utilise-t-il l’intelligence artificielle ?', 'Par défaut, non : nous concevons avec l’IA, mais l’outil fonctionne sans elle. Si une fonction en a besoin, nous vous le disons avant et vous décidez.'),
     ('Et si nos besoins changent ?', 'L’outil évolue avec vous. Chaque ajout est chiffré à part, avant d’être fait.'),
 ]
-real_ou = projets([_pj('flouz', '4/5', ['/projets/flouz/img/%s-800.webp' % x for x in ('tableau', 'budget', 'objectifs')]),
-                   _pj('plateforme', '16/10', _d('plateforme-interne', ['maintenant', 'prospection', 'clients', 'argent']))])
+real_ou = '<div class="rail rv" role="region" aria-label="Réalisations">' + ''.join(_rc(l, '', im, t, k) for t, l, im, k in [
+    ('flouz.', '/projets/flouz/', '/projets/flouz/img/carte.webp', 'Application de budget'),
+    ('Plateforme interne', '/projets/plateforme-interne/', '/projets/plateforme-interne/img/carte.webp', 'Prospection, clients et encaissements')]) + '</div>'
 # l'audit : une troisième carte, en négatif des deux autres
 carte_au = ('<article class="of ph au rv rare" data-fm="Audit (dès 450 € par service)"><div class="im"><img src="/p/t/fl-auto-photo-4.webp" alt="" loading="lazy"></div>'
             '<div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Nous observons vos services, puis vous disons par écrit quoi outiller en premier.</p>'

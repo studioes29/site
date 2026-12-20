@@ -366,12 +366,15 @@ html body .cs-f .cs-tx h2,html body .cs-f .cs-tx h2 .it{color:inherit!important}
 /* supports produits : chaque visuel entier, à sa propre largeur, sur une rangée qui défile */
 .cs-sr{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;padding:4px 0 18px;scrollbar-width:none;overscroll-behavior-x:contain}
 .cs-sr::-webkit-scrollbar{display:none}
-.cs-s{flex:none;margin:0;display:flex;flex-direction:column;gap:12px}
-.cs-s img{display:block;height:clamp(230px,26vw,360px);width:auto;max-width:78vw;border-radius:18px;background:rgba(127,127,127,.12)}
-.cs-s figcaption{max-width:min(100%,320px)}
+.cs-s{flex:none;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cs-s img{display:block;width:auto;height:auto;max-height:clamp(230px,26vw,360px);max-width:78vw;border-radius:18px;background:rgba(127,127,127,.12)}
+.cs-s figcaption{width:0;min-width:100%}
 .cs-s b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.03em}
 .cs-s span{display:block;font-size:14px;opacity:.7;margin-top:2px}
-@media (max-width:860px){.cs-s img{height:220px}}
+@media (max-width:860px){.cs-s img{max-height:220px}}
+.cs-s.tel img{margin:6px;border-radius:22px;outline:6px solid #141414;box-shadow:0 0 0 7.5px #2b2b2b,0 30px 44px -26px rgba(0,0,0,.65)}
+@media (max-width:860px){.cs-s.tel img{margin:4px;border-radius:17px;outline-width:4px;box-shadow:0 0 0 5px #2b2b2b,0 24px 36px -22px rgba(0,0,0,.6)}}
+
 @media (max-width:860px){
   /* sur mobile, la carte d'en-tête montre la couverture entière (sans recadrage), le titre dessous */
   .cs-hero{height:auto;min-height:0;--f:10px;--r:16px;border-radius:24px;display:flex;flex-direction:column}
