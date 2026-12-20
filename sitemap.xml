@@ -288,6 +288,10 @@
     <image:image><image:loc>https://studioes.fr/p/ramoneurs-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/ramoneurs-5.jpg</image:loc></image:image>
   </url>
+  <url><loc>https://studioes.fr/resilier/</loc><lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://studioes.fr/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
+  </url>
   <url><loc>https://studioes.fr/rimk/</loc><lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://studioes.fr/p/rimk-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/rimk-2.jpg</image:loc></image:image>

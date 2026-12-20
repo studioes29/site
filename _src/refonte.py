@@ -364,6 +364,9 @@ tf += SCRIPT_OFFRE
 tf += contact_r('Votre projet, chiffré sous 48 heures')
 page('tarifs', 'Tarifs · Studio ES', 'Les tarifs de Studio ES : saison culturelle à partir de 1 490 €, photographie à partir de 350 €, sites et outils à partir de 490 €, audit à partir de 450 €.',
      'https://studioes.fr/tarifs/', AG(tf), ld=LD('Tarifs', 'https://studioes.fr/tarifs/', 'Saison culturelle, photographie, sites, outils et audit'))
+# résiliation en ligne d'un suivi (article L215-1-1 du code de la consommation) : trois étapes, accusé de réception envoyé par la fonction formulaire
+page('resilier', 'Résilier le suivi · Studio ES', 'Résilier en ligne le suivi d’un site ou d’un outil réalisé par Studio ES : un mois de préavis, sans frais.',
+     'https://studioes.fr/resilier/', AG(open(os.path.join(D, 'resilier.html'), encoding='utf8').read()) + '<script src="/resilier.js?v=1" defer></script>')
 entete = _entete_v1  # build.py s'en sert encore pour les pages qu'il écrit ensuite
-REFONTE_PAGES = ('metiers/culture', 'metiers/photographie', 'metiers/sites', 'metiers/outils', 'audit', 'tarifs')
+REFONTE_PAGES = ('metiers/culture', 'metiers/photographie', 'metiers/sites', 'metiers/outils', 'audit', 'tarifs', 'resilier')
 print('refonte :', len(REFONTE_PAGES), 'pages')
