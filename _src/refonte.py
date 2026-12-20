@@ -277,7 +277,7 @@ page('metiers/outils', 'Outils de gestion sur mesure · Studio ES', 'Outils de g
 
 # ---------- Audit (hors menu, page d'arrivée des messages aux directions générales) ----------
 FQ_AU = [
-    ('Comment se passe une commande ?', 'Vous indiquez les services concernés : le devis arrive sous 48 heures. Pour une collectivité, un bon de commande suffit pour fixer les dates, et la facture est déposée sur Chorus Pro après la remise des fiches. Pour une entreprise, les dates sont fixées à votre accord et au versement d’un acompte de 30&nbsp;%.'),
+    ('Comment se passe une commande ?', 'Vous indiquez les services concernés : le devis arrive sous 48 heures. Chaque fiche est remise sous cinq jours ouvrés après la demi-journée dans le service, la synthèse sous dix jours ouvrés après le dernier service. Pour une collectivité, un bon de commande suffit pour fixer les dates, et la facture est déposée sur Chorus Pro après la remise des fiches. Pour une entreprise, les dates sont fixées à votre accord et au versement d’un acompte de 30&nbsp;%.'),
     ('Faut-il passer par un marché public ?', 'En dessous de 60&nbsp;000' + E + ' HT, la commande peut se faire sans publicité ni mise en concurrence préalables. Un audit complet reste très en dessous de ce seuil.'),
     ('Où sont hébergées les données ?', 'En France, sur un hébergement ouvert au nom de la collectivité.'),
     ('Qui est responsable des données ?', 'La collectivité reste responsable de traitement. Nous intervenons comme sous-traitant, avec un contrat qui le précise.'),
@@ -296,8 +296,8 @@ recu = ('<div class="rcv rv"><ol class="rcv-l">%s</ol>'
         '<p class="fd-o"><small>Outil proposé</small><span>Suivi des demandes, avec relances</span><b class="d">490' + E + '</b></p></figure></div>') % ''.join(
     '<li><b class="d">%s</b><p>%s</p></li>' % x for x in [
     ('Une demi-journée par service', 'Sur place, avec les agents qui font le travail.'),
-    ('Une fiche de diagnostic', 'Par service : tâches relevées, temps passé, outil proposé et son prix.'),
-    ('Une synthèse', 'À partir de deux services, une restitution à la direction.')])
+    ('Une fiche de diagnostic', 'Par service, sous cinq jours ouvrés : tâches relevées, temps passé, outil proposé et son prix.'),
+    ('Une synthèse', 'À partir de deux services, une restitution à la direction sous dix jours ouvrés.')])
 audit = ('<div class="cz cz-au rv" data-au><div class="cz-g">'
          '<div class="cz-q"><p class="d"><label for="au-n">Services à auditer</label></p>' + regle('au-n', 1, 1, 30, 'Nombre de services') + '</div>'
          '<div class="cz-tot"><p><small>Votre audit</small><b class="d" data-tot>450' + E + '</b></p><button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button></div>'
