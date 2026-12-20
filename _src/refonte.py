@@ -161,7 +161,7 @@ page('metiers/culture', 'Brochures et communication de saison culturelle · Stud
 FQ_PH = [
     ('Comment se passe une commande ?', 'Vous nous donnez la date et le lieu : le devis arrive sous 48 heures. La date est réservée à votre accord et au versement d’un acompte de 30&nbsp;%, le solde se règle à la livraison des photos. Pour une structure publique, un bon de commande suffit et la facture est déposée sur Chorus Pro.'),
     ('Combien de photos recevons-nous ?', 'Une sélection resserrée plutôt qu’un nombre : nous gardons les images qui comptent, chacune traitée une à une. Vous n’avez rien à trier.'),
-    ('Quand recevons-nous les photos ?', 'Sous trois jours. Si vous avez besoin d’images le soir même pour vos réseaux, dites-le à la commande.'),
+    ('Quand recevons-nous les photos ?', 'Sous trois jours. Une sélection livrée le soir même pour vos réseaux est possible en option, à 150' + E + '.'),
     ('Pouvons-nous utiliser les photos pour toute notre communication ?', 'Oui, les droits d’utilisation sont inclus. Le détail figure dans <a href="/conditions/">nos conditions</a>.'),
     ('Vous déplacez-vous hors de Bretagne ?', 'Oui, partout en France.'),
     ('Faites-vous aussi de la vidéo ?', 'Non. Nous ne faisons que de la photographie, pour la faire bien.'),
@@ -182,7 +182,7 @@ def carte_of(titre, ds, px, inc, img, suf='', bouton='Demander mon devis', attr=
         ' rare' if rare else '', fm, img, titre, ds, '<small>%s</small>' % pre if pre else '', px, '<span class="u">€%s</span>' % suf if chiffre else '',
         ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in inc), attr, bouton, AR)
 cartes_ph = '<div class="grp grp2">%s%s</div><p class="note rv">Sélection livrée sous trois jours.</p>' % (
-    carte_of('Soirée', 'Un concert ou une demi-journée sur place.', '350', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Livraison le soir même en option'], '/p/t/philippe-katerine-2.webp'),
+    carte_of('Soirée', 'Un concert ou une demi-journée sur place.', '350', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Livraison le soir même en option, 150' + E], '/p/t/philippe-katerine-2.webp'),
     carte_of('Journée ou festival', 'Une journée entière, ou chaque jour d’un festival.', '550', ['Prise de vue, traitement et trajet', 'Droits d’utilisation inclus', 'Images du jour pour vos réseaux'], '/p/t/pub-petites-folies-1.webp', ' par jour', rare=True))
 ph2 = entete('Photographie', 'La scène', 'sur le vif.', 'Photographie de concerts et de festivals : la scène, le public, les coulisses.',
              ' u-noir mh-ph-s', FG('Photo', 'right:-2vw;font-size:calc(var(--fg-t) * 1.1)'), ph2_droite, ph2_act, True)
