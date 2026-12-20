@@ -503,3 +503,6 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 .nw{white-space:nowrap}
 /* titres de reportage : le plus long groupe insécable (« Les Ramoneurs ») tient dans la largeur du téléphone */
 @media (max-width:760px){.mh-rp h1[style]{font-size:min(58px,calc((100vw - 48px) / (var(--l) * .56)))!important}}
+/* accessibilité : le focus clavier se voit aussi sur les champs de la carte contact et sur les objets de l'accueil */
+.cc input:focus-visible,.cc textarea:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
+.obj:focus-visible,.rc:focus-visible,.cz-c:focus-visible,.rail:focus-visible{outline:2px solid currentColor;outline-offset:6px}

@@ -142,7 +142,7 @@
       if (doux && !calme) { fi.classList.add('change'); setTimeout(() => { remplit(); fi.classList.remove('change'); }, 260); } else remplit();
     };
     cs.forEach(c => {
-      c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Choisir la formule ' + $('h3', c).textContent);
+      c.tabIndex = 0; c.setAttribute('role', 'button'); // pas d'aria-label : le nom accessible reprend le texte visible de la carte (titre, ligne, prix)
       c.addEventListener('click', e => { if (e.target.closest('.pied')) return; choisit(c, true); if (matchMedia('(max-width:860px)').matches) c.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); });
       c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisit(c, true); } });
     });
@@ -167,6 +167,8 @@
   const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b, .cs-hero');  // (les cartes des rangées redessinées sont reprises plus bas)
   if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target.matches('.lab, .lab-d') ? e.target.parentElement : e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); $$(':scope > .lab, :scope > .lab-d', c).forEach(x => ro.observe(x)); }); }
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
+  // rangées défilantes de choix (Saison, audit) : atteignables au clavier
+  $$('.cz-c').forEach(c => { if (!c.hasAttribute('tabindex')) c.tabIndex = 0; c.setAttribute('role', 'region'); c.setAttribute('aria-label', 'Prestations à choisir'); });
   // « Voir tout » : toutes les cartes de la rangée, sur place, sans changer de page
   $$('main .rail').forEach(r => { if (r.closest('.cs-sp, .cs-vo')) return;  // études de cas : un seul bouton, celui de la rubrique
     const b = document.createElement('button'); b.type = 'button'; b.className = 'bt vt'; b.textContent = 'Voir tout';

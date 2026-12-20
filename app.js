@@ -653,7 +653,7 @@
   const piedCmd = () => { const T = totCmd(); return `<div class="tot"><small>À régler aujourd’hui</small><span class="v"><b class="prix">${fmt(T.auj)}</b><i>€${T.nb ? `, puis ${fmt(T.mens + T.sv)} € par mois` : T.sv ? `, puis ${T.sv} € par mois` : ''}</i></span></div><div class="act"><button class="bt cl sm" data-nav="-1">Retour</button><button class="bt sm" data-payer>Payer <span class="ar">${ico('ar')}</span></button></div><p class="cm-n rappel">Si le paiement n’aboutit pas, vous recevrez un seul e-mail pour reprendre votre commande.</p>`; };
   const gardeCmd = () => { if (!modeCmd()) return; ['struct', 'rep', 'fonction', 'adr', 'ville', 'mail'].forEach(k => { const i = $('#c_' + k); if (i) ES.cm[k] = i.value.trim(); }); const a = $('#c_anticipe'); if (a) ES.cm.anticipe = a.checked; };
   let ressources = null;
-  const chargeDevis = () => ressources || (ressources = ['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', '/conditions/cgv.js', 'https://dossiers.studioes.fr/assets/devis-fonts.js', 'https://dossiers.studioes.fr/assets/devis.js'].reduce((p, s) => p.then(() => new Promise((ok, ko) => { const x = document.createElement('script'); x.src = s; if (s.includes('/jspdf/')) { x.integrity = 'sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=='; x.crossOrigin = 'anonymous'; x.referrerPolicy = 'no-referrer'; } x.onload = ok; x.onerror = () => s.includes('cgv') ? ok() : ko(new Error(s)); document.head.appendChild(x); })), Promise.resolve()).catch(e => { ressources = null; throw e; }));
+  const chargeDevis = () => ressources || (ressources = ['/vendor/jspdf-2.5.1.umd.min.js', '/conditions/cgv.js', 'https://dossiers.studioes.fr/assets/devis-fonts.js', 'https://dossiers.studioes.fr/assets/devis.js'].reduce((p, s) => p.then(() => new Promise((ok, ko) => { const x = document.createElement('script'); x.src = s; if (s.includes('/jspdf/')) { x.integrity = 'sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=='; x.crossOrigin = 'anonymous'; x.referrerPolicy = 'no-referrer'; } x.onload = ok; x.onerror = () => s.includes('cgv') ? ok() : ko(new Error(s)); document.head.appendChild(x); })), Promise.resolve()).catch(e => { ressources = null; throw e; }));
   let CATC = null;
   const catalogue = () => CATC ? Promise.resolve(CATC) : fetch('https://dossiers.studioes.fr/commander/data.json', { cache: 'no-cache' }).then(r => r.json()).then(j => (CATC = j.configurateur));
   const payer = async b => {
@@ -950,8 +950,8 @@
   /* liens vers Fill et son espace client : un événement court par destination */
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://fill.studioes.fr"]'); if (a) compte(/^https:\/\/fill\.studioes\.fr\/espace/.test(a.href) ? 'espace-fill' : 'fill', a.textContent.trim()); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-cal]'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (ouverte) fermeF(); ouvreCal(); });
-  const ctc = $('#contact'); if (ctc) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); calCharge(); } }, { rootMargin: '800px 0px' }).observe(ctc);
-  $$('[data-est]').forEach(b => b.addEventListener('pointerenter', calCharge, { once: true }));
+
+  /* Cal.com ne se charge qu'à la demande (clic sur « Réserver un appel ») : aucun appel à un tiers avant */
 })();
 
 /* anciens ancrages */
