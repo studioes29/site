@@ -77,6 +77,12 @@ MOTION = {'pierceval-tattoo': {
                       ('tel', 'clients-m', 'La fiche d’un client sur téléphone')],
     'L’argent': [('nav', 'argent', 'Ce qui est encaissé, ce qui est attendu et les dépenses du mois')],
  },
+ 'flouz': {
+    'Un point': [('tel', 'tableau', 'Le tableau de bord : les budgets se remplissent, puis la courbe change selon la catégorie choisie')],
+    'Le budget': [('tel', 'budget', 'Le budget du mois, puis le budget inversé : le revenu et l’épargne saisis, la répartition se recalcule')],
+    'Des objectifs': [('tel', 'objectifs', 'Les objectifs d’épargne qui se remplissent, puis le résumé de la semaine')],
+    'Saisir': [('tel', 'saisie', 'Une dépense saisie au clavier, sa catégorie choisie, puis ajoutée en tête de liste')],
+ },
  'fill': {
     'Un accueil': [('nav', 'accueil', 'Les questions de l’accueil défilent, puis la bascule entre commune et entreprise change les exemples de la page')],
     'Estimer': [('nav', 'simu', 'Le simulateur : cinq questions sur la structure, les canaux et le rythme, puis la formule proposée et justifiée'),
