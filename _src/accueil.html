@@ -287,10 +287,10 @@ button.bouton{font:inherit;cursor:pointer}
 .bulle i{top:21px;width:24px}.bulle i+i{top:29px;width:17px}
 @media (hover:hover){.bulle:hover i+i{width:24px}}
 @media (max-width:860px){
-  .bulle{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);right:16px;width:58px;height:58px;opacity:1;transform:none;pointer-events:auto;z-index:62;box-shadow:inset 0 0 0 1px rgba(247,244,236,.22),0 10px 26px -8px rgba(0,0,0,.55)}
+  .bulle{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);right:16px;width:58px;height:58px;transform:translateY(14px) scale(.9);z-index:62;box-shadow:inset 0 0 0 1px rgba(247,244,236,.22),0 10px 26px -8px rgba(0,0,0,.55)}
+  .bulle.on,html.menu-ouvert .bulle.on{opacity:1;transform:none;pointer-events:auto}
   .bulle i{left:16px}.bulle i{top:24px;width:26px}.bulle i+i{top:32px;width:18px}
   html.menu-ouvert .bulle i{width:24px!important;top:28px}html.menu-ouvert .bulle i:first-child{transform:rotate(45deg)}html.menu-ouvert .bulle i+i{transform:rotate(-45deg)}
-  .top .burger{visibility:hidden}
 }
 </style>
 </head>

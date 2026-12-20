@@ -44,10 +44,10 @@ main>section:not([data-dark]) h2 .it,main>.ag>section:not([data-dark]) h2 .it{co
 @media (hover:hover){.bulle:hover i+i{width:24px}}
 .bulle:focus-visible{outline:2px solid var(--sx-beige);outline-offset:3px}
 @media (max-width:860px){
-  .bulle{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);right:16px;width:58px;height:58px;opacity:1;transform:none;pointer-events:auto;z-index:62;box-shadow:inset 0 0 0 1px rgba(247,244,236,.22),0 10px 26px -8px rgba(0,0,0,.55)}
+  .bulle{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);right:16px;width:58px;height:58px;transform:translateY(14px) scale(.9);z-index:62;box-shadow:inset 0 0 0 1px rgba(247,244,236,.22),0 10px 26px -8px rgba(0,0,0,.55)}
+  .bulle.on,html.menu-ouvert .bulle.on{opacity:1;transform:none;pointer-events:auto}
   .bulle i{left:16px}.bulle i{top:24px;width:26px}.bulle i+i{top:32px;width:18px}
   html.menu-ouvert .bulle i{width:24px!important;top:28px}html.menu-ouvert .bulle i:first-child{transform:rotate(45deg)}html.menu-ouvert .bulle i+i{transform:rotate(-45deg)}
-  .top .burger{visibility:hidden}
 }
 
 /* menu rideau, identique à l'accueil */
@@ -347,8 +347,8 @@ html body .cs-f .cs-tx h2,html body .cs-f .cs-tx h2 .it{color:inherit!important}
 .cs-tx h2 .it{display:block;font-family:"Urbanist","Inter Tight",sans-serif;font-style:italic;font-weight:300;font-size:.44em;letter-spacing:-.01em;line-height:1.15;margin-top:.14em}
 .cs-tx p{margin:0 0 .9em;max-width:28em;font-size:17px;line-height:1.55}
 .cs-fg{display:grid;gap:clamp(10px,1.2vw,16px);align-items:start}
-.cs-fg.n2,.cs-fg.n4{grid-template-columns:1fr 1fr}
-.cs-fg.n3,.cs-fg.n5{display:block;columns:2;column-gap:clamp(10px,1.2vw,16px)}.cs-fg.n3 .cs-im,.cs-fg.n5 .cs-im{break-inside:avoid;margin-bottom:clamp(10px,1.2vw,16px)}
+/* plusieurs visuels : deux colonnes qui se remplissent l'une après l'autre, sans trou entre deux visuels de hauteurs différentes */
+.cs-fg.n2,.cs-fg.n3,.cs-fg.n4,.cs-fg.n5{display:block;columns:2;column-gap:clamp(10px,1.2vw,16px)}.cs-fg.n2 .cs-im,.cs-fg.n3 .cs-im,.cs-fg.n4 .cs-im,.cs-fg.n5 .cs-im{break-inside:avoid;margin-bottom:clamp(10px,1.2vw,16px)}
 .cs-fg.tels{display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,16px)}.cs-fg.tels .cs-im{flex:1 1 150px;max-width:260px}
 .cs-im{margin:0;border-radius:20px;overflow:hidden;background:rgba(127,127,127,.12)}
 .cs-im img{display:block;width:100%;height:auto;transition:filter 1.2s cubic-bezier(.19,1,.22,1)}
@@ -360,7 +360,16 @@ html body .cs-f .cs-tx h2,html body .cs-f .cs-tx h2 .it{color:inherit!important}
 .cs-li b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.03em;margin-bottom:6px}
 .cs-li span{display:block;font-size:15px;line-height:1.5;opacity:.8}
 .cs-pile+.sec{margin-top:0}
-.cs-sp .rc,.cs-vo .rc{cursor:default}.cs-vo a.rc{cursor:pointer}
+.cs-vo .rc{cursor:pointer}
+/* supports produits : chaque visuel entier, à sa propre largeur, sur une rangée qui défile */
+.cs-sr{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;padding:4px 0 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cs-sr::-webkit-scrollbar{display:none}
+.cs-s{flex:none;margin:0;display:flex;flex-direction:column;gap:12px}
+.cs-s img{display:block;height:clamp(230px,26vw,360px);width:auto;max-width:78vw;border-radius:18px;background:rgba(127,127,127,.12)}
+.cs-s figcaption{max-width:min(100%,320px)}
+.cs-s b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.03em}
+.cs-s span{display:block;font-size:14px;opacity:.7;margin-top:2px}
+@media (max-width:860px){.cs-s img{height:220px}}
 @media (max-width:860px){
   /* sur mobile, la carte d'en-tête montre la couverture entière (sans recadrage), le titre dessous */
   .cs-hero{height:auto;min-height:0;--f:10px;--r:16px;border-radius:24px;display:flex;flex-direction:column}
@@ -374,7 +383,7 @@ html body .cs-f .cs-tx h2,html body .cs-f .cs-tx h2 .it{color:inherit!important}
   .cs-f .cs-o{left:calc(var(--xm) * 31%);padding:0 16px;font-size:13.5px;border-radius:14px 14px 0 0}
   .cs-fi,.cs-fi.inv{grid-template-columns:1fr;padding:24px 18px 20px;gap:18px}.cs-fi.inv .cs-tx{order:0}
   .cs-tx{position:static}.cs-tx h2{font-size:clamp(36px,11vw,52px)}.cs-tx p{font-size:15.5px;margin-bottom:.4em}
-  .cs-fg.n4{grid-template-columns:1fr 1fr}.cs-fg.n3,.cs-fg.n5{columns:2}.cs-fg.tels .cs-im{flex:1 1 40%}
+  .cs-fg.tels .cs-im{flex:1 1 40%}
   .cs-li{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.cs-im.flou img{filter:none}.cs-hero .im img{transform:none}}

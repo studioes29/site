@@ -25,7 +25,8 @@ for i, t in enumerate(PROJ):
     cartes = ''.join('<a href="%s"><img src="%s" alt="" loading="lazy" decoding="async" width="480" height="336"><span><b>%s</b><span>%s</span></span></a>' % (
         v[1], v[2].replace('cover-800.webp', 'cover-480.webp') if os.path.exists(os.path.join(RACINE, v[2].replace('cover-800.webp', 'cover-480.webp').lstrip('/'))) else v[2], v[0], v[4]) for v in voisins(i))
     bloc = '\n<!--voisins--><section class="vois w" aria-labelledby="vois-t"><h2 class="d" id="vois-t">Autres projets</h2><div class="vois-g">%s</div></section><!--/voisins-->' % cartes
-    h = h.replace('</main>', bloc + '\n</main>', 1).replace('</head>', CSS_V + '</head>', 1)
+    if 'cs-pile' not in h:  # les études de cas au gabarit dossier ont déjà leurs « Autres projets » (rangée de cartes)
+        h = h.replace('</main>', bloc + '\n</main>', 1).replace('</head>', CSS_V + '</head>', 1)
     d = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
     def ld(m):
         o = json.loads(m.group(1))

@@ -92,9 +92,9 @@ def etude(slug):
     if d['sup']:
         sombre = T[j] == 'u-noir'
         h += ('<section class="sec feuille cs-sp %s"%s aria-labelledby="t-sp"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-sp">Les supports<span class="it">produits</span></h2></div></div>'
-              '<div class="rail rv" role="region" aria-label="Supports produits">%s</div></div></section>') % (
+              '<div class="cs-sr rv" role="region" aria-label="Supports produits" tabindex="0">%s</div></div></section>') % (
             T[j], ' data-dark' if sombre else '',
-            ''.join('<div class="rc"><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></div>' % (im, b, s.rstrip('.')) for im, b, s in d['sup']))
+            ''.join('<figure class="cs-s"><img src="%s" alt="" loading="lazy" decoding="async"><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (im, b, s.rstrip('.')) for im, b, s in d['sup']))
         j += 1
     if d['vois']:
         sombre = T[j] == 'u-noir'
