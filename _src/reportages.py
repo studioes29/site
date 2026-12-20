@@ -94,9 +94,7 @@ def rp_page(r, gal):
         autres = sorted(autres, key=lambda x: (not FEST.get(x['id'], '').startswith(f0), x['k'] != k))
     autres = autres[:6]
     gk = {'ident': 'identite', 'camp': 'campagne', 'edit': 'edition'}.get(k, 'evenement')
-    # un seul bouton dans l'en-tête : le retour aux reportages ; l'offre est proposée une fois, en fin de galerie
-    act = ('<div class="mh-ac"><a class="bt ct" href="%s">%s</a></div>'
-           % (rub_url + ('#realisations' if gal else '#reportages'), 'Toutes les réalisations' if gal else 'Tous les reportages'))
+    act = ''  # pas de bouton dans l'en-tête : les autres reportages et l'offre sont proposés en fin de page
     tete = ('<section class="mh u-noir mh-rp" data-dark aria-labelledby="h1">%s<div class="w mh-g">\n  <div class="mh-t"><p class="fil"><a href="/">Studio ES</a><span>/</span><a href="%s">%s</a><span>/</span><span>%s</span></p>\n'
             '  <h1 class="d" id="h1">%s</h1>%s</div>\n</div></section>') % (
         FG(KLAB.get(k, 'Reportage'), 'right:-2vw;bottom:-.3em;font-size:calc(var(--fg-t) * .72)'), rub_url, rub, titre, titre, act)

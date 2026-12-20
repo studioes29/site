@@ -48,11 +48,43 @@ def _lit(slug):
     d['vois'] = [(l, _abs(slug, i), _t(b), _t(sp)) for l, i, b, sp in re.findall(r'<a href="([^"]+)"><img src="([^"]+)"[^>]*><span><b>(.*?)</b><span>(.*?)</span></span></a>', vo.group(0), re.S)] if vo else []
     return d
 
+# films des sites et outils : nav = navigateur (1280 × 800), tel = téléphone (390 × 844) ; le texte alternatif dit ce qu'on voit
+MOTION = {'pierceval-tattoo': {
+    'Du papier': [('nav', 'accueil', 'La page d’accueil défile de l’en-tête jusqu’aux deux métiers du studio, que le curseur survole')],
+    'Réserver': [('nav', 'rdv', 'Une demande de piercing complète : prestation, bijou, jour et créneau, coordonnées, récapitulatif puis envoi')],
+    'Une galerie': [('nav', 'galerie', 'Les filtres de la galerie, puis une pièce ouverte en grand et parcourue au clavier'),
+                    ('tel', 'galerie-m', 'La galerie sur téléphone : filtres, défilement et ouverture d’une pièce')],
+    'La carte cadeau': [('nav', 'cadeau', 'Le choix du montant, la carte qui se remplit au fil de la saisie, puis la carte prête à télécharger'),
+                        ('tel', 'verif', 'Au comptoir : un numéro de carte valable, puis une carte déjà utilisée')],
+    'Après': [('nav', 'soins', 'Le suivi de cicatrisation change de conseils selon la prestation et la date de la séance'),
+              ('tel', 'soins-m', 'Le suivi de cicatrisation sur téléphone')],
+    'Passer': [('nav', 'contact', 'Une question de la FAQ s’ouvre, puis le plan, les horaires et les contacts en pied de page')],
+    'Pensé pour': [('tel', 'mobile', 'Le site parcouru sur téléphone : menu, métiers, galerie, prise de rendez-vous, carte cadeau et questions')],
+}}
+
+def _film(i, n, t, titre, se, ps, fl):
+    slug = fl[0][3]
+    def v(k, nom, alt):
+        return ('<video muted loop playsinline preload="none" poster="/projets/%s/mo/%s.webp" aria-label="%s" data-mo>'
+                '<source src="/projets/%s/mo/%s.mp4" type="video/mp4"></video>') % (slug, nom, alt, slug, nom)
+    nav = [x for x in fl if x[0] == 'nav']; tel = [x for x in fl if x[0] == 'tel']
+    m = ''
+    if nav: m += '<div class="cs-nav"><span class="cs-bar"><i></i><i></i><i></i></span><div class="cs-ec">%s</div></div>' % v(*nav[0][:3])
+    if tel: m += '<div class="cs-tel"><div class="cs-ec">%s</div></div>' % v(*tel[0][:3])
+    k = 'duo' if nav and tel else ('nav' if nav else 'tel')
+    x = i / (n - 1) if n > 1 else 0
+    return ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span>'
+            '<div class="cs-fi cs-vi%s"><div class="cs-tx"><h2 class="d" id="c%d">%s%s</h2>%s</div><div class="cs-vt %s">%s</div></div></section>') % (
+        t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', i + 1, titre,
+        '<span class="it">%s</span>' % se if se else '', ''.join('<p>%s</p>' % p for p in ps), k, m)
+
 def _pile(chs, t0):
     # le dossier du projet : chaque chapitre est une feuille à onglet qui vient se poser sur la précédente au défilement
     n = len(chs); h = ''
     for i, (titre, se, ps, ims, li) in enumerate(chs):
         t = ['u-papier', 'u-noir'][(i + t0) % 2]
+        if ims and ims[0] == 'MO':
+            h += _film(i, n, t, titre, se, ps, ims[1:]); continue
         im = ims[0] if ims else None
         tels = bool(ims) and all('tel' in x[1] for x in ims)
         ims = ims[:4] if tels else ims[:5]
@@ -72,6 +104,9 @@ def etude(slug):
     bref = dict(d['bref']); ctx = bref.get('Contexte', ''); nb = bref.get('Supports produits', '')
     meta = d['meta'] + ([('Supports', nb)] if nb else [])
     k = d['k']
+    mo = MOTION.get(slug, {})
+    if mo:  # les rubriques en ligne montrent le site en mouvement (films tirés du code du projet) à la place des captures
+        d['ch'] = [(a, b, ps, [('MO',) + tuple(x + (slug,) for x in mo[c]) for c in mo if a.startswith(c)][0] if any(a.startswith(c) for c in mo) else ims, li) for a, b, ps, ims, li in d['ch']]
     # teintes : en remontant depuis le contact (noir), autres projets clair, supports sombre, puis le dossier en alternance ;
     # si la première feuille du dossier est sombre, le contexte prend une feuille claire à lui, sinon il reste sous la carte d'en-tête
     apres = (['sup'] if d['sup'] else []) + (['vois'] if d['vois'] else [])

@@ -190,6 +190,12 @@
     // filet de sécurité : au repos, rien de visible ne reste flou
     let tf = 0; addEventListener('scroll', () => { clearTimeout(tf); tf = setTimeout(() => $$('.flou').forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) f.classList.remove('flou'); }), 250); }, { passive: true });
   }
+  // le site filmé : chaque film se charge et joue quand il entre à l'écran, s'arrête quand il en sort ;
+  // si l'appareil demande moins d'animations, l'image d'attente reste et un toucher lance le film
+  $$('video[data-mo]').forEach(v => {
+    if (calme) { v.controls = true; return; }
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }, { threshold: .25 }).observe(v);
+  });
   // texte d'appui : il s'allume mot à mot au fil du défilement, comme le texte du studio sur l'accueil
   $$('.pv-c').forEach(el => {
     el.innerHTML = el.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');
