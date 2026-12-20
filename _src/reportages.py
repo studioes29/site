@@ -76,8 +76,8 @@ def ratio(p):
     return RAT_P[p]
 
 def carte(x):
-    return ('<a class="rc" href="/%s/"><span class="im"><img src="/p/t/%s.webp" alt="" loading="lazy" decoding="async" width="640" height="800"></span>'
-            '<span class="lab"><b>%s</b><span>%s</span><small>%d photos</small></span></a>') % (x['id'], x['ph'][0], nom(x), KLAB.get(x['k'], ''), len(x['ph']))
+    return ('<a class="rc%s" href="/%s/"><span class="im"><img src="/p/t/%s.webp" alt="" loading="lazy" decoding="async" width="640" height="800"></span>'
+            '<span class="lab"><b>%s</b><span>%s</span><small>%d photos</small></span></a>') % (' rare' if x['id'] in RARES_ART else '', x['id'], x['ph'][0], nom(x), KLAB.get(x['k'], ''), len(x['ph']))
 
 RP_PAGES = []
 def rp_page(r, gal):
@@ -98,9 +98,9 @@ def rp_page(r, gal):
     act = ('<div class="mh-ac"><a class="bt ct" href="%s">%s</a></div>'
            % (rub_url + ('#realisations' if gal else '#reportages'), 'Toutes les réalisations' if gal else 'Tous les reportages'))
     tete = ('<section class="mh u-noir mh-rp" data-dark aria-labelledby="h1">%s<div class="w mh-g">\n  <div class="mh-t"><p class="fil"><a href="/">Studio ES</a><span>/</span><a href="%s">%s</a><span>/</span><span>%s</span></p>\n'
-            '  <h1 class="d" id="h1">%s<span class="it">%s</span></h1>\n  <p class="lead">%s</p>%s%s</div>\n</div></section>') % (
-        FG(KLAB.get(k, 'Reportage'), 'right:-2vw;bottom:-.3em;font-size:calc(var(--fg-t) * .72)'), rub_url, rub, titre, titre, sous, lead,
-        '' if gal else '<p class="rp-s">%s</p>' % SUITE[k], act)
+            '  <h1 class="d" id="h1">%s</h1>%s</div>\n</div></section>') % (
+        FG(KLAB.get(k, 'Reportage'), 'right:-2vw;bottom:-.3em;font-size:calc(var(--fg-t) * .72)'), rub_url, rub, titre, titre, act)
+    # galeries : ni sous-titre ni introduction générique, les photos parlent d'elles-mêmes (le titre de page et la description restent pour le référencement)
     ph = []
     for j, p in enumerate(r['ph']):
         w, h = ratio(p)

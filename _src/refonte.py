@@ -105,7 +105,7 @@ index_cu = '<div class="ix">%s</div>' % ''.join(_ix(*x) for x in PETITS)
 SCENE_CU = [('helena', 'Helena', '/p/t/helena-2.webp', 1), ('franglish', 'Franglish', '/p/t/franglish-5.webp', 0), ('rimk', 'Rim’K', '/p/t/rimk-1.webp', 1),
             ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp', 0)]
 _rc = lambda l, r, im, t, k, rare=0: '<a class="rc%s" href="%s"%s><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (' rare' if rare else '', l, ' data-r="%s"' % r if r else '', im, t, k)
-sur_scene = ''.join(_rc('/%s/' % r, r, im, t, 'Concert', ra) for r, t, im, ra in SCENE_CU)
+sur_scene = ''.join(_rc('/%s/' % r, r, im, t, 'Concert', r in RARES_ART) for r, t, im, ra in SCENE_CU)
 
 _li = lambda L: '<ul class="sn-l">' + ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in L) + '</ul>'
 def _col(k, titre, ds, prix, extra='', coche=False):
