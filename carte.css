@@ -31,7 +31,7 @@
 .cc textarea{flex:1;min-height:0;font-size:16px;line-height:1.45}
 .cc ::placeholder{color:inherit;opacity:.45}
 .cc-l{display:grid;border-top:1px solid rgba(247,244,236,.16)}
-.cc-l input{padding:11px 0;font-size:15px;border-bottom:1px solid rgba(247,244,236,.16)}
+.cc-l input{padding:11px 0;font-size:16px;border-bottom:1px solid rgba(247,244,236,.16)}
 .cc-l input:last-child{border-bottom:0}
 .cc-f>.lab{position:absolute;left:0;bottom:0;z-index:2;width:72%;padding:14px 16px calc(var(--f) + 16px) calc(var(--f) + 20px)}
 .cc-f>.lab input{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.05em;line-height:1.05;padding:9px 0;margin:-9px 0}
@@ -70,3 +70,5 @@ html.cc-ok #toast,html.cc-ok .note{opacity:0!important;visibility:hidden!importa
 .cc-e{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.cc-e::-webkit-scrollbar{display:none}
 .cc-e.cc-l{flex:0 0 auto;display:grid;gap:0}
 .cc-e{padding:6px 4px;margin:-6px -4px}
+
+.bulle.sous-carte{opacity:0!important;pointer-events:none!important}

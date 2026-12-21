@@ -47,6 +47,7 @@
   if (tq) {
     var liste = tq.querySelector('[data-liste]'), vide = tq.querySelector('[data-vide]'), tot = tq.querySelector('[data-tot]'), mois = tq.querySelector('[data-mois]'), lib = tq.querySelector('[data-lib]'), vu = 0, anim
     var lignes = [].slice.call(tq.querySelectorAll('.tl'))
+    ;(function () { var e = tq.querySelector('.tk [data-est]'); if (e && e.firstChild && e.firstChild.nodeType === 3) e.firstChild.nodeValue = 'Écrire au studio ' })()
     // le total suit la lecture, comme un panier : il s'efface quand le devis complet est à l'écran
     var barre = tq.querySelector('[data-barre]'), choisi = false, vuK = false
     var montre = function () { if (barre) barre.hidden = !choisi || vuK }
@@ -70,6 +71,7 @@
         s.textContent = l.dataset.n + (n > 1 ? ' × ' + n : ''); b.textContent = (l.dataset.d === '1' ? 'dès ' : '') + nb(p) + (m ? ' par mois' : ''); li.appendChild(s); li.appendChild(b); liste.appendChild(li)
       })
       vide.hidden = liste.children.length > 0
+      var est = tq.querySelector('.tk [data-est]'); if (est && est.firstChild && est.firstChild.nodeType === 3) est.firstChild.nodeValue = liste.children.length ? 'Demander ce devis ' : 'Écrire au studio '
       lib.textContent = des ? 'Total, à partir de' : 'Total'
       compter(vu, une); vu = une
       mois.hidden = !parMois; mois.textContent = parMois ? 'puis ' + (desM ? 'dès ' : '') + nb(parMois) + ' par mois' : ''

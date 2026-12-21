@@ -148,6 +148,8 @@ main .w > .rail{margin-inline:calc(-1 * var(--side))}
 /* chiffrage en cartes (Saison, Audit) : compteurs et total à gauche, une carte par bloc à droite */
 .cz{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(10px,1.5vw,24px)}
 .cz-g{display:flex;flex-direction:column;gap:0;max-width:30em;padding-top:30px}
+@media (min-width:861px) and (max-width:1139px){.cz:not(.cz-au){display:flex;flex-direction:column;align-items:stretch}.cz:not(.cz-au)>*{min-width:0}.cz:not(.cz-au) .cz-c{order:-1;justify-content:flex-start}.cz:not(.cz-au) .cz-g{max-width:34em;padding-top:10px}}
+@media (max-width:340px){.cz-q{gap:10px}.cz .stp{gap:4px}.cz .stp input{width:1.7em}}
 .cz-q{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid rgba(247,244,236,.14)}
 .cz-q:first-child{border-top:1px solid rgba(247,244,236,.14)}
 .cz-q .d{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:clamp(18px,1.45vw,21px);letter-spacing:-.03em}
@@ -293,15 +295,15 @@ html body .gp-f p{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-we
 .ft{display:none!important}
 .ftn{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px;margin:0 var(--sx-m);padding:clamp(40px,4vw,56px) clamp(22px,3.4vw,48px) calc(22px + env(safe-area-inset-bottom,0px));color:var(--sx-beige);font-size:14px}
 .ftn .marque svg{width:16px;height:31px;display:block;margin-bottom:14px;opacity:.75;color:var(--sx-beige)}
-.ftn .marque p{margin:0;max-width:20em;line-height:1.5;opacity:.45}
-.ftn h4{margin:0 0 12px;font-size:12.5px;font-weight:500;opacity:.38}
+.ftn .marque p{margin:0;max-width:20em;line-height:1.5;opacity:.58}
+.ftn h3{margin:0 0 12px;font-size:12.5px;font-weight:500;letter-spacing:0;opacity:.58}
 .ftn ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ftn li{margin:0}
 .ftn a,.ftn button{all:unset;cursor:pointer;opacity:.6;transition:opacity .3s;color:var(--sx-beige)}
 @media (hover:hover){.ftn a:hover,.ftn button:hover{opacity:1}}
 .ftn a:focus-visible,.ftn button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.ftn .bas{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-top:18px;margin-top:14px;border-top:1px solid rgba(247,244,236,.09);font-size:12.5px;opacity:.4}
-.ftn .bas a,.ftn .bas button{opacity:1}
+.ftn .bas{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-top:18px;margin-top:14px;border-top:1px solid rgba(247,244,236,.09);font-size:12.5px;opacity:.58}
+.ftn .bas a,.ftn .bas button{opacity:1}.ftn .bas i{font-style:normal}
 
 /* éléments de l'ancien en-tête qui n'ont plus cours */
 .dock,.haut-bt,.hd,.mnu{display:none!important}
@@ -314,7 +316,7 @@ html body .gp-f p{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-we
   .panneau li a{font-size:clamp(34px,min(11vw,7.4svh),50px)}
   .panneau .contact a:first-child{flex-basis:100%}
   .ftn{grid-template-columns:1fr 1fr;margin:0;padding:36px 18px calc(20px + env(safe-area-inset-bottom,0px))}.ftn .marque{grid-column:1/-1}
-  .ftn .bas{flex-direction:column;gap:8px}
+  .ftn .bas{flex-direction:column;gap:6px;padding-right:74px}.ftn .bas i{display:none}.ftn .bas a,.ftn .bas button{display:block;padding:5px 0}
 }
 @media (prefers-reduced-motion:reduce){.rc,.rc .im img,.bulle{transition:none!important}}
 /* ---------- études de cas : la carte du projet en plein écran, puis le dossier (une feuille à onglet par chapitre, qui se pose sur la précédente) ---------- */

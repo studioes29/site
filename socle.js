@@ -27,7 +27,7 @@
   lis.forEach(li => { const t = document.createElement('i'); t.className = 'trait'; li.appendChild(t); });
   const mots = $$('ol a span', P), traits = $$('.trait', P), basMenu = $$('.contact', P);
   const RID = 'cubic-bezier(.65,0,.35,1)', SORT = 'cubic-bezier(.16,1,.3,1)';
-  let ouvert = false, anims = [], apCourant = '', apVisible = $('#ap'), apCache = $('#ap2'), tx = 0, depuis = null;
+  let ouvert = false, anims = [], apCourant = '', apVisible = $('#mAp'), apCache = $('#mAp2'), tx = 0, depuis = null;
   const joue = (el, k, o) => { if (!el || !el.animate) return { finished: Promise.resolve() }; const a = el.animate(k, Object.assign({ fill: 'both' }, o)); anims.push(a); return a; };
   const coupe = () => { anims.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); anims = []; };
   const rayon = () => getComputedStyle(P).borderTopLeftRadius || '30px';
@@ -56,7 +56,7 @@
     if (carte !== document.body) joue(carte, [{ transform: getComputedStyle(carte).transform === 'none' ? 'none' : 'translateY(2.5vh)' }, { transform: 'none' }], { duration: 750 * d, delay: 260 * d, easing: RID });
     const fin = joue(voile, [{ opacity: .5 }, { opacity: 0 }], { duration: 750 * d, delay: 260 * d, easing: RID });
     fin.finished.then(() => { if (ouvert) return; coupe(); if (carte.style) carte.style.transform = ''; if (voile) voile.style.opacity = ''; P.style.cssText = ''; P.style.visibility = 'hidden';
-      mots.concat(traits, basMenu, [$('#ap'), $('#ap2')]).forEach(el => { if (!el) return; el.style.transform = ''; el.style.opacity = ''; el.style.clipPath = ''; }); R.classList.remove('menu-ouvert');
+      mots.concat(traits, basMenu, [$('#mAp'), $('#mAp2')]).forEach(el => { if (!el) return; el.style.transform = ''; el.style.opacity = ''; el.style.clipPath = ''; }); R.classList.remove('menu-ouvert');
       if (depuis && depuis.focus) depuis.focus({ preventScroll: true }); }).catch(() => {});
   };
   function montre(a, retard = 0) {

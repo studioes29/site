@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-ug7nO0CqDlJmGWZHhKXijvwkuWu2Uv551Oi3MMRYSec='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://dossiers.studioes.fr 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-H6QmOn3OmY8lH948t6eyKdVFieQmC4oPEh1rK7H025w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio ES · Saisons culturelles, photographie, sites et outils</title>
 <meta name="description" content="Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.">
@@ -26,7 +26,7 @@
 
 
 <script>/* GoatCounter : mesure d'audience sans cookie, uniquement sur studioes.fr */if (/(^|\.)studioes\.fr$/.test(location.hostname) && !location.hostname.startsWith('dossiers')) { const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = 'https://studioes.goatcounter.com/count'; document.head.appendChild(g); }</script>
-<link rel="stylesheet" href="/rare.css?v=9"><link rel="stylesheet" href="/carte.css?v=6">
+<link rel="stylesheet" href="/rare.css?v=9"><link rel="stylesheet" href="/carte.css?v=7">
 <style>
 /* Plan : page noire ; la bannière est une carte beige texturée, arrondie et décollée des bords, qui porte le logo et le menu ; « Studio ES » défile en grand au milieu ; des objets de papier sont posés derrière et devant lui ; en bas, l'accroche à gauche, la présentation à droite, et l'appel à l'action dans un onglet noir découpé dans le coin. Le menu est une seconde carte qui descend par-dessus. Lavande pour Fill seul. */
 :root{--noir:#141414;--beige:#F7F4EC;--papier:#F1EBDF;--lav:#B9A6F5;--e:cubic-bezier(.72,0,.18,1);--dx:cubic-bezier(.22,1,.36,1);--titre:"Bricolage Grotesque",system-ui,sans-serif;--texte:"Inter Tight",system-ui,sans-serif;--ital:"Urbanist","Inter Tight",sans-serif;
@@ -215,11 +215,11 @@ button.bouton{font:inherit;cursor:pointer}
 /* pied de page : discret, posé directement sur le noir */
 .pied{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px;margin:0 var(--m);padding:clamp(40px,4vw,56px) clamp(22px,3.4vw,48px) 22px;color:var(--beige);font-size:14px}
 .pied .marque svg{width:16px;height:31px;display:block;margin-bottom:14px;opacity:.75}
-.pied .marque p{margin:0;max-width:20em;line-height:1.5;opacity:.45}
-.pied h4{margin:0 0 12px;font-size:12.5px;font-weight:500;opacity:.38}
+.pied .marque p{margin:0;max-width:20em;line-height:1.5;opacity:.58}
+.pied h3{margin:0 0 12px;font-size:12.5px;font-weight:500;letter-spacing:0;opacity:.58}
 .pied ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .pied a{opacity:.6;transition:opacity .3s}@media (hover:hover){.pied a:hover{opacity:1}}
-.bas-pied{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-top:18px;margin-top:14px;border-top:1px solid rgba(247,244,236,.09);font-size:12.5px;opacity:.4}
+.bas-pied{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-top:18px;margin-top:14px;border-top:1px solid rgba(247,244,236,.09);font-size:12.5px;opacity:.58}.bas-pied a,.bas-pied button{opacity:1!important}.bas-pied i{font-style:normal}
 
 
 
@@ -314,10 +314,15 @@ button.bouton{font:inherit;cursor:pointer}
   .bulle.on,html.menu-ouvert .bulle.on{opacity:1;transform:none;pointer-events:auto}
   .bulle i{left:16px}.bulle i{top:24px;width:26px}.bulle i+i{top:32px;width:18px}
   html.menu-ouvert .bulle i{width:24px!important;top:28px}html.menu-ouvert .bulle i:first-child{transform:rotate(45deg)}html.menu-ouvert .bulle i+i{transform:rotate(-45deg)}
+  .bas-pied{flex-direction:column;gap:6px;padding-right:74px}.bas-pied i{display:none}.bas-pied a,.bas-pied button{display:block;padding:5px 0}
 }
+.evite{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:12px;background:var(--beige);color:var(--noir);font-weight:600;font-size:15px}
+.evite:focus{top:16px;outline:2px solid var(--noir);outline-offset:2px}
+.obj:focus-visible,.fiche:focus-visible,.pied a:focus-visible,.bouton:focus-visible,.onglet:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 </style>
 </head>
 <body>
+<a class="evite" href="#projets">Aller au contenu</a>
 
 <div class="colle">
 <main class="scene">
@@ -408,10 +413,10 @@ button.bouton{font:inherit;cursor:pointer}
 
 <footer class="pied">
   <div class="marque"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg><p>Photographie, saisons culturelles, sites et outils, en Bretagne.</p></div>
-  <div><h4>Studio</h4><ul><li><a href="/metiers/photographie/">Photographie</a></li><li><a href="/metiers/culture/">Culture</a></li><li><a href="/metiers/sites/">Sites</a></li><li><a href="/metiers/outils/">Outils</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/metiers/sites/#apercu">Votre site en aperçu</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="mailto:contact@studioes.fr">contact@studioes.fr</a></li><li><a href="tel:+33651222107">06&nbsp;51&nbsp;22&nbsp;21&nbsp;07</a></li><li><a href="https://cal.com/studioes/30min" target="_blank" rel="noopener">Réserver un appel</a></li></ul></div>
-  <div><h4>Suivre</h4><ul><li><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://fill.studioes.fr">Fill, communication externalisée</a></li></ul></div>
-  <div class="bas-pied"><span>© 2026 Studio ES</span><span><a href="/conditions/">Conditions générales</a> · <a href="/resilier/">Résilier votre suivi</a> · <button type="button" data-legal>Mentions légales</button></span></div>
+  <div><h3>Studio</h3><ul><li><a href="/metiers/photographie/">Photographie</a></li><li><a href="/metiers/culture/">Culture</a></li><li><a href="/metiers/sites/">Sites</a></li><li><a href="/metiers/outils/">Outils</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/metiers/sites/#apercu">Votre site en aperçu</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="mailto:contact@studioes.fr">contact@studioes.fr</a></li><li><a href="tel:+33651222107">06&nbsp;51&nbsp;22&nbsp;21&nbsp;07</a></li><li><a href="https://cal.com/studioes/30min" target="_blank" rel="noopener">Réserver un appel</a></li></ul></div>
+  <div><h3>Suivre</h3><ul><li><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://fill.studioes.fr">Fill, communication externalisée</a></li></ul></div>
+  <div class="bas-pied"><span>© 2026 Studio ES</span><span><a href="/conditions/">Conditions générales</a><i aria-hidden="true"> · </i><a href="/resilier/">Résilier votre suivi</a><i aria-hidden="true"> · </i><button type="button" data-legal>Mentions légales</button></span></div>
 </footer>
 
 <button class="bulle" type="button" id="bulle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="panneau"><i></i><i></i></button>
@@ -428,7 +433,7 @@ button.bouton{font:inherit;cursor:pointer}
       </ol>
       <div class="contact"><a href="#contact">Écrire au studio</a><a href="mailto:contact@studioes.fr">contact@studioes.fr</a><a href="https://www.instagram.com/ewen.studioes/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <figure class="apercu" aria-hidden="true"><img id="ap" src="/accueil/j_helena.webp" alt=""><img id="ap2" src="/accueil/j_helena.webp" alt=""></figure>
+    <figure class="apercu" aria-hidden="true"><img id="mAp" src="/accueil/j_helena.webp" alt=""><img id="mAp2" src="/accueil/j_helena.webp" alt=""></figure>
   </div>
 </nav>
 <div class="fvoile" id="fvoile" hidden></div>
@@ -727,7 +732,7 @@ button.bouton{font:inherit;cursor:pointer}
   lis.forEach(li => { const t = document.createElement('i'); t.className = 'trait'; li.appendChild(t); });
   const mots = $$('.panneau ol a span'), traits = $$('.panneau .trait'), basMenu = $$('.panneau .contact');
   const RID = 'cubic-bezier(.65,0,.35,1)', SORT = 'cubic-bezier(.16,1,.3,1)';
-  let ouvert = false, anims = [], apCourant = '', apVisible = $('#ap'), apCache = $('#ap2'), tx = 0;
+  let ouvert = false, anims = [], apCourant = '', apVisible = $('#mAp'), apCache = $('#mAp2'), tx = 0;
   const joue = (el, k, o) => { const a = el.animate(k, Object.assign({ fill: 'both' }, o)); anims.push(a); return a; };
   const coupe = () => { anims.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); anims = []; };
   const rayon = () => getComputedStyle(P).borderTopLeftRadius || '26px';
@@ -754,7 +759,7 @@ button.bouton{font:inherit;cursor:pointer}
     joue(carte, [{ transform: 'translateY(2.5vh)' }, { transform: 'none' }], { duration: 750, delay: 260, easing: RID });
     const fin = joue(voile, [{ opacity: .5 }, { opacity: 0 }], { duration: 750, delay: 260, easing: RID });
     fin.finished.then(() => { if (ouvert) return; coupe(); carte.style.transform = ''; voile.style.opacity = ''; P.style.cssText = ''; P.style.visibility = 'hidden';
-      mots.concat(traits, basMenu, [$('#ap'), $('#ap2')]).forEach(el => { el.style.transform = ''; el.style.opacity = ''; el.style.clipPath = ''; }); R.classList.remove('menu-ouvert'); }).catch(() => {});
+      mots.concat(traits, basMenu, [$('#mAp'), $('#mAp2')]).forEach(el => { el.style.transform = ''; el.style.opacity = ''; el.style.clipPath = ''; }); R.classList.remove('menu-ouvert'); }).catch(() => {});
   }
   /* aperçu : la nouvelle image se dévoile de bas en haut en se posant, l'ancienne s'efface */
   function montre(a, retard = 0) {
@@ -915,6 +920,6 @@ button.bouton{font:inherit;cursor:pointer}
   if (location.hash === '#mentions') setTimeout(() => ouvreF('#fLeg'), 600);
 })();
 </script>
-<script src="/rare.js?v=8" defer></script><script src="/carte.js?v=3" defer></script>
+<script src="/rare.js?v=8" defer></script><script src="/carte.js?v=4" defer></script>
 </body>
 </html>

@@ -91,7 +91,7 @@
     if (n < 3 && !choix(n).length) return faute(n === 2 ? 'Choisissez un délai.' : 'Choisissez au moins une réponse.');
     if (n < ETAPES.length - 1) return montre(n + 1);
     const d = Object.fromEntries(new FormData(f));
-    if (!d.nom || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) return faute(!d.nom ? 'Indiquez votre nom.' : 'Indiquez une adresse e-mail valide.');
+    if (!d.nom || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) { const z = f.elements[d.nom ? 'email' : 'nom']; if (z) z.focus({ preventScroll: true }); return faute(!d.nom ? 'Indiquez votre nom.' : 'Indiquez une adresse e-mail valide.'); }
     src.nom.value = d.nom; src.email.value = d.email; if (src.tel) src.tel.value = d.tel || '';
     src.message.value = 'Métier : ' + choix(0).join(', ') + '.\nBesoins : ' + choix(1).join(', ') + '.\nDélai : ' + choix(2).join('') + '.' + (d.message ? '\n\n' + d.message : '');
     attente = true; src.requestSubmit(); setTimeout(() => { attente = false; }, 15000); });
@@ -104,4 +104,12 @@
   const face = $('.cc-f', f); decoupe(face);
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => decoupe(face)); [face, $('.lab', face), $('.lab-d', face)].forEach(x => ro.observe(x)); }
   if (document.fonts) document.fonts.ready.then(() => decoupe(face));
+
+  // sur mobile, la pastille de menu s'efface quand elle recouvrirait la flèche de la carte
+  const bulle = $('.bulle'), fl = $('.cc-b', f);
+  if (bulle && fl) { let tic = 0;
+    const sous = () => { tic = 0; const a = fl.getBoundingClientRect(), b = bulle.getBoundingClientRect(), g = 10;
+      bulle.classList.toggle('sous-carte', b.width > 0 && a.width > 0 && a.right + g > b.left && a.left - g < b.right && a.bottom + g > b.top && a.top - g < b.bottom); };
+    const dem = () => { if (!tic) tic = requestAnimationFrame(sous); };
+    addEventListener('scroll', dem, { passive: true }); addEventListener('resize', dem, { passive: true }); f.addEventListener('focusin', dem); sous(); }
 })();
