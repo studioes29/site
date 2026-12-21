@@ -24,16 +24,14 @@ for(let k=0;k<NL;k++){const lf=document.createElement('div');lf.className='leaf'
   s.innerHTML=`<div class="fc a" style="background-image:url(${P(2*k+1)});background-position:${-i*w}px 0"><i></i></div><div class="fc b" style="background-image:url(${P(2*k+2)});background-position:${-(W-(i+1)*w)}px 0"><i></i></div>`;
   par.appendChild(s);par=s;strips.push(s)}
  book.appendChild(lf);L.push({el:lf,s:strips})}
-const E=[];let t=1.4;
+const E=[];let t=0.9;
 function tourne(a,b,pas,dur,pause){for(let k=a;k<=b;k++)E.push([k,t+(k-a)*pas,dur]);t+=(b-a)*pas+dur+pause}
-tourne(0,0,0,1.6,1.3);
-tourne(1,1,0,1.5,1.7);
-tourne(2,5,.34,1.5,1.5);
-tourne(6,9,.34,1.5,1.5);
-tourne(10,13,.34,1.5,1.6);
-tourne(14,15,.4,1.5,1.5);
-tourne(16,20,.3,1.5,1.3);
-tourne(21,21,0,1.6,1.4);
+tourne(0,0,0,1.4,0.9);
+tourne(1,1,0,1.3,1.2);
+tourne(2,6,.2,1.3,1.0);
+tourne(7,13,.17,1.3,1.2);
+tourne(14,20,.15,1.3,0.8);
+tourne(21,21,0,1.4,0.9);
 const D=t+.3; window.DUREE=D;
 const es=x=>-(Math.cos(Math.PI*x)-1)/2, cl=x=>Math.max(0,Math.min(1,x)), sm=x=>x*x*(3-2*x);
 window.rendu=tt=>{

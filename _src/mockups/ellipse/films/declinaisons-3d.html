@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W=1280,H=800;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setSize(W,H);R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+const S=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;S.environmentIntensity=.55;
+const cam=new THREE.PerspectiveCamera(38,W/H,.01,60);
+const TL=new THREE.TextureLoader();let attente=0;
+function tex(src,rep){attente++;const t=TL.load(src,()=>attente--);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function canv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t}
+const rnd=(()=>{let s=7;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
+// ---------- matières procédurales ----------
+function enduit(base,var_,n){return canv(1024,1024,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);
+  for(let i=0;i<n;i++){const x=rnd()*w,y=rnd()*h,r=6+rnd()*40;const a=rnd()*var_*.6;g.fillStyle=`rgba(${rnd()<.5?'255,250,240':'90,75,60'},${a})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  const id=g.getImageData(0,0,w,h);for(let i=0;i<id.data.length;i+=4){const k=(rnd()-.5)*22;id.data[i]+=k;id.data[i+1]+=k;id.data[i+2]+=k}g.putImageData(id,0,0)})}
+function bois(){return canv(1024,1024,(g,w,h)=>{g.fillStyle='#cdbba3';g.fillRect(0,0,w,h);
+  for(let y=0;y<h;y+=1){const v=Math.sin(y*.05+Math.sin(y*.013)*3)*14+(rnd()-.5)*10;g.fillStyle=`rgba(${v>0?'70,40,20':'255,230,200'},${Math.abs(v)/120})`;g.fillRect(0,y,w,1)}
+  for(let i=0;i<40;i++){g.fillStyle='rgba(60,35,15,.06)';g.fillRect(0,rnd()*h,w,2+rnd()*6)}})}
+// ---------- décor 1 : la rue, un mur enduit et ses affiches ----------
+const rue=new THREE.Group();S.add(rue);
+const murT=enduit('#d9cfbf',.06,1400);murT.wrapS=murT.wrapT=THREE.RepeatWrapping;murT.repeat.set(3,1.2);murT.colorSpace=THREE.SRGBColorSpace;
+const mur=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),new THREE.MeshStandardMaterial({map:murT,bumpMap:murT,bumpScale:2.2,roughness:.95}));mur.position.set(0,1.7,0);mur.receiveShadow=true;rue.add(mur);
+const solT=enduit('#8c8782',.08,400);solT.wrapS=solT.wrapT=THREE.RepeatWrapping;solT.repeat.set(4,2);solT.colorSpace=THREE.SRGBColorSpace;
+const sol=new THREE.Mesh(new THREE.PlaneGeometry(9,4),new THREE.MeshStandardMaterial({map:solT,bumpMap:solT,bumpScale:3,roughness:1}));sol.rotation.x=-Math.PI/2;sol.position.set(0,0,2);sol.receiveShadow=true;rue.add(sol);
+const plinthe=new THREE.Mesh(new THREE.BoxGeometry(9,.18,.05),new THREE.MeshStandardMaterial({color:'#9b948c',roughness:.9}));plinthe.position.set(0,.09,.02);plinthe.castShadow=plinthe.receiveShadow=true;rue.add(plinthe);
+function papier(src,w,h,bul){const g=new THREE.PlaneGeometry(w,h,24,32);const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i)/w,y=p.getY(i)/h;let z=bul*(Math.cos(x*Math.PI)*Math.cos(y*Math.PI))*.6+bul*.5*Math.sin(x*9+y*5)*.15;
+   const e=Math.max(Math.abs(x)*2,Math.abs(y)*2);if(e>.93)z+=bul*.8*(e-.93)/.07*(rnd()*.5+.5);p.setZ(i,z)}
+  g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tex(src),roughness:.72,side:THREE.DoubleSide}));m.castShadow=m.receiveShadow=true;return m}
+const AF=['T_acqua','T_portes','a_cal','T_avant','T_pyjama','a_moment','T_bulle','T_piano'];
+AF.forEach((n,i)=>{const m=papier(n+'.jpg',.42,.594,.006);m.position.set(-2.1+i*.6,1.55+(i%2?.02:-.01),.006);m.rotation.z=(rnd()-.5)*.03;rue.add(m)});
+const soleil=new THREE.DirectionalLight('#fff1dc',3.2);soleil.position.set(-6,2.6,.9);soleil.target.position.set(0,1.4,0);soleil.castShadow=true;
+soleil.shadow.mapSize.set(2048,2048);Object.assign(soleil.shadow.camera,{left:-4,right:4,top:3,bottom:-1,near:.5,far:15});soleil.shadow.bias=-.0004;soleil.shadow.radius=4;rue.add(soleil,soleil.target);
+// ---------- décor 2 : l'accueil, une table et le kakémono (décalé en x = 20) ----------
+const acc=new THREE.Group();acc.position.set(20,0,0);S.add(acc);
+const fondT=enduit('#e3dccf',.04,200);fondT.colorSpace=THREE.SRGBColorSpace;
+const fond=new THREE.Mesh(new THREE.PlaneGeometry(10,4),new THREE.MeshStandardMaterial({map:fondT,roughness:.95}));fond.position.set(0,2,-1.6);fond.receiveShadow=true;acc.add(fond);
+const parqT=bois();parqT.wrapS=parqT.wrapT=THREE.RepeatWrapping;parqT.repeat.set(3,3);parqT.colorSpace=THREE.SRGBColorSpace;
+const parq=new THREE.Mesh(new THREE.PlaneGeometry(10,8),new THREE.MeshStandardMaterial({map:parqT,roughness:.6,color:'#d8d0c6'}));parq.rotation.x=-Math.PI/2;parq.receiveShadow=true;acc.add(parq);
+const plT=bois();plT.colorSpace=THREE.SRGBColorSpace;
+const plateau=new THREE.Mesh(new RoundedBoxGeometry(1.5,.04,.8,3,.01),new THREE.MeshStandardMaterial({map:plT,roughness:.45,color:'#ffffff'}));plateau.position.set(0,.72,0);plateau.castShadow=plateau.receiveShadow=true;acc.add(plateau);
+[[-.68,-.34],[.68,-.34],[-.68,.34],[.68,.34]].forEach(([x,z])=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.018,.014,.7,16),new THREE.MeshStandardMaterial({color:'#2b2b2b',roughness:.4,metalness:.6}));p.position.set(x,.35,z);p.castShadow=true;acc.add(p)});
+const TOP=.742;
+function feuille(src,w,h,ep,x,z,ry,dy){const m=new THREE.Mesh(new THREE.BoxGeometry(w,ep,h),[0,0,0,0,0,0].map((_,k)=>k===2?new THREE.MeshStandardMaterial({map:tex(src),roughness:.6}):new THREE.MeshStandardMaterial({color:'#f2efe9',roughness:.8})));
+  m.position.set(x,TOP+ep/2+(dy||0),z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;acc.add(m);return m}
+const broch=feuille('couv_hd.jpg',.148,.21,.006,-.12,.02,.12);
+const progs=[['aut1.jpg',.25,-.12,.38],['hiv1.jpg',.33,-.08,.2],['pri1.jpg',.42,.0,-.05]].map(([s,x,z,r],i)=>feuille(s,.21,.148,.0012,x,z,r,i*.0013));
+const mps=[['mp1_hd.jpg',-.36,-.02,-.35],['mp2_hd.jpg',-.31,.06,-.18]].map(([s,x,z,r],i)=>feuille(s,.05,.21,.0006,x,z,r,i*.0007));
+// téléphone posé sur la table
+const ecranC=document.createElement('canvas');ecranC.width=540;ecranC.height=1170;const eg=ecranC.getContext('2d');const ecranT=new THREE.CanvasTexture(ecranC);ecranT.colorSpace=THREE.SRGBColorSpace;
+const tel=new THREE.Group();acc.add(tel);
+const corps=new THREE.Mesh(new RoundedBoxGeometry(.074,.008,.156,6,.009),new THREE.MeshStandardMaterial({color:'#1c1d1f',roughness:.3,metalness:.7}));corps.castShadow=true;tel.add(corps);
+const ecran=new THREE.Mesh(new THREE.PlaneGeometry(.068,.149),new THREE.MeshStandardMaterial({map:ecranT,emissive:'#ffffff',emissiveMap:ecranT,emissiveIntensity:.85,roughness:.15,metalness:0}));ecran.rotation.x=-Math.PI/2;ecran.position.y=.0042;tel.add(ecran);
+tel.position.set(.5,TOP+.004,.2);tel.rotation.y=-.35;
+const POSTS=[];for(let i=0;i<13;i++){const im=new Image();attente++;im.onload=()=>attente--;im.src='post'+String(i).padStart(2,'0')+'.jpg';POSTS.push(im)}
+const STO=[];for(let i=0;i<3;i++){const im=new Image();attente++;im.onload=()=>attente--;im.src='story0'+i+'.jpg';STO.push(im)}
+function ecranDessine(t){const w=540,h=1170;eg.fillStyle='#fff';eg.fillRect(0,0,w,h);
+  if(t<0)return;
+  if(t<2.6){ // le fil du compte : en-tête puis grille 3 colonnes, qui défilent
+    const sc=Math.min(1,t/2.4), off=-(sc*sc*(3-2*sc))*560;
+    eg.save();eg.translate(0,off+90);
+    eg.fillStyle='#e9eef2';eg.beginPath();eg.arc(100,110,70,0,7);eg.fill();
+    eg.save();eg.beginPath();eg.arc(100,110,66,0,7);eg.clip();eg.drawImage(POSTS[12],34,44,132,132);eg.restore();
+    eg.fillStyle='#111';eg.font='600 30px sans-serif';eg.fillText('Pôle culturel',200,98);eg.font='24px sans-serif';eg.fillStyle='#666';eg.fillText('Saison 2025-2026',200,136);
+    for(let i=0;i<27;i++){const c=i%3,r=Math.floor(i/3);eg.drawImage(POSTS[(i*5)%12],c*181,230+r*226,178,223)}
+    eg.restore();
+    eg.fillStyle='#fff';eg.fillRect(0,0,w,86);eg.fillStyle='#111';eg.font='600 30px sans-serif';eg.fillText('ellipse',30,62);
+  }else{ // une story plein écran
+    const k=Math.min(2,Math.floor((t-2.6)/1.3)),p=((t-2.6)%1.3)/1.3;eg.drawImage(STO[k],0,0,w,h);
+    for(let i=0;i<3;i++){eg.fillStyle='rgba(255,255,255,.4)';eg.fillRect(18+i*170,24,160,5);eg.fillStyle='#fff';eg.fillRect(18+i*170,24,160*(i<k?1:i===k?p:0),5)}}
+  ecranT.needsUpdate=true}
+// kakémono derrière la table
+const kak=new THREE.Group();kak.position.set(-.95,0,-.62);kak.rotation.y=.22;acc.add(kak);
+const kb=new THREE.Mesh(new RoundedBoxGeometry(.9,.09,.22,4,.02),new THREE.MeshStandardMaterial({color:'#b9bec4',metalness:.8,roughness:.35}));kb.position.y=.045;kb.castShadow=true;kak.add(kb);
+const toile=new THREE.Mesh(new THREE.PlaneGeometry(.85,1.75),new THREE.MeshStandardMaterial({map:tex('kak_hd.jpg'),roughness:.55}));toile.position.y=.09+.875;toile.castShadow=true;kak.add(toile);
+const barre=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.88,10),new THREE.MeshStandardMaterial({color:'#c9ced3',metalness:.8,roughness:.3}));barre.rotation.z=Math.PI/2;barre.position.y=.09+1.75;kak.add(barre);
+const lampe=new THREE.DirectionalLight('#fff4e6',2.6);lampe.position.set(-2.5,4,3);lampe.target.position.set(0,.7,0);lampe.castShadow=true;lampe.shadow.mapSize.set(2048,2048);
+Object.assign(lampe.shadow.camera,{left:-2.5,right:2.5,top:2.5,bottom:-1.5,near:.5,far:12});lampe.shadow.bias=-.0003;lampe.shadow.radius=5;acc.add(lampe,lampe.target);
+const fen=new THREE.RectAreaLight?null:null;
+S.add(new THREE.HemisphereLight('#f6efe6','#8a7a68',.35));
+// ---------- caméra : plans enchaînés ----------
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const es=x=>{x=Math.max(0,Math.min(1,x));return -(Math.cos(Math.PI*x)-1)/2}, lerpV=(a,b,k)=>a.clone().lerp(b,k);
+// [début, fin, position départ, position arrivée, visée départ, visée arrivée, focale]
+const P=[
+ [0,4.4, V(-2.6,1.32,1.75),V(1.55,1.42,1.85), V(-1.9,1.5,0),V(2.0,1.52,0), 32],
+ [4.4,8.4, V(20.3,1.45,1.55),V(20.15,1.05,.8), V(19.9,.9,-.1),V(20.0,.76,.0), 36],
+ [8.4,12.4, V(20.66,.93,.5),V(20.52,.87,.37), V(20.5,.746,.2),V(20.5,.746,.2), 30],
+ [12.4,15.4, V(20.8,.98,.66),V(20.15,1.4,2.6), V(20.25,.75,.05),V(19.75,1.0,-.45), 38]
+];
+const DUREE=15.4;window.DUREE=DUREE;
+let blurPrev=null;
+window.rendu=t=>{
+ const k=P.findIndex(p=>t>=p[0]&&t<p[1]);const p=P[k<0?P.length-1:k];
+ const u=es((t-p[0])/(p[1]-p[0])), u2=k===0||k===2?(t-p[0])/(p[1]-p[0]):u;
+ cam.position.copy(lerpV(p[2],p[3],k===0?u2*.85+u*.15:u));cam.fov=p[6];cam.updateProjectionMatrix();cam.lookAt(lerpV(p[4],p[5],k===0?u2*.85+u*.15:u));
+ ecranDessine(t-8.7);
+ R.render(S,cam);
+ // transitions : un flash de flou aux coupes
+ const d=Math.min(...P.slice(1).map(q=>Math.abs(t-q[0])));
+ R.domElement.style.filter=d<.12?`blur(${(1-d/.12)*6}px)`:'none';
+ R.domElement.style.opacity=Math.min(1,t/.4,(DUREE-t)/.5);
+};
+window.pret=()=>attente===0;
+</script></body></html>
