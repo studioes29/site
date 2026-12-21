@@ -4,7 +4,7 @@
 # ETUDES : projets déjà passés au nouveau gabarit (essai sur Atrium d'abord, les autres après validation).
 import html as _h
 
-ETUDES = ['atrium', 'festin-d-mouettes', 'saisons-ellipse', 'mjc-la-marelle', 'la-soute', 'fill', 'pierceval-tattoo', 'flouz', 'plateforme-interne']
+ETUDES = ['atrium', 'festin-d-mouettes', 'saisons-ellipse', 'ellipse-saison-2025-2026', 'mjc-la-marelle', 'la-soute', 'fill', 'pierceval-tattoo', 'flouz', 'plateforme-interne']
 _RUB = {'culture': ('Culture', 'Votre saison, chiffrée sous 48 heures', 'Design graphique'), 'sites': ('Sites', 'Votre site, chiffré sous 48 heures', ''),
         'outils': ('Outils', 'Votre outil, chiffré sous 48 heures', '')}
 
