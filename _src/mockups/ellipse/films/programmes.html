@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+#sc{position:absolute;left:640px;top:410px;perspective:2000px;transform-style:preserve-3d}
+.k{position:absolute;left:-260px;top:-183px;width:520px;height:366px;transform-style:preserve-3d;will-change:transform}
+.k>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px;overflow:hidden;box-shadow:0 1px 2px rgba(20,35,50,.2),0 34px 44px -26px rgba(20,35,50,.55)}
+.k img{display:block;width:100%;height:100%}
+.k .b{transform:rotateY(180deg)}
+</style></head><body><div id="sc"></div><script src="base.js"></script><script>
+grain();
+// trois programmes empilés : chacun se retourne (recto, verso), puis part d'une pichenette et laisse voir la saison suivante
+const D=12.6; window.DUREE=D;
+const Q=[['aut1','aut2'],['hiv1','hiv2'],['pri1','pri2']];
+const K=Q.map(([a,b],i)=>{const d=document.createElement('div');d.className='k';d.innerHTML=`<div><img src="${a}.jpg"></div><div class="b"><img src="${b}.jpg"></div>`;document.getElementById('sc').appendChild(d);return d});
+window.rendu=t=>{
+ K.forEach((d,i)=>{
+  const t0=.6+i*3.7;              // chaque programme : 3,7 s
+  const fl=spr((t-(t0+1.0))/1.1,4.5,7);           // se retourne
+  const back=spr((t-(t0+2.3))/1.0,4.5,7);         // revient au recto
+  const go=ic((t-(t0+3.05))/.6);                  // part vers la droite en tournoyant
+  const come=oc((t-(.0+i*3.7-0.2))/.9);           // arrive sous la pile
+  const rot=180*fl-180*back;
+  const depth=i;                                  // les suivants attendent en dessous
+  const wait=t<t0?1:0;
+  const x=go*900, y=-go*120+(wait?10*Math.min(depth,2):0), rz=go*28+(wait?(depth%2?2.5:-2):0);
+  const lift=Math.sin(Math.PI*cl(fl-back))*0;
+  d.style.transform=`translate3d(${x}px,${y}px,${wait?-30*depth:0}px) rotateZ(${rz}deg) rotateY(${rot}deg) rotateX(${8*Math.sin(Math.PI*cl((t-(t0+1))/1.1))}deg)`;
+  d.style.zIndex=wait?50-i:100;
+  d.style.opacity=i===0?1:come;
+  d.style.display=go>=1?'none':'block';
+ });
+ fondu(t,D);
+};
+rendu(0);
+</script></body></html>

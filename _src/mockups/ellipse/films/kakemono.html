@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#E4DDD1}#fade{background:#E4DDD1}
+#sc{position:absolute;left:640px;top:0;width:0;height:800px}
+#base{position:absolute;left:-150px;top:712px;width:300px;height:26px;border-radius:5px;background:linear-gradient(#d6d8db,#9da3a9 60%,#7b8187);box-shadow:0 18px 22px -12px rgba(40,30,20,.55);z-index:5}
+#pied{position:absolute;left:-118px;top:736px;width:236px;height:6px;border-radius:3px;background:#6d7278}
+#mat{position:absolute;left:-1.5px;width:3px;background:linear-gradient(90deg,#8d939a,#d5d9dd,#8d939a);z-index:1}
+#toile{position:absolute;left:-132px;width:264px;overflow:hidden;z-index:2;box-shadow:0 30px 50px -30px rgba(40,30,20,.5)}
+#toile img{position:absolute;left:0;top:0;width:264px;height:544px;display:block}
+#barre{position:absolute;left:-136px;width:272px;height:9px;border-radius:3px;background:linear-gradient(#e1e4e7,#a2a8ae);z-index:3}
+#ombre{position:absolute;left:-210px;top:722px;width:420px;height:40px;border-radius:50%;background:radial-gradient(rgba(40,30,20,.35),rgba(40,30,20,0) 70%)}
+</style></head><body><div id="sc"><div id="ombre"></div><div id="mat"></div><div id="toile"><img src="kak.jpg"></div><div id="barre"></div><div id="base"></div><div id="pied"></div></div><script src="base.js"></script><script>
+grain();
+// l'enrouleur : la toile monte de sa cassette, se tend avec un léger rebond, puis redescend
+const D=8.0; window.DUREE=D;
+const H=544, BASE=716;
+window.rendu=t=>{
+ const up=spr((t-.7)/1.6,6.5,6), dn=ic((t-6.2)/1.0);
+ const hh=Math.max(0,H*(up-dn*up)), h=Math.min(hh,H);
+ const top=BASE-hh;
+ const T=document.getElementById('toile');T.style.top=top+'px';T.style.height=h+'px';
+ const b=document.getElementById('barre');b.style.top=(top-6)+'px';
+ const m=document.getElementById('mat');m.style.top=(top)+'px';m.style.height=(hh)+'px';
+ // la caméra suit doucement la montée
+ const c=lerp(1.0,1.04,es((t-1)/4))*(1-0)+0;
+ document.getElementById('sc').style.transform=`translateY(${lerp(30,-10,es((t-.6)/2.2))}px) scale(${c})`;
+ document.getElementById('sc').style.transformOrigin='0 700px';
+ fondu(t,D);
+};
+rendu(0);
+</script></body></html>

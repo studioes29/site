@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+#sc{position:absolute;left:640px;top:400px;perspective:1800px;transform-style:preserve-3d}
+</style></head><body><div id="sc"></div><script src="base.js"></script><script>
+grain();
+// 12 publications distribuées comme des cartes depuis un paquet, puis la grille bascule et laisse monter trois stories
+const D=11.0; window.DUREE=D;
+const PW=150,PH=188,G=12;
+const P=[];for(let i=0;i<12;i++){P.push(carte('post'+String(i).padStart(2,'0')+'.jpg',PW,PH,10))}
+const S=[];for(let i=0;i<3;i++){S.push(carte('story0'+i+'.jpg',170,302,14))}
+// barres de progression des stories
+S.forEach(s=>{s.insertAdjacentHTML('beforeend','<div style="position:absolute;left:10px;right:10px;top:9px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)"><i style="display:block;height:100%;width:0;border-radius:2px;background:#fff"></i></div>')});
+const gx=i=>(i%4-1.5)*(PW+G), gy=i=>(Math.floor(i/4)-1)*(PH+G);
+const rnd=i=>Math.sin(i*91.7)*.5+.5;
+window.rendu=t=>{
+ // phase 1 : distribution (0.4 à 4.2 s), phase 2 : la grille glisse à gauche, les stories montent (5.2 à 8.4 s), phase 3 : tout revient au paquet (8.6 à 10.6 s)
+ const back=es((t-8.7)/1.8), slide=es((t-5.0)/1.2);
+ P.forEach((d,i)=>{
+  const t0=.4+i*.27, k=spr((t-t0)/0.9,5.5,10);
+  const sx=lerp(0,gx(i),k), sy=lerp(30,gy(i),k);
+  const rz0=(rnd(i)-.5)*24, rz=lerp(rz0,0,k)*(1-back);
+  let x=lerp(sx-275*slide,0,back), y=lerp(sy,30,back);
+  const sc=lerp(lerp(1.15,1,cl((t-t0)/.5)),.86,slide)*(1-back*.1);
+  const tilt=lerp(0,18,slide)*(1-back);
+  d.style.transform=`translate3d(${x}px,${y}px,0) rotateY(${tilt}deg) rotateZ(${rz+(1-cl((t-t0)*3))*rz0*0}deg) scale(${sc})`;
+  d.style.zIndex=t<t0?(100-i):(200+i);
+  d.style.opacity=t<t0-0.05&&i>3?(t<.4?1:1):1;
+ });
+ S.forEach((d,i)=>{
+  const t0=5.6+i*.22, k=spr((t-t0)/1.0,5,9), out=es((t-8.5)/0.9);
+  const x=150+i*182, y=lerp(620,0,k)+out*700;
+  d.style.transform=`translate3d(${x}px,${y}px,0) rotateZ(${lerp(8,0,k)}deg)`;d.style.zIndex=500+i;
+  d.querySelector('i').style.width=(cl((t-6.6-i*.5)/1.6)*100)+'%';
+ });
+ document.getElementById('sc').style.transform=`translateY(${-10*es(t/D)}px)`;
+ fondu(t,D);
+};
+rendu(0);
+</script></body></html>

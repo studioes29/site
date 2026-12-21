@@ -568,3 +568,5 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 @media (max-width:820px){.rz-g{grid-template-columns:1fr}.rz-l b{flex-basis:7.4em}}
 @media (prefers-reduced-motion:reduce){.rz-e.on,.rz-ok,.rz-ok path,.rz-s li,.rz-s:before{animation:none!important}.rz-ok path{stroke-dashoffset:0}}
 .rz-s span span{display:inline;margin:0}
+
+.v-plan:has(.cs-plan+.cs-plan){display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,16px)}.v-plan:has(.cs-plan+.cs-plan) .cs-plan:first-child{grid-column:1/-1}.v-plan:has(.cs-plan+.cs-plan) .cs-plan{border-radius:14px}
