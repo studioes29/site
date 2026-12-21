@@ -69,3 +69,4 @@
 html.cc-ok #toast,html.cc-ok .note{opacity:0!important;visibility:hidden!important}
 .cc-e{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.cc-e::-webkit-scrollbar{display:none}
 .cc-e.cc-l{flex:0 0 auto;display:grid;gap:0}
+.cc-e{padding:6px 4px;margin:-6px -4px}

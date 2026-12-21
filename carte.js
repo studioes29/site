@@ -26,9 +26,9 @@
   };
 
   const M = ['Photographie', 'Culture', 'Sites', 'Outils'];
-  const BES = { Photographie: ['Concert', 'Festival', 'Événement', 'Portraits', 'Reportage d’entreprise'],
-    Culture: ['Brochure de saison', 'Affiches', 'Programmes', 'Réseaux sociaux', 'Identité visuelle', 'Signalétique'],
-    Sites: ['Site vitrine', 'Réservation en ligne', 'Boutique', 'Refonte d’un site'], Outils: ['Application web', 'Application mobile', 'Outil interne'] };
+  const BES = { Photographie: ['Un concert ou une soirée', 'Une journée ou un festival'],
+    Culture: ['Brochure de saison', 'Déclinaisons de la saison', 'Photographie de scène'],
+    Sites: ['Site vitrine', 'Site sur mesure'], Outils: ['Un outil', 'Un outil sur mesure', 'Audit de vos services'] };
   const QUAND = ['Dès que possible', 'Dans le mois', 'Dans le trimestre', 'Je me renseigne'];
   const ETAPES = [['Votre projet', 'Pour quel métier'], ['Votre projet', 'Ce qu’il vous\u00a0faut'], ['Votre projet', 'Pour quand'], ['Facultatif', 'Un mot sur le\u00a0projet'], ['Pour finir', 'Vos coordonnées']];
   const pas = (l, multi) => `<span class="cc-m${multi ? '' : ' un'}" role="group">${l.map(m => `<button type="button" aria-pressed="false">${m}</button>`).join('')}</span>`;
@@ -49,7 +49,7 @@
   const choix = e => $$(`.cc-e[data-e="${e}"] [aria-pressed=true]`, f).map(x => x.textContent);
   const err = $('.cc-err', f);
   const montre = k => { n = k; err.hidden = true;
-    if (k === 1) { const sel = choix(0), l = [...new Set(sel.flatMap(m => BES[m]))].concat('Autre'), old = choix(1);
+    if (k === 1) { const sel = choix(0), l = [...new Set(sel.flatMap(m => BES[m]))].concat('Autre chose'), old = choix(1);
       $('.cc-bes', f).innerHTML = pas(l, 1); $$('.cc-bes button', f).forEach(x => { if (old.includes(x.textContent)) x.setAttribute('aria-pressed', 'true'); }); }
     $$('.cc-e', f).forEach(e => e.hidden = +e.dataset.e !== k);
     $$('.cc-p i', f).forEach((i, j) => i.classList.toggle('on', j <= k));
