@@ -1,84 +1,56 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:1280px;height:800px;overflow:hidden;background:#C9DCEA}
-#bg{position:absolute;inset:0}
-#bg i{position:absolute;left:0;right:0;top:0;bottom:0;transform-origin:0 100%}
-.s{position:absolute;left:0;top:0;overflow:hidden;will-change:transform,width,height}
-.s>div{position:absolute;inset:0;will-change:transform}
-.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
-.g{position:absolute;inset:0;opacity:.06;mix-blend-mode:multiply;pointer-events:none;z-index:900}
-</style></head><body><div id="bg"></div><div id="st"></div>
+.sc{position:absolute;inset:0;overflow:hidden;display:none}
+.pl{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.ln{position:absolute;left:0;top:0;will-change:transform}
+.c{position:absolute;overflow:hidden;border-radius:var(--r);box-shadow:0 1px 2px rgba(10,25,40,.18),0 24px 36px -22px rgba(10,25,40,.45)}
+.c img{display:block;width:100%;height:100%;object-fit:cover}
+.g{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;pointer-events:none;z-index:50}
+</style></head><body><div id="root"></div>
 <svg class="g" width="1280" height="800"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .25  0 0 0 0 .3  0 0 0 1.4 -.2"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 <script>
-// Un système, tous les formats : des cases qui changent de format sur une grille, à la manière d'une présentation d'identité.
-const W=1280,H=800;
-const ex=x=>{x=Math.max(0,Math.min(1,x));return x<.5?Math.pow(2,20*x-10)/2:(2-Math.pow(2,-20*x+10))/2}; // expo in-out
-const cl=x=>Math.max(0,Math.min(1,x)), L=(a,b,k)=>a+(b-a)*k;
-// couleurs de la saison
-const C={ciel:'#C9DCEA',nuit:'#1E3A5C',blanc:'#EEF2F4',fleur:'#E9C46A'};
-// fonds : [temps, couleur, sens du balayage]
-const FOND=[[0,'ciel'],[2.45,'blanc'],[5.35,'nuit'],[8.3,'ciel']];
-// formats
-const A3=1.414, POST=1.25, STORY=16/9;
-const N=12; const SL=[];
-const st=document.getElementById('st');
-for(let i=0;i<N;i++){const d=document.createElement('div');d.className='s';d.innerHTML='<div><img></div><div><img></div>';st.appendChild(d);SL.push(d)}
-// états de la grille : pour chaque case [x,y,w,h,image] (null = hors champ)
-const R=(x,y,w,h,im)=>({x,y,w,h,im});
-const cx=(w)=>W/2-w/2;
-// 0. plein cadre : le visuel de saison
-const S0=[R(0,0,W,H,'couv_hd')];
-// 1. la couverture, entourée des affiches de rendez-vous, sur une rangée
-const ph=318,pw=ph/A3,gap=22,row=[...Array(5)].map((_,i)=>(W-(5*pw+4*gap))/2+i*(pw+gap));
-const S1=[R(row[2],H/2-ph/2,pw,ph,'couv_hd'),R(row[0],H/2-ph/2,pw,ph,'T_acqua'),R(row[1],H/2-ph/2,pw,ph,'T_portes'),R(row[3],H/2-ph/2,pw,ph,'T_pyjama'),R(row[4],H/2-ph/2,pw,ph,'T_piano')];
-// 2. la grille du compte : 4 × 3 publications
-const tw=150,th=tw*POST,tg=10,gx=i=>(W-(4*tw+3*tg))/2+(i%4)*(tw+tg),gy=i=>(H-(3*th+2*tg))/2+Math.floor(i/4)*(th+tg);
-const S2=[...Array(12)].map((_,i)=>R(gx(i),gy(i),tw,th,'post'+String(i).padStart(2,'0')));
-// 3. une story au centre
-const sh=600,sw=sh/STORY;
-const S3=[R(cx(sw),H/2-sh/2,sw,sh,'story00')];
-// 4. la gamme des formats, posés sur une même ligne
-const base=640;
-const F=[['kak_hd',.485,560],['mp1_hd',.238,470],['pri1',1.42,0],['story01',sw/sh,380],['T_bulle',1/A3,390]];
-// largeurs fixées par la hauteur, programme en paysage
-const fw=[480*.485,400*.238,300,330*sw/sh,330/A3],fh=[480,400,300/1.42,330,330];
-const tot=fw.reduce((a,b)=>a+b,0)+4*34;let xx=(W-tot)/2;
-const S4=F.map((f,i)=>{const r=R(xx,base-fh[i],fw[i],fh[i],f[0]);xx+=fw[i]+34;return r});
-// enchaînement : [temps de départ, durée, état, décalage entre cases]
-const T=[[0,0,S0,0],[.9,.85,S1,.05],[2.45,.9,S2,.035],[4.55,.85,S3,.0],[6.15,.9,S4,.06],[8.3,.8,S0,.0]];
-// chaque case suit sa propre suite d'états ; les cases sans place sortent par le bas
-const off=(r,i)=>r?R(r.x,H+40+i*8,r.w,r.h,r.im):null;
-function etat(k,i){const s=T[k][2];return s[i]||null}
-function rect(t,i){
- // trouve l'intervalle
- let k=0;for(let j=0;j<T.length;j++)if(t>=T[j][0])k=j;
- const a=etat(k,i);
- if(k===T.length-1)return a?{...a,k:1,prev:a}:null;
- const [t0,du,,dl]=T[k+1];const b=etat(k+1,i);
- const p=ex((t-t0-i*dl)/du);
- if(!a&&!b)return null;
- const A=a||R(b.x,H+60+i*10,b.w,b.h,b.im), B=b||R(a.x,-a.h-60-i*10,a.w,a.h,a.im);
- return {x:L(A.x,B.x,p),y:L(A.y,B.y,p),w:L(A.w,B.w,p),h:L(A.h,B.h,p),im:A.im,im2:B.im,p};
-}
-const im=n=>n+'.jpg';
-window.rendu=t=>{
- const D=window.DUREE;t=t%D;
- // fond : balayage de bas en haut à chaque changement de couleur
- let html='';FOND.forEach(([t0,c],j)=>{const p=j?ex((t-t0)/.8):1;if(t>=t0||!j)html+=`<i style="background:${C[c]};transform:scaleY(${p})"></i>`});
- document.getElementById('bg').innerHTML=html;
- SL.forEach((d,i)=>{const r=rect(t,i);if(!r){d.style.display='none';return}d.style.display='block';
-  d.style.transform=`translate(${r.x}px,${r.y}px)`;d.style.width=r.w+'px';d.style.height=r.h+'px';
-  const [a,b]=d.children;const ia=a.firstChild,ib=b.firstChild;
-  if(ia.getAttribute('src')!==im(r.im))ia.src=im(r.im);
-  const swap=r.im2&&r.im2!==r.im;
-  if(swap){if(ib.getAttribute('src')!==im(r.im2))ib.src=im(r.im2);
-   // la nouvelle image monte dans la case, l'ancienne sort par le haut
-   a.style.transform=`translateY(${-r.p*100}%)`;b.style.transform=`translateY(${(1-r.p)*100}%)`;b.style.display='block'}
-  else{a.style.transform='none';b.style.display='none'}
-  const full=r.w>=W-1;a.firstChild.style.transform=full?`scale(${1.02+.04*((t%D)/D)})`:'none';
-  d.style.borderRadius=(r.w<200?4:0)+'px';
- });
+// Des murs de supports qui débordent du cadre : colonnes (ou rangées) décalées qui défilent en sens opposés.
+const P=i=>'post'+String(i%13).padStart(2,'0')+'.jpg', S=i=>'story'+String(i%6).padStart(2,'0')+'.jpg';
+const AFF=['T_acqua','T_portes','a_cal','T_avant','T_pyjama','a_moment','T_bulle','T_piano'].map(n=>n+'.jpg');
+const MIX=['aut1.jpg','mp1_hd.jpg','hiv1.jpg','mp2.jpg','pri1.jpg','kak_hd.jpg','aut2.jpg','hiv2.jpg','pri2.jpg'];
+// scène : fond, angle, sens (col = colonnes qui montent/descendent, row = rangées qui glissent), largeur de carte, ratio, écart, vitesse, images
+const SC=[
+ {bg:'#C9DCEA',ang:-9,dir:'col',w:250,ratio:1.25,gap:22,v:70,n:7,img:i=>P(i*3+1),r:22,zoom:[1.12,1.0],off:[0,.5,.15,.7,.3,.85,.05]},
+ {bg:'#1E3A5C',ang:7,dir:'col',w:205,ratio:16/9,gap:20,v:90,n:8,img:i=>S(i*5+2),r:18,zoom:[1.0,1.1],off:[.3,0,.6,.2,.8,.4,.1,.7]},
+ {bg:'#EEF2F4',ang:-6,dir:'row',w:250,ratio:1.414,gap:22,v:80,n:5,img:i=>AFF[(i*3)%8],r:6,zoom:[1.1,1.0],off:[0,.45,.2,.7,.35]},
+ {bg:'#C9DCEA',ang:10,dir:'row',w:300,ratio:0,gap:24,v:60,n:5,img:i=>MIX[i%9],r:8,zoom:[1.0,1.08],off:[0,.4,.75,.2,.55],mix:true}
+];
+const DS=[3.2,3.0,3.2,3.4]; const D=DS.reduce((a,b)=>a+b,0); window.DUREE=D;
+const RAT={'aut1.jpg':1/1.42,'hiv1.jpg':1/1.42,'pri1.jpg':1/1.42,'aut2.jpg':1/1.42,'hiv2.jpg':1/1.42,'pri2.jpg':1/1.42,'mp1_hd.jpg':4.2,'mp2.jpg':4.2,'kak_hd.jpg':2.06};
+const root=document.getElementById('root');
+SC.forEach((s,k)=>{const e=document.createElement('div');e.className='sc';e.style.background=s.bg;
+ const pl=document.createElement('div');pl.className='pl';e.appendChild(pl);s.el=e;s.pl=pl;s.lanes=[];
+ const cnt=16;
+ for(let l=0;l<s.n;l++){const ln=document.createElement('div');ln.className='ln';pl.appendChild(ln);const items=[];let pos=0;
+  for(let j=0;j<cnt;j++){const src=s.img(l*8+(j%8));let w=s.w,h=s.w*s.ratio;
+   if(s.mix){h=260;w=h/(RAT[src]||1.42);if(src.startsWith('mp')){h=300;w=h/4.2}if(src.startsWith('kak')){h=300;w=h/2.06}}
+   const c=document.createElement('div');c.className='c';c.style.setProperty('--r',s.r+'px');
+   if(s.dir==='col'){c.style.cssText+=`;left:0;top:${pos}px;width:${w}px;height:${h}px`;pos+=h+s.gap}
+   else{c.style.cssText+=`;top:${(260-h)/2}px;left:${pos}px;width:${w}px;height:${h}px`;pos+=w+s.gap}
+   c.innerHTML='<img src="'+src+'">';ln.appendChild(c);items.push(c)}
+  s.lanes.push({el:ln,len:pos});}
+ root.appendChild(e)});
+const ex=x=>x<=0?0:x>=1?1:1-Math.pow(2,-10*x);
+window.rendu=t=>{t=((t%D)+D)%D;let a=0,k=0;while(k<SC.length-1&&t>=a+DS[k]){a+=DS[k];k++}
+ const u=(t-a)/DS[k];
+ SC.forEach((s,j)=>s.el.style.display=j===k?'block':'none');
+ const s=SC[k];
+ // entrée : le mur arrive en glissant vite puis se pose (vitesse qui retombe sur la vitesse de croisière)
+ const kick=(1-ex(u*3.2))*420;
+ const z=s.zoom[0]+(s.zoom[1]-s.zoom[0])*u;
+ const lw=s.dir==='col'?s.w+s.gap:260+s.gap;
+ const nb=s.lanes.length, tot=nb*lw-s.gap;
+ s.pl.style.transform=`rotate(${s.ang}deg) scale(${z}) translate(${-tot/2}px,${-1400}px)`;
+ if(s.dir==='row')s.pl.style.transform=`rotate(${s.ang}deg) scale(${z}) translate(${-1800}px,${-tot/2}px)`;
+ s.lanes.forEach((L,i)=>{const sg=i%2?1:-1;const d=sg*(s.v*(t-a)+kick)+s.off[i]*600;
+  const m=((d%(L.len/2))+(L.len/2))%(L.len/2);
+  if(s.dir==='col')L.el.style.transform=`translate(${i*lw}px,${-m+300}px)`;
+  else L.el.style.transform=`translate(${-m+300}px,${i*lw}px)`;});
 };
-window.DUREE=9.6;
-['kak_hd','couv_hd','T_acqua','T_portes','T_pyjama','T_piano','T_bulle','mp1_hd','pri1','story00','story01',...[...Array(12)].map((_,i)=>'post'+String(i).padStart(2,'0'))].forEach(n=>{const i=new Image();i.src=n+'.jpg'});
 rendu(0);
 </script></body></html>

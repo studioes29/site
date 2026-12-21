@@ -20,10 +20,13 @@ const P=n=>'p'+String(n).padStart(2,'0')+'.jpg', NL=22, W=350, NS=16, w=W/NS;
 // chaque feuillet : des bandes verticales emboîtées, pour que la page se courbe en tournant
 const L=[];
 for(let k=0;k<NL;k++){const lf=document.createElement('div');lf.className='leaf';let par=lf;const strips=[];
- for(let i=0;i<NS;i++){const s=document.createElement('div');s.className='st';s.style.width=(w+.6)+'px';s.style.left=(i?w:0)+'px';
+ for(let i=0;i<NS;i++){const s=document.createElement('div');s.className='st';s.style.width=(w+1.6)+'px';s.style.left=(i?w:0)+'px';
   s.innerHTML=`<div class="fc a" style="background-image:url(${P(2*k+1)});background-position:${-i*w}px 0"><i></i></div><div class="fc b" style="background-image:url(${P(2*k+2)});background-position:${-(W-(i+1)*w)}px 0"><i></i></div>`;
   par.appendChild(s);par=s;strips.push(s)}
- book.appendChild(lf);L.push({el:lf,s:strips})}
+ const pl=document.createElement('div');pl.className='st';pl.style.cssText='width:350px;left:0';
+ pl.innerHTML=`<div class="fc a" style="background-image:url(${P(2*k+1)});background-size:350px 500px"><i></i></div><div class="fc b" style="background-image:url(${P(2*k+2)});background-size:350px 500px"><i></i></div>`;
+ lf.appendChild(pl);
+ book.appendChild(lf);L.push({el:lf,s:strips,pl})}
 const E=[];let t=0.7;
 // toutes les pages au même rythme, sans arrêt
 for(let k=0;k<NL;k++)E.push([k,t+k*.42,1.3]);
@@ -38,6 +41,7 @@ window.rendu=tt=>{
  const g=-W*sm(cl((p[0]-.35)/.5)), dr=W*(1-sm(cl((p[NL-1]-.15)/.5)));
  ombre.style.left=g+'px';ombre.style.width=(dr-g)+'px';
  L.forEach((o,k)=>{const a=p[k];
+  const vol=a>0&&a<1; o.s[0].style.visibility=vol?'visible':'hidden'; o.pl.style.visibility=vol?'hidden':'visible'; o.pl.style.transform=`rotateY(${-180*a}deg)`;
   o.el.style.zIndex=a===0?(NL-k):a===1?(100+k):(a<.5?1000+(NL-k):1000+NL+k);
   const bend=34*Math.sin(2*Math.PI*a)*Math.min(1,Math.sin(Math.PI*a)*3);
   const d=-bend/NS;
