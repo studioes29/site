@@ -96,12 +96,8 @@ PETITS = [
     ('MJC La Marelle', '/projets/mjc-la-marelle/', 'mjc-la-marelle', '#1F4A33', 'Maison des jeunes et de la culture', 'Saison culturelle 26/27'),
     ('Atrium', '#r=atrium', 't/atrium-1', '#1F2A52', 'Scène de musiques actuelles', 'Saison culturelle 25/26'),
     ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '/projets/ellipse-saison-septembre-decembre-2026/img/cover-480.webp', '#2D5C46', 'Saison septembre-décembre 2026', 'Brochure et déclinaisons'),
-    ('L’Ellipse', '/projets/ellipse-saison-2024-2025/', '/projets/ellipse-saison-2024-2025/img/cover-480.webp', '#17456E', 'Saison 2024-2025', 'Brochure et déclinaisons'),
-    ('L’Ellipse', '/projets/ellipse-saison-2023-2024/', '/projets/ellipse-saison-2023-2024/img/cover-480.webp', '#7A1E3E', 'Saison 2023-2024', 'Brochure et déclinaisons'),
     ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '/projets/festin-d-mouettes-2026/img/cover-480.webp', '#1F4F9E', 'Festival, édition 2026', 'Affiche, dépliant et réseaux'),
     ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2025/', '/projets/festin-d-mouettes-2025/img/cover-480.webp', '#7E1F2A', 'Festival, édition 2025', 'Affiche, bâche, dépliant et goodies'),
-    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2024/', '/projets/festin-d-mouettes-2024/img/cover-480.webp', '#3A1638', 'Festival, édition 2024', 'Affiche, programme et réseaux'),
-    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2023/', '/projets/festin-d-mouettes-2023/img/cover-480.webp', '#0E6E96', 'Festival, édition 2023', 'Identité et campagne'),
     ('Affiches', '#r=affiches', 't/affiches-6', '#2E2B28', 'Sélection', 'Galerie'),
 ]
 def _ix(t, lien, img, coul, k, liv):
@@ -142,9 +138,9 @@ saison = ('<div class="cz rv" data-sz><div class="cz-g">'
              'Prise de vue, traitement et trajet, droits d’utilisation inclus, sélection livrée sous trois jours.', False)
   + '</div></div>')
 
-REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/carte.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '', '/projets/ellipse-saison-septembre-decembre-2026/img/affiches.webp', 'Septembre-décembre 2026'), ('L’Ellipse', '/projets/ellipse-saison-2025-2026/', '', '/projets/ellipse-saison-2025-2026/img/s25.webp', 'Saison 2025-2026'), ('L’Ellipse', '/projets/ellipse-saison-2024-2025/', '', '/projets/ellipse-saison-2024-2025/img/s24a.webp', 'Saison 2024-2025'), ('L’Ellipse', '/projets/ellipse-saison-2023-2024/', '', '/projets/ellipse-saison-2023-2024/img/s23.webp', 'Saison 2023-2024'),
+REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/carte.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '', '/projets/ellipse-saison-septembre-decembre-2026/img/affiches.webp', 'Septembre-décembre 2026'), ('L’Ellipse', '/projets/ellipse-saison-2025-2026/', '', '/projets/ellipse-saison-2025-2026/img/s25.webp', 'Saison 2025-2026'),
            ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/carte.webp', 'Saison culturelle 26/27'), ('Atrium', '/projets/atrium/', '', '/p/t/atrium-5.webp', 'Saison culturelle 25/26'),
-           ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '', '/projets/festin-d-mouettes-2026/img/abri.webp', 'Édition 2026'), ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2025/', '', '/projets/festin-d-mouettes-2025/img/f25.webp', 'Édition 2025'), ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2024/', '', '/projets/festin-d-mouettes-2024/img/f24.webp', 'Édition 2024'), ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2023/', '', '/projets/festin-d-mouettes-2023/img/f23.webp', 'Édition 2023'), ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
+           ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '', '/projets/festin-d-mouettes-2026/img/abri.webp', 'Édition 2026'), ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2025/', '', '/projets/festin-d-mouettes-2025/img/f25.webp', 'Édition 2025'), ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
 real_cu = ''.join(_rc(l, r, im, t, k) for t, l, r, im, k in REAL_CU)
 cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets/la-soute/img/affiche.webp" alt=""><img class="b" src="/projets/mjc-la-marelle/img/p1.webp" alt="">'
              '<img class="c" src="/p/t/atrium-1.webp" alt=""></div>')

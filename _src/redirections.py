@@ -8,7 +8,7 @@ CIBLES = {
     'photographie': '/metiers/photographie/', 'graphisme': '/metiers/culture/',
     'campagnes': '/metiers/culture/', 'portfolio': '/', 'projects': '/', 'work': '/',
     'budget': '/', 'campagne-festin-dmouettes-2025': '/projets/festin-d-mouettes-2025/', 'festin-dmouettes-2026': '/projets/festin-d-mouettes-2026/',
-    'projets/festin-d-mouettes': '/projets/festin-d-mouettes-2025/', 'projets/saisons-ellipse': '/projets/ellipse-saison-2025-2026/',
+    'projets/festin-d-mouettes': '/projets/festin-d-mouettes-2025/', 'projets/saisons-ellipse': '/projets/ellipse-saison-2025-2026/', 'projets/ellipse-saison-2023-2024': '/projets/ellipse-saison-2025-2026/', 'projets/ellipse-saison-2024-2025': '/projets/ellipse-saison-2025-2026/', 'projets/festin-d-mouettes-2023': '/projets/festin-d-mouettes-2025/', 'projets/festin-d-mouettes-2024': '/projets/festin-d-mouettes-2025/',
     'la-soute-saison-culturelle-2627': '/projets/la-soute/', 'soute': '/projets/la-soute/', 'marelle': '/projets/mjc-la-marelle/',
     'recrutement': '/', 'voeux': '/',
     'digue': '/', 'square': '/', 'forum': '/',

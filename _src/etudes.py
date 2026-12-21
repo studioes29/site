@@ -4,7 +4,7 @@
 # ETUDES : projets déjà passés au nouveau gabarit (essai sur Atrium d'abord, les autres après validation).
 import html as _h
 
-ETUDES = ['atrium', 'ellipse-saison-septembre-decembre-2026', 'ellipse-saison-2025-2026', 'ellipse-saison-2024-2025', 'ellipse-saison-2023-2024', 'festin-d-mouettes-2026', 'festin-d-mouettes-2025', 'festin-d-mouettes-2024', 'festin-d-mouettes-2023', 'mjc-la-marelle', 'la-soute', 'fill', 'pierceval-tattoo', 'flouz', 'plateforme-interne']
+ETUDES = ['atrium', 'ellipse-saison-septembre-decembre-2026', 'ellipse-saison-2025-2026', 'festin-d-mouettes-2026', 'festin-d-mouettes-2025', 'mjc-la-marelle', 'la-soute', 'fill', 'pierceval-tattoo', 'flouz', 'plateforme-interne']
 _RUB = {'culture': ('Culture', 'Votre saison, chiffrée sous 48 heures', 'Design graphique'), 'sites': ('Sites', 'Votre site, chiffré sous 48 heures', ''),
         'outils': ('Outils', 'Votre outil, chiffré sous 48 heures', '')}
 
@@ -87,23 +87,9 @@ MOTION = {'pierceval-tattoo': {
     'La brochure': [('plan', 'brochure', 'La brochure se feuillette de la couverture à la quatrième : sommaire, agenda, puis une page par rendez-vous')],
     'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui débordent du cadre et défilent en sens opposés : les publications, les stories, les affiches, puis les programmes, les marque-pages et le kakémono')],
  },
- 'ellipse-saison-2023-2024': {
-    'La brochure': [('plan', 'brochure', 'La brochure se feuillette de la couverture à la quatrième : une double page par spectacle')],
-    'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui débordent du cadre et défilent en sens opposés : les publications, les stories, puis les affiches')],
- },
- 'ellipse-saison-2024-2025': {
-    'La brochure': [('plan', 'brochure', 'La brochure se feuillette de la couverture à la quatrième : une page par rendez-vous, puis les expositions et le calendrier')],
-    'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui débordent du cadre et défilent en sens opposés : les publications, les stories, puis les affiches')],
- },
  'ellipse-saison-septembre-decembre-2026': {
     'La brochure': [('plan', 'brochure', 'La brochure se feuillette de la couverture à la quatrième : sommaire, agenda, puis les rendez-vous mois par mois')],
     'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui débordent du cadre et défilent en sens opposés : les publications, les stories, puis les affiches')],
- },
- 'festin-d-mouettes-2023': {
-    'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui défilent en sens opposés : les publications des concerts, les stories, puis l’ensemble de la campagne')],
- },
- 'festin-d-mouettes-2024': {
-    'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui défilent en sens opposés : les stories d’annonce, puis l’affiche, le programme et les publications')],
  },
  'festin-d-mouettes-2025': {
     'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui défilent en sens opposés : les publications de chaque soirée, les stories, puis l’affiche et le menu')],
