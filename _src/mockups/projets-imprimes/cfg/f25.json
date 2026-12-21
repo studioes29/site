@@ -1,0 +1,201 @@
+{
+ "slug": "festin-d-mouettes-2025",
+ "brochure": null,
+ "couverture": "aff00.jpg",
+ "doubles": [],
+ "affiches": [
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Print/Affiche A3.pdf"
+ ],
+ "posts": [
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_1.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_10.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_11.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_12.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_13.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_2.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_3.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_4.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_5.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_6.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_7.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_8.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post 1080x1350_9.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Post/Post_Teaser.jpg"
+ ],
+ "stories": [
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_1.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_10.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_11.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_12.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_13.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_2.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_3.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_4.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_5.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Web/Story/Story 1080x1920_6.jpg"
+ ],
+ "autres": [
+  [
+   "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Print/Dépliant 148x148_v2.pdf",
+   1
+  ],
+  [
+   "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2025/Export/Print/Dépliant 148x148_v2.pdf",
+   2
+  ]
+ ],
+ "murs": [
+  {
+   "type": "post",
+   "bg": "#F1E4D3",
+   "ang": -8
+  },
+  {
+   "type": "story",
+   "bg": "#A8323A",
+   "ang": 7
+  },
+  {
+   "type": "mix",
+   "bg": "#F1E4D3",
+   "ang": -6,
+   "sans": [
+    "aut01.jpg"
+   ]
+  }
+ ],
+ "fond": "#EEDFCD",
+ "hero_cote": [
+  "post01.jpg",
+  "story03.jpg"
+ ],
+ "copier": [
+  "festin-d-mouettes/img/f25",
+  "festin-d-mouettes/img/f25b",
+  "festin-d-mouettes/img/f25c",
+  "festin-d-mouettes/img/f25d",
+  "festin-d-mouettes/img/f25e"
+ ],
+ "page": {
+  "titre": "Fest’in d’mouettes 2025",
+  "description": "Fest’in d’mouettes 2025 : le festival en menu, affiche, bâche, dépliant, goodies et réseaux sociaux. Direction artistique et campagne par Studio ES.",
+  "nom": "Fest’in d’mouettes",
+  "se": "Édition 2025",
+  "pc": "#7E1F2A",
+  "pc2": "#F4C9A8",
+  "k": [
+   "Festival",
+   "Campagne"
+  ],
+  "intervention": "Affiche, bâche, dépliant, bracelets, sous-bocks, coloriage, réseaux sociaux",
+  "discipline": "Direction artistique et campagne",
+  "alt_cover": "L’affiche 2025, une publication et une story",
+  "contexte": "Troisième édition du festival d’été gratuit, du 17 juillet au 14 août 2025, concerts et animations chaque semaine.",
+  "travail": "Concept du menu, affiche, bâche, dépliant, bracelets, sous-bocks, coloriage pour les enfants, publications et stories.",
+  "chapitres": [
+   {
+    "titre": "À la carte",
+    "se": "le festival se lit comme un menu",
+    "texte": "Apéro, entrée, plat, dessert, digestif : chaque soirée prend le nom d’un plat. La mouette en foulard tient la carte sur une terrasse au coucher du soleil.",
+    "images": [
+     [
+      "f25",
+      "L’affiche 2025 sur un panneau",
+      ""
+     ],
+     [
+      "f25b",
+      "La bâche 2025 et la programmation",
+      "wide"
+     ]
+    ]
+   },
+   {
+    "titre": "Le menu",
+    "se": "le dépliant et les goodies",
+    "texte": "Le dépliant se présente comme une carte de restaurant, avec ses rubriques et ses prix remplacés par les horaires. Bracelets, sous-bocks et coloriage reprennent la même carte.",
+    "images": [
+     [
+      "depliant",
+      "Le dépliant 2025, recto et verso",
+      "wide"
+     ],
+     [
+      "f25c",
+      "Bracelet, sous-bock et programme 2025",
+      "wide"
+     ],
+     [
+      "f25d",
+      "Le coloriage 2025",
+      ""
+     ]
+    ]
+   },
+   {
+    "titre": "Les déclinaisons",
+    "se": "un plat, une publication",
+    "texte": "Chaque soirée a sa publication et sa story : la photographie dans un cadre de papier, l’étiquette du plat et le nom du groupe en couleur.",
+    "images": [
+     [
+      "f25e",
+      "Les publications 2025 sur téléphone",
+      ""
+     ]
+    ]
+   }
+  ],
+  "supports": [
+   [
+    "f25",
+    "Affiche",
+    "A3 au 120 × 176 cm."
+   ],
+   [
+    "f25b",
+    "Bâche",
+    "4 × 1,2 m."
+   ],
+   [
+    "depliant",
+    "Dépliant",
+    "148 × 148 mm."
+   ],
+   [
+    "f25c",
+    "Bracelets et sous-bocks",
+    "Pour les soirs de concert."
+   ],
+   [
+    "f25d",
+    "Coloriage",
+    "Pour les enfants."
+   ],
+   [
+    "f25e",
+    "Publications et stories",
+    "Une par soirée."
+   ]
+  ],
+  "fin": "Un festival à annoncer ?",
+  "voisins": [
+   [
+    "festin-d-mouettes-2023",
+    "Fest’in d’mouettes",
+    "Édition 2023"
+   ],
+   [
+    "festin-d-mouettes-2024",
+    "Fest’in d’mouettes",
+    "Édition 2024"
+   ],
+   [
+    "ellipse-saison-2025-2026",
+    "L’Ellipse",
+    "Saison 2025-2026"
+   ]
+  ],
+  "alt_declinaisons": "Des murs de supports qui défilent en sens opposés : les publications de chaque soirée, les stories, puis l’affiche et le menu"
+ },
+ "fond_film": "#EEDFCD"
+}

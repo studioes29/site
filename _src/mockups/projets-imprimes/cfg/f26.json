@@ -1,0 +1,183 @@
+{
+ "slug": "festin-d-mouettes-2026",
+ "brochure": null,
+ "couverture": "aff00.jpg",
+ "doubles": [],
+ "affiches": [
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Print/30_Affiche_A3.pdf"
+ ],
+ "posts": [
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/01- 16 Juillet/Anim_1607_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/01- 16 Juillet/Jeyo_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/01- 16 Juillet/Kalangata_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/02- 23 Juillet/Anim_2307_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/02- 23 Juillet/Nini Poulain_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/03- 30 Juillet/Anim_3007_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/03- 30 Juillet/Gangstar Fanfare_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/04- 6 Août/Anim_0808_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/04- 6 Août/Kiltaclou_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/05- 13 Août/Anim_1308_Post_1440x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/05- 13 Août/Badegna Foli_Post_1440x1080px.jpg"
+ ],
+ "stories": [
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/01- 16 Juillet/Anim_1607_Story_1920x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/01- 16 Juillet/Jeyo_Story_1920x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/01- 16 Juillet/Kalangata_Story_1920x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/01- 16 Juillet/Visuel_Story_1920x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/02- 23 Juillet/Nini Poulain_Story_1920x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/03- 30 Juillet/Gangstar Fanfare_Story_1920x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/04- 6 Août/Kiltaclou_Story_1920x1080px.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Web/05- 13 Août/Badegna Foli_Story_1920x1080px.jpg"
+ ],
+ "autres": [
+  [
+   "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Print/5000_Dépliant_148x296 ouvert.pdf",
+   1
+  ],
+  [
+   "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Print/5000_Dépliant_148x296 ouvert.pdf",
+   2
+  ]
+ ],
+ "murs": [
+  {
+   "type": "post",
+   "bg": "#F6E7D6",
+   "ang": -8
+  },
+  {
+   "type": "story",
+   "bg": "#2E6FD0",
+   "ang": 7
+  },
+  {
+   "type": "mix",
+   "bg": "#F6E7D6",
+   "ang": -6,
+   "sans": [
+    "aut01.jpg"
+   ]
+  }
+ ],
+ "fond": "#F1DCC8",
+ "hero_cote": [
+  "post04.jpg",
+  "story02.jpg"
+ ],
+ "importer": [
+  [
+   "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Présentation/Mockup Affiche 2.jpg",
+   "mur"
+  ],
+  [
+   "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Présentation/Mockup Affiche.jpg",
+   "abri"
+  ],
+  [
+   "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2026/Présentation/Dépliant 148x148_2026_mockup.jpg",
+   "depliant-m"
+  ]
+ ],
+ "page": {
+  "titre": "Fest’in d’mouettes 2026",
+  "description": "Fest’in d’mouettes 2026 : affiche, dépliant menu et réseaux sociaux. Direction artistique et campagne par Studio ES.",
+  "nom": "Fest’in d’mouettes",
+  "se": "Édition 2026",
+  "pc": "#1F4F9E",
+  "pc2": "#F7C99A",
+  "k": [
+   "Festival",
+   "Campagne"
+  ],
+  "intervention": "Affiche, dépliant, coloriage, réseaux sociaux",
+  "discipline": "Direction artistique et campagne",
+  "alt_cover": "L’affiche 2026, une publication et une story",
+  "contexte": "Quatrième édition du festival d’été, concerts et animations gratuits du 16 juillet au 13 août 2026.",
+  "travail": "Affiche, dépliant menu, coloriage, publications et stories pour chaque soirée.",
+  "chapitres": [
+   {
+    "titre": "En cuisine",
+    "se": "la mouette passe au tablier",
+    "texte": "Le menu reste, la mouette passe derrière les fourneaux : tablier, fouet, et la plage au coucher du soleil derrière elle. L’affiche annonce d’abord la gratuité des concerts et des animations.",
+    "images": [
+     [
+      "mur",
+      "L’affiche 2026 en série sur un mur de briques",
+      "wide"
+     ],
+     [
+      "abri",
+      "L’affiche 2026 dans un abribus",
+      ""
+     ]
+    ]
+   },
+   {
+    "titre": "Le menu",
+    "se": "une couleur par soirée",
+    "texte": "Le dépliant donne une couleur à chaque soirée : jaune, rose, vert, bleu, orange. La même couleur revient sur la publication et la story de la soirée.",
+    "images": [
+     [
+      "depliant",
+      "Le dépliant 2026, recto et verso",
+      "wide"
+     ],
+     [
+      "depliant-m",
+      "Le dépliant 2026 plié et ouvert",
+      "wide"
+     ]
+    ]
+   },
+   {
+    "titre": "Les déclinaisons",
+    "se": "des cadres qui se suivent",
+    "texte": "Publications et stories posent la photographie dans un cadre arrondi aux couleurs de la soirée. D’une publication à l’autre, les cadres se suivent comme une seule bande.",
+    "images": [
+     [
+      "depliant",
+      "Le dépliant 2026, recto et verso",
+      "wide"
+     ]
+    ]
+   }
+  ],
+  "supports": [
+   [
+    "mur",
+    "Affiche",
+    "A3 au 120 × 176 cm."
+   ],
+   [
+    "depliant",
+    "Dépliant",
+    "148 × 296 mm ouvert."
+   ],
+   [
+    "depliant-m",
+    "Dépliant plié",
+    "Le menu de l’été."
+   ]
+  ],
+  "fin": "Un festival à annoncer ?",
+  "voisins": [
+   [
+    "festin-d-mouettes-2023",
+    "Fest’in d’mouettes",
+    "Édition 2023"
+   ],
+   [
+    "festin-d-mouettes-2024",
+    "Fest’in d’mouettes",
+    "Édition 2024"
+   ],
+   [
+    "ellipse-saison-2025-2026",
+    "L’Ellipse",
+    "Saison 2025-2026"
+   ]
+  ],
+  "alt_declinaisons": "Des murs de supports qui défilent en sens opposés : les publications de chaque soirée, les stories, puis l’affiche et le menu"
+ },
+ "fond_film": "#F1DCC8"
+}

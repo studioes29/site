@@ -2,7 +2,7 @@
 # Les textes viennent du document « Site studioes.fr : textes validés ». Un prix d'entrée par service, le sur-mesure sur devis.
 E = '&nbsp;€'
 _entete_v1 = entete
-BANDEAU = {'Culture': ('/projets/festin-d-mouettes/img/cover.webp', '1&nbsp;490'), 'Photographie': ('/p/pub-petites-folies-1.jpg', '350'), 'Sites': ('/projets/pierceval-tattoo/img/cover.webp', '490'),
+BANDEAU = {'Culture': ('/projets/festin-d-mouettes-2025/img/cover.webp', '1&nbsp;490'), 'Photographie': ('/p/pub-petites-folies-1.jpg', '350'), 'Sites': ('/projets/pierceval-tattoo/img/cover.webp', '490'),
            'Outils': ('/projets/plateforme-interne/img/cover.webp', '490'), 'Audit': ('', '450'), 'Tarifs': ('', '')}
 
 def entete(nom, titre, it, lead, cls='', fg='', droite='', actions='', dark=False):
@@ -87,7 +87,7 @@ FQ_CU = [
     ('Peut-on commander les déclinaisons sans la brochure ?', 'Oui. Vous ne prenez que ce dont vous avez besoin.'),
 ]
 GRANDS = [('La Soute', '/projets/la-soute/', '/projets/la-soute/img/cover.webp', 'Salle de spectacle', 'Identité, brochure de saison, affiches, site avec agenda et billetterie'),
-          ('L’Ellipse', '/projets/saisons-ellipse/', '/projets/saisons-ellipse/img/cover.webp', 'Centre culturel', 'Brochure de saison de 28 pages et déclinaisons')]
+          ('L’Ellipse', '/projets/ellipse-saison-2025-2026/', '/projets/ellipse-saison-2025-2026/img/cover.webp', 'Saison 2025-2026', 'Brochure de saison de 44 pages et déclinaisons')]
 def _img(src):
     return src if os.path.exists(os.path.join(RACINE, src.lstrip('/'))) else src.replace('cover.webp', 'cover-800.webp')
 grands = '<div class="du rv">%s</div>' % ''.join('<a class="du-c" href="%s"><span class="du-i"><img src="%s" alt="%s, %s" loading="lazy"></span><span class="du-l"><b class="d">%s</b><span>%s</span><small>%s</small></span></a>' % (
@@ -95,13 +95,19 @@ grands = '<div class="du rv">%s</div>' % ''.join('<a class="du-c" href="%s"><spa
 PETITS = [
     ('MJC La Marelle', '/projets/mjc-la-marelle/', 'mjc-la-marelle', '#1F4A33', 'Maison des jeunes et de la culture', 'Saison culturelle 26/27'),
     ('Atrium', '#r=atrium', 't/atrium-1', '#1F2A52', 'Scène de musiques actuelles', 'Saison culturelle 25/26'),
-    ('Fest’in d’mouettes', '/projets/festin-d-mouettes/', 'festin-d-mouettes', '#E5397B', 'Festival', 'Affiches, dépliant et réseaux'),
+    ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '/projets/ellipse-saison-septembre-decembre-2026/img/cover-480.webp', '#2D5C46', 'Saison septembre-décembre 2026', 'Brochure et déclinaisons'),
+    ('L’Ellipse', '/projets/ellipse-saison-2024-2025/', '/projets/ellipse-saison-2024-2025/img/cover-480.webp', '#17456E', 'Saison 2024-2025', 'Brochure et déclinaisons'),
+    ('L’Ellipse', '/projets/ellipse-saison-2023-2024/', '/projets/ellipse-saison-2023-2024/img/cover-480.webp', '#7A1E3E', 'Saison 2023-2024', 'Brochure et déclinaisons'),
+    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '/projets/festin-d-mouettes-2026/img/cover-480.webp', '#1F4F9E', 'Festival, édition 2026', 'Affiche, dépliant et réseaux'),
+    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2025/', '/projets/festin-d-mouettes-2025/img/cover-480.webp', '#7E1F2A', 'Festival, édition 2025', 'Affiche, bâche, dépliant et goodies'),
+    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2024/', '/projets/festin-d-mouettes-2024/img/cover-480.webp', '#3A1638', 'Festival, édition 2024', 'Affiche, programme et réseaux'),
+    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2023/', '/projets/festin-d-mouettes-2023/img/cover-480.webp', '#0E6E96', 'Festival, édition 2023', 'Identité et campagne'),
     ('Affiches', '#r=affiches', 't/affiches-6', '#2E2B28', 'Sélection', 'Galerie'),
 ]
 def _ix(t, lien, img, coul, k, liv):
     g = lien[3:] if lien.startswith('#r=') else ''
     return '<a class="ix-r rv" href="%s"%s><b class="d">%s</b><span>%s</span><span>%s</span><span class="ix-i"><img src="%s" alt="" loading="lazy"></span></a>' % (
-        '/%s/' % g if g else lien, ' data-r="%s"' % g if g else '', t, k, liv, '/p/%s.webp' % img if '/' in img else '/p/n/%s.webp' % img)
+        '/%s/' % g if g else lien, ' data-r="%s"' % g if g else '', t, k, liv, img if img.startswith('/') else '/p/%s.webp' % img if '/' in img else '/p/n/%s.webp' % img)
 index_cu = '<div class="ix">%s</div>' % ''.join(_ix(*x) for x in PETITS)
 SCENE_CU = [('helena', 'Helena', '/p/t/helena-2.webp', 1), ('franglish', 'Franglish', '/p/t/franglish-5.webp', 0), ('rimk', 'Rim’K', '/p/t/rimk-1.webp', 1),
             ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp', 0)]
@@ -136,9 +142,9 @@ saison = ('<div class="cz rv" data-sz><div class="cz-g">'
              'Prise de vue, traitement et trajet, droits d’utilisation inclus, sélection livrée sous trois jours.', False)
   + '</div></div>')
 
-REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/carte.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/saisons-ellipse/', '', '/projets/saisons-ellipse/img/s23.webp', 'Centre culturel'),
+REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/carte.webp', 'Salle de spectacle'), ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '', '/projets/ellipse-saison-septembre-decembre-2026/img/affiches.webp', 'Septembre-décembre 2026'), ('L’Ellipse', '/projets/ellipse-saison-2025-2026/', '', '/projets/ellipse-saison-2025-2026/img/s25.webp', 'Saison 2025-2026'), ('L’Ellipse', '/projets/ellipse-saison-2024-2025/', '', '/projets/ellipse-saison-2024-2025/img/s24a.webp', 'Saison 2024-2025'), ('L’Ellipse', '/projets/ellipse-saison-2023-2024/', '', '/projets/ellipse-saison-2023-2024/img/s23.webp', 'Saison 2023-2024'),
            ('MJC La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/carte.webp', 'Saison culturelle 26/27'), ('Atrium', '/projets/atrium/', '', '/p/t/atrium-5.webp', 'Saison culturelle 25/26'),
-           ('Fest’in d’mouettes', '/projets/festin-d-mouettes/', '', '/projets/festin-d-mouettes/img/f23.webp', 'Festival'), ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
+           ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '', '/projets/festin-d-mouettes-2026/img/abri.webp', 'Édition 2026'), ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2025/', '', '/projets/festin-d-mouettes-2025/img/f25.webp', 'Édition 2025'), ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2024/', '', '/projets/festin-d-mouettes-2024/img/f24.webp', 'Édition 2024'), ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2023/', '', '/projets/festin-d-mouettes-2023/img/f23.webp', 'Édition 2023'), ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
 real_cu = ''.join(_rc(l, r, im, t, k) for t, l, r, im, k in REAL_CU)
 cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets/la-soute/img/affiche.webp" alt=""><img class="b" src="/projets/mjc-la-marelle/img/p1.webp" alt="">'
              '<img class="c" src="/p/t/atrium-1.webp" alt=""></div>')

@@ -1,0 +1,175 @@
+{
+ "slug": "festin-d-mouettes-2023",
+ "brochure": null,
+ "couverture": "aff00.jpg",
+ "doubles": [],
+ "affiches": [
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/Affiche.jpg"
+ ],
+ "posts": [
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/posts/Affiche_post.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/posts/Brin d'zinc_post.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/posts/Churchfitters_post.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/posts/El maout_post.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/posts/Honeymen_post.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/posts/La ruse_post.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/posts/Molokoye_post.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/posts/Mukasamuka_post.jpg"
+ ],
+ "stories": [
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/storys/Affiche_story.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/storys/Brin d'zinc_story.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/storys/Churchfitters_story.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/storys/El maout_story.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/storys/Honeymen_story.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/storys/La ruse_story.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/storys/Molokoye_story.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/storys/Mukasamuka_story.jpg",
+  "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/storys/Programmation_story.jpg"
+ ],
+ "autres": [
+  [
+   "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/Flyer.jpg",
+   1
+  ],
+  [
+   "/mnt/user-data/uploads/Ellipse/Fest'in d'mouettes/Fest'in d'mouettes 2023/campagne/Web/Bannière.jpg",
+   1
+  ]
+ ],
+ "murs": [
+  {
+   "type": "post",
+   "bg": "#1C8FC2",
+   "ang": -8
+  },
+  {
+   "type": "story",
+   "bg": "#2A1F2D",
+   "ang": 7
+  },
+  {
+   "type": "mix",
+   "bg": "#BFE3F0",
+   "ang": -6
+  }
+ ],
+ "fond": "#C4E4F0",
+ "hero_cote": [
+  "post01.jpg",
+  "story03.jpg"
+ ],
+ "copier": [
+  "festin-d-mouettes/img/f23",
+  "festin-d-mouettes/img/f23b",
+  "festin-d-mouettes/img/f23c",
+  "festin-d-mouettes/img/f23d"
+ ],
+ "page": {
+  "titre": "Fest’in d’mouettes 2023",
+  "description": "Fest’in d’mouettes 2023 : identité du festival, affiches, grand format, panneaux et réseaux sociaux. Direction artistique et campagne par Studio ES.",
+  "nom": "Fest’in d’mouettes",
+  "se": "Édition 2023",
+  "pc": "#0E6E96",
+  "pc2": "#8FD3EE",
+  "k": [
+   "Festival",
+   "Identité et campagne"
+  ],
+  "intervention": "Identité du festival, affiches, grand format, panneaux, réseaux sociaux",
+  "discipline": "Direction artistique et campagne",
+  "alt_cover": "L’affiche 2023, une publication et une story",
+  "contexte": "Un festival d’été gratuit, concerts et animations en plein air, du 6 juillet au 18 août 2023. Première édition, et un nom à installer.",
+  "travail": "Logotype, personnage de la mouette, affiche, grand format, panneaux directionnels, publications et stories pour chaque concert.",
+  "chapitres": [
+   {
+    "titre": "Une mouette",
+    "se": "au casque audio",
+    "texte": "Un titre en lettres hautes, rose et jaune, et une mouette au casque audio sur fond bleu. Le personnage porte le festival d’un support à l’autre, de l’affiche au panneau qui indique la scène.",
+    "images": [
+     [
+      "f23",
+      "L’affiche 2023 sur un mur bleu",
+      ""
+     ],
+     [
+      "f23b",
+      "Le panneau directionnel du festival",
+      ""
+     ]
+    ]
+   },
+   {
+    "titre": "Le grand format",
+    "se": "et les panneaux",
+    "texte": "Le visuel passe en grand format sur les palissades, la mouette d’un côté et les dates de l’autre. Les publications reprennent la même composition pour chaque concert.",
+    "images": [
+     [
+      "f23c",
+      "Le visuel 2023 en grand format",
+      "wide"
+     ],
+     [
+      "f23d",
+      "Les publications 2023",
+      "wide"
+     ]
+    ]
+   },
+   {
+    "titre": "Les déclinaisons",
+    "se": "un concert, une publication",
+    "texte": "Chaque groupe a sa publication et sa story : la photographie en haut, le nom dans une étiquette de couleur, la date et le lieu en dessous.",
+    "images": [
+     [
+      "f23d",
+      "Les publications 2023",
+      "wide"
+     ]
+    ]
+   }
+  ],
+  "supports": [
+   [
+    "f23",
+    "Affiche",
+    "A3 au 120 × 176 cm."
+   ],
+   [
+    "f23b",
+    "Panneau directionnel",
+    "Vers la scène."
+   ],
+   [
+    "f23c",
+    "Grand format",
+    "Palissades."
+   ],
+   [
+    "f23d",
+    "Publications",
+    "Une par concert."
+   ]
+  ],
+  "fin": "Un festival à annoncer ?",
+  "voisins": [
+   [
+    "festin-d-mouettes-2024",
+    "Fest’in d’mouettes",
+    "Édition 2024"
+   ],
+   [
+    "festin-d-mouettes-2025",
+    "Fest’in d’mouettes",
+    "Édition 2025"
+   ],
+   [
+    "ellipse-saison-2025-2026",
+    "L’Ellipse",
+    "Saison 2025-2026"
+   ]
+  ],
+  "alt_declinaisons": "Des murs de supports qui défilent en sens opposés : les publications des concerts, les stories, puis l’ensemble de la campagne"
+ },
+ "fond_film": "#C4E4F0"
+}

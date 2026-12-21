@@ -1,0 +1,193 @@
+{
+ "slug": "ellipse-saison-2024-2025",
+ "brochure": "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Brochure/Saison culturelle 24:25_RVB.pdf",
+ "affiches": [
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Affiche/Saison culturelle_Affiche A3_v5.pdf",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/20 ans/Fichiers pour impression/Affiche 20 ans_A2.pdf",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Affiches médiathèque/Ateliers d’écriture_A3.pdf",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Affiches médiathèque/Bébés musiciens_A3.pdf",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Affiches médiathèque/Bugaligoù lemm _A3.pdf",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Affiches médiathèque/La science c'est magique_A3.pdf",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Affiches médiathèque/Dessine-moi une guitare/Affiche_Dessine-moi une guitare.pdf"
+ ],
+ "posts": [
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 09 07 Café Crim/Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 09 18 Numérique pour tous/Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 09 21 Atelier d'écriture/Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 01 Rencontre YMQ/Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 05 Khôômii/Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 11 Vernissage LSESP/Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 12 Bugaligoù lemm/Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 24 La science c'est magique/Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 31 Murder Party/2024 10 31 Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 11 08 Surrealistic Pillow/Post FB 1200x630.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 11 09 Bébés musiciens/Post FB 1200x630.jpg"
+ ],
+ "stories": [
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 09 07 Café Crim/Story 1080x1920.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 09 18 Numérique pour tous/Story 1080x1920.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 09 21 Atelier d'écriture/Story 1080x1920.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 01 Rencontre YMQ/Story 1080x1920.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 05 Khôômii/Story 1080x1920.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 11 Vernissage LSESP/Story 1080x1920.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 12 Bugaligoù lemm/Story 1080x1920.jpg",
+  "/mnt/user-data/uploads/Ellipse/Saison culturelle/Saison 2024-2025/Web/Animations/Événements passés/2024 10 12 Causerie/Story 1080x1920.jpg"
+ ],
+ "autres": [],
+ "murs": [
+  {
+   "type": "post",
+   "bg": "#DCEBF5",
+   "ang": -8
+  },
+  {
+   "type": "story",
+   "bg": "#2F7FC1",
+   "ang": 7
+  },
+  {
+   "type": "aff",
+   "bg": "#DCEBF5",
+   "ang": -6
+  }
+ ],
+ "fond": "#D3E2EE",
+ "fond_film": "#D3E2EE",
+ "couverture": "p01.jpg",
+ "doubles": [
+  [
+   "p02.jpg",
+   "p03.jpg"
+  ],
+  [
+   "p10.jpg",
+   "p11.jpg"
+  ]
+ ],
+ "hero_cote": [
+  "aff01.jpg",
+  "story03.jpg"
+ ],
+ "copier": [
+  "saisons-ellipse/img/s24",
+  "saisons-ellipse/img/s24a",
+  "saisons-ellipse/img/s24c"
+ ],
+ "page": {
+  "titre": "L’Ellipse, saison 2024-2025",
+  "description": "Saison culturelle 2024-2025 de l’Ellipse : visuel de saison, brochure de 32 pages, affiches, programmes et réseaux sociaux. Direction artistique et édition par Studio ES.",
+  "nom": "L’Ellipse",
+  "se": "Saison 2024‑2025",
+  "pc": "#17456E",
+  "pc2": "#8CC4EC",
+  "k": [
+   "Saison culturelle",
+   "Brochure et déclinaisons"
+  ],
+  "intervention": "Visuel de saison, brochure, affiches, programmes, réseaux sociaux",
+  "discipline": "Direction artistique et édition",
+  "alt_cover": "La brochure de la saison 2024-2025, l’affiche des 20 ans et une story",
+  "contexte": "Un pôle culturel qui réunit une salle de spectacle et une médiathèque. La saison 2024-2025 ouvre sur ses 20 ans.",
+  "travail": "Visuel de saison, brochure de 32 pages, affiche des 20 ans, affiches de la médiathèque, programmes trimestriels, publications et stories.",
+  "chapitres": [
+   {
+    "titre": "Un visuel",
+    "se": "pour toute la saison",
+    "texte": "Un enfant les yeux fermés, la tête dans les nuages, sur un ciel bleu. Le visuel couvre la brochure et les panneaux d’affichage, et donne sa couleur à toute la saison.",
+    "images": [
+     [
+      "s24",
+      "Le visuel de la saison 2024-2025 sur un panneau d’affichage",
+      "wide"
+     ],
+     [
+      "s24a",
+      "Le visuel en affiches",
+      ""
+     ]
+    ]
+   },
+   {
+    "titre": "La brochure",
+    "se": "32 pages, une page par rendez-vous",
+    "texte": "Chaque rendez-vous a sa page : la photographie en haut, détourée par un bord déchiré, puis le titre en capitales et les informations pratiques. Les expositions, les animations et le calendrier ferment la brochure.",
+    "images": [
+     [
+      "double0",
+      "Une double page de la brochure : les 20 ans et Les Frangines",
+      "wide"
+     ],
+     [
+      "double1",
+      "Une double page de la brochure : Les choses de la vie et D’une rive à l’autre",
+      "wide"
+     ]
+    ]
+   },
+   {
+    "titre": "Les déclinaisons",
+    "se": "le bord déchiré comme fil rouge",
+    "texte": "Publications, stories et affiches de la médiathèque reprennent le bord déchiré et le titre en capitales. Les 20 ans du lieu ont leur propre affiche, en jaune.",
+    "images": [
+     [
+      "affiches",
+      "Six affiches de la saison 2024-2025",
+      "wide"
+     ]
+    ]
+   }
+  ],
+  "supports": [
+   [
+    "s24",
+    "Panneau d’affichage",
+    "Le visuel de saison."
+   ],
+   [
+    "s24a",
+    "Affiches",
+    "Le visuel en vitrine."
+   ],
+   [
+    "cover",
+    "Brochure",
+    "32 pages."
+   ],
+   [
+    "double0",
+    "Pages de la brochure",
+    "Une page par rendez-vous."
+   ],
+   [
+    "s24c",
+    "Programme trimestriel",
+    "Les animations de la médiathèque."
+   ],
+   [
+    "affiches",
+    "Affiches",
+    "Salle de spectacle et médiathèque."
+   ]
+  ],
+  "fin": "Une saison à annoncer ?",
+  "voisins": [
+   [
+    "ellipse-saison-2023-2024",
+    "L’Ellipse",
+    "Saison 2023-2024"
+   ],
+   [
+    "ellipse-saison-2025-2026",
+    "L’Ellipse",
+    "Saison 2025-2026"
+   ],
+   [
+    "atrium",
+    "Atrium",
+    "Brochure de saison et bâche"
+   ]
+  ],
+  "alt_brochure": "La brochure se feuillette de la couverture à la quatrième : une page par rendez-vous, puis les expositions et le calendrier",
+  "alt_declinaisons": "Des murs de supports qui débordent du cadre et défilent en sens opposés : les publications, les stories, puis les affiches"
+ }
+}
