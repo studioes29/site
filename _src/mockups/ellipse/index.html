@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1280px;height:800px;overflow:hidden;background:#C6D7E3}
+#s{position:absolute;inset:0}
+.c{position:absolute;left:0;top:0;border-radius:3px;overflow:hidden;box-shadow:0 1px 2px rgba(20,35,50,.22),0 34px 46px -26px rgba(20,35,50,.55)}
+.c img{display:block;width:100%;height:100%;object-fit:cover}
+.c i{position:absolute;inset:0;background:#C6D7E3;pointer-events:none}
+.c b{position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%,rgba(0,0,0,.06));pointer-events:none}
+svg.o{position:absolute;inset:0}
+.g{position:absolute;inset:0;opacity:.08;mix-blend-mode:multiply;pointer-events:none}
+.v{position:absolute;inset:0;background:radial-gradient(ellipse at 45% 35%,rgba(255,255,255,.18),rgba(0,0,0,0) 55%,rgba(10,25,40,.16));pointer-events:none}
+</style></head><body><div id="s"><svg class="o" width="1280" height="800"><ellipse id="el" fill="none" stroke="#1E3A5C" stroke-opacity=".18" stroke-width="1.2"/></svg></div><div class="v"></div>
+<svg class="g" width="1280" height="800"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .25  0 0 0 0 .3  0 0 0 1.4 -.2"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<script>
+const N=16,P=.9,G=.58,R=[774/1100,777/1100,261/1100,774/1100,1100/774,777/1100,534/1100,774/1100,777/1100,261/1100,774/1100,777/1100,774/1100,777/1100,774/1100,777/1100];
+const cx=640,cy=372,A=600,B=110,HM=470,WM=600;
+const s=document.getElementById('s'),el=document.getElementById('el');
+el.setAttribute('cx',cx);el.setAttribute('cy',cy);el.setAttribute('rx',A);el.setAttribute('ry',B);
+const C=R.map((r,k)=>{const d=document.createElement('div');d.className='c';let h=HM,w=h*r;if(w>WM){w=WM;h=w/r}d.style.width=w+'px';d.style.height=h+'px';d.w=w;d.h=h;d.innerHTML='<img src="'+String(k).padStart(2,'0')+'.jpg"><b></b><i></i>';s.appendChild(d);return d});
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.rendu=t=>{const T=N*P;t=((t%T)+T)%T;const k=Math.floor(t/P),f=t/P-k,e=f<G?io(f/G):1;const ph=(k+e)*2*Math.PI/N;
+ C.forEach((d,i)=>{const th=i*2*Math.PI/N-ph,dz=Math.cos(th),q=(dz+1)/2,sc=.22+.78*Math.pow(q,7);
+  const x=cx+A*Math.sin(th),y=cy+B*dz;
+  d.style.transform=`translate(${x-d.w/2}px,${y-d.h/2}px) scale(${sc})`;
+  d.style.zIndex=Math.round(q*1000);d.style.filter=`blur(${(Math.pow(1-q,1.3)*6).toFixed(2)}px)`;
+  d.lastChild.style.opacity=(Math.pow(1-q,1.1)*.5).toFixed(3);});};
+rendu(0);
+</script></body></html>

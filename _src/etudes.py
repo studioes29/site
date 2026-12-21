@@ -83,6 +83,9 @@ MOTION = {'pierceval-tattoo': {
     'Des objectifs': [('tel', 'objectifs', 'Les objectifs d’épargne qui se remplissent, puis le résumé de la semaine')],
     'Saisir': [('tel', 'saisie', 'Une dépense saisie au clavier, sa catégorie choisie, puis ajoutée en tête de liste')],
  },
+ 'ellipse-saison-2025-2026': {
+    'Les déclinaisons': [('plan', 'declinaisons', 'Les supports de la saison défilent sur une ellipse : couverture de la brochure, affiches, marque-pages, pages de la brochure, programme, kakémono')],
+ },
  'mjc-la-marelle': {
     'Un pôle': [('plan', 'pages', 'La brochure se feuillette : activités, école de musique, jeunesse et familles, insertion et culture, chaque pôle dans la même grammaire')],
  },
