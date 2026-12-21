@@ -20,6 +20,7 @@
     if (t.matches('.tl-b')) { const l = t.closest('.tl'); return compte('tarifs/' + (l && l.dataset.id || net(t.textContent)), 'Tarifs : ' + (l && l.dataset.n || '')); }
     if (t.matches('label.ck')) { const i = document.getElementById(t.htmlFor); return compte('module/' + page + '/' + (i && i.dataset.b || net(t.textContent)), 'Module ' + page + ' : ' + net(t.textContent)); }
     if (t.matches('.cc-b')) { const f = t.closest('form'), n = f && f.querySelector('.lab-d em'); const k = n ? parseInt(n.textContent, 10) : 0; return compte('contact/etape-' + k, 'Carte de contact : étape ' + k + ' validée'); }
+    if (t.matches('.et-s')) { const n = document.querySelector('#ecrire .et-n'); const k = n ? (n.textContent.match(/\d+/) || [0])[0] : 0; return compte('devis-etape-' + k, 'Devis : étape ' + k + ' validée'); }
     if (t.closest('.stp')) return compte('module/' + page + '/quantite', 'Module ' + page + ' : quantité');
     if (t.tagName === 'BUTTON' && /^voir (tout|plus)/i.test(t.textContent.trim())) return compte('voir-tout/' + page, 'Voir tout : ' + page);
     if (t.tagName === 'BUTTON' && t.hasAttribute('aria-pressed') && t.closest('main') && !t.closest('form.cc')) {
