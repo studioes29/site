@@ -28,6 +28,10 @@
   const mots = $$('ol a span', P), traits = $$('.trait', P), basMenu = $$('.contact', P);
   const RID = 'cubic-bezier(.65,0,.35,1)', SORT = 'cubic-bezier(.16,1,.3,1)';
   let ouvert = false, anims = [], apCourant = '', apVisible = $('#mAp'), apCache = $('#mAp2'), tx = 0, depuis = null;
+  // les aperçus changent d'image au survol : sans srcset, sinon le navigateur garde la première
+  [apVisible, apCache].forEach(i => { if (i) { i.removeAttribute('srcset'); i.removeAttribute('sizes'); } });
+  // la rubrique de la page ouverte est signalée (lecteurs d'écran) et son aperçu s'affiche en premier
+  liens.forEach(a => { if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page'); });
   const joue = (el, k, o) => { if (!el || !el.animate) return { finished: Promise.resolve() }; const a = el.animate(k, Object.assign({ fill: 'both' }, o)); anims.push(a); return a; };
   const coupe = () => { anims.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); anims = []; };
   const rayon = () => getComputedStyle(P).borderTopLeftRadius || '30px';
