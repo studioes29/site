@@ -3,6 +3,7 @@ date de dernière modification tirée de git (aujourd'hui pour un fichier modifi
 Usage : python3 _src/sitemap.py"""
 import os, re, glob, subprocess, datetime, html
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+subprocess.run(['python3', os.path.join(R, '_src/og_pose.py')], check=True)  # d'abord les images de partage
 AUJ = datetime.date.today().isoformat()
 modifies = set(subprocess.run(['git', 'status', '--porcelain'], cwd=R, capture_output=True, text=True).stdout.split())
 def date(f):

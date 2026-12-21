@@ -1,6 +1,1059 @@
 {
- "accueil": ["Une agence", "sans les délais d’agence", [["/accueil/r_fouine.webp",2,"50% 22%"],["/projets/la-soute/img/carte.webp",1.15,"38% 50%"],["/accueil/r_franglish.webp",1.05,"50% 40%"],["/accueil/m_sites.webp",1.3,"30% 6%",1.3]]],
- "culture": ["La saison", "avant la scène", [["/projets/la-soute/img/carte.webp",2,"50% 60%"],["/projets/atrium/img/carte.webp",1.35,"50% 40%"],["/projets/mjc-la-marelle/img/carte.webp",1.35,"40% 50%"]]],
- "la-fouine": ["La Fouine", "", [["/p/la-fouine-3.jpg",2,"50% 18%"],["/p/la-fouine-1.jpg",1.1,"52% 30%"],["/p/la-fouine-11.jpg",1.1,"52% 60%"]]],
- "la-soute": ["La Soute", "Saison culturelle 2026/2027", [["/accueil/m_culture.webp",1.35,"50% 45%"],["/projets/la-soute/img/carte.webp",1.7,"50% 60%"],["/accueil/m_sites.webp",1.35,"26% 6%",1.3]]]
+"accueil": [
+"Une agence",
+"sans les délais d’agence",
+[
+[
+"/accueil/r_fouine.webp",
+2,
+"50% 22%"
+],
+[
+"/projets/la-soute/img/carte.webp",
+1.15,
+"38% 50%"
+],
+[
+"/accueil/r_franglish.webp",
+1.05,
+"50% 40%"
+],
+[
+"/accueil/m_sites.webp",
+1.3,
+"30% 6%",
+1.3
+]
+]
+],
+"culture": [
+"La saison",
+"avant la scène",
+[
+[
+"/projets/la-soute/img/carte.webp",
+2,
+"50% 60%"
+],
+[
+"/projets/atrium/img/carte.webp",
+1.35,
+"50% 40%"
+],
+[
+"/projets/mjc-la-marelle/img/carte.webp",
+1.35,
+"40% 50%"
+]
+]
+],
+"la-fouine": [
+"La Fouine",
+"",
+[
+[
+"/p/la-fouine-3.jpg",
+2,
+"50% 18%"
+],
+[
+"/p/la-fouine-1.jpg",
+1.1,
+"52% 30%"
+],
+[
+"/p/la-fouine-11.jpg",
+1.1,
+"52% 60%"
+]
+]
+],
+"la-soute": [
+"La Soute",
+"Saison culturelle 2026/2027",
+[
+[
+"/accueil/m_culture.webp",
+1.35,
+"50% 45%"
+],
+[
+"/projets/la-soute/img/carte.webp",
+1.7,
+"50% 60%"
+],
+[
+"/accueil/m_sites.webp",
+1.35,
+"26% 6%",
+1.3
+]
+]
+],
+"atipycs": [
+"Atipycs",
+"",
+[
+[
+"/p/atipycs-4.jpg",
+2,
+"50% 30%"
+],
+[
+"/p/atipycs-3.jpg",
+1.1,
+"50% 40%"
+],
+[
+"/p/atipycs-5.jpg",
+1.1,
+"50% 30%"
+]
+]
+],
+"aupinard": [
+"Aupinard",
+"",
+[
+[
+"/p/aupinard-3.jpg",
+2,
+"50% 28%"
+],
+[
+"/p/aupinard-9.jpg",
+1.1,
+"50% 40%"
+],
+[
+"/p/aupinard-6.jpg",
+1.1,
+"60% 40%"
+]
+]
+],
+"axel-bauer": [
+"Axel Bauer",
+"",
+[
+[
+"/p/axel-bauer-2.jpg",
+2,
+"50% 35%"
+],
+[
+"/p/axel-bauer-5.jpg",
+1.1,
+"48% 40%"
+],
+[
+"/p/axel-bauer-6.jpg",
+1.1,
+"55% 40%"
+]
+]
+],
+"bakermat": [
+"Bakermat",
+"",
+[
+[
+"/p/bakermat-4.jpg",
+2,
+"50% 35%"
+],
+[
+"/p/bakermat-7.jpg",
+1.1,
+"35% 50%"
+],
+[
+"/p/bakermat-3.jpg",
+1.1,
+"60% 60%"
+]
+]
+],
+"bekar": [
+"Bekar",
+"",
+[
+[
+"/p/bekar-5.jpg",
+2,
+"55% 30%"
+],
+[
+"/p/bekar-6.jpg",
+1.1,
+"55% 40%"
+],
+[
+"/p/bekar-3.jpg",
+1.1,
+"50% 40%"
+]
+]
+],
+"biga-ranx": [
+"Biga Ranx",
+"",
+[
+[
+"/p/biga-ranx-6.jpg",
+2,
+"50% 40%"
+],
+[
+"/p/biga-ranx-1.jpg",
+1.1,
+"48% 40%"
+],
+[
+"/p/biga-ranx-5.jpg",
+1.1,
+"30% 50%"
+]
+]
+],
+"bushi": [
+"Bu$hi",
+"",
+[
+[
+"/p/bushi-3.jpg",
+2,
+"60% 35%"
+],
+[
+"/p/bushi-4.jpg",
+1.1,
+"75% 40%"
+],
+[
+"/p/bushi-7.jpg",
+1.1,
+"50% 40%"
+]
+]
+],
+"dali": [
+"Dali",
+"",
+[
+[
+"/p/dali-5.jpg",
+2,
+"45% 40%"
+],
+[
+"/p/dali-8.jpg",
+1.1,
+"50% 60%"
+],
+[
+"/p/dali-2.jpg",
+1.1,
+"48% 50%"
+]
+]
+],
+"danakil": [
+"Danakil",
+"",
+[
+[
+"/p/danakil-7.jpg",
+2,
+"50% 30%"
+],
+[
+"/p/danakil-4.jpg",
+1.1,
+"50% 50%"
+],
+[
+"/p/danakil-2.jpg",
+1.1,
+"50% 50%"
+]
+]
+],
+"fatal-bazooka": [
+"Fatal Bazooka",
+"",
+[
+[
+"/p/fatal-bazooka-10.jpg",
+2,
+"50% 30%"
+],
+[
+"/p/fatal-bazooka-1.jpg",
+1.1,
+"55% 40%"
+],
+[
+"/p/fatal-bazooka-5.jpg",
+1.1,
+"60% 40%"
+]
+]
+],
+"franglish": [
+"Franglish",
+"",
+[
+[
+"/p/franglish-3.jpg",
+2,
+"50% 30%"
+],
+[
+"/p/franglish-5.jpg",
+1.1,
+"50% 40%"
+],
+[
+"/p/franglish-1.jpg",
+1.1,
+"50% 40%"
+]
+]
+],
+"gael-faye": [
+"Gaël Faye",
+"",
+[
+[
+"/p/gael-faye-3.jpg",
+2,
+"50% 35%"
+],
+[
+"/p/gael-faye-5.jpg",
+1.1,
+"45% 40%"
+],
+[
+"/p/gael-faye-4.jpg",
+1.1,
+"50% 50%"
+]
+]
+],
+"genezio": [
+"Genezio",
+"",
+[
+[
+"/p/genezio-8.jpg",
+2,
+"45% 35%"
+],
+[
+"/p/genezio-1.jpg",
+1.1,
+"55% 40%"
+],
+[
+"/p/genezio-4.jpg",
+1.1,
+"50% 40%"
+]
+]
+],
+"helena": [
+"Helena",
+"",
+[
+[
+"/p/helena-7.jpg",
+2,
+"50% 22%"
+],
+[
+"/p/helena-6.jpg",
+1.1,
+"52% 40%"
+],
+[
+"/p/helena-8.jpg",
+1.1,
+"50% 40%"
+]
+]
+],
+"jahneration": [
+"Jahneration",
+"",
+[
+[
+"/p/jahneration-3.jpg",
+2,
+"55% 35%"
+],
+[
+"/p/jahneration-5.jpg",
+1.1,
+"55% 50%"
+],
+[
+"/p/jahneration-2.jpg",
+1.1,
+"60% 40%"
+]
+]
+],
+"kemmler": [
+"Kemmler",
+"",
+[
+[
+"/p/kemmler-5.jpg",
+2,
+"48% 45%"
+],
+[
+"/p/kemmler-3.jpg",
+1.1,
+"45% 50%"
+],
+[
+"/p/kemmler-6.jpg",
+1.1,
+"45% 55%"
+]
+]
+],
+"les-sheriff": [
+"Les Sheriff",
+"",
+[
+[
+"/p/les-sheriff-3.jpg",
+2,
+"48% 30%"
+],
+[
+"/p/les-sheriff-1.jpg",
+1.1,
+"48% 50%"
+],
+[
+"/p/les-sheriff-2.jpg",
+1.1,
+"50% 45%"
+]
+]
+],
+"matmatah": [
+"Matmatah",
+"",
+[
+[
+"/p/matmatah-6.jpg",
+2,
+"55% 30%"
+],
+[
+"/p/matmatah-10.jpg",
+1.1,
+"50% 40%"
+],
+[
+"/p/matmatah-3.jpg",
+1.1,
+"50% 40%"
+]
+]
+],
+"mentissa": [
+"Mentissa",
+"",
+[
+[
+"/p/mentissa-5.jpg",
+2,
+"55% 30%"
+],
+[
+"/p/mentissa-4.jpg",
+1.1,
+"55% 45%"
+],
+[
+"/p/mentissa-6.jpg",
+1.1,
+"55% 60%"
+]
+]
+],
+"perceval": [
+"Perceval",
+"",
+[
+[
+"/p/perceval-4.jpg",
+2,
+"45% 45%"
+],
+[
+"/p/perceval-3.jpg",
+1.1,
+"50% 50%"
+],
+[
+"/p/perceval-1.jpg",
+1.1,
+"55% 55%"
+]
+]
+],
+"philippe-katerine": [
+"Philippe Katerine",
+"",
+[
+[
+"/p/philippe-katerine-1.jpg",
+2,
+"48% 40%"
+],
+[
+"/p/philippe-katerine-10.jpg",
+1.1,
+"52% 45%"
+],
+[
+"/p/philippe-katerine-7.jpg",
+1.1,
+"50% 50%"
+]
+]
+],
+"pub-eucalyptus": [
+"Le Chant de l’Eucalyptus",
+"",
+[
+[
+"/p/pub-eucalyptus-4.jpg",
+2,
+"55% 45%"
+],
+[
+"/p/pub-eucalyptus-7.jpg",
+1.1,
+"55% 50%"
+],
+[
+"/p/pub-eucalyptus-3.jpg",
+1.1,
+"50% 50%"
+]
+]
+],
+"pub-festidreuz": [
+"Festidreuz",
+"",
+[
+[
+"/p/pub-festidreuz-3.jpg",
+2,
+"45% 55%"
+],
+[
+"/p/pub-festidreuz-1.jpg",
+1.1,
+"50% 40%"
+],
+[
+"/p/pub-festidreuz-9.jpg",
+1.1,
+"55% 60%"
+]
+]
+],
+"pub-petites-folies": [
+"Les Petites Folies",
+"",
+[
+[
+"/p/pub-petites-folies-5.jpg",
+2,
+"40% 45%"
+],
+[
+"/p/pub-petites-folies-1.jpg",
+1.1,
+"60% 50%"
+],
+[
+"/p/pub-petites-folies-7.jpg",
+1.1,
+"48% 40%"
+]
+]
+],
+"ramoneurs": [
+"Les Ramoneurs de Menhirs",
+"",
+[
+[
+"/p/ramoneurs-2.jpg",
+2,
+"50% 30%"
+],
+[
+"/p/ramoneurs-4.jpg",
+1.1,
+"60% 40%"
+],
+[
+"/p/ramoneurs-1.jpg",
+1.1,
+"50% 40%"
+]
+]
+],
+"rimk": [
+"Rim’K",
+"",
+[
+[
+"/p/rimk-1.jpg",
+2,
+"50% 28%"
+],
+[
+"/p/rimk-2.jpg",
+1.1,
+"55% 45%"
+],
+[
+"/p/rimk-6.jpg",
+1.1,
+"58% 45%"
+]
+]
+],
+"starfish": [
+"Starfish",
+"",
+[
+[
+"/p/starfish-2.jpg",
+2,
+"50% 32%"
+],
+[
+"/p/starfish-3.jpg",
+1.1,
+"50% 40%"
+],
+[
+"/p/starfish-1.jpg",
+1.1,
+"48% 45%"
+]
+]
+],
+"affiches": [
+"Affiches",
+"",
+[
+[
+"/p/affiches-8.jpg",
+2,
+"50% 40%"
+],
+[
+"/p/affiches-2.jpg",
+1.35,
+"50% 40%"
+],
+[
+"/p/affiches-6.jpg",
+1.35,
+"50% 40%"
+]
+]
+],
+"photographie": [
+"La scène",
+"sur le vif",
+[
+[
+"/accueil/m_photo.webp",
+2,
+"50% 25%"
+],
+[
+"/p/franglish-5.jpg",
+1.1,
+"50% 40%"
+],
+[
+"/p/danakil-4.jpg",
+1.1,
+"50% 50%"
+]
+]
+],
+"sites": [
+"Un site",
+"sans le chantier",
+[
+[
+"/accueil/m_sites.webp",
+2,
+"30% 38%",
+1.12
+],
+[
+"/projets/pierceval-tattoo/img/cover.webp",
+1.3,
+"86% 60%"
+],
+[
+"/projets/fill/img/carte.webp",
+1.3,
+"60% 50%"
+]
+]
+],
+"outils": [
+"Un outil",
+"à la place du tableur",
+[
+[
+"/projets/plateforme-interne/img/carte.webp",
+2,
+"50% 25%"
+],
+[
+"/accueil/m_outils.webp",
+1.2,
+"50% 50%"
+],
+[
+"/projets/flouz/img/budget.webp",
+1.3,
+"30% 45%"
+]
+]
+],
+"tarifs": [
+"Les tarifs",
+"photo, culture, sites, outils",
+[
+[
+"/accueil/r_fouine.webp",
+2,
+"50% 22%"
+],
+[
+"/projets/la-soute/img/carte.webp",
+1.15,
+"38% 50%"
+],
+[
+"/accueil/m_outils.webp",
+1.1,
+"50% 50%"
+]
+]
+],
+"audit": [
+"L’audit",
+"avant l’outil",
+[
+[
+"/projets/plateforme-interne/img/carte.webp",
+2,
+"50% 25%"
+],
+[
+"/accueil/r_plateforme.webp",
+1.3,
+"45% 45%"
+],
+[
+"/projets/plateforme-interne/img/clients.webp",
+1.2,
+"25% 50%"
+]
+]
+],
+"atrium": [
+"Atrium",
+"Un ciel pour toute la saison",
+[
+[
+"/projets/atrium/img/bache.webp",
+2,
+"50% 40%",
+1.25
+],
+[
+"/projets/atrium/img/couv.webp",
+1.35,
+"50% 50%",
+1.2
+],
+[
+"/projets/atrium/img/page.webp",
+1.2,
+"40% 50%"
+]
+]
+],
+"ellipse-saison-2025-2026": [
+"L’Ellipse",
+"Saison 2025/2026",
+[
+[
+"/projets/ellipse-saison-2025-2026/img/s25.webp",
+2,
+"50% 55%"
+],
+[
+"/projets/ellipse-saison-2025-2026/img/cover.webp",
+1.4,
+"33% 50%",
+1.08
+],
+[
+"/projets/ellipse-saison-2025-2026/img/affiches.webp",
+1.3,
+"50% 50%"
+]
+]
+],
+"ellipse-saison-septembre-decembre-2026": [
+"L’Ellipse",
+"Septembre à décembre 2026",
+[
+[
+"/projets/ellipse-saison-septembre-decembre-2026/img/double1.webp",
+2,
+"35% 35%",
+1.1
+],
+[
+"/projets/ellipse-saison-septembre-decembre-2026/img/cover.webp",
+1.35,
+"30% 50%",
+1.15
+],
+[
+"/projets/ellipse-saison-septembre-decembre-2026/img/affiches.webp",
+1.3,
+"50% 50%"
+]
+]
+],
+"festin-d-mouettes-2025": [
+"Fest’in d’mouettes",
+"Édition 2025",
+[
+[
+"/projets/festin-d-mouettes-2025/img/f25.webp",
+2,
+"50% 45%"
+],
+[
+"/projets/festin-d-mouettes-2025/img/cover.webp",
+1.35,
+"28% 50%",
+1.2
+],
+[
+"/projets/festin-d-mouettes-2025/img/f25e.webp",
+1.3,
+"50% 50%"
+]
+]
+],
+"festin-d-mouettes-2026": [
+"Fest’in d’mouettes",
+"Édition 2026",
+[
+[
+"/projets/festin-d-mouettes-2026/img/mur.webp",
+2,
+"55% 45%"
+],
+[
+"/projets/festin-d-mouettes-2026/img/cover.webp",
+1.35,
+"33% 50%",
+1.2
+],
+[
+"/projets/festin-d-mouettes-2026/img/depliant-m.webp",
+1.35,
+"55% 50%"
+]
+]
+],
+"fill": [
+"Fill",
+"Un nom, un fil, un service",
+[
+[
+"/projets/fill/img/d-accueil.webp",
+2,
+"0% 30%"
+],
+[
+"/projets/fill/img/carte.webp",
+1.4,
+"60% 50%"
+],
+[
+"/projets/fill/img/d-calendrier.webp",
+1.2,
+"2% 50%"
+]
+]
+],
+"flouz": [
+"flouz.",
+"Un budget qui se lit d’un coup d’œil",
+[
+[
+"/projets/flouz/img/main-s.webp",
+2,
+"50% 45%"
+],
+[
+"/projets/flouz/img/budget.webp",
+1.35,
+"30% 45%"
+],
+[
+"/projets/flouz/img/categories.webp",
+1.35,
+"38% 100%",
+1.18
+]
+]
+],
+"mjc-la-marelle": [
+"MJC La Marelle",
+"Une saison, vingt-quatre pages",
+[
+[
+"/projets/mjc-la-marelle/img/hero.webp",
+2,
+"28% 30%"
+],
+[
+"/projets/mjc-la-marelle/img/p3.webp",
+1.2,
+"50% 50%"
+],
+[
+"/projets/mjc-la-marelle/img/p5.webp",
+1.2,
+"50% 40%"
+]
+]
+],
+"pierceval-tattoo": [
+"Pierceval Tattoo",
+"Trente ans de métier, un premier site",
+[
+[
+"/projets/pierceval-tattoo/img/carte.webp",
+2,
+"50% 60%"
+],
+[
+"/projets/pierceval-tattoo/img/cover.webp",
+1.35,
+"86% 60%"
+],
+[
+"/projets/pierceval-tattoo/img/d-metiers.webp",
+1.35,
+"35% 60%"
+]
+]
+],
+"plateforme-interne": [
+"Plateforme interne",
+"Toute une activité, sur un seul écran",
+[
+[
+"/projets/plateforme-interne/img/carte.webp",
+2,
+"50% 25%"
+],
+[
+"/accueil/r_plateforme.webp",
+1.3,
+"45% 45%"
+],
+[
+"/projets/plateforme-interne/img/clients.webp",
+1.2,
+"25% 50%"
+]
+]
+],
+"conditions": [
+"Conditions",
+"générales de vente",
+[
+[
+"/accueil/r_fouine.webp",
+2,
+"50% 22%"
+],
+[
+"/projets/la-soute/img/carte.webp",
+1.15,
+"38% 50%"
+],
+[
+"/accueil/r_franglish.webp",
+1.05,
+"50% 40%"
+],
+[
+"/accueil/m_sites.webp",
+1.3,
+"30% 6%",
+1.3
+]
+]
+],
+"resilier": [
+"Résilier",
+"le suivi",
+[
+[
+"/accueil/r_fouine.webp",
+2,
+"50% 22%"
+],
+[
+"/projets/la-soute/img/carte.webp",
+1.15,
+"38% 50%"
+],
+[
+"/accueil/r_franglish.webp",
+1.05,
+"50% 40%"
+],
+[
+"/accueil/m_sites.webp",
+1.3,
+"30% 6%",
+1.3
+]
+]
+]
 }

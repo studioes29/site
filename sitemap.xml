@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://studioes.fr/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/accueil.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_soute.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_pilote.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_carte.webp</image:loc></image:image>
@@ -16,6 +16,7 @@
     <image:image><image:loc>https://studioes.fr/accueil/m_photo.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/affiches/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/affiches.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/affiches-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/affiches-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/affiches-6.jpg</image:loc></image:image>
@@ -27,6 +28,7 @@
     <image:image><image:loc>https://studioes.fr/p/affiches-16.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/atipycs/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/atipycs.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/atipycs-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/atipycs-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/atipycs-3.jpg</image:loc></image:image>
@@ -35,6 +37,7 @@
     <image:image><image:loc>https://studioes.fr/p/atipycs-6.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/aupinard/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/aupinard.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/aupinard-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/aupinard-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/aupinard-3.jpg</image:loc></image:image>
@@ -46,6 +49,7 @@
     <image:image><image:loc>https://studioes.fr/p/aupinard-9.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/axel-bauer/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/axel-bauer.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/axel-bauer-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/axel-bauer-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/axel-bauer-3.jpg</image:loc></image:image>
@@ -54,6 +58,7 @@
     <image:image><image:loc>https://studioes.fr/p/axel-bauer-6.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/bakermat/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/bakermat.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/bakermat-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/bakermat-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/bakermat-3.jpg</image:loc></image:image>
@@ -63,6 +68,7 @@
     <image:image><image:loc>https://studioes.fr/p/bakermat-7.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/bekar/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/bekar.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/bekar-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/bekar-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/bekar-3.jpg</image:loc></image:image>
@@ -71,6 +77,7 @@
     <image:image><image:loc>https://studioes.fr/p/bekar-6.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/biga-ranx/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/biga-ranx.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/biga-ranx-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/biga-ranx-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/biga-ranx-3.jpg</image:loc></image:image>
@@ -79,6 +86,7 @@
     <image:image><image:loc>https://studioes.fr/p/biga-ranx-6.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/bushi/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/bushi.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/bushi-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/bushi-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/bushi-3.jpg</image:loc></image:image>
@@ -88,10 +96,11 @@
     <image:image><image:loc>https://studioes.fr/p/bushi-7.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/conditions/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/conditions.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/dali/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/dali.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/dali-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/dali-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/dali-3.jpg</image:loc></image:image>
@@ -103,6 +112,7 @@
     <image:image><image:loc>https://studioes.fr/p/dali-9.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/danakil/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/danakil.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/danakil-8.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/danakil-7.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/danakil-4.jpg</image:loc></image:image>
@@ -113,6 +123,7 @@
     <image:image><image:loc>https://studioes.fr/p/danakil-1.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/fatal-bazooka/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/fatal-bazooka.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/fatal-bazooka-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/fatal-bazooka-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/fatal-bazooka-3.jpg</image:loc></image:image>
@@ -127,6 +138,7 @@
     <image:image><image:loc>https://studioes.fr/p/fatal-bazooka-12.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/franglish/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/franglish.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/franglish-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/franglish-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/franglish-3.jpg</image:loc></image:image>
@@ -136,6 +148,7 @@
     <image:image><image:loc>https://studioes.fr/p/franglish-7.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/gael-faye/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/gael-faye.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/gael-faye-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/gael-faye-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/gael-faye-4.jpg</image:loc></image:image>
@@ -143,6 +156,7 @@
     <image:image><image:loc>https://studioes.fr/p/gael-faye-6.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/genezio/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/genezio.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/genezio-8.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/genezio-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/genezio-2.jpg</image:loc></image:image>
@@ -153,6 +167,7 @@
     <image:image><image:loc>https://studioes.fr/p/genezio-7.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/helena/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/helena.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/helena-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/helena-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/helena-3.jpg</image:loc></image:image>
@@ -163,6 +178,7 @@
     <image:image><image:loc>https://studioes.fr/p/helena-8.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/jahneration/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/jahneration.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/jahneration-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/jahneration-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/jahneration-3.jpg</image:loc></image:image>
@@ -171,6 +187,7 @@
     <image:image><image:loc>https://studioes.fr/p/jahneration-6.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/kemmler/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/kemmler.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/kemmler-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/kemmler-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/kemmler-3.jpg</image:loc></image:image>
@@ -179,6 +196,7 @@
     <image:image><image:loc>https://studioes.fr/p/kemmler-6.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/la-fouine/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/la-fouine.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/la-fouine-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/la-fouine-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/la-fouine-3.jpg</image:loc></image:image>
@@ -192,6 +210,7 @@
     <image:image><image:loc>https://studioes.fr/p/la-fouine-11.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/les-sheriff/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/les-sheriff.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/les-sheriff-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/les-sheriff-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/les-sheriff-3.jpg</image:loc></image:image>
@@ -199,6 +218,7 @@
     <image:image><image:loc>https://studioes.fr/p/les-sheriff-5.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/matmatah/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/matmatah.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/matmatah-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/matmatah-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/matmatah-3.jpg</image:loc></image:image>
@@ -212,6 +232,7 @@
     <image:image><image:loc>https://studioes.fr/p/matmatah-11.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/mentissa/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/mentissa.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/mentissa-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/mentissa-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/mentissa-3.jpg</image:loc></image:image>
@@ -220,6 +241,7 @@
     <image:image><image:loc>https://studioes.fr/p/mentissa-6.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/perceval/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/perceval.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/perceval-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/perceval-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/perceval-3.jpg</image:loc></image:image>
@@ -227,6 +249,7 @@
     <image:image><image:loc>https://studioes.fr/p/perceval-5.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/philippe-katerine/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/philippe-katerine.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/philippe-katerine-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/philippe-katerine-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/philippe-katerine-3.jpg</image:loc></image:image>
@@ -240,6 +263,7 @@
     <image:image><image:loc>https://studioes.fr/p/philippe-katerine-11.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/pub-eucalyptus/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/pub-eucalyptus.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/pub-eucalyptus-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/pub-eucalyptus-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/pub-eucalyptus-3.jpg</image:loc></image:image>
@@ -256,6 +280,7 @@
     <image:image><image:loc>https://studioes.fr/p/pub-eucalyptus-14.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/pub-festidreuz/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/pub-festidreuz.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/pub-festidreuz-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/pub-festidreuz-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/pub-festidreuz-3.jpg</image:loc></image:image>
@@ -268,6 +293,7 @@
     <image:image><image:loc>https://studioes.fr/p/pub-festidreuz-10.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/pub-petites-folies/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/pub-petites-folies.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/pub-petites-folies-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/pub-petites-folies-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/pub-petites-folies-3.jpg</image:loc></image:image>
@@ -282,6 +308,7 @@
     <image:image><image:loc>https://studioes.fr/p/pub-petites-folies-18.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/ramoneurs/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/ramoneurs.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/ramoneurs-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/ramoneurs-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/ramoneurs-3.jpg</image:loc></image:image>
@@ -289,10 +316,11 @@
     <image:image><image:loc>https://studioes.fr/p/ramoneurs-5.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/resilier/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/resilier.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/rimk/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/rimk.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/rimk-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/rimk-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/rimk-3.jpg</image:loc></image:image>
@@ -302,13 +330,14 @@
     <image:image><image:loc>https://studioes.fr/p/rimk-7.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/starfish/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/starfish.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/starfish-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/starfish-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/starfish-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/starfish-4.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/tarifs/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/tarifs.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/m_culture.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/atrium-4.webp</image:loc></image:image>
@@ -322,7 +351,7 @@
     <image:image><image:loc>https://studioes.fr/accueil/m_sites.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/culture/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/culture.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/carte.webp</image:loc></image:image>
@@ -336,7 +365,7 @@
     <image:image><image:loc>https://studioes.fr/p/t/franglish-5.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/outils/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/og-web.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/outils.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte.webp</image:loc></image:image>
@@ -345,7 +374,7 @@
     <image:image><image:loc>https://studioes.fr/p/t/fl-auto-photo-4.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/photographie/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/og-photo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/photographie.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/matmatah-1.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/pub-petites-folies-1.webp</image:loc></image:image>
@@ -359,7 +388,7 @@
     <image:image><image:loc>https://studioes.fr/p/t/fatal-bazooka-1.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/sites/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/og-web.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/sites.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte.webp</image:loc></image:image>
@@ -370,7 +399,7 @@
     <image:image><image:loc>https://studioes.fr/images/fill-mobile.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/atrium/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/atrium/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/atrium.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/atrium/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/atrium/img/couv.webp</image:loc></image:image>
@@ -381,7 +410,7 @@
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2025/img/cover-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/ellipse-saison-2025-2026/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/ellipse-saison-2025-2026.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/s25.webp</image:loc></image:image>
@@ -392,7 +421,7 @@
     <image:image><image:loc>https://studioes.fr/projets/atrium/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/ellipse-saison-septembre-decembre-2026.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/affiches.webp</image:loc></image:image>
@@ -403,7 +432,7 @@
     <image:image><image:loc>https://studioes.fr/projets/atrium/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/festin-d-mouettes-2025/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2025/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/festin-d-mouettes-2025.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2025/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2025/img/f25.webp</image:loc></image:image>
@@ -413,7 +442,7 @@
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2025/img/f25d.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/festin-d-mouettes-2026/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/festin-d-mouettes-2026.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/mur.webp</image:loc></image:image>
@@ -424,7 +453,7 @@
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/cover-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/fill/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/fill.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/m-accueil.webp</image:loc></image:image>
@@ -438,7 +467,7 @@
     <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/flouz/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/flouz/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/flouz.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/main.webp</image:loc></image:image>
@@ -452,7 +481,7 @@
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/la-soute/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/la-soute.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/soute-4.webp</image:loc></image:image>
@@ -466,7 +495,7 @@
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/soute-8.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/mjc-la-marelle/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/mjc-la-marelle.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/p1.webp</image:loc></image:image>
@@ -479,7 +508,7 @@
     <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/p5.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/pierceval-tattoo/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/pierceval-tattoo.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/id-logo.webp</image:loc></image:image>
@@ -493,7 +522,7 @@
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/plateforme-interne/</loc><lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/og/plateforme-interne.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/j_helena.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/maintenant.webp</image:loc></image:image>
