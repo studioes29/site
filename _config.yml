@@ -1,0 +1,3 @@
+# Le dossier _src (sources, scripts et notices) reste dans le dépôt mais n'est pas publié sur studioes.fr.
+exclude:
+  - _src

@@ -369,7 +369,7 @@ tf += ('<section class="sec feuille u-p2" aria-label="Tarifs"><div class="w tq" 
     '<div class="tq-d"><h2 class="d"><a href="%s">%s</a></h2><div class="tq-r">%s</div></div></div>' % (l, _TQ_IM.get(n, '/accueil/m_outils.webp'), n, l, n, ''.join(_ligne(*x) for x in L)) for n, l, L in LIGNES)
 tf += SCRIPT_OFFRE
 tf += contact_r('Votre projet, chiffré sous 48 heures')
-page('tarifs', 'Tarifs · Studio ES', 'Les tarifs de Studio ES : saison culturelle à partir de 1 490 €, photographie à partir de 350 €, sites et outils à partir de 490 €, audit à partir de 450 €.',
+page('tarifs', 'Tarifs : saisons culturelles, photo, sites, outils · Studio ES', 'Les tarifs de Studio ES : saison culturelle à partir de 1 490 €, photographie à partir de 350 €, sites et outils à partir de 490 €, audit à partir de 450 €.',
      'https://studioes.fr/tarifs/', AG(tf), ld=LD('Tarifs', 'https://studioes.fr/tarifs/', 'Saison culturelle, photographie, sites, outils et audit'))
 # résiliation en ligne d'un suivi (article L215-1-1 du code de la consommation) : trois étapes, accusé de réception envoyé par la fonction formulaire
 page('resilier', 'Résilier le suivi · Studio ES', 'Résilier en ligne le suivi d’un site ou d’un outil réalisé par Studio ES : un mois de préavis, sans frais.',
