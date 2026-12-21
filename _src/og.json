@@ -1,0 +1,6 @@
+{
+ "accueil": ["Une agence", "sans les délais d’agence", [["/accueil/r_fouine.webp",2,"50% 22%"],["/projets/la-soute/img/carte.webp",1.15,"38% 50%"],["/accueil/r_franglish.webp",1.05,"50% 40%"],["/accueil/m_sites.webp",1.3,"30% 6%",1.3]]],
+ "culture": ["La saison", "avant la scène", [["/projets/la-soute/img/carte.webp",2,"50% 60%"],["/projets/atrium/img/carte.webp",1.35,"50% 40%"],["/projets/mjc-la-marelle/img/carte.webp",1.35,"40% 50%"]]],
+ "la-fouine": ["La Fouine", "", [["/p/la-fouine-3.jpg",2,"50% 18%"],["/p/la-fouine-1.jpg",1.1,"52% 30%"],["/p/la-fouine-11.jpg",1.1,"52% 60%"]]],
+ "la-soute": ["La Soute", "Saison culturelle 2026/2027", [["/accueil/m_culture.webp",1.35,"50% 45%"],["/projets/la-soute/img/carte.webp",1.7,"50% 60%"],["/accueil/m_sites.webp",1.35,"26% 6%",1.3]]]
+}
