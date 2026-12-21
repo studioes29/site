@@ -35,18 +35,18 @@ def taille(chemin):
 TR = [
     ('Pierceval Tattoo', '/projets/pierceval-tattoo/', '/projets/pierceval-tattoo/img/cover-800.webp', 'web graph', 'Site, réservation en ligne et carte cadeau'),
     ('Matmatah', '#r=matmatah', '/p/t/matmatah-10.webp', 'photo', 'Concert'),
-    ('La Soute', '/projets/la-soute/', '/projets/la-soute/img/cover-800.webp', 'web graph photo', 'Identité, saison culturelle et site'),
+    ('La Soute', '/projets/la-soute/', '/projets/la-soute/img/cover-800.webp', 'web graph photo', 'Saison culturelle 2026/2027'),
     ('Les Petites Folies', '#r=pub-petites-folies', '/p/t/pub-petites-folies-1.webp', 'photo', 'Festival'),
-    ('MJC La Marelle', '/projets/mjc-la-marelle/', '/projets/mjc-la-marelle/img/cover-800.webp', 'graph', 'Saison culturelle 26/27'),
-    ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '/projets/ellipse-saison-septembre-decembre-2026/img/cover-800.webp', 'graph', 'Saison septembre-décembre 2026'),
-    ('L’Ellipse', '/projets/ellipse-saison-2025-2026/', '/projets/ellipse-saison-2025-2026/img/cover-800.webp', 'graph', 'Saison 2025-2026'),
+    ('La Marelle', '/projets/mjc-la-marelle/', '/projets/mjc-la-marelle/img/cover-800.webp', 'graph', 'Saison culturelle 2026/2027'),
+    ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '/projets/ellipse-saison-septembre-decembre-2026/img/cover-800.webp', 'graph', 'Saison culturelle 2026/2027'),
+    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '/projets/festin-d-mouettes-2026/img/cover-800.webp', 'graph', 'Édition 2026'),
     ('Campagnes de recrutement', '/projets/campagnes-de-recrutement/', '/projets/campagnes-de-recrutement/img/cover-800.webp', 'graph', 'Campagne, recrutement'),
     ('Budget participatif', '/projets/budget-participatif/', '/projets/budget-participatif/img/cover-800.webp', 'graph', 'Campagne, participation citoyenne'),
     ('Objectif zéro plastique', '/projets/objectif-zero-plastique/', '/projets/objectif-zero-plastique/img/cover-800.webp', 'graph', 'Campagne, environnement'),
     ('Don d’organes et de sang', '/projets/don-d-organes/', '/projets/don-d-organes/img/cover-800.webp', 'graph', 'Campagne, sensibilisation'),
     ('Été sportif', '/projets/ete-sportif/', '/projets/ete-sportif/img/cover-800.webp', 'graph', 'Campagne, animations sportives'),
-    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '/projets/festin-d-mouettes-2026/img/cover-800.webp', 'graph', 'Festival, édition 2026'),
-    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2025/', '/projets/festin-d-mouettes-2025/img/cover-800.webp', 'graph', 'Festival, édition 2025'),
+    ('L’Ellipse', '/projets/ellipse-saison-2025-2026/', '/projets/ellipse-saison-2025-2026/img/cover-800.webp', 'graph', 'Saison culturelle 2025/2026'),
+    ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2025/', '/projets/festin-d-mouettes-2025/img/cover-800.webp', 'graph', 'Édition 2025'),
     ('Vœux 2025', '/projets/voeux-2025/', '/projets/voeux-2025/img/cover-800.webp', 'graph', 'Campagne, vœux'),
     ('Boucherie Les Fistons', '/projets/boucherie-les-fistons/', '/projets/boucherie-les-fistons/img/cover-800.webp', 'graph', 'Campagne, commerce'),
     ('Académie des sports', '/projets/academie-des-sports/', '/projets/academie-des-sports/img/cover-800.webp', 'graph', 'Identité et campagne'),
@@ -74,7 +74,7 @@ TR = [
     ('Festidreuz', '#r=pub-festidreuz', '/p/t/pub-festidreuz-1.webp', 'photo', 'Festival'),
 ]
 # refonte 2027 : seuls les projets des quatre services restent publiés
-GARDE = ('Pierceval Tattoo', 'Matmatah', 'La Soute', 'Les Petites Folies', 'MJC La Marelle', 'L’Ellipse', 'Fest’in d’mouettes', 'flouz.', 'Plateforme interne', 'Fill',
+GARDE = ('Pierceval Tattoo', 'Matmatah', 'La Soute', 'Les Petites Folies', 'La Marelle', 'L’Ellipse', 'Fest’in d’mouettes', 'flouz.', 'Plateforme interne', 'Fill',
          'Philippe Katerine', 'Le Chant de l’Eucalyptus', 'Affiches', 'Fatal Bazooka', 'Danakil', 'Festidreuz')
 TR = [t for t in TR if t[0] in GARDE]
 NOM = {'photo': 'Photographie', 'web': 'Web', 'graph': 'Graphisme'}
@@ -92,14 +92,14 @@ def tuile(t, cls='', n=0):
             '<span class="nu-l"><b>%s</b><span>%s</span><small>%s</small></span></a>') % (
         T[0], ' nu-x' if len(T) > 1 else '', cls, href, ' data-r="%s"' % g if g else '', tags, img, titre, ligne[0].lower() + ligne[1:], w, h, badge, titre, ligne, lab)
 
-SEL = ['Genezio', 'Pierceval Tattoo', 'Les Petites Folies', 'La Soute', 'flouz.', 'L’Ellipse', 'Matmatah', 'MJC La Marelle']
+SEL = ['Genezio', 'Pierceval Tattoo', 'Les Petites Folies', 'La Soute', 'flouz.', 'L’Ellipse', 'Matmatah', 'La Marelle']
 # la première carte reçoit la photographie de la bannière : au défilement, la scène se rétracte exactement à sa place
 SCENE = ('Genezio', '#r=genezio', '/h/scene-900.webp', 'photo', 'Concert')
 carte = tuile(SCENE, ' nu-scene')
 # la carte reçoit exactement les mêmes fichiers que la scène plein écran (déjà en cache) : aucun changement d'image à l'arrivée
 carte = re.sub(r'<img src="/h/scene-900.webp"([^>]*?) loading="lazy"', r'<picture><img src="/h/scene-1536.webp"\1', carte).replace('</span><span class="nu-l">', '</span><span class="nu-l">', 1)
 carte = carte.replace('height="1200"></span>', 'height="1200"></picture></span>', 1)
-selection = carte + ''.join(tuile(next(t for t in TR if t[0] == n), ' nu-1' if n == 'MJC La Marelle' else '') for n in SEL[1:])
+selection = carte + ''.join(tuile(next(t for t in TR if t[0] == n), ' nu-1' if n == 'La Marelle' else '') for n in SEL[1:])
 # chaque carte connaît son rang : à l'arrivée de la photographie, les autres projets se posent autour d'elle, l'un après l'autre
 _i = iter(range(100))
 selection = re.sub(r'<a class="nu ', lambda m: '<a style="--i:%d" class="nu ' % next(_i), selection)
