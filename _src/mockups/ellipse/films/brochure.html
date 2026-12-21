@@ -16,7 +16,7 @@ html,body{margin:0;width:1280px;height:800px;overflow:hidden;background:#C6D7E3}
 <div id="fade"></div>
 <script>
 const book=document.getElementById('book'),ombre=document.getElementById('ombre');
-const P=n=>'p'+String(n).padStart(2,'0')+'.jpg', NL=22, W=350, NS=10, w=W/NS;
+const P=n=>'p'+String(n).padStart(2,'0')+'.jpg', NL=22, W=350, NS=16, w=W/NS;
 // chaque feuillet : des bandes verticales emboîtées, pour que la page se courbe en tournant
 const L=[];
 for(let k=0;k<NL;k++){const lf=document.createElement('div');lf.className='leaf';let par=lf;const strips=[];
@@ -24,16 +24,12 @@ for(let k=0;k<NL;k++){const lf=document.createElement('div');lf.className='leaf'
   s.innerHTML=`<div class="fc a" style="background-image:url(${P(2*k+1)});background-position:${-i*w}px 0"><i></i></div><div class="fc b" style="background-image:url(${P(2*k+2)});background-position:${-(W-(i+1)*w)}px 0"><i></i></div>`;
   par.appendChild(s);par=s;strips.push(s)}
  book.appendChild(lf);L.push({el:lf,s:strips})}
-const E=[];let t=0.9;
-function tourne(a,b,pas,dur,pause){for(let k=a;k<=b;k++)E.push([k,t+(k-a)*pas,dur]);t+=(b-a)*pas+dur+pause}
-tourne(0,0,0,1.4,0.9);
-tourne(1,1,0,1.3,1.2);
-tourne(2,6,.2,1.3,1.0);
-tourne(7,13,.17,1.3,1.2);
-tourne(14,20,.15,1.3,0.8);
-tourne(21,21,0,1.4,0.9);
+const E=[];let t=0.7;
+// toutes les pages au même rythme, sans arrêt
+for(let k=0;k<NL;k++)E.push([k,t+k*.42,1.3]);
+t=t+(NL-1)*.42+1.3+.9;
 const D=t+.3; window.DUREE=D;
-const es=x=>-(Math.cos(Math.PI*x)-1)/2, cl=x=>Math.max(0,Math.min(1,x)), sm=x=>x*x*(3-2*x);
+const es=x=>{x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}, cl=x=>Math.max(0,Math.min(1,x)), sm=x=>x*x*(3-2*x);
 window.rendu=tt=>{
  const p=L.map((_,k)=>{const e=E.find(x=>x[0]===k);return es(cl((tt-e[1])/e[2]))});
  const off=-W/2*(1-sm(p[0]))+W/2*sm(p[NL-1]);
@@ -43,7 +39,7 @@ window.rendu=tt=>{
  ombre.style.left=g+'px';ombre.style.width=(dr-g)+'px';
  L.forEach((o,k)=>{const a=p[k];
   o.el.style.zIndex=a===0?(NL-k):a===1?(100+k):(a<.5?1000+(NL-k):1000+NL+k);
-  const bend=58*Math.sin(2*Math.PI*a)*Math.min(1,Math.sin(Math.PI*a)*3);
+  const bend=34*Math.sin(2*Math.PI*a)*Math.min(1,Math.sin(Math.PI*a)*3);
   const d=-bend/NS;
   o.s.forEach((s,i)=>{const r=i===0?(-180*a-d*(NS-1)/2):d;
    s.style.transform=`rotateY(${r}deg)`;

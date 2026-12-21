@@ -85,7 +85,7 @@ MOTION = {'pierceval-tattoo': {
  },
  'ellipse-saison-2025-2026': {
     'La brochure': [('plan', 'brochure', 'La brochure se feuillette de la couverture à la quatrième : sommaire, agenda, puis une page par rendez-vous')],
-    'Les déclinaisons': [('plan', 'declinaisons', 'Les affiches de la saison sur un mur, puis la table de l’accueil : brochure, marque-pages, programmes trimestriels, le fil du compte et une story sur un téléphone, le kakémono derrière')],
+    'Les déclinaisons': [('plan', 'declinaisons', 'Le visuel de saison se resserre en couverture parmi les affiches, qui deviennent la grille des publications, puis une story, puis la gamme des formats : kakémono, marque-page, programme, story, affiche')],
  },
  'mjc-la-marelle': {
     'Un pôle': [('plan', 'pages', 'La brochure se feuillette : activités, école de musique, jeunesse et familles, insertion et culture, chaque pôle dans la même grammaire')],
