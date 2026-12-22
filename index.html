@@ -252,13 +252,12 @@ button.bouton{font:inherit;cursor:pointer}
 .apercu{position:relative;margin:0;height:min(62svh,560px);display:grid;place-items:center}
 .apercu img{position:absolute;max-width:70%;max-height:86%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.38)) drop-shadow(0 2px 3px rgba(0,0,0,.35));opacity:0}
 
-/* mobile : la carte tient toute la hauteur visible */
+/* mobile : la carte occupe la hauteur visible, moins un filet qui laisse voir la suite */
 @media (max-width:760px){
 :root{--m:8px;--ray:20px;--rf:15px;--haut:62px}
 .top{padding:0 16px}.sigle svg,.panneau .haut svg{width:22px;height:42px}
-.scene{height:100svh;min-height:560px}
-@supports (-webkit-touch-callout:none){.scene{height:calc(100svh + 14px)}} /* iPhone : jusqu'au ras de la barre flottante de Safari */
-@media (display-mode:standalone){.scene{height:calc(100svh - 84px)}} /* site installé : pas de barre, la suite se laisse entrevoir */
+.scene{height:calc(100svh - 22px);min-height:min(560px,calc(100svh - 22px))} /* ne touche jamais le bas de l'écran : sinon Safari (iOS 26) peint un aplat derrière sa barre et coupe la carte */
+@media (display-mode:standalone){.scene{height:calc(100svh - 84px);min-height:560px}} /* site installé : pas de barre, la suite se laisse entrevoir */
 .obj{--x:var(--bx);--y:var(--by);--w:var(--bw);--r:var(--br);--k:min(calc(100cqw / 390),calc((100cqh - var(--haut)) / 470))}
 .obj.ordi{display:none}
 .nom div{font-size:27vw}
