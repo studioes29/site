@@ -16,7 +16,7 @@ D['variantes']=(1400,1050,page(1400,1050,BL,''.join('<div style="position:absolu
 sw=[('Soleil',YE,NO),('Lagon',TE,BL),('Sable',BE,BL),('Blanc',BL,NO),('Nuit',NO,BL)]
 rgb=lambda c:' '.join(str(int(c[i:i+2],16)) for i in (1,3,5))
 cells=''.join('<div class=s style="background:%s;color:%s"><b>%s</b><span>%s</span><span>RVB %s</span></div>'%(c,t,n,c.upper(),rgb(c)) for n,c,t in sw)
-D['palette']=(1400,1050,page(1400,1050,'#F6F3EC','<div class=sw>%s</div><div class=lg>%s</div><div class=tx><i>Écriture</i><b>Arsenale White</b><p>Une écriture manuscrite, pour « crèche » et « Moëlan-sur-Mer » dans le logo comme pour les mots d’accueil.</p></div>'%(cells,logo(520,'',lens=BL)),
+D['palette']=(1400,1050,page(1400,1050,'#F6F3EC','<div class=sw>%s</div><div class=lg>%s</div><div class=tx><i>Écriture</i><b>Arsenale White</b><p>Une écriture manuscrite, dans le logo comme pour les mots d’accueil.</p></div>'%(cells,logo(520,'',lens=BL)),
  '.sw{position:absolute;left:70px;right:70px;top:70px;height:440px;display:grid;grid-template-columns:repeat(5,1fr);border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.s{padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font:400 16px Pop}.s b{font:500 26px Pop;margin-bottom:8px}'
  '.lg{position:absolute;left:70px;top:580px;width:560px;height:400px;border-radius:24px;background:%s;display:grid;place-items:center}.tx{position:absolute;left:700px;top:640px;width:620px;color:%s}.tx i{font:500 14px Pop;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:%s}.tx b{display:block;font:500 46px Pop;margin:12px 0 16px}.tx p{font:300 22px/1.5 Pop;color:#555}'%(YE,NO,TE)))
 pw,ph=400,500
