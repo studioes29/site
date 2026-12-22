@@ -393,8 +393,8 @@
     <image:image><image:loc>https://studioes.fr/projets/fill/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/m_vitrine.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/m_sites.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/images/fill-site.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/images/fill-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/images/fill-site.webp?v=2</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/images/fill-mobile.webp?v=2</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/atrium/</loc><lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://studioes.fr/og/atrium.jpg</image:loc></image:image>
@@ -452,12 +452,14 @@
   <url><loc>https://studioes.fr/projets/fill/</loc><lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://studioes.fr/og/fill.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/marque.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/m-accueil.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-collectivites.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-simulateur.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-creations.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/m-formules.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-relais.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/m-fonctionnement.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-calendrier.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-bilan.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-publication.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/carte-480.webp</image:loc></image:image>

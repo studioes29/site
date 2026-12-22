@@ -22,3 +22,9 @@
 - `motion/rec.py` : capture d'un site local en vidéo (curseur ou doigt), sortie mp4 H.264 et affiche webp.
 - `motion/compo.py` : film composé à partir de captures pleine page.
 - Les autres scripts sont les films déjà faits (flouz, MJC, La Soute).
+
+## Fill
+Le site Fill doit tourner en local sur le port 8793 (`python3 -m http.server 8793` depuis son dépôt).
+- `fill_captures.py` : refait toutes les images de Fill (accueil, page projet, rubriques, partage).
+- `motion/fill_rec.py` : refait les films de la page projet (accueil, simu, simu-m, bilan, bilan-m, fonct).
+- Ensuite : `python3 _src/og.py <dossier> fill` et copier `fill.jpg` dans `og/`.

@@ -101,10 +101,12 @@ MOTION = {'pierceval-tattoo': {
     'Un pôle': [('plan', 'pages', 'La brochure se feuillette : activités, école de musique, jeunesse et familles, insertion et culture, chaque pôle dans la même grammaire')],
  },
  'fill': {
-    'Un accueil': [('nav', 'accueil', 'Les questions de l’accueil défilent, puis la bascule entre commune et entreprise change les exemples de la page')],
-    'Estimer': [('nav', 'simu', 'Le simulateur : cinq questions sur la structure, les canaux et le rythme, puis la formule proposée et justifiée'),
-                ('tel', 'simu-m', 'Le même simulateur sur téléphone, jusqu’à la proposition')],
-    'Le fonctionnement': [('nav', 'fonct', 'Les quatre étapes d’une demande, puis le calendrier du trimestre : temps forts cochés, un temps fort ajouté, unités recalculées mois par mois')],
+    'Un fil': [('nav', 'accueil', 'Les créations pendent au fil de l’accueil, puis la bascule entre collectivité et entreprise change les exemples et la page défile')],
+    'Estimer': [('nav', 'simu', 'La composition du mois : un profil de commune, quelques supports ajoutés, la formule et le prix qui suivent'),
+                ('tel', 'simu-m', 'La même composition sur téléphone, avec la formule en bas de l’écran')],
+    'Un bilan': [('nav', 'bilan', 'Une adresse saisie, trois questions, puis le bilan canal par canal et une publication composée sur les vœux de la commune'),
+                 ('tel', 'bilan-m', 'Le même bilan sur téléphone')],
+    'La méthode': [('nav', 'fonct', 'Une demande racontée en quatre messages, les étapes pour démarrer, puis le calendrier des trois mois à venir')],
 }}
 
 def _film(i, n, t, titre, se, ps, fl):

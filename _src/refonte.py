@@ -235,7 +235,7 @@ _d = lambda p, L: ['/projets/%s/img/d-%s-800.webp' % (p, x) for x in L]
 real_si = '<div class="rail rv" role="region" aria-label="Réalisations">' + ''.join(_rc(l, '', im, t, k) for t, l, im, k in [
     ('Pierceval Tattoo', '/projets/pierceval-tattoo/', '/projets/pierceval-tattoo/img/carte.webp', 'Site, réservation et carte cadeau'),
     ('La Soute', '/projets/la-soute/', '/projets/la-soute/img/carte.webp', 'Saison culturelle 2026/2027'),
-    ('Fill', '/projets/fill/', '/projets/fill/img/carte.webp', 'Marque, site et simulateur')]) + '</div>'
+    ('Fill', '/projets/fill/', '/projets/fill/img/carte.webp', 'Marque, site et outils en ligne')]) + '</div>'
 si_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 si = entete('Sites', 'Un site', 'sans le chantier.', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels.',
             ' u-papier mh-wb-s', '', wb_droite, si_act)

@@ -22,7 +22,7 @@ Prix d'entrée publics : saison culturelle dès 1 490 € (brochure jusqu'à 28 
 - [Fest'in d'mouettes 2026](https://studioes.fr/projets/festin-d-mouettes-2026/) : affiche, dépliant menu, réseaux sociaux d'un festival d'été.
 - [Fest'in d'mouettes 2025](https://studioes.fr/projets/festin-d-mouettes-2025/) : le festival en menu : affiche, bâche, dépliant, bracelets, sous-bocks, coloriage, réseaux sociaux.
 - [Pierceval Tattoo](https://studioes.fr/projets/pierceval-tattoo/) : site avec réservation en ligne et carte cadeau.
-- [Fill](https://studioes.fr/projets/fill/) : nom, identité, site, simulateur de tarifs et organisation du service.
+- [Fill](https://studioes.fr/projets/fill/) : nom, identité, site, estimation et bilan en ligne, organisation du service.
 - [flouz.](https://studioes.fr/projets/flouz/) : application mobile de gestion de budget.
 - [Plateforme interne](https://studioes.fr/projets/plateforme-interne/) : application web de gestion d'un cabinet de conseil.
 - [Affiches](https://studioes.fr/affiches/) : galerie d'affiches de spectacles et d'événements.

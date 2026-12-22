@@ -103,12 +103,12 @@ VITRINE = [
         ('Agenda', 'Toute la saison, filtrée par style et par mois, une ligne par date.', 'ecran', '/projets/la-soute/img/' + 'd-agenda.webp', '/projets/la-soute/img/' + 'm-agenda.webp', ''),
         ('Billetterie', 'Les places se choisissent par tarif sans quitter la fiche du concert.', 'ecran', '/projets/la-soute/img/' + 'd-billetterie.webp', '/projets/la-soute/img/' + 'm-billetterie.webp', ''),
         ('Menu', 'Les concerts du mois, les styles et le temps fort, dès le survol du menu.', 'ecran', '/projets/la-soute/img/' + 'd-menu.webp', '/projets/la-soute/img/' + 'm-menu.webp', '')]),
-    ('fill', 'Fill', 'Marque, site et simulateur', '/projets/fill/',
-     'Un nom qui se lit deux fois : « fil » en plein, le second « l » au trait. Un fond lavande, un violet franc pour l’action.', [
-        ('Accueil', 'Une bascule commune ou entreprise change les exemples, les supports et le vocabulaire de toute la page.', 'ecran', '/projets/fill/img/' + 'd-accueil.webp', '/projets/fill/img/' + 't-accueil.webp', 'fill.studioes.fr'),
-        ('Simulateur', 'Cinq questions ou une composition libre : une formule recommandée, justifiée unité par unité.', 'ecran', '/projets/fill/img/' + 'd-simulateur.webp', '/projets/fill/img/' + 't-simulateur.webp', 'fill.studioes.fr'),
-        ('Fonctionnement', 'Comment une demande arrive, qui la traite et en combien de temps, écrit d’avance.', 'ecran', '/projets/fill/img/' + 'd-fonctionnement.webp', '/projets/fill/img/' + 't-fonctionnement.webp', 'fill.studioes.fr'),
-        ('Calendrier', 'Les temps forts de la saison, pour anticiper les campagnes.', 'ecran', '/projets/fill/img/' + 'd-calendrier.webp', '/projets/fill/img/' + 't-calendrier.webp', 'fill.studioes.fr')]),
+    ('fill', 'Fill', 'Marque, site et outils en ligne', '/projets/fill/',
+     'Un nom qui se lit deux fois : « fil » en plein, puis un second « l » au trait. Ce fil tient les créations, relie les messages et souligne le menu.', [
+        ('Accueil', 'Les créations pendent à un fil. Une bascule entre collectivité et entreprise change toute la page.', 'ecran', '/projets/fill/img/' + 'd-accueil.webp', '/projets/fill/img/' + 't-accueil.webp', 'fill.studioes.fr'),
+        ('Créations', 'Plus de quarante supports à parcourir, chacun avec son prix annoncé.', 'ecran', '/projets/fill/img/' + 'd-creations.webp', '/projets/fill/img/' + 't-creations.webp', 'fill.studioes.fr'),
+        ('Méthode', 'Une demande racontée en quatre messages, du premier mot à la publication.', 'ecran', '/projets/fill/img/' + 'd-fonctionnement.webp', '/projets/fill/img/' + 't-fonctionnement.webp', 'fill.studioes.fr'),
+        ('Bilan', 'Une adresse suffit : le site lit les pages publiques, puis compose une publication sur un vrai rendez-vous.', 'ecran', '/projets/fill/img/' + 'd-publication.webp', '/projets/fill/img/' + 't-publication.webp', 'fill.studioes.fr')]),
     ('flouz', 'flouz.', 'Application de budget', '/projets/flouz/',
      'Une interface sombre, un seul violet pour l’essentiel : le solde, les budgets, les alertes.', [
         ('Tableau de bord', 'Le solde, le mois en cours et les dépenses épinglées sur un seul écran.', 'image', '/projets/flouz/img/tableau.webp', '', ''),
