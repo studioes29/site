@@ -199,7 +199,7 @@ ph2 += ('<section class="sec feuille ph-f u-papier" id="reportages" aria-labelle
         + offre('02', 'formules', 'Formules', 'à partir de 350' + E, '', cartes_ph, 'u-noir', '')
         + faq(FQ_PH, fill=('Et le lendemain ?', 'Publier les images, annoncer la suite : Fill s’en charge, au mois.'))
         + contact_r('Votre date, chiffrée sous 48 heures', 'Photographie'))
-page('metiers/photographie', 'Photographe de concerts et de festivals · Studio ES', 'Photographie de concerts et de festivals en Bretagne et partout en France : la scène, le public, les coulisses. À partir de 350 €.',
+page('metiers/photographie', 'Photographe de concerts et festivals en Bretagne · Studio ES', 'Photographie de concerts et de festivals en Bretagne et partout en France : la scène, le public, les coulisses. À partir de 350 €.',
      'https://studioes.fr/metiers/photographie/', AG(ph2), og='og-photo.jpg',
      ld=LD2('Photographie', 'https://studioes.fr/metiers/photographie/', 'Photographie de concerts et de festivals', [('Soirée', 350), ('Journée ou festival, par jour', 550)], FQ_PH))
 
@@ -245,7 +245,7 @@ si += ('<section class="sec feuille dk u-noir" data-dark id="vitrine" aria-label
        + offre('02', 'offre', 'Formules', 'à partir de 490' + E, '', cartes_si, 'u-noir')
        + faq(FQ_SI, fill=('Un site vit.', 'Actualités, nouvelles pages, publications : Fill le tient à jour, au mois.'))
        + contact_r('Votre site, chiffré sous 48 heures', 'Web'))
-page('metiers/sites', 'Création de sites internet · Studio ES', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels. À partir de 490 €, mis en ligne sous dix jours.',
+page('metiers/sites', 'Création de sites internet en Bretagne · Studio ES', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels, en Bretagne et à distance. À partir de 490 €, mis en ligne sous dix jours.',
      'https://studioes.fr/metiers/sites/', AG(si), og='og-web.jpg',
      ld=LD2('Sites', 'https://studioes.fr/metiers/sites/', 'Création de sites internet', [('Site Vitrine', 490), ('Site sur mesure', 990)], FQ_SI))
 
