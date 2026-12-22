@@ -8,7 +8,10 @@
   const QUAND = ['Dès que possible', 'Dans le mois', 'Dans le trimestre', 'Je me renseigne'];
   const el = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild; };
   const tete = el('<div class="et-h"><span class="et-p" aria-hidden="true"></span><span class="et-n" aria-live="polite"></span></div>');
-  const e1 = el(`<div class="et" data-et="demande"><p class="et-t">Votre demande</p><div class="et-r"></div><p class="et-t">Pour quand</p><div class="et-c" role="group" aria-label="Pour quand">${QUAND.map(q => `<button type="button" aria-pressed="false">${q}</button>`).join('')}</div></div>`);
+  const e1 = el(`<div class="et" data-et="demande"><p class="et-t">Votre demande</p><div class="et-r"></div><p class="et-t">Pour quand</p><div class="et-c" role="group" aria-label="Pour quand">${QUAND.map(q => `<button type="button" aria-pressed="false">${q}</button>`).join('')}</div><div class="et-d" hidden><label>La date<input type="date" data-date aria-label="La date"></label><label>Le lieu<input type="text" data-lieu placeholder="Ville, salle ou site" autocomplete="off"></label><small>Date encore ouverte ? Laissez vide.</small></div></div>`);
+  // un reportage se cale sur une date et un lieu, pas sur un délai
+  const PHOTO = /soir[ée]e|journ[ée]e|festival|concert|reportage/i, estPhoto = t => PHOTO.test(t) && !/saison|brochure|déclinaison|site |outil|audit/i.test(t);
+  let photo = false; const jour = v => v.split('-').reverse().join('/');
   const e2 = el('<div class="et" data-et="mot"></div>'), e3 = el('<div class="et" data-et="vous"></div>');
   e2.append(lab('message')); e3.append(lab('nom'), lab('email'), lab('tel'));
   const pied = $('.ok'), envoyer = $('button[type=submit]', pied), note = $('small', pied);
@@ -34,6 +37,9 @@
     if (recap) { $('.et-r', e1).textContent = recap; msg.value = ''; labMsg.firstChild.nodeValue = 'Un mot sur le projet (facultatif)'; msg.placeholder = 'Une date, un lieu, un lien, ce qui vous semble utile'; etapes = [e1, e2, e3]; }
     else { labMsg.firstChild.nodeValue = 'Votre projet'; msg.placeholder = ''; etapes = [e2, e3]; }
     $$('.et-c button', e1).forEach(b => b.setAttribute('aria-pressed', 'false'));
+    photo = estPhoto(recap); $('.et-d', e1).hidden = !photo; $('.et-c', e1).hidden = photo; $$('.et-t', e1)[1].textContent = photo ? 'Quand et où' : 'Pour quand';
+    $$('.et-d input', e1).forEach(i => { i.value = ''; }); $('[data-date]', e1).min = new Date().toLocaleDateString('sv-SE');
+    if (photo) msg.placeholder = 'Les horaires, les artistes, ce qui compte pour vous';
     montre(0, true); };
   // à chaque ouverture de la feuille
   new MutationObserver(() => { const on = sh.classList.contains('on'); if (on && !sh.dataset.vu) { sh.dataset.vu = '1'; setTimeout(prepare, 0); } else if (!on) delete sh.dataset.vu; }).observe(sh, { attributes: true, attributeFilter: ['class'] });
@@ -52,8 +58,8 @@
   f.addEventListener('submit', e => {
     if (!sh.classList.contains('on') || !etapes.length) return;  // envoi lancé par la carte de contact : rien à faire ici
     if (k < etapes.length - 1 || !valide()) { e.preventDefault(); e.stopImmediatePropagation(); if (k < etapes.length - 1 && valide()) montre(k + 1, true); return; }
-    if (recap) { const q = $('.et-c [aria-pressed=true]', e1), mot = msg.value.trim();
-      msg.value = recap + (q ? '\nDélai : ' + q.textContent + '.' : '') + (mot ? '\n\n' + mot : '');
+    if (recap) { const q = $('.et-c [aria-pressed=true]', e1), mot = msg.value.trim(), dt = $('[data-date]', e1).value, li = $('[data-lieu]', e1).value.trim().replace(/\.+$/, '');
+      msg.value = recap + (q && !photo ? '\nDélai : ' + q.textContent + '.' : '') + (photo && dt ? '\nDate : ' + jour(dt) + '.' : '') + (photo && li ? '\nLieu : ' + li + '.' : '') + (mot ? '\n\n' + mot : '');
       setTimeout(() => { if (msg.value) msg.value = mot; }, 0); }
   }, true);
 })();

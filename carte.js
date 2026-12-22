@@ -37,7 +37,7 @@
       <span class="cc-w"><span class="cc-hd"><span class="cc-p" aria-hidden="true">${ETAPES.map(() => '<i></i>').join('')}</span><button type="button" class="cc-ret">← Retour</button></span>
       <span class="cc-e" data-e="0"><small class="cc-q">Plusieurs choix possibles</small>${pas(M, 1)}</span>
       <span class="cc-e" data-e="1" hidden><small class="cc-q">Plusieurs choix possibles</small><span class="cc-bes"></span></span>
-      <span class="cc-e" data-e="2" hidden>${pas(QUAND, 0)}</span>
+      <span class="cc-e" data-e="2" hidden>${pas(QUAND, 0)}<span class="cc-ou" hidden><label>La date<input type="date" data-date></label><label>Le lieu<input type="text" data-lieu placeholder="Ville, salle ou site" autocomplete="off"></label><small class="cc-q">Date encore ouverte ? Laissez vide.</small></span></span>
       <span class="cc-e" data-e="3" hidden><textarea name="message" placeholder="Une date, un lieu, un lien, ce qui vous semble utile" aria-label="Un mot sur le projet"></textarea></span>
       <span class="cc-e cc-l" data-e="4" hidden><input name="nom" type="text" autocomplete="name" placeholder="Votre nom ou votre structure" aria-label="Nom ou structure" required><input name="email" type="email" autocomplete="email" placeholder="Votre e-mail" aria-label="E-mail" required><input name="tel" type="tel" autocomplete="tel" placeholder="Téléphone (facultatif)" aria-label="Téléphone (facultatif)"></span>
       <small class="cc-err" role="alert" hidden></small></span>
@@ -48,13 +48,16 @@
   let n = 0;
   const choix = e => $$(`.cc-e[data-e="${e}"] [aria-pressed=true]`, f).map(x => x.textContent);
   const err = $('.cc-err', f);
+  // un reportage se cale sur une date et un lieu, pas sur un délai
+  const photo = () => { const m = choix(0); return m.length === 1 && m[0] === 'Photographie'; }, jour = v => v.split('-').reverse().join('/');
   const montre = k => { n = k; err.hidden = true;
+    if (k === 2) { const p = photo(); $('.cc-ou', f).hidden = !p; $('.cc-e[data-e="2"] .cc-m', f).hidden = p; $('[data-date]', f).min = new Date().toLocaleDateString('sv-SE'); }
     if (k === 1) { const sel = choix(0), l = [...new Set(sel.flatMap(m => BES[m]))].concat('Autre chose'), old = choix(1);
       $('.cc-bes', f).innerHTML = pas(l, 1); $$('.cc-bes button', f).forEach(x => { if (old.includes(x.textContent)) x.setAttribute('aria-pressed', 'true'); }); }
     $$('.cc-e', f).forEach(e => e.hidden = +e.dataset.e !== k);
     $$('.cc-p i', f).forEach((i, j) => i.classList.toggle('on', j <= k));
     $('.cc-ret', f).style.visibility = k ? 'visible' : 'hidden';
-    $('.lab small', f).textContent = ETAPES[k][0]; $('.lab b', f).textContent = ETAPES[k][1];
+    $('.lab small', f).textContent = ETAPES[k][0]; $('.lab b', f).textContent = k === 2 && photo() ? 'Quand et où' : ETAPES[k][1];
     $('.lab-d em', f).textContent = `${k + 1} sur ${ETAPES.length}`;
     $('.cc-b', f).setAttribute('aria-label', k === ETAPES.length - 1 ? 'Envoyer' : 'Étape suivante'); };
   f.addEventListener('click', e => { const x = e.target.closest('.cc-m button'); if (!x) return;
@@ -88,12 +91,13 @@
   let attente = false;
   const faute = t => { err.textContent = t; err.hidden = false; };
   f.addEventListener('submit', e => { e.preventDefault();
-    if (n < 3 && !choix(n).length) return faute(n === 2 ? 'Choisissez un délai.' : 'Choisissez au moins une réponse.');
+    if (n < 3 && !choix(n).length && !(n === 2 && photo())) return faute(n === 2 ? 'Choisissez un délai.' : 'Choisissez au moins une réponse.');
     if (n < ETAPES.length - 1) return montre(n + 1);
     const d = Object.fromEntries(new FormData(f));
     if (!d.nom || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) { const z = f.elements[d.nom ? 'email' : 'nom']; if (z) z.focus({ preventScroll: true }); return faute(!d.nom ? 'Indiquez votre nom.' : 'Indiquez une adresse e-mail valide.'); }
+    const dt = $('[data-date]', f).value, li = $('[data-lieu]', f).value.trim().replace(/\.+$/, '');
     src.nom.value = d.nom; src.email.value = d.email; if (src.tel) src.tel.value = d.tel || '';
-    src.message.value = 'Métier : ' + choix(0).join(', ') + '.\nBesoins : ' + choix(1).join(', ') + '.\nDélai : ' + choix(2).join('') + '.' + (d.message ? '\n\n' + d.message : '');
+    src.message.value = 'Métier : ' + choix(0).join(', ') + '.\nBesoins : ' + choix(1).join(', ') + '.' + (photo() ? (dt ? '\nDate : ' + jour(dt) + '.' : '') + (li ? '\nLieu : ' + li + '.' : '') : '\nDélai : ' + choix(2).join('') + '.') + (d.message ? '\n\n' + d.message : '');
     attente = true; src.requestSubmit(); setTimeout(() => { attente = false; }, 15000); });
   // envoi réussi : le formulaire du site se vide, la carte se retourne (le message de confirmation habituel est masqué, la carte le dit déjà)
   src.addEventListener('reset', () => { if (!attente) return; attente = false;
