@@ -74,6 +74,12 @@ main>section:not([data-dark]) h2 .it,main>.ag>section:not([data-dark]) h2 .it{co
 .apercu{position:relative;margin:0;height:min(62svh,560px);display:grid;place-items:center}
 .apercu img{position:absolute;max-width:70%;max-height:86%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.38)) drop-shadow(0 2px 3px rgba(0,0,0,.35));opacity:0}
 html.menu-ouvert{overflow:hidden}
+/* iPhone, dans Safari : un élément fixe s'arrête au-dessus de la barre et laisse voir la page dessous. Menu ouvert, le rideau est posé dans la page et file sous la barre, jusqu'en bas de l'écran. Les rubriques gardent leur place. */
+@supports (-webkit-touch-callout:none){@media (display-mode:browser) and (max-width:760px){
+html.menu-ouvert .panneau{position:absolute;top:calc(var(--menu-y,0px) + var(--sx-m));height:calc(100lvh + 240px);grid-template-rows:var(--sx-haut) calc(100svh - 2 * var(--sx-m) - var(--sx-haut));align-content:start}
+html.menu-ouvert .mvoile{position:absolute;inset:auto 0 auto 0;top:calc(var(--menu-y,0px) - 120px);height:calc(100lvh + 368px)}
+}}
+
 
 /* boutons : contour, coins doux, titre en Bricolage (comme sur l'accueil) */
 .bt{min-height:50px!important;padding:0 20px!important;border-radius:14px!important;background:transparent!important;color:inherit!important;border:1.5px solid currentColor!important;font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-weight:800!important;font-size:17px!important;letter-spacing:-.02em!important;box-shadow:none!important;transition:background .4s,color .4s,border-color .4s!important}

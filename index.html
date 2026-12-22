@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://dossiers.studioes.fr 'sha256-5vre7R4rdC06gGAdwkgZ7pIA/TAOstGkEQFSgsjzDVU=' 'sha256-H6QmOn3OmY8lH948t6eyKdVFieQmC4oPEh1rK7H025w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://dossiers.studioes.fr 'sha256-5vre7R4rdC06gGAdwkgZ7pIA/TAOstGkEQFSgsjzDVU=' 'sha256-YdQTc4sbk9H5gW5lXw4F0OoOJJYUwCuKPuUcsDarATM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio ES · Saisons culturelles, photographie, sites et outils</title>
 <meta name="description" content="Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.">
@@ -320,6 +320,10 @@ button.bouton{font:inherit;cursor:pointer}
 .evite{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:12px;background:var(--beige);color:var(--noir);font-weight:600;font-size:15px}
 .evite:focus{top:16px;outline:2px solid var(--noir);outline-offset:2px}
 .obj:focus-visible,.fiche:focus-visible,.pied a:focus-visible,.bouton:focus-visible,.onglet:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+/* iPhone, dans Safari : un élément fixe s'arrête au-dessus de la barre et laisse voir la page dessous. Menu ouvert, le rideau est posé dans la page et file sous la barre, jusqu'en bas de l'écran. Les rubriques gardent leur place. */
+@supports (-webkit-touch-callout:none){@media (display-mode:browser) and (max-width:760px){
+html.menu-ouvert .panneau{position:absolute;top:calc(var(--menu-y,0px) + var(--m));height:calc(100lvh + 240px);grid-template-rows:var(--haut) calc(100svh - 2 * var(--m) - var(--haut));align-content:start}
+}}
 </style>
 </head>
 <body>
@@ -737,8 +741,9 @@ button.bouton{font:inherit;cursor:pointer}
   const joue = (el, k, o) => { const a = el.animate(k, Object.assign({ fill: 'both' }, o)); anims.push(a); return a; };
   const coupe = () => { anims.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); anims = []; };
   const rayon = () => getComputedStyle(P).borderTopLeftRadius || '26px';
+  P.addEventListener('touchmove', e => { if (getComputedStyle(P).position === 'absolute') e.preventDefault(); }, { passive: false });  // posé dans la page, le menu ne doit pas la faire défiler
   function ouvrir() {
-    if (ouvert) return; ouvert = true; coupe(); clearTimeout(tx); R.classList.add('menu-ouvert');
+    if (ouvert) return; ouvert = true; coupe(); clearTimeout(tx); R.style.setProperty('--menu-y', Math.max(0, Math.round(scrollY)) + 'px'); R.classList.add('menu-ouvert');
     P.style.visibility = 'visible'; P.setAttribute('aria-hidden', 'false'); $('#ouvrir').setAttribute('aria-expanded', 'true');
     const r = rayon();
     joue(P, [{ clipPath: `inset(0 0 100% 0 round ${r})` }, { clipPath: `inset(0 0 0% 0 round ${r})` }], { duration: 850, easing: RID });

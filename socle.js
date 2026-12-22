@@ -36,8 +36,9 @@
   const coupe = () => { anims.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); anims = []; };
   const rayon = () => getComputedStyle(P).borderTopLeftRadius || '30px';
   const boutons = $$('[data-menu]');
+  P.addEventListener('touchmove', e => { if (getComputedStyle(P).position === 'absolute') e.preventDefault(); }, { passive: false });  // posé dans la page, le menu ne doit pas la faire défiler
   const ouvrir = () => {
-    if (ouvert) return; ouvert = true; depuis = document.activeElement; coupe(); clearTimeout(tx); R.classList.add('menu-ouvert');
+    if (ouvert) return; ouvert = true; depuis = document.activeElement; coupe(); clearTimeout(tx); R.style.setProperty('--menu-y', Math.max(0, Math.round(scrollY)) + 'px'); R.classList.add('menu-ouvert');
     P.style.visibility = 'visible'; P.setAttribute('aria-hidden', 'false'); boutons.forEach(b => b.setAttribute('aria-expanded', 'true'));
     const r = rayon(), d = calme ? 0 : 1;
     joue(P, [{ clipPath: `inset(0 0 100% 0 round ${r})` }, { clipPath: `inset(0 0 0% 0 round ${r})` }], { duration: 850 * d, easing: RID });

@@ -297,6 +297,10 @@ button.bouton{font:inherit;cursor:pointer}
 .evite{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:12px;background:var(--beige);color:var(--noir);font-weight:600;font-size:15px}
 .evite:focus{top:16px;outline:2px solid var(--noir);outline-offset:2px}
 .obj:focus-visible,.fiche:focus-visible,.pied a:focus-visible,.bouton:focus-visible,.onglet:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+/* iPhone, dans Safari : un élément fixe s'arrête au-dessus de la barre et laisse voir la page dessous. Menu ouvert, le rideau est posé dans la page et file sous la barre, jusqu'en bas de l'écran. Les rubriques gardent leur place. */
+@supports (-webkit-touch-callout:none){@media (display-mode:browser) and (max-width:760px){
+html.menu-ouvert .panneau{position:absolute;top:calc(var(--menu-y,0px) + var(--m));height:calc(100lvh + 240px);grid-template-rows:var(--haut) calc(100svh - 2 * var(--m) - var(--haut));align-content:start}
+}}
 </style>
 </head>
 <body>
@@ -714,8 +718,9 @@ button.bouton{font:inherit;cursor:pointer}
   const joue = (el, k, o) => { const a = el.animate(k, Object.assign({ fill: 'both' }, o)); anims.push(a); return a; };
   const coupe = () => { anims.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); anims = []; };
   const rayon = () => getComputedStyle(P).borderTopLeftRadius || '26px';
+  P.addEventListener('touchmove', e => { if (getComputedStyle(P).position === 'absolute') e.preventDefault(); }, { passive: false });  // posé dans la page, le menu ne doit pas la faire défiler
   function ouvrir() {
-    if (ouvert) return; ouvert = true; coupe(); clearTimeout(tx); R.classList.add('menu-ouvert');
+    if (ouvert) return; ouvert = true; coupe(); clearTimeout(tx); R.style.setProperty('--menu-y', Math.max(0, Math.round(scrollY)) + 'px'); R.classList.add('menu-ouvert');
     P.style.visibility = 'visible'; P.setAttribute('aria-hidden', 'false'); $('#ouvrir').setAttribute('aria-expanded', 'true');
     const r = rayon();
     joue(P, [{ clipPath: `inset(0 0 100% 0 round ${r})` }, { clipPath: `inset(0 0 0% 0 round ${r})` }], { duration: 850, easing: RID });
