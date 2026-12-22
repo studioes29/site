@@ -2,6 +2,55 @@
    À la souris, c'est le pointeur qui incline la carte. Sur mobile, le doigt posé sur la carte la fait pivoter (même pendant le défilement),
    le défilement de la page déplace la lumière, et l'inclinaison du téléphone aussi quand le navigateur la donne sans autorisation.
    Les cartes ajoutées plus tard (rangées redessinées) sont prises en compte. */
+/* Métal nacré : un seul contexte WebGL hors écran dessine tour à tour le cadre de chaque carte visible, puis le recopie dans son canevas.
+   Le métal est lisse mais jamais parfaitement plan (ondulation très légère), chanfreiné sur ses deux bords ; il reflète un studio aux teintes ivoire, rose, lilas et or. */
+const Metal = (() => {
+  let g, cv, P, U = {}, pret = false;
+  const V = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const F = `precision highp float;uniform vec2 S,T;uniform float D,B,R,O;uniform int M;uniform vec4 Q;
+float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+vec3 env(float x){x=fract(x)*8.;vec3 c0=vec3(.62,.44,.32),c1=vec3(.60,.27,.36),c2=vec3(.21,.13,.38),c3=vec3(.10,.065,.20),c4=vec3(.42,.26,.55),c5=vec3(1.12,.90,.80),c6=vec3(.92,.66,.42),c7=vec3(.34,.17,.24);
+  float f=fract(x);f=f*f*(3.-2.*f);int i=int(floor(x));
+  if(i==0)return mix(c0,c1,f);if(i==1)return mix(c1,c2,f);if(i==2)return mix(c2,c3,f);if(i==3)return mix(c3,c4,f);if(i==4)return mix(c4,c5,f);if(i==5)return mix(c5,c6,f);if(i==6)return mix(c6,c7,f);return mix(c7,c0,f);}
+float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+void main(){vec2 p=vec2(gl_FragCoord.x,S.y*D-gl_FragCoord.y)/D-S*.5;vec2 w=vec2(n(p*.021+O),n(p*.021+O+40.))-.5;w=w*.10+(vec2(n(p*.11+O),n(p*.11+O+9.))-.5)*.022;
+  vec2 b=vec2(0);float al,li=1.;
+  if(M==0){float d=rr(p,S*.5,R),e=.6;vec2 gd=normalize(vec2(rr(p+vec2(e,0),S*.5,R)-rr(p-vec2(e,0),S*.5,R),rr(p+vec2(0,e),S*.5,R)-rr(p-vec2(0,e),S*.5,R))+1e-5);
+    al=smoothstep(.5/D,-.5/D,d)*smoothstep(-B-.5/D,-B+.5/D,d);if(al<=0.)discard;
+    float ex=smoothstep(-1.5,-.2,d),in_=smoothstep(-B+1.4,-B+.2,d);b=gd*(ex*.30-in_*.24);li=1.+dot(b,vec2(-.6,-.8))*1.9;}
+  else{ // carte laquée : la même lumière que le cadre, large et sans arête, plus une lampe sous le pointeur ou le doigt
+    w*=.28;vec2 u=p/S.y;float x=dot(u,vec2(.80,.60))-dot(T,vec2(2.5,2.1))+(w.x+w.y)*.5;
+    float k=exp(-x*x/.045),c0=smoothstep(-.17,-.05,x)*(1.-smoothstep(.02,.20,x));vec2 q=(p-Q.xy)/S.y;float l=exp(-dot(q,q)/.06)*Q.z;
+    float gr=(h(gl_FragCoord.xy)-.5)*.010;vec2 r=2.*(T*1.25+w)+p/460.;vec3 e=env(dot(r,vec2(.62,.78))*.95+.1+O*.013);e/=max(e.r,max(e.g,e.b));e=mix(vec3(dot(e,vec3(.33))),e,1.25);
+    if(M==1)gl_FragColor=vec4(clamp(e*(.05+.23*k+.20*l)+gr,0.,.42),1.);
+    else gl_FragColor=vec4(clamp(mix(vec3(1.),e,.42)*(.02+.15*k+.20*c0+.20*l)+gr,0.,1.),1.);return;}
+  vec2 r=2.*(T+w+b)+p/520.;float x=dot(r,vec2(.62,.78))*1.15+.12+O*.013;
+  vec3 c=(env(x)*.6+env(x+.012)*.2+env(x-.012)*.2)*li;c=mix(c,vec3(dot(c,vec3(.3,.5,.2))),.10)*1.18+.035;c*=1.+(h(p*D)-.5)*.05;
+  c=pow(min(c,vec3(1.15)),vec3(.4545));gl_FragColor=vec4(min(c,1.)*al,al);}`;
+  try {
+    cv = document.createElement('canvas'); g = cv.getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
+    const s = (t, x) => { const o = g.createShader(t); g.shaderSource(o, x); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw g.getShaderInfoLog(o); return o; };
+    P = g.createProgram(); g.attachShader(P, s(g.VERTEX_SHADER, V)); g.attachShader(P, s(g.FRAGMENT_SHADER, F)); g.linkProgram(P); g.useProgram(P);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(P, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(P, 'a'), 2, g.FLOAT, false, 0, 0);
+    ['S', 'T', 'D', 'B', 'R', 'O', 'M', 'Q'].forEach(k => U[k] = g.getUniformLocation(P, k)); g.enable(g.SCISSOR_TEST); pret = true;
+    cv.addEventListener('webglcontextlost', () => { pret = false; document.querySelectorAll('.metal').forEach(e => e.classList.remove('metal')); });
+  } catch (e) { pret = false; }
+  // c : canevas ; o : largeur, hauteur, inclinaison (a, b), graine g, lampe l [x, y, force] ; m : 0 cadre, 1 film irisé, 2 vernis
+  const dess = (c, o, m = 0) => {
+    if (!pret) return; const D = m ? .5 : Math.min(2, devicePixelRatio || 1), W = Math.round(o.w * D), H = Math.round(o.h * D); if (!W || !H) return;
+    if (cv.width < W || cv.height < H) { cv.width = Math.max(cv.width, W); cv.height = Math.max(cv.height, H); }
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const x = c.getContext('2d'), e = 5, k = Math.ceil((o.r + 2) * D), f = Math.ceil((e + 1) * D); g.viewport(0, 0, W, H);
+    g.uniform2f(U.S, W / D, H / D); g.uniform2f(U.T, o.a, o.b); g.uniform1f(U.D, D); g.uniform1f(U.B, e); g.uniform1f(U.R, o.r); g.uniform1f(U.O, o.g); g.uniform1i(U.M, m); g.uniform4f(U.Q, ...o.l, 0);
+    // cadre : seules les quatre bandes et leurs coins sont calculés ; film et vernis, très doux, sont calculés en demi-définition
+    const Z = m ? [[0, 0, W, H]] : [[0, 0, W, k], [0, H - k, W, k], [0, k, f, H - 2 * k], [W - f, k, f, H - 2 * k]];
+    if (!m) x.clearRect(0, 0, W, H);
+    Z.forEach(z => { g.scissor(...z); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLES, 0, 3); });
+    Z.forEach(([a, b, l, h]) => { const y = H - b - h; x.drawImage(cv, a, cv.height - H + y, l, h, a, y, l, h); });
+  };
+  return { dess, ok: () => pret };
+})();
 (() => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const C = new Map(); let n = 0;
@@ -10,7 +59,13 @@
   const prends = el => {
     if (C.has(el)) return;
     const rf = document.createElement('i'); rf.className = 'reflet'; rf.setAttribute('aria-hidden', 'true'); el.appendChild(rf);
-    const c = { vu: false, p: null, doigt: 0, a: 0, b: 0, ph: (n++) * 1.9 }; C.set(el, c); if (calme) return;
+    let mc = null, mf, mv; if (Metal.ok()) {  // cadre en métal, film irisé et vernis de la carte laquée
+      const cvs = (k, ou) => { const x = document.createElement('canvas'); x.className = k; x.setAttribute('aria-hidden', 'true'); ou.appendChild(x); return x; };
+      mc = cvs('', rf); mf = cvs('film', el); mv = cvs('laque', el); el.classList.add('metal'); }
+    const c = { vu: false, p: null, doigt: 0, a: 0, b: 0, ph: (n++) * 1.9, lx: 0, ly: 0, lf: 0 }; C.set(el, c);
+    c.peint = () => { if (!mc) return; const o = { w: c.w, h: c.h, r: c.r, a: c.a * .24, b: c.b * .2, g: c.ph, l: [c.lx, c.ly, c.lf] }; Metal.dess(mc, o); Metal.dess(mf, o, 1); Metal.dess(mv, o, 2); };
+    const mesure = () => { c.w = el.offsetWidth; c.h = el.offsetHeight; c.r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 22; c.peint(); };
+    mesure(); new ResizeObserver(mesure).observe(el); if (calme) return;
     io.observe(el);
     el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') c.p = pos(el, e.clientX, e.clientY); });
     el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') c.p = null; });
@@ -40,7 +95,8 @@
     }
   }
   const tactile = matchMedia('(hover: none)').matches;
-  const pas = now => {
+  let img = 0;
+  const pas = now => { img++; const peint = !tactile || img % 2;  // téléphone : le métal est redessiné une image sur deux
     const t = now / 1000, H = innerHeight, W = innerWidth;
     C.forEach((c, el) => {
       if (!c.vu) return;
@@ -56,13 +112,15 @@
       }
       if (c.p) { ca = (c.p.x - .5) * 2; cb = (c.p.y - .5) * 2; }
       ca = Math.max(-1.2, Math.min(1.2, ca)); cb = Math.max(-1.2, Math.min(1.2, cb));
-      const k = c.p ? .14 : .06; c.a += (ca - c.a) * k; c.b += (cb - c.b) * k;
-      const fort = c.p ? 1.5 : 1;
+      const k = c.p ? .18 : .06; c.a += (ca - c.a) * k; c.b += (cb - c.b) * k;
+      c.f = (c.f || 1) + ((c.p ? 2 : 1) - (c.f || 1)) * .1; const fort = c.f;
       s.setProperty('--dir', (108 + c.b * 16).toFixed(1) + 'deg');
       s.setProperty('--ty', (c.a * 4.5 * fort).toFixed(2) + 'deg'); s.setProperty('--tx', (-c.b * 3.2 * fort).toFixed(2) + 'deg');
       s.setProperty('--sx', (50 + c.a * 78).toFixed(1) + '%');
       s.setProperty('--mx', (50 + c.a * 44).toFixed(1) + '%'); s.setProperty('--my', (38 + c.b * 34).toFixed(1) + '%');
       s.setProperty('--bx', (50 + c.a * 46).toFixed(1) + '%'); s.setProperty('--by', (50 + c.b * 40).toFixed(1) + '%');
+      if (c.p) { c.lx += ((c.p.x - .5) * c.w - c.lx) * (c.lf < .05 ? 1 : .22); c.ly += ((c.p.y - .5) * c.h - c.ly) * (c.lf < .05 ? 1 : .22); } c.lf += ((c.p ? 1 : 0) - c.lf) * .09;
+      if (peint) c.peint();
       s.setProperty('--ang', ((T * 36) % 360).toFixed(1) + 'deg');
     });
     requestAnimationFrame(pas);

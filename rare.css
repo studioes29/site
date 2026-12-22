@@ -22,3 +22,33 @@ html body :is(section:not([data-dark]),.sec-pap) .rare.rare.rare{color:#f6ecdc!i
   background:radial-gradient(70% 55% at var(--mx,30%) var(--my,20%),rgba(255,160,200,.42),transparent 70%),radial-gradient(60% 60% at calc(100% - var(--mx,30%)) calc(var(--my,20%) + 40%),rgba(190,150,255,.34),transparent 72%),radial-gradient(50% 50% at calc(var(--mx,30%) - 10%) 95%,rgba(255,205,150,.3),transparent 70%),linear-gradient(var(--dir,108deg),#0c0b0c,#221d20 22%,#0a090a 44%,#1c181b 66%,#0b0a0b 88%)!important}
 html body :is(section:not([data-dark]),.sec-pap) .rare :is(.lab,.lab-d) *{color:#f6ecdc!important}
 html body .rare>.reflet{padding:5px;background:var(--nacre)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),0 0 0 .5px rgba(0,0,0,.12)}
+
+/* ------------------------------------------------------------------ matière (déc. 2026)
+   Carton mat à grain, tranche, ombres portées par une seule lumière (en haut à gauche), cadre en métal nacré calculé dans rare.js.
+   Sans WebGL, le cadre dégradé ci-dessus reste en place. */
+:root{--mat-noir:url(/accueil/mat-noir.webp) 0 0/400px;--mat-creme:url(/accueil/mat-creme.webp) 0 0/440px;
+  --ombre-claire:1px 2px 1px rgba(52,42,30,.26),3px 6px 9px -1px rgba(52,42,30,.17),10px 20px 30px -6px rgba(52,42,30,.22);
+  --ombre-sombre:1px 2px 1px rgba(0,0,0,.5),4px 8px 12px -1px rgba(0,0,0,.34),12px 24px 36px -6px rgba(0,0,0,.45);
+  --tranche-creme:inset 1px 1px 0 rgba(255,255,255,.75),inset -1px -1.5px 0 rgba(122,104,78,.30);
+  --tranche-noire:inset 1px 1px 0 rgba(255,255,255,.13),inset -1px -1.5px 0 rgba(0,0,0,.55)}
+/* cartes classiques : crème sur fond sombre, noir sur fond clair */
+html body :is(.fiche,.rc,.of,.ck,.cz-c).fiche:not(.rare),html body [data-dark] .rc:not(.rare){background:var(--mat-creme),#F0E9DC!important;background-blend-mode:normal!important;box-shadow:var(--tranche-creme),var(--ombre-sombre)!important}
+html body .sec-pap .fiche:not(.rare),html body section:not([data-dark]):not(.sec) .rc:not(.rare),html body section.sec:not([data-dark]):not(.sec-noir) .rc:not(.rare){background:var(--mat-noir),#191716!important;background-blend-mode:normal!important;box-shadow:var(--tranche-noire),var(--ombre-claire)!important}
+/* cartes rares : fond noir partout */
+html body .rare.rare.rare,html body :is(section:not([data-dark]),.sec-pap,.sec-noir) .rare.rare.rare{background:var(--mat-noir),#191716!important;background-blend-mode:normal!important;color:#F4EBDD!important}
+html body .rare :is(.lab,.lab-d) *,html body :is(section,.sec-pap,.sec-noir) .rare :is(.lab,.lab-d) *{color:#F4EBDD!important}
+html body .rare.rare.rare{box-shadow:var(--ombre-sombre)!important}
+html body :is(.sec-pap,section:not([data-dark]):not(.sec-noir)) .rare.rare.rare{box-shadow:var(--ombre-claire)!important}
+html body .metal>.reflet{padding:0;background:none!important;box-shadow:none;-webkit-mask:none;mask:none;opacity:1}
+.reflet>canvas{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+/* carte rare laquée de bord à bord : la photo semble imprimée sur du métal (le film éclaire ses tons clairs et laisse les noirs profonds), le bandeau est en laque noire.
+   Les textes restent au-dessus de la lumière. */
+html body .metal.rare::before,html body .metal.rare::after{content:none}
+html body .metal.rare.rare.rare,html body :is(section:not([data-dark]),.sec-pap,.sec-noir) .metal.rare.rare.rare{background:#121011!important}
+html body .metal.rare :is(.lab,.lab-d){z-index:6}
+.film,.laque{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;z-index:3}
+.film{mix-blend-mode:color-dodge}.laque{mix-blend-mode:screen}
+/* carte de contact : une carte classique, en carton crème mat */
+html body .cc-f,html body .cc-d{background:var(--mat-creme),#F0E9DC;background-blend-mode:normal;box-shadow:var(--tranche-creme),var(--ombre-sombre)}
+html body .cc-w{background:var(--mat-noir),#191716;background-blend-mode:normal}
+html body [data-dark] .grp>.of.of.of:not(.rare),html body [data-dark] .ck.ck.ck:not(.rare){background:var(--mat-creme),#F0E9DC!important;background-blend-mode:normal!important;box-shadow:var(--tranche-creme),var(--ombre-sombre)!important}
