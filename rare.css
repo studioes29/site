@@ -47,6 +47,8 @@ html body .metal.rare::before,html body .metal.rare::after{content:none}
 html body .metal.rare.rare.rare,html body :is(section:not([data-dark]),.sec-pap,.sec-noir) .metal.rare.rare.rare{background:#121011!important}
 html body .metal.rare :is(.lab,.lab-d){z-index:6}
 .film,.laque{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;z-index:3}
+/* les formules mettent leurs enfants en position relative : sans cette ligne, les deux couches s'empilent et la carte double de hauteur */
+html body .metal>:is(.film,.laque){position:absolute}
 .film{mix-blend-mode:color-dodge}.laque{mix-blend-mode:screen}
 /* carte de contact : une carte classique, en carton crème mat */
 html body .cc-f,html body .cc-d{background:var(--mat-creme),#F0E9DC;background-blend-mode:normal;box-shadow:var(--tranche-creme),var(--ombre-sombre)}

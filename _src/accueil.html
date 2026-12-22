@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--TETE-->
-<link rel="stylesheet" href="/rare.css?v=10"><link rel="stylesheet" href="/carte.css?v=8">
+<link rel="stylesheet" href="/rare.css?v=11"><link rel="stylesheet" href="/carte.css?v=8">
 <style>
 /* Plan : page noire ; la bannière est une carte beige texturée, arrondie et décollée des bords, qui porte le logo et le menu ; « Studio ES » défile en grand au milieu ; des objets de papier sont posés derrière et devant lui ; en bas, l'accroche à gauche, la présentation à droite, et l'appel à l'action dans un onglet noir découpé dans le coin. Le menu est une seconde carte qui descend par-dessus. Lavande pour Fill seul. */
 :root{--noir:#141414;--beige:#F7F4EC;--papier:#F1EBDF;--lav:#B9A6F5;--e:cubic-bezier(.72,0,.18,1);--dx:cubic-bezier(.22,1,.36,1);--titre:"Bricolage Grotesque",system-ui,sans-serif;--texte:"Inter Tight",system-ui,sans-serif;--ital:"Urbanist","Inter Tight",sans-serif;
@@ -121,6 +121,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 /* projets : les mêmes cartes à collectionner, plus grandes, sur fond sombre ; on en voit trois et la suivante dépasse */
 .rangee.grande{display:block;overflow:hidden;container-type:inline-size;touch-action:pan-y;scroll-snap-type:none;cursor:grab}
 .rangee.grande.tire{cursor:grabbing}
+/* au doigt : la rangée défile nativement, comme celle du savoir-faire */
+.rangee.natif .fiche{--rot:0deg}
 .piste{display:flex;gap:var(--g);width:max-content;will-change:transform}
 .rangee.tout{overflow:visible}.rangee.tout .piste{transform:none!important;flex-wrap:wrap;width:auto;row-gap:var(--g)}.rangee.tout .fiche[aria-hidden]{display:none}.tete.tout .fle{display:none}
 button.bouton{font:inherit;cursor:pointer}
@@ -152,7 +154,7 @@ button.bouton{font:inherit;cursor:pointer}
 @media (hover:hover){.bouton:hover{background:var(--noir);color:var(--lav)}.bouton:hover svg{transform:translate(3px,-3px)}}
 .ecrans{position:relative;aspect-ratio:1.45}
 .ecrans .site{position:absolute;left:0;top:4%;width:84%;border-radius:12px;box-shadow:0 2px 3px rgba(40,20,80,.18),0 30px 50px -26px rgba(40,20,80,.55);rotate:-1.5deg}
-.ecrans .mob{position:absolute;right:2%;bottom:-3%;width:24%;border-radius:22px;border:6px solid #111;box-shadow:0 2px 3px rgba(40,20,80,.2),0 30px 40px -20px rgba(40,20,80,.6);rotate:3deg}
+.ecrans .mob{position:absolute;right:2%;bottom:-3%;width:24%;rotate:3deg;filter:drop-shadow(0 2px 2px rgba(40,20,80,.28)) drop-shadow(0 18px 18px rgba(40,20,80,.34))}.ecrans .mob img{display:block;width:100%;height:auto}
 
 /* le studio : un texte qui s'allume mot à mot au défilement */
 .manif{margin:0;max-width:22em;font-family:var(--titre);font-weight:700;font-size:clamp(30px,3.6vw,58px);letter-spacing:-.035em;line-height:1.08}
@@ -361,8 +363,8 @@ html.menu-ouvert .panneau{position:absolute;top:calc(var(--menu-y,0px) + var(--m
 
 <section class="sec sec-lav" id="fill">
   <div class="fill-g">
-    <div><svg class="logo" viewBox="0 0 1376 720" role="img" aria-label="Fill"><g fill="#1A1A1A"><path d="M100 700V262C100 158 168 90 274 90H300V214H282C246 214 224 236 224 274V700Z"/><rect x="18" y="330" width="282" height="104" rx="8"/><rect x="360" y="330" width="124" height="370" rx="8"/><circle cx="422" cy="178" r="72"/></g><g fill="none" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"><path stroke="#F8F5F2" d="M560 655C590 540 672 260 732 144C762 74 854 59 860 120C866 234 800 400 660 570C630 620 640 668 710 664C750 662 763 640 788 600"/><path stroke="#FF8A6B" d="M788 600C818 540 900 260 960 144C990 74 1082 59 1088 120C1094 234 1028 400 888 570C858 620 868 668 938 664C1038 660 1088 615 1188 612C1258 610 1288 600 1318 575"/></g></svg><h2 class="t2" data-t><span>Et après le projet ?</span><span class="it">Fill prend la suite, au mois</span></h2><p class="txt" data-rv>Affiches, publications, actualités, lettre : la communication courante, tenue chaque mois à prix fixe.</p><a class="bouton" href="https://fill.studioes.fr" data-rv>Découvrir Fill<svg viewBox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a></div>
-    <div class="ecrans" data-rv><img class="site mp flou" src="/accueil/f_site.webp?v=2" alt="L'accueil du site de Fill : les créations pendent à un fil lavande" loading="lazy"><img class="mob mp flou" src="/accueil/f_mobile.webp?v=2" alt="L'accueil du site de Fill sur mobile" loading="lazy"></div>
+    <div><svg class="logo" viewBox="0 0 1376 720" role="img" aria-label="Fill"><g fill="#1A1A1A"><path d="M100 700V262C100 158 168 90 274 90H300V214H282C246 214 224 236 224 274V700Z"/><rect x="18" y="330" width="282" height="104" rx="8"/><rect x="360" y="330" width="124" height="370" rx="8"/><circle cx="422" cy="178" r="72"/></g><g fill="none" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"><path stroke="#7052B3" d="M560 655C590 540 672 260 732 144C762 74 854 59 860 120C866 234 800 400 660 570C630 620 640 668 710 664C750 662 763 640 788 600"/><path stroke="#FF8A6B" d="M788 600C818 540 900 260 960 144C990 74 1082 59 1088 120C1094 234 1028 400 888 570C858 620 868 668 938 664C1038 660 1088 615 1188 612C1258 610 1288 600 1318 575"/></g></svg><h2 class="t2" data-t><span>Et après le projet ?</span><span class="it">Fill prend la suite, au mois</span></h2><p class="txt" data-rv>Affiches, publications, actualités, lettre : la communication courante, tenue chaque mois à prix fixe.</p><a class="bouton" href="https://fill.studioes.fr" data-rv>Découvrir Fill<svg viewBox="0 0 16 16"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a></div>
+    <div class="ecrans" data-rv><img class="site mp flou" src="/accueil/f_site.webp?v=2" alt="L'accueil du site de Fill : les créations pendent à un fil lavande" loading="lazy"><span class="mob"><img class="mp flou" src="/accueil/f_tel.webp?v=1" width="700" height="1453" alt="L'accueil du site de Fill sur un téléphone" loading="lazy"></span></div>
   </div>
 </section>
 
@@ -810,8 +812,13 @@ html.menu-ouvert .panneau{position:absolute;top:calc(var(--menu-y,0px) + var(--m
   ecs.forEach(c => { decoupe(c); ro.observe(c); });
 
   // projets : la rangée défile seule, doucement, de droite à gauche, en boucle ; elle s'arrête au survol, se tire au doigt ou à la souris
-  const rgG = $('.rangee.grande');
-  if (rgG) {
+  const rgG = $('.rangee.grande'), doigt = matchMedia('(hover: none)').matches;
+  if (rgG && doigt) {  // écran tactile : défilement natif avec élan et calage, sans mouvement automatique qui gênerait le pouce
+    rgG.classList.remove('grande'); rgG.classList.add('natif');
+    const cs = [...rgG.children]; cs.forEach(c => c.style.transitionDelay = '');
+    $$('.fle').forEach(b => b.addEventListener('click', () => rgG.scrollBy({ left: +b.dataset.sens * (cs[1].offsetLeft - cs[0].offsetLeft), behavior: calme ? 'auto' : 'smooth' })));
+    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); cs.forEach(c => { c.classList.add('vu'); c.querySelectorAll('img.flou').forEach(i => { i.loading = 'eager'; i.classList.remove('flou'); i.dataset.net = '1'; }); }); }, { threshold: .15 }).observe(rgG);
+  } else if (rgG) {
     const piste = document.createElement('div'); piste.className = 'piste';
     const orig = [...rgG.children]; orig.forEach(c => piste.appendChild(c)); rgG.appendChild(piste);
     orig.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; k.removeAttribute('data-rv'); k.classList.add('vu'); k.style.transitionDelay = ''; k.querySelectorAll('img').forEach(i => { i.classList.remove('flou'); i.loading = 'eager'; }); piste.appendChild(k); decoupe(k); ro.observe(k); });
@@ -857,7 +864,7 @@ html.menu-ouvert .panneau{position:absolute;top:calc(var(--menu-y,0px) + var(--m
     if (ouvre) { q.classList.add('ouvert'); b.setAttribute('aria-expanded', 'true'); }
   }));
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('vu'); io.unobserve(e.target); if (e.target.style.transitionDelay) setTimeout(() => e.target.style.transitionDelay = '', 1700); e.target.querySelectorAll('[data-n]').forEach(b => setTimeout(() => compte(b), 250)); }), { threshold: .2 });
-  $$('[data-rv], [data-t]').forEach(el => calme ? el.classList.add('vu') : el.closest('.piste') || io.observe(el));
+  $$('[data-rv], [data-t]').forEach(el => calme ? el.classList.add('vu') : el.closest('.piste, .natif') || io.observe(el));
   const mps = $$('.mp');
   // filet de sécurité : toute photo visible finit nette, même si l'observateur ne l'a pas vue entrer (rangées déplacées, retour arrière)
   setInterval(() => document.querySelectorAll('img.flou').forEach(im => { const r = im.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) { im.classList.remove('flou'); im.dataset.net = '1'; } }), 900);
@@ -903,6 +910,6 @@ html.menu-ouvert .panneau{position:absolute;top:calc(var(--menu-y,0px) + var(--m
   if (location.hash === '#mentions') setTimeout(() => ouvreF('#fLeg'), 600);
 })();
 </script>
-<script src="/rare.js?v=9" defer></script><script src="/carte.js?v=4" defer></script><script src="/mesure.js?v=2" defer></script>
+<script src="/rare.js?v=10" defer></script><script src="/carte.js?v=4" defer></script><script src="/mesure.js?v=2" defer></script>
 </body>
 </html>

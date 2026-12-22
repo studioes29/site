@@ -1,6 +1,6 @@
 /* Cartes rares : la carte oscille doucement, comme tenue en main sous une lampe, et le reflet glisse dessus selon son inclinaison.
    À la souris, c'est le pointeur qui incline la carte. Sur mobile, le doigt posé sur la carte la fait pivoter (même pendant le défilement),
-   le défilement de la page déplace la lumière, et l'inclinaison du téléphone aussi quand le navigateur la donne sans autorisation.
+   le défilement de la page déplace la lumière. Aucun capteur de mouvement : le site ne demande jamais d'autorisation.
    Les cartes ajoutées plus tard (rangées redessinées) sont prises en compte. */
 /* Métal nacré : un seul contexte WebGL hors écran dessine tour à tour le cadre de chaque carte visible, puis le recopie dans son canevas.
    Le métal est lisse mais jamais parfaitement plan (ondulation très légère), chanfreiné sur ses deux bords ; il reflète un studio aux teintes ivoire, rose, lilas et or. */
@@ -78,22 +78,6 @@ void main(){vec2 p=vec2(gl_FragCoord.x,S.y*D-gl_FragCoord.y)/D-S*.5;vec2 w=vec2(
   const cherche = () => { document.querySelectorAll('.rare').forEach(prends); C.forEach((c, el) => { if (!el.isConnected) { C.delete(el); if (io) io.unobserve(el); } }); };
   cherche(); new MutationObserver(cherche).observe(document.body, { childList: true, subtree: true });
   if (calme) return;
-  // inclinaison du téléphone (Android et autres navigateurs qui la donnent sans demander) : écart par rapport à la tenue de départ
-  let G = null, g0 = null;
-  const ecoute = () => addEventListener('deviceorientation', e => { if (e.gamma == null) return; if (!g0) g0 = { a: e.gamma, b: e.beta }; g0.a += (e.gamma - g0.a) * .004; g0.b += (e.beta - g0.b) * .004;
-      G = { a: Math.max(-1, Math.min(1, (e.gamma - g0.a) / 18)), b: Math.max(-1, Math.min(1, (e.beta - g0.b) / 18)) }; });
-  if ('DeviceOrientationEvent' in window) {
-    if (typeof DeviceOrientationEvent.requestPermission !== 'function') ecoute();
-    else if (C.size) {
-      // iPhone : Safari exige l'accord du visiteur, demandé au premier toucher de la page (une fois par visite ; un refus n'est pas redemandé)
-      let st = ''; try { st = sessionStorage.getItem('rare-gyro') || ''; } catch (e) {}
-      if (st !== 'non') {
-        const demande = () => { removeEventListener('click', demande, true);
-          DeviceOrientationEvent.requestPermission().then(r => { try { sessionStorage.setItem('rare-gyro', r === 'granted' ? 'ok' : 'non'); } catch (e) {} if (r === 'granted') ecoute(); }).catch(() => {}); };
-        addEventListener('click', demande, true);
-      }
-    }
-  }
   const tactile = matchMedia('(hover: none)').matches;
   let img = 0;
   const pas = now => { img++; const peint = !tactile || img % 2;  // téléphone : le métal est redessiné une image sur deux
@@ -108,7 +92,6 @@ void main(){vec2 p=vec2(gl_FragCoord.x,S.y*D-gl_FragCoord.y)/D-S*.5;vec2 w=vec2(
       if (tactile) {  // sur mobile, la place de la carte à l'écran pèse : faire défiler la page ou la rangée déplace la lumière
         const r = el.getBoundingClientRect(), py = ((r.top + r.height / 2) / H - .5) * 2, px = ((r.left + r.width / 2) / W - .5) * 2;
         ca = ca * .45 + px * .7; cb = cb * .45 - py * .85;
-        if (G) { ca = ca * .5 + G.a; cb = cb * .5 + G.b; }
       }
       if (c.p) { ca = (c.p.x - .5) * 2; cb = (c.p.y - .5) * 2; }
       ca = Math.max(-1.2, Math.min(1.2, ca)); cb = Math.max(-1.2, Math.min(1.2, cb));
