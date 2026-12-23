@@ -68,6 +68,17 @@ MOTION = {'pierceval-tattoo': {
     'Le site': [('nav', 'site', 'Le site : le menu de l’agenda, le filtre par style, la page d’un concert puis le panier de la billetterie'),
                 ('tel', 'site-m', 'Le site sur téléphone : accueil, menu, agenda, concert et réservation')],
  },
+ 'plateforme-interne': {
+    'À quoi': [('pair', ('m-papiers', 'Un bureau couvert de papiers : mail annoté, devis, liste, post-its, tickets'), ('=m-jour', 'L’application Pli : la première chose à faire, puis la suite'))],
+    'Le programme': [('nav', 'ordi', 'L’application sur ordinateur : le message relu et envoyé, puis les clients, les comptes et la veille'), ('tel', 'jour', 'Le même programme sur téléphone')],
+    'Les relances': [('pair', ('m-devis', 'Un devis de 7 800 €, annoté au stylo rouge : relancer'), ('m-relance', 'La relance déjà écrite, relue, puis envoyée'))],
+    'Les chantiers': [('pair', ('m-lea', 'Un post-it rose : acompte Léa, reçu ? 3 420'), ('m-acompte', 'Le chantier de Léa avance d’une étape quand l’acompte arrive'))],
+    'Les devis': [('pair', ('m-nadia', 'Un mail annoté à chiffrer, sous un post-it : rappeler Nadia'), ('m-devis', 'Une ligne ajoutée au devis, le total recalculé, l’envoi puis la signature'))],
+    'L’argent': [('pair', ('m-compte', 'Une addition posée sur une enveloppe, entre deux tickets de caisse'), ('=m-argent', 'Ce qui est rentré dans le mois, les six derniers mois et ce qui reste à encaisser'))],
+    'Le reste': [('pair', ('m-rangee', 'Un post-it : penser à la facture, au rappel de visite, à l’avis'), ('=m-seul', 'La liste de ce que l’application a envoyé seule, avec l’heure'))],
+    'La marque': [('plan', 'logo', 'Une bande de papier se plie trois fois et forme le logo Pli, sur crème, sur encre puis sur rouge'), ('plan', 'typo', 'Les mots de l’application en Besley, puis en Libre Franklin'), ('plan', 'couleurs', 'Les six couleurs de la marque se déplient en accordéon')],
+    'L’interface': [('plan', 'interface', 'Les éléments de l’application en gros plan : la carte du jour, le parcours d’un chantier, les comptes, la signature, puis tous les écrans'), ('plan', 'liste', 'Une tâche terminée quitte la liste, la suivante prend sa place'), ('plan', 'icones', 'La barre de navigation et ses cinq icônes')],
+ },
  'flouz': {
     'Un point': [('tel', 'tableau', 'Le tableau de bord : les budgets se remplissent, puis la courbe change selon la catégorie choisie')],
     'Le budget': [('tel', 'budget', 'Le budget du mois, puis le budget inversé : le revenu et l’épargne saisis, la répartition se recalcule')],
@@ -100,6 +111,7 @@ MOTION = {'pierceval-tattoo': {
     'La méthode': [('nav', 'fonct', 'Une demande racontée en quatre messages, les étapes pour démarrer, puis le calendrier des trois mois à venir')],
 }}
 
+NOM_AV = {'plateforme-interne': 'Pli'}
 def _film(i, n, t, titre, se, ps, fl):
     slug = fl[0][3]
     def v(k, nom, alt):
@@ -110,9 +122,14 @@ def _film(i, n, t, titre, se, ps, fl):
     if nav: m += '<div class="cs-nav"><span class="cs-bar"><i></i><i></i><i></i></span><div class="cs-ec">%s</div></div>' % v(*nav[0][:3])
     if tel: m += '<div class="cs-tel"><div class="cs-ec">%s</div></div>' % v(*tel[0][:3])
     for c in [x for x in fl if x[0] == 'plan']: m += '<div class="cs-plan">%s</div>' % v(*c[:3])
+    for c in [x for x in fl if x[0] == 'pair']:  # le papier d'un côté, l'écran qui le remplace de l'autre, toujours nommés
+        im = lambda d, k, a: '<img src="/projets/%s/%s/%s.webp" alt="%s" loading="lazy" decoding="async">' % (slug, d, k, a)
+        (p, pa), (q, qa) = c[1], c[2]
+        m += '<figure class="cs-pr">%s<figcaption>Avant</figcaption></figure><figure class="cs-pr ap">%s<figcaption>Avec %s</figcaption></figure>' % (
+            im('img', p, pa), im('mo', q[1:], qa) if q[0] == '=' else v(None, q, qa), NOM_AV[slug])
     clip = [x for x in fl if x[0] == 'clip']
     for c in clip: m += '<div class="cs-clip">%s</div>' % v(*c[:3])
-    k = 'v-plan' if any(x[0] == 'plan' for x in fl) else 'v-clip' if clip else ('v-duo' if nav and tel else ('v-nav' if nav else 'v-tel'))
+    k = 'v-pair' if any(x[0] == 'pair' for x in fl) else 'v-plan' if any(x[0] == 'plan' for x in fl) else 'v-clip' if clip else ('v-duo' if nav and tel else ('v-nav' if nav else 'v-tel'))
     x = i / (n - 1) if n > 1 else 0
     return ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span>'
             '<div class="cs-fi cs-vi%s"><div class="cs-tx"><h2 class="d" id="c%d" style="--l:%d">%s%s</h2>%s</div><div class="cs-vt %s">%s</div></div></section>') % (
@@ -151,40 +168,6 @@ def _pile(chs, t0):
             ('<ul class="cs-li">%s</ul>' % ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li) if li else ''))
     return '<div class="cs-pile" style="--n:%d">%s</div>' % (n, h)
 
-# Pli : une matinée d'atelier. À chaque heure, le papier qui traînait sur la table et l'écran qui le règle, bord à bord dans la feuille.
-# (photo, alternative, traits de crayon qui barrent le papier une fois réglé [viewBox 1040 × 1400], film, alternative)
-MATINEE = {
- 'La marque': ('MARQUE',),
- '8 h 04': ('m-carnet', 'La même liste de choses à faire, recopiée deux fois sur une page de cahier', ['M236 1064C420 860 640 560 872 262'], 'm-jour', 'Le programme du jour : la relance à faire maintenant, puis quatre choses à suivre et ce qui est parti tout seul'),
- '8 h 05': ('m-devis', 'Un devis de 7 800 €, annoté au stylo rouge : relancer', ['bM590 566C690 520 820 520 944 478', 'bM612 588C720 552 830 540 930 512'], 'm-relance', 'La relance déjà écrite, relue, envoyée d’un appui long, puis pliée'),
- '8 h 21': ('m-lea', 'Un post-it rose : acompte Léa, reçu ? 3 420', ['M556 806l54 66c30-76 74-138 142-196'], 'm-acompte', 'Le projet de Léa avance d’une étape quand l’acompte arrive'),
- '8 h 26': ('m-nadia', 'Le mail de Nadia, annoté à chiffrer, sous un post-it : rappeler Nadia', ['M548 356C660 300 800 210 908 122', 'bM404 1016C500 984 650 960 760 900'], 'm-devis', 'Une ligne ajoutée au devis, le total recalculé, l’envoi puis la signature'),
- '8 h 31': ('m-compte', 'Une addition posée au dos d’une enveloppe, entre deux tickets de caisse', ['M150 960C290 920 460 880 616 806'], 'm-argent', 'Ce qui est rentré dans le mois, les six derniers mois et ce qui reste à encaisser'),
- '8 h 33': ('m-avis', 'Une annonce découpée, la date limite entourée : trop tard ?', ['bM496 962C610 900 730 936 866 862'], 'm-veille', 'Deux annonces trouvées pendant la nuit, la première gardée d’un geste'),
- '8 h 35': ('m-table', 'La table dégagée : il ne reste que le pli rouge et le crayon', [], 'm-seul', 'La liste de ce que l’outil a envoyé seul dans la journée, avec l’heure'),
-}
-_PI = '/projets/plateforme-interne/'
-def _vid(nom, alt):
-    return ('<video muted loop playsinline preload="none" poster="%smo/%s.webp" aria-label="%s" data-mo><source src="%smo/%s.mp4" type="video/mp4"></video>') % (_PI, nom, alt, _PI, nom)
-_PLANCHE = ('<div class="ma-pl"><div class="ma-t1"><b>8&#8239;240&nbsp;€</b><span>Besley, les titres</span></div>'
-            '<div class="ma-t2"><b>Relancer Paul Marchand</b><span>Libre Franklin, les textes</span></div>'
-            '<ul class="ma-co">%s</ul></div>') % ''.join('<li style="--c:%s;--t:%s">%s</li>' % x for x in (
-            ('#1C2354', '#FBF6EB', 'Encre'), ('#FBF6EB', '#1C2354', 'Crème'), ('#E4452A', '#FBF6EB', 'Rouge'), ('#F8B9C9', '#1C2354', 'Rose'), ('#FFCB45', '#1C2354', 'Jaune'), ('#A9CBE8', '#1C2354', 'Bleu')))
-def _matinee(chs, t0):
-    n = len(chs); h = ''
-    for i, (titre, se, ps, _, _) in enumerate(chs):
-        t = ['u-papier', 'u-noir'][(i + t0) % 2]; m = MATINEE[titre.replace('\u00a0', ' ')]
-        tx = '<div class="cs-tx"><h2 class="d" id="c%d" style="--l:9">%s<span class="it">%s</span></h2>%s</div>' % (i + 1, titre, se, ''.join('<p>%s</p>' % p for p in ps))
-        if m[0] == 'MARQUE':
-            c = ' marque'; v = '<div class="ma-fi">%s</div>' % _vid('m-marque', 'Une bande de papier rouge se plie trois fois et forme le p de Pli'); fin = _PLANCHE
-        else:
-            c = ' inv' if i % 2 == 0 else ''; fin = ''
-            tr = '<svg viewBox="0 0 1040 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">%s</svg>' % ''.join('<path%s pathLength="1" d="%s" style="--i:%d"/>' % (' class="b"' if p[0] == 'b' else '', p.lstrip('b'), k) for k, p in enumerate(m[2])) if m[2] else ''
-            v = '<figure class="ma-ph"><img src="%simg/%s.webp" alt="%s" width="1040" height="1400" loading="lazy" decoding="async">%s</figure><div class="ma-ec">%s</div>' % (_PI, m[0], m[1], tr, _vid(m[3], m[4]))
-        h += ('<section class="cs-f ma %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span><div class="ma-g%s">%s%s</div>%s</section>') % (
-            t, ' data-dark' if t == 'u-noir' else '', i, i / (n - 1), i % 3, i + 1, titre, c, tx, v, fin)
-    return '<div class="cs-pile" style="--n:%d">%s</div>' % (n, h)
-
 def etude(slug):
     d = _lit(slug); rub, contact_t, g = _RUB.get(d['rub'], _RUB['culture'])
     bref = dict(d['bref']); ctx = bref.get('Contexte', ''); nb = bref.get('Supports produits', '')
@@ -207,7 +190,7 @@ def etude(slug):
          '<span class="lab-d"><small>%s</small><em>%s</em></span></div></div>%s</section>') % (
         d['rub'], rub, d['cover'][0], d['cover'][1], d['nom'], d['se'], k[1] if len(k) > 1 else rub, k[0] if k else '', '' if seul else ctx_h)
     if seul: h += '<section class="sec feuille cs-ct u-papier" aria-label="Le projet en bref">%s</section>' % ctx_h
-    if n: h += (_matinee if slug == 'plateforme-interne' else _pile)(d['ch'], 0 if C[0] == 'u-papier' else 1)
+    if n: h += _pile(d['ch'], 0 if C[0] == 'u-papier' else 1)
     T = C[n:]
     j = 0
     if d['sup']:

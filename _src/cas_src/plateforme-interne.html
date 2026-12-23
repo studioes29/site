@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://app.cal.com https://cdnjs.cloudflare.com https://dossiers.studioes.fr 'sha256-MKyiX7dJAQL//cdbnhV0+/tWuC1gRKy4CcD8qd0WHM4=' 'sha256-NIH3hAUg/TtuiUPcqOfeVwSiLSdpR2wE8VcqsYL1t4Y=' 'sha256-oxCgMCbGWWokbPXyOSFzUlbEOfEc4juqADwbkbFuauo=' 'sha256-VU1nt0VwYDoakruMCiad/njuTYB9t/aYwNn0wvxNF88=' 'sha256-LFhRJMfkjiv6pLZ3kcUa0V7nYZauerREH/mt/dy4Huw=' 'sha256-4b36IFImoavdhx6sXVGZOQJjGuqYkvTt7V6ADMT8bh8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://studioes.goatcounter.com; font-src 'self'; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co https://dossiers.studioes.fr https://studioes.goatcounter.com https://app.cal.com https://cal.com; frame-src 'self' https://app.cal.com https://cal.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pli, outil de gestion sur mesure · Studio ES</title>
-<meta name="description" content="Pli, un outil de gestion sur mesure : le programme du jour, les relances, les devis signés en ligne et les encaissements, sur ordinateur et sur téléphone. Conception et développement par Studio ES.">
+<meta name="description" content="Pli est une application pour les artisans et les petites équipes : clients, devis, relances et paiements au même endroit, sur téléphone et ordinateur. Conçue et développée par Studio ES.">
 <link rel="canonical" href="https://studioes.fr/projets/plateforme-interne/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#F4F2ED">
@@ -15,12 +15,12 @@
 <meta property="og:site_name" content="Studio ES">
 <meta property="og:url" content="https://studioes.fr/projets/plateforme-interne/">
 <meta property="og:title" content="Pli, outil de gestion sur mesure · Studio ES">
-<meta property="og:description" content="Une matinée dans un atelier de menuiserie : ce qui s’empilait sur la table se règle depuis un seul outil. Identité, interface et développement.">
+<meta property="og:description" content="Clients, devis, relances et paiements au même endroit, sur téléphone et ordinateur.">
 <meta property="og:image" content="https://studioes.fr/projets/plateforme-interne/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://studioes.fr/projets/plateforme-interne/#projet", "name": "Pli, outil de gestion sur mesure", "url": "https://studioes.fr/projets/plateforme-interne/", "inLanguage": "fr-FR", "image": "https://studioes.fr/projets/plateforme-interne/img/og.jpg", "creator": {"@id": "https://studioes.fr/#studio"}, "keywords": "application web, outil de gestion, identité, design d'interface, automatisations", "description": "Pli, un outil de gestion sur mesure : le programme du jour, les relances, les devis signés en ligne et les encaissements, sur ordinateur et sur téléphone. Conception et développement par Studio ES."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio ES", "item": "https://studioes.fr/"}, {"@type": "ListItem", "position": 2, "name": "Pli", "item": "https://studioes.fr/projets/plateforme-interne/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://studioes.fr/projets/plateforme-interne/#projet", "name": "Pli, outil de gestion sur mesure", "url": "https://studioes.fr/projets/plateforme-interne/", "inLanguage": "fr-FR", "image": "https://studioes.fr/projets/plateforme-interne/img/og.jpg", "creator": {"@id": "https://studioes.fr/#studio"}, "keywords": "application web, outil de gestion, identité, design d'interface, automatisations", "description": "Pli est une application pour les artisans et les petites équipes : clients, devis, relances et paiements au même endroit, sur téléphone et ordinateur. Conçue et développée par Studio ES."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio ES", "item": "https://studioes.fr/"}, {"@type": "ListItem", "position": 2, "name": "Pli", "item": "https://studioes.fr/projets/plateforme-interne/"}]}]}</script>
 <link rel="preload" href="/f/br.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/f/it.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -399,70 +399,78 @@ ul.liv.lr li{width:clamp(230px,24vw,290px)}
 <section class="fh w f-n" aria-labelledby="t" style="--pc:#14212B;--pc2:#9BC9C0">
   <div class="tx">
     <p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/outils/">Outils</a></p>
-    <h1 class="d" id="t">Pli<span class="se">Toute une activité, sur un seul écran.</span></h1>
+    <h1 class="d" id="t">Pli<span class="se">Vos clients, vos devis, vos paiements, au même endroit</span></h1>
     <div class="k"><span>Application web</span><span>Outil de gestion</span></div>
     <dl class="meta">
-      <div><dt>Intervention</dt><dd>Conception, identité, design d’interface, développement, automatisations</dd></div>
-      <div><dt>Discipline</dt><dd>Conception produit</dd></div>
+      <div><dt>Pour qui</dt><dd>Artisans, indépendants, petites équipes</dd></div>
+      <div><dt>Intervention</dt><dd>Nom, identité, design d’interface, développement, envois automatiques</dd></div>
+      <div><dt>Discipline</dt><dd>Direction artistique, conception produit</dd></div>
+      <div><dt>Supports</dt><dd>Téléphone et ordinateur, rien à installer</dd></div>
     </dl>
   </div>
   <div class="cd" data-r>
-    <div class="chip"><div class="win"><img src="img/cover.webp" srcset="img/cover-800.webp 800w, img/cover.webp 1400w" sizes="(max-width: 860px) 100vw, 60vw" width="1400" height="980" fetchpriority="high" alt="Une table au petit matin, couverte de post-its, de devis annotés et de tickets, avec un pli rouge au centre"></div><div class="lab"><b>Pli</b><span>Application web</span><small>Outil de gestion</small></div></div>
+    <div class="chip"><div class="win"><img src="img/cover.webp" srcset="img/cover-800.webp 800w, img/cover.webp 1400w" sizes="(max-width: 860px) 100vw, 60vw" width="1400" height="980" fetchpriority="high" alt="L’application Pli sur ordinateur et sur téléphone, ouverte sur la première chose à faire de la journée"></div><div class="lab"><b>Pli</b><span>Application web</span><small>Outil de gestion</small></div></div>
   </div>
 </section>
-<section class="bref f-p" aria-label="Le projet en bref"><div><dl><dt>Contexte</dt><dd>Des demandes par mail, par téléphone et par message, des devis dans un tableur, des relances de tête. Pli réunit tout au même endroit et dit par quoi commencer.</dd></dl></div><div><dl><dt>Le travail réalisé</dt><dd>Conception des parcours, design d’interface, développement de l’application et des tâches automatiques qui la tiennent à jour chaque jour.</dd></dl><p class="dis"><em style="--kc:#5B4EB0">Web</em></p></div><div><dl><dt>Supports produits</dt><dd class="nb">Ordinateur et téléphone</dd></dl></div></section>
+<section class="bref f-p" aria-label="Le projet en bref"><div><dl><dt>Contexte</dt><dd>Pli est une application de gestion. Elle réunit les clients, les devis, les chantiers et les paiements d’un atelier de menuiserie, et dit chaque matin par quoi commencer.</dd></dl></div><div><dl><dt>Le travail réalisé</dt><dd>Conception des parcours, design d’interface, développement de l’application et des tâches automatiques qui la tiennent à jour chaque jour.</dd></dl><p class="dis"><em style="--kc:#5B4EB0">Web</em></p></div><div><dl></dl></div></section>
 <div class="w">
 <section class="ch f-p" aria-labelledby="c1">
   <div class="tx" data-r>
-    <h2 class="d" id="c1">La marque <span class="se">des bandes de papier, pliées</span></h2>
-    <p>Des bandes de papier forment le nom : trois plis pour le p, un coin replié pour le point du i. Le même ruban sert ensuite dans l’outil, où il montre l’avancée de chaque projet.</p>
+    <h2 class="d" id="c1">À quoi ça sert <span class="se">tout ranger au même endroit</span></h2>
+    <p>Un devis noté sur une feuille, un rappel sur un <span style="white-space:nowrap">post-it</span>, un paiement à vérifier sur le compte : quand on travaille seul ou en petite équipe, le suivi des clients s’éparpille, et on finit par oublier. Pli est une application qui garde tout, prévient au bon moment et fait une partie du travail à votre place.</p>
   </div>
 </section>
 <section class="ch f-p" aria-labelledby="c2">
   <div class="tx" data-r>
-    <h2 class="d" id="c2">8 h 04 <span class="se">par quoi commencer</span></h2>
-    <p>Claire est menuisière. La liste qu’elle recopiait chaque matin est déjà triée : une chose à faire maintenant, puis la suite, dans l’ordre.</p>
+    <h2 class="d" id="c2">Le programme <span class="se">Par quoi commencer ce matin&nbsp;?</span></h2>
+    <p>Pli regarde les devis, les paiements et les <span style="white-space:nowrap">rendez-vous</span>, puis affiche la première chose à faire et la suite, dans l’ordre. Plus besoin de recopier sa liste chaque matin.</p>
   </div>
 </section>
 <section class="ch f-p" aria-labelledby="c3">
   <div class="tx" data-r>
-    <h2 class="d" id="c3">8 h 05 <span class="se">la relance est écrite</span></h2>
-    <p>Le devis de l’escalier attend une réponse depuis neuf jours. Le message est prêt, avec une date à proposer. Elle le relit, maintient le bouton, il part.</p>
+    <h2 class="d" id="c3">Les relances <span class="se">Qui n’a pas répondu&nbsp;?</span></h2>
+    <p>Un devis attend une réponse depuis neuf jours : Pli le signale et prépare le message. On relit, on envoie. Sans réponse, un rappel part tout seul.</p>
   </div>
 </section>
 <section class="ch f-p" aria-labelledby="c4">
   <div class="tx" data-r>
-    <h2 class="d" id="c4">8 h 21 <span class="se">l’acompte est arrivé</span></h2>
-    <p>Le virement de Léa est reconnu et rattaché à sa cuisine. Le projet avance d’une étape et la prochaine chose à faire s’affiche : commander le chêne.</p>
+    <h2 class="d" id="c4">Les chantiers <span class="se">Où en est-on avec Léa&nbsp;?</span></h2>
+    <p>Chaque chantier avance d’étape en étape, du premier contact à l’avis. Quand l’acompte arrive sur le compte, Pli le reconnaît et indique la suite : commander le bois.</p>
   </div>
 </section>
 <section class="ch f-p" aria-labelledby="c5">
   <div class="tx" data-r>
-    <h2 class="d" id="c5">8 h 26 <span class="se">le devis est signé</span></h2>
-    <p>L’éclairage s’ajoute depuis la grille de prix, le total et l’acompte suivent. Nadia reçoit le lien et signe en ligne.</p>
+    <h2 class="d" id="c5">Les devis <span class="se">Le client est-il d’accord&nbsp;?</span></h2>
+    <p>Les lignes viennent de la liste de prix, le total et l’acompte se calculent. Le client reçoit un lien et signe depuis son téléphone.</p>
   </div>
 </section>
 <section class="ch f-p" aria-labelledby="c6">
   <div class="tx" data-r>
-    <h2 class="d" id="c6">8 h 31 <span class="se">les comptes sont faits</span></h2>
-    <p>Ce qui est rentré dans le mois, relevé depuis la banque, et ce qui reste à encaisser, avec un nom en face de chaque montant.</p>
+    <h2 class="d" id="c6">L’argent <span class="se">Combien est rentré ce mois-ci&nbsp;?</span></h2>
+    <p>Pli lit le compte bancaire : ce qui est rentré dans le mois, qui doit encore payer, et combien. Rien à recopier, rien à additionner.</p>
   </div>
 </section>
 <section class="ch f-p" aria-labelledby="c7">
   <div class="tx" data-r>
-    <h2 class="d" id="c7">8 h 33 <span class="se">l’annonce n’est pas passée</span></h2>
-    <p>Deux annonces trouvées pendant la nuit correspondent à l’atelier. Elle garde la première, le dossier se prépare.</p>
+    <h2 class="d" id="c7">Le reste <span class="se">Ce qui part tout seul</span></h2>
+    <p>Les factures, les rappels de visite et les demandes d’avis s’envoient sans y penser. Pli note l’heure à côté, pour savoir ce qui a été fait.</p>
   </div>
 </section>
 <section class="ch f-p" aria-labelledby="c8">
   <div class="tx" data-r>
-    <h2 class="d" id="c8">8 h 35 <span class="se">au travail</span></h2>
-    <p>La table est dégagée. Les factures, les rappels et les demandes d’avis partent seuls, avec l’heure à côté.</p>
+    <h2 class="d" id="c8">La marque <span class="se">du papier que l’on plie</span></h2>
+    <p>Une bande de papier pliée trois fois forme le nom. Deux typographies, l’une pour les titres et les montants, l’autre pour les textes, et six couleurs franches.</p>
+  </div>
+</section>
+<section class="ch f-p" aria-labelledby="c9">
+  <div class="tx" data-r>
+    <h2 class="d" id="c9">L’interface <span class="se">un geste, une réponse</span></h2>
+    <p>L’application reprend le pli de la marque. Le ruban montre l’avancée d’un chantier, une seule carte rouge dit quoi faire, et chaque geste a sa réponse à l’écran.</p>
   </div>
 </section>
 </div>
 <section class="cqd f-n f-s" aria-labelledby="cqd" style="padding-top:0"><div class="w"><h2 class="d" id="cqd" data-r>Les supports <span class="se">produits</span></h2></div>
-<div class="cqd-w" tabindex="0" role="region" aria-label="Livrables"><div class="mq" style="--ar:3/4"><figure><img src="img/d-maintenant.webp" alt="Aujourd’hui" loading="lazy" decoding="async"><figcaption><b>Aujourd’hui</b><span>Le programme et le message à envoyer, sur ordinateur</span></figcaption></figure><figure><img src="img/d-clients.webp" alt="Clients" loading="lazy" decoding="async"><figcaption><b>Clients</b><span>Tous les projets et leur étape</span></figcaption></figure><figure><img src="img/d-argent.webp" alt="Argent" loading="lazy" decoding="async"><figcaption><b>Argent</b><span>Les douze derniers mois</span></figcaption></figure><figure><img src="img/d-veille.webp" alt="Veille" loading="lazy" decoding="async"><figcaption><b>Veille</b><span>Les annonces et le dossier qui se prépare</span></figcaption></figure><figure><img src="img/logo.webp" alt="La marque" loading="lazy" decoding="async"><figcaption><b>La marque</b><span>Des bandes de papier, quatre plis</span></figcaption></figure></div></div></section>
+<div class="cqd-w" tabindex="0" role="region" aria-label="Livrables"><div class="mq" style="--ar:3/4"><figure><img src="img/d-maintenant.webp" alt="Aujourd’hui" loading="lazy" decoding="async"><figcaption><b>Aujourd’hui</b><span>Le programme et le message à envoyer, sur ordinateur</span></figcaption></figure><figure><img src="img/d-clients.webp" alt="Clients" loading="lazy" decoding="async"><figcaption><b>Clients</b><span>Tous les projets et leur étape</span></figcaption></figure><figure><img src="img/d-argent.webp" alt="Argent" loading="lazy" decoding="async"><figcaption><b>Argent</b><span>Les douze derniers mois</span></figcaption></figure><figure><img src="img/d-veille.webp" alt="Veille" loading="lazy" decoding="async"><figcaption><b>Veille</b><span>Les annonces et le dossier qui se prépare</span></figcaption></figure><figure><img src="mo/m-jour.webp" alt="Sur téléphone" loading="lazy" decoding="async"><figcaption><b>Sur téléphone</b><span>Le programme du jour, en déplacement</span></figcaption></figure></div></div></section>
 <section class="end w f-p" aria-labelledby="fin">
   <h2 class="d" id="fin" data-r>Un outil à imaginer&#8239;? <span class="se">Chiffré sous 48 heures</span></h2>
   <div class="bts" data-r>
