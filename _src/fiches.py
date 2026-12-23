@@ -1,7 +1,7 @@
 # ---------- Fiches projet : le gabarit unique (La Marelle d'abord, les autres suivent) ----------
 # Une fiche = une scène d'ouverture, le contexte, 3 à 5 rubriques, puis une planche de livrables. Rien d'autre.
 # Chaque rubrique prend un des quatre formats, tous dans le même cadre 16/10, donc toujours à la même hauteur :
-#   comparer : deux vues côte à côte, nommées      image  : une photo ou un détail à plat, plein cadre
+#   comparer : une carte, deux fenêtres nommées     image  : une photo ou un détail à plat, plein cadre
 #   signes   : couleur, caractères, détails de la charte             film   : le support en mouvement
 # Aucun rendu 3D : les mises en situation partent de vraies photos de mockups (_src/mockups/photo), les autres vues sont à plat.
 FICHES = {
@@ -166,7 +166,7 @@ FICHES = {
     'rub': 'sites', 'nom': 'Gros Temps', 'se': 'Une fenêtre, une chambre', 'cat': 'Auberge de bord de mer', 'quoi': 'Site internet et réservation',
     'couv': 'Un ordinateur portable ouvert sur le site de Gros Temps, dans une pièce rouge laine : la façade de l’auberge, de nuit, trois fenêtres allumées',
     'ctx': 'Cinq chambres et une table au bout d’un quai. Le site tient dans une image : la façade, telle qu’elle est ce soir. Une fenêtre allumée, c’est une chambre libre.',
-    'meta': [('Projet', 'Auberge imaginée par le studio'), ('Intervention', 'Identité, site, réservation'), ('Discipline', 'Direction artistique, 3D, développement'), ('Livrables', 'Identité, site internet, espace de l’aubergiste')],
+    'meta': [('Lieu', 'Auberge de cinq chambres'), ('Intervention', 'Identité, site, réservation'), ('Discipline', 'Direction artistique, 3D, développement'), ('Livrables', 'Identité, site internet, espace de l’aubergiste')],
     'rubriques': [
         ('film', 'Le site', 'de la façade à la chambre', 'On touche une fenêtre allumée, la caméra s’en approche. On essuie la buée, la chambre apparaît. On réserve, et la fenêtre s’éteint pour les suivants.',
             [('site', 'Sur l’ordinateur : la fenêtre de la chambre 3, la buée essuyée, la réservation de Zoé, puis la façade avec une fenêtre de moins')]),
@@ -214,7 +214,7 @@ def _f_img(slug, n, alt, tailles='(max-width:860px) 92vw, 60vw', tot=False):
 
 def _f_cadre(slug, fmt, L):
     if fmt == 'comparer':
-        return ''.join('<figure class="fp-c%s">%s<figcaption>%s</figcaption></figure>' % (' ap' if i else '', _f_img(slug, n, alt, '(max-width:860px) 46vw, 30vw'), lab) for i, (n, lab, alt) in enumerate(L))
+        return ''.join('<figure class="fp-s bord"><span class="im">%s</span><figcaption class="lab"><b>%s</b></figcaption></figure>' % (_f_img(slug, n, alt, '(max-width:860px) 46vw, 30vw'), lab) for n, lab, alt in L)
     if fmt == 'image': return _f_img(slug, L[0][0], L[0][1])
     if fmt == 'film':
         n, alt = L[0]; r = '/projets/%s/mo/%s' % (slug, n)
