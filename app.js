@@ -526,7 +526,9 @@
     }
     if (m.matches('[data-au]')) { const n = +m.querySelector('#au-n').value; return 'Audit, ' + n + ' service' + (n > 1 ? 's' : '') + '.\nTotal affiché : ' + t(m, '[data-tot]') + '.\n\n'; }
     if (m.matches('[data-tq]')) { const l = [...m.querySelectorAll('[data-liste] li')].map(li => '- ' + [...li.children].map(c => c.textContent.trim()).join(', ')); return l.length ? 'Devis composé sur la page Tarifs :\n' + l.join('\n') + '\nTotal affiché : ' + t(m, '[data-tot]') + (t(m, '[data-mois]') ? ', ' + t(m, '[data-mois]') : '') + '.\n\n' : ''; }
-    if (m.matches('.of')) return 'Formule ' + m.dataset.fm + '.\n\n';
+    if (m.matches('.of')) { /* « Sur mesure » existe en site et en outil : la demande dit lequel, et le suivi du site */
+      const web = location.pathname.startsWith('/metiers/sites'), out = location.pathname.startsWith('/metiers/outils');
+      return 'Formule ' + m.dataset.fm.replace(/^Sur mesure/, web ? 'Site sur mesure' : out ? 'Outil sur mesure' : 'Sur mesure').replace(/ €\)$/, web ? ' €, puis 9 € par mois)' : ' €)') + '.\n\n'; }
     const h = t(m, 'h3'); return h ? 'Formule ' + h + ' (' + t(m, '.bl-p small') + ' ' + t(m, '.bl-p b') + ' €).\n\n' : '';
   };
   const titreM = x => { const h = $('#shMT'); if (h) h.textContent = x; };
