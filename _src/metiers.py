@@ -142,7 +142,7 @@ def vitrine():
 wb_droite = ('<div class="mh-trio" aria-hidden="true">'
              '<span class="tr-a"><span class="wb-bar"><i></i><i></i><i></i><em>piercevaltattoo.fr</em></span><span class="tr-pg"><img src="/h/hx-site.webp" alt="" width="1200" height="1499"></span></span>'
              '<span class="tr-b"><img src="/projets/la-soute/img/soute-8.webp" alt="" width="480" height="1039"></span>'
-             '<span class="tr-c"><img src="/projets/flouz/img/budget.webp" alt="" width="1200" height="1600"></span></div>')
+             '<span class="tr-c"><img src="/projets/flouz/img/carte.webp" alt="" width="1000" height="1600"></span></div>')
 wb_act = '<div class="mh-ac"><button type="button" class="bt" data-est data-k="site">Démarrer mon site %s</button><a class="bt ct" href="#vitrine">Voir les réalisations</a></div>' % AR
 wb = entete('Web', 'Web', 'Sites et applications sur mesure.', 'Sites internet, outils en ligne et applications : chaque projet part d’un besoin précis et se conçoit avec la même exigence de clarté, pour les entreprises, les lieux culturels et les collectivités.' + ZONE_WB,
             ' u-foret mh-wb-s', FG('Web', 'right:-3vw;font-size:calc(var(--fg-t) * 1.25)'), '', wb_act, True)

@@ -8,11 +8,13 @@ NX,NY=4,3
 def charge(d): return np.load(d+'/piece.npy').astype(np.float32),np.stack([np.load(d+f'/z{k:02d}.npy').astype(np.float32) for k in range(NX*NY)])
 class Rig:
     def __init__(s,d,barre,lum):
+        global NX,NY
+        NX,NY=json.load(open(d+'/grille.json')) if os.path.exists(d+'/grille.json') else (4,3)
         s.P,s.Z=charge(d);s.h,s.w=s.P.shape[:2];s.lum=lum;s.b=cv2.imread(barre) if barre!='-' else None
         c=np.float32(json.load(open(d+'/coins.json')));s.c=c   # bas gauche, bas droite, haut droite, haut gauche
         gx,gy=np.meshgrid((np.arange(128)+.5)/128*NX-.5,(np.arange(80)+.5)/80*NY-.5);gx=np.clip(gx,0,NX-1);gy=np.clip(gy,0,NY-1)
         s.W=np.float32([np.clip(1-abs(gx-k%NX),0,1)*np.clip(1-abs(gy-k//NX),0,1) for k in range(NX*NY)]);s.W/=s.W.sum((1,2),keepdims=True)
-        S=3;m=np.zeros((s.h*S,s.w*S),np.uint8);cv2.fillConvexPoly(m,np.int32(np.round(c*S*16)),255,cv2.LINE_AA,4);s.M=cv2.GaussianBlur(cv2.resize(m,(s.w,s.h),interpolation=cv2.INTER_AREA).astype(np.float32)/255,(0,0),.5)[...,None]
+        S=3;m=np.zeros((s.h*S,s.w*S),np.uint8);k=np.float32(json.load(open(d+'/contour.json'))) if os.path.exists(d+'/contour.json') else c;cv2.fillConvexPoly(m,np.int32(np.round(k*S*16)),255,cv2.LINE_AA,4);s.M=cv2.GaussianBlur(cv2.resize(m,(s.w,s.h),interpolation=cv2.INTER_AREA).astype(np.float32)/255,(0,0),.5)[...,None]
         s.Zo=(s.Z*(1-s.M)[None]).reshape(NX*NY,-1);s.g=cv2.GaussianBlur(np.random.default_rng(4).normal(0,1,(s.h,s.w)).astype(np.float32),(0,0),.6)[...,None]*1.7
     def image(s,im,grain=.0075,halo=.05):
         if s.b is not None: im=np.vstack([s.b if s.b.shape[1]==im.shape[1] else cv2.resize(s.b,(im.shape[1],round(s.b.shape[0]*im.shape[1]/s.b.shape[1]))),im])

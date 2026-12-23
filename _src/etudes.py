@@ -51,23 +51,6 @@ def _lit(slug):
 
 # films des sites et outils : nav = navigateur (1280 × 800), tel = téléphone (390 × 844) ; le texte alternatif dit ce qu'on voit
 MOTION = {
- 'plateforme-interne': {
-    'À quoi': [('pair', ('m-papiers', 'Un bureau couvert de papiers : mail annoté, devis, liste, post-its, tickets'), ('=m-jour', 'L’application Pli : la première chose à faire, puis la suite'))],
-    'Le programme': [('nav', 'ordi', 'L’application sur ordinateur : le message relu et envoyé, puis les clients, les comptes et la veille'), ('tel', 'jour', 'Le même programme sur téléphone')],
-    'Les relances': [('pair', ('m-devis', 'Un devis de 7 800 €, annoté au stylo rouge : relancer'), ('m-relance', 'La relance déjà écrite, relue, puis envoyée'))],
-    'Les chantiers': [('pair', ('m-lea', 'Un post-it rose : acompte Léa, reçu ? 3 420'), ('m-acompte', 'Le chantier de Léa avance d’une étape quand l’acompte arrive'))],
-    'Les devis': [('pair', ('m-nadia', 'Un mail annoté à chiffrer, sous un post-it : rappeler Nadia'), ('m-devis', 'Une ligne ajoutée au devis, le total recalculé, l’envoi puis la signature'))],
-    'L’argent': [('pair', ('m-compte', 'Une addition posée sur une enveloppe, entre deux tickets de caisse'), ('=m-argent', 'Ce qui est rentré dans le mois, les six derniers mois et ce qui reste à encaisser'))],
-    'Le reste': [('pair', ('m-rangee', 'Un post-it : penser à la facture, au rappel de visite, à l’avis'), ('=m-seul', 'La liste de ce que l’application a envoyé seule, avec l’heure'))],
-    'La marque': [('plan', 'logo', 'Une bande de papier se plie trois fois et forme le logo Pli, sur crème, sur encre puis sur rouge'), ('plan', 'typo', 'Les mots de l’application en Besley, puis en Libre Franklin'), ('plan', 'couleurs', 'Les six couleurs de la marque se déplient en accordéon')],
-    'L’interface': [('plan', 'interface', 'Les éléments de l’application en gros plan : la carte du jour, le parcours d’un chantier, les comptes, la signature, puis tous les écrans'), ('plan', 'liste', 'Une tâche terminée quitte la liste, la suivante prend sa place'), ('plan', 'icones', 'La barre de navigation et ses cinq icônes')],
- },
- 'flouz': {
-    'Le mois': [('tel', 'tableau', 'Le tableau de bord : les budgets se remplissent, puis la courbe change selon la catégorie choisie')],
-    'Le budget': [('tel', 'budget', 'Le budget du mois, puis le budget inversé : le revenu et l’épargne saisis, la répartition se recalcule')],
-    'Des objectifs': [('tel', 'objectifs', 'Les objectifs d’épargne qui se remplissent, puis le résumé de la semaine')],
-    'Saisir': [('tel', 'saisie', 'Une dépense saisie au clavier, sa catégorie choisie, puis ajoutée en tête de liste')],
- },
 }
 
 NOM_AV = {'plateforme-interne': 'Pli'}

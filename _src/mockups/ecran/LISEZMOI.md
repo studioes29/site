@@ -11,3 +11,9 @@ Les imprimés vivent au soleil d'une fenêtre (`../lumiere/`). Les sites et les 
 - `go.sh film 1 18 p_pie pie '{"rot":-8,"passes":1}'` : la pièce écran éteint, puis douze régions de l'écran. `ecran_film.py p_pie fr/pie_site pie_barre.png 1.15 fx/pie_site` : chaque image du site éclaire le clavier et la table de ses couleurs.
 - `planches.py 1 24 pie fil pie:1 fil:1` : les livrables, écrans posés à plat et imprimés. `monte_sites.py pie fil` : tous les formats du site.
 - Téléphone sur son support : cadrages `tel` et `tel-43`, projet `pli`.
+
+## Applications sur téléphone : flouz. et Pli (décembre 2026)
+- `apps/flouz/index.html` et `apps/pli/app.html` : les deux applications, à garder (elles avaient été perdues une fois). `apps/pli/desk.py` contient la version ordinateur de Pli.
+- `apps/ecrans.py` : écrans nets (x3). `apps/films_app.py` : films image par image. `apps/ident_app.py` : tuiles de la marque. `apps/comparer.py` et `apps/avant.py` : vues côte à côte. Les chemins attendent `/home/claude/w/app`.
+- `go.sh tel-film 1 18 p_flz flz '{"passes":1}'` : la pièce, écran du téléphone éteint, puis douze régions de l'écran (environ treize minutes). `pose_app.py tableau budget saisie relance devis bureau` pose les films et les encode.
+- Bannières : cadrages `tel`, `tel-m`, `tel-43`, `tel-carte`, projets `flz` et `pli`. Le disque jaune sous flouz. reprend le point du logo.
