@@ -96,12 +96,7 @@ def rp_page(r, gal):
     rub, rub_url = ('Culture', '/metiers/culture/') if gal else ('Photographie', '/metiers/photographie/')
     k = r['k']
     tous = GALS if gal else REPS
-    pos = tous.index(r); tour = tous[pos + 1:] + tous[:pos]  # rotation : chaque page reçoit autant de liens qu'elle en donne
-    autres = [x for x in tour if x['k'] == k] + [x for x in tour if x['k'] != k]
-    if not gal and k == 'scene' and FEST.get(i):  # d'abord les concerts du même festival
-        f0 = FEST[i].rsplit(' ', 1)[0]
-        autres = sorted(autres, key=lambda x: (not FEST.get(x['id'], '').startswith(f0), x['k'] != k))
-    # tous les autres reportages, les plus proches d'abord
+    autres = [x for x in tous if x is not r]  # du plus récent au plus ancien, comme toutes les listes du site
     gk = {'ident': 'identite', 'camp': 'campagne', 'edit': 'edition'}.get(k, 'evenement')
     act = ''  # pas de bouton dans l'en-tête : les autres reportages et l'offre sont proposés en fin de page
     tete = ('<section class="mh u-noir mh-rp" data-dark aria-labelledby="h1">%s<div class="w mh-g">\n  <div class="mh-t"><p class="fil"><a href="/">Studio ES</a><span>/</span><a href="%s">%s</a><span>/</span><span>%s</span></p>\n'

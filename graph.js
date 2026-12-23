@@ -1,1 +1,1 @@
-window.GRAPH=[{"id": "affiches", "t": "Affiches", "k": "camp", "ph": ["affiches-2", "affiches-4", "affiches-6", "affiches-8", "affiches-10", "affiches-12", "affiches-14", "affiches-15", "affiches-16"]}];Object.assign(window.RAT=window.RAT||{},{"affiches-2": 0.8, "affiches-4": 0.8, "affiches-6": 0.8, "affiches-8": 0.8, "affiches-10": 0.8, "affiches-12": 0.8, "affiches-14": 0.8, "affiches-15": 0.75, "affiches-16": 0.8});
+window.GRAPH=[];Object.assign(window.RAT=window.RAT||{},{});

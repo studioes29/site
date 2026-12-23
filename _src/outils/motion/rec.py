@@ -198,12 +198,14 @@ async def pv_soins_m(p):
     await f.fin('pv-soins-m', 600); await b.close()
 
 async def pv_contact(p):
+    # le film s'ouvre sur le plan (c'est ce que dit la rubrique), puis descend jusqu'aux horaires et aux contacts
     b, pg, cdp = await ouvre(p); await pg.goto(BASE + '/'); await pg.wait_for_timeout(800)
-    await pg.evaluate("scrollTo(0, __haut('#faq') - 30)"); await pg.wait_for_timeout(1500)
-    f = Film(pg, cdp, 1280, 800); await f.debut(); await pg.mouse.move(640, 500); await pg.wait_for_timeout(700)
-    await souris(pg, '#faq summary', 0); await pg.wait_for_timeout(1300)
-    y = await pg.evaluate("document.documentElement.scrollHeight - innerHeight"); await glisse(pg, y, 2600); await pg.wait_for_timeout(600)
-    await pg.mouse.move(700, 450, steps=30); await pg.wait_for_timeout(1600)
+    await pg.evaluate("scrollTo(0, __haut('#contact'))"); await pg.wait_for_timeout(2500)
+    f = Film(pg, cdp, 1280, 800); await f.debut(); await pg.mouse.move(420, 560); await pg.wait_for_timeout(500)
+    await pg.mouse.move(330, 300, steps=45); await pg.wait_for_timeout(900)
+    await souris(pg, '#contact .btn-pink', clic=False, pas=34); await pg.wait_for_timeout(1200)
+    y = await pg.evaluate("document.documentElement.scrollHeight - innerHeight"); await glisse(pg, y, 2000); await pg.wait_for_timeout(300)
+    await pg.mouse.move(560, 380, steps=34); await pg.wait_for_timeout(1700)
     await f.fin('pv-contact', 1280); await b.close()
 
 async def pv_mobile(p):

@@ -366,9 +366,11 @@ html body [data-dark] .cs-hero h1,html body [data-dark] .cs-hero h1 .it{color:va
 html body .cs-f .cs-tx h2,html body .cs-f .cs-tx h2 .it{color:inherit!important}
 .cs-tx h2 .it{display:block;font-family:"Urbanist","Inter Tight",sans-serif;font-style:italic;font-weight:300;font-size:.44em;letter-spacing:-.01em;line-height:1.15;margin-top:.14em}
 .cs-tx p{margin:0 0 .9em;max-width:28em;font-size:17px;line-height:1.55}
-.cs-fg{display:grid;gap:clamp(10px,1.2vw,16px);align-items:start}
-/* plusieurs visuels : deux colonnes qui se remplissent l'une après l'autre, sans trou entre deux visuels de hauteurs différentes */
-.cs-fg.n2,.cs-fg.n3,.cs-fg.n4,.cs-fg.n5{display:block;columns:2;column-gap:clamp(10px,1.2vw,16px)}.cs-fg.n2 .cs-im,.cs-fg.n3 .cs-im,.cs-fg.n4 .cs-im,.cs-fg.n5 .cs-im{break-inside:avoid;margin-bottom:clamp(10px,1.2vw,16px)}
+.cs-fg{--g:clamp(10px,1.2vw,16px);display:grid;gap:var(--g);align-items:start}
+/* rangées justifiées : même hauteur pour toutes les images d'une rangée, sans recadrage (--r : format de l'image) */
+.cs-rg{display:flex;gap:var(--g)}.cs-rg .cs-im{flex:var(--r) 1 0;min-width:0;aspect-ratio:var(--r)}.cs-rg .cs-im:not(.tel) img{height:100%;object-fit:cover}
+/* une image seule ne dépasse jamais la hauteur de l'écran */
+.cs-rg.seule .cs-im:not(.tel){aspect-ratio:auto}.cs-rg.seule .cs-im:not(.tel) img{height:auto;max-height:min(76svh,860px)}@media (max-width:700px){.cs-rg.seule .cs-im:not(.tel) img{max-height:none;width:100%}}
 .cs-fg.tels{display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,16px)}.cs-fg.tels .cs-im{flex:1 1 150px;max-width:260px}
 .cs-im{margin:0;border-radius:20px;overflow:hidden;background:rgba(127,127,127,.12)}
 .cs-im img{display:block;width:100%;height:auto;transition:filter 1.2s cubic-bezier(.19,1,.22,1)}
@@ -464,7 +466,7 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 .cs-pr figcaption::before{left:0;bottom:100%}.cs-pr figcaption::after{left:100%;bottom:0}
 @media (max-width:860px){.cs-vt.v-pair{gap:8px}.cs-pr{border-radius:16px}.cs-pr figcaption{padding:10px 14px 9px 13px;font-size:15px}}
 .cs-plan{border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#e4ddcf;box-shadow:0 2px 3px rgba(0,0,0,.2),0 40px 70px -36px rgba(0,0,0,.6)}.cs-plan video{display:block;width:100%;height:100%;object-fit:cover}
-.cs-clip{width:clamp(240px,52%,360px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#1a1218;box-shadow:0 2px 3px rgba(0,0,0,.25),0 40px 70px -36px rgba(0,0,0,.75)}
+.cs-clip{width:clamp(240px,calc(min(76svh,860px) * 9 / 16),52%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#1a1218;box-shadow:0 2px 3px rgba(0,0,0,.25),0 40px 70px -36px rgba(0,0,0,.75)}
 .cs-clip video{display:block;width:100%;height:100%;object-fit:cover}
 .cs-nav{border-radius:14px;overflow:hidden;background:#111;box-shadow:0 2px 3px rgba(0,0,0,.25),0 40px 70px -36px rgba(0,0,0,.75)}
 .cs-bar{display:flex;gap:6px;padding:10px 13px;background:#1c1c1c}.cs-bar i{width:9px;height:9px;border-radius:50%;background:rgba(247,244,236,.28)}
@@ -473,7 +475,7 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 .cs-ec video{display:block;width:100%;height:100%;object-fit:cover}
 .cs-tel{width:clamp(130px,24%,230px);padding:7px;border-radius:30px;background:#111;box-shadow:0 2px 3px rgba(0,0,0,.3),0 34px 60px -26px rgba(0,0,0,.8)}
 .cs-vt.v-duo .cs-tel{position:absolute;right:0;bottom:0}
-.cs-vt.v-tel .cs-tel{width:clamp(220px,46%,330px);border-radius:40px;padding:9px}
+.cs-vt.v-tel .cs-tel{width:clamp(220px,calc(min(78svh,880px) * 390 / 844),46%);border-radius:40px;padding:9px}
 .cs-tel .cs-ec{aspect-ratio:390/844;border-radius:23px}.cs-vt.v-tel .cs-tel .cs-ec{border-radius:31px}
 @media (max-width:860px){.cs-clip{width:72%;border-radius:18px}.cs-vt.v-duo{padding:clamp(34px,13vw,64px) 22% 26px 0}.cs-tel{width:34%;border-radius:22px;padding:5px}.cs-tel .cs-ec{border-radius:17px}.cs-vt.v-tel .cs-tel{width:68%;border-radius:34px;padding:7px}.cs-vt.v-tel .cs-tel .cs-ec{border-radius:27px}.cs-nav{border-radius:11px}.cs-bar{padding:7px 9px;gap:5px}.cs-bar i{width:7px;height:7px}}
 

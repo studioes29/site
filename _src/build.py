@@ -9,21 +9,20 @@ P, OUT, ROBOTS = sys.argv[1], sys.argv[2], sys.argv[3]
 T = open(os.path.join(D, 'tpl.html'), encoding='utf8').read().replace('{P}', P)
 B = open(os.path.join(D, 'blocs.html'), encoding='utf8').read()
 HOME = open(os.path.join(D, 'home.html'), encoding='utf8').read()
+exec(open(os.path.join(D, 'projets.py'), encoding='utf8').read())  # registre des projets : noms, dates, aperçus
 def sect(id, src=None):
     m = re.search(r'<section class="sec[^"]*" id="%s"[^>]*>.*?\n</section>' % id, src or (T + '\n' + B), re.S); return m.group(0)
 def ar(): return '<span class="ar"><svg class="i"><use href="#ar"/></svg></span>'
 
 # ---------- galeries de graphisme (même visionneuse que les reportages) ----------
-GRAPH = [
-    ('affiches', 'Affiches', 'camp', ['affiches-2', 'affiches-4', 'affiches-6', 'affiches-8', 'affiches-10', 'affiches-12', 'affiches-14', 'affiches-15', 'affiches-16']),
-]
+GRAPH = []  # la galerie d'affiches a été retirée le 23 déc. 2026 (ni client ni récit)
 RAT = {}
 for _, _, _, L in GRAPH:
     for n in L:
         w, h = Image.open(os.path.join(RACINE, 'p/t/%s.webp' % n)).size; RAT[n] = round(w / h, 3)
 open(os.path.join(OUT, 'graph.js'), 'w', encoding='utf8').write('window.GRAPH=%s;Object.assign(window.RAT=window.RAT||{},%s);' % (
     json.dumps([{'id': i, 't': t, 'k': k, 'ph': L} for i, t, k, L in GRAPH], ensure_ascii=False), json.dumps(RAT)))
-T = T.replace('<script src="%sapp.js' % P, '<script src="%sgraph.js?v=1"></script>\n<script src="%sapp.js' % (P, P))
+T = T.replace('<script src="%sapp.js' % P, '<script src="%sgraph.js?v=2"></script>\n<script src="%sapp.js' % (P, P))
 
 def taille(chemin):
     try:
@@ -75,7 +74,7 @@ TR = [
 ]
 # refonte 2027 : seuls les projets des quatre services restent publiés
 GARDE = ('Pierceval Tattoo', 'Matmatah', 'La Soute', 'Les Petites Folies', 'La Marelle', 'L’Ellipse', 'Fest’in d’mouettes', 'flouz.', 'Pli', 'Fill',
-         'Philippe Katerine', 'Le Chant de l’Eucalyptus', 'Affiches', 'Fatal Bazooka', 'Danakil', 'Festidreuz')
+         'Philippe Katerine', 'Le Chant de l’Eucalyptus', 'Fatal Bazooka', 'Danakil', 'Festidreuz')
 TR = [t for t in TR if t[0] in GARDE]
 NOM = {'photo': 'Photographie', 'web': 'Web', 'graph': 'Graphisme'}
 def tuile(t, cls='', n=0):

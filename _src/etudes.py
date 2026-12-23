@@ -44,8 +44,9 @@ def _lit(slug):
         d['ch'].append((_t(t.group(1)).rstrip(','), _t(t.group(2) or ''), ps, ims, li))
     cq = re.search(r'<section class="cqd.*?</section>', m, re.S)
     d['sup'] = [(_abs(slug, _attr(f, 'src')), _t(b), _t(sp)) for f, b, sp in re.findall(r'<figure>(<img [^>]*>)<figcaption><b>(.*?)</b><span>(.*?)</span></figcaption></figure>', cq.group(0), re.S)] if cq else []
-    vo = re.search(r'<section class="vois.*?</section>', m, re.S)
-    d['vois'] = [(l, _abs(slug, i), _t(b), _t(sp)) for l, i, b, sp in re.findall(r'<a href="([^"]+)"><img src="([^"]+)"[^>]*><span><b>(.*?)</b><span>(.*?)</span></span></a>', vo.group(0), re.S)] if vo else []
+    # autres projets : même rubrique, du plus récent au plus ancien, avec l'aperçu unique du registre (_src/projets.py) ;
+    # sites et outils sont réunis, une seule carte ferait vide
+    d['vois'] = pj_liste(*(('culture',) if d['rub'] == 'culture' else ('sites', 'outils')), sauf=slug)
     return d
 
 # films des sites et outils : nav = navigateur (1280 × 800), tel = téléphone (390 × 844) ; le texte alternatif dit ce qu'on voit
@@ -58,7 +59,7 @@ MOTION = {'pierceval-tattoo': {
                         ('tel', 'verif', 'Au comptoir : un numéro de carte valable, puis une carte déjà utilisée')],
     'Après': [('nav', 'soins', 'Le suivi de cicatrisation change de conseils selon la prestation et la date de la séance'),
               ('tel', 'soins-m', 'Le suivi de cicatrisation sur téléphone')],
-    'Passer': [('nav', 'contact', 'Une question de la FAQ s’ouvre, puis le plan, les horaires et les contacts en pied de page')],
+    'Passer': [('nav', 'contact', 'Le plan dessiné jusqu’au studio, puis les horaires, les téléphones et les réseaux')],
     'Pensé pour': [('tel', 'mobile', 'Le site parcouru sur téléphone : menu, métiers, galerie, prise de rendez-vous, carte cadeau et questions')],
 },
  'la-soute': {
@@ -80,7 +81,7 @@ MOTION = {'pierceval-tattoo': {
     'L’interface': [('plan', 'interface', 'Les éléments de l’application en gros plan : la carte du jour, le parcours d’un chantier, les comptes, la signature, puis tous les écrans'), ('plan', 'liste', 'Une tâche terminée quitte la liste, la suivante prend sa place'), ('plan', 'icones', 'La barre de navigation et ses cinq icônes')],
  },
  'flouz': {
-    'Un point': [('tel', 'tableau', 'Le tableau de bord : les budgets se remplissent, puis la courbe change selon la catégorie choisie')],
+    'Le mois': [('tel', 'tableau', 'Le tableau de bord : les budgets se remplissent, puis la courbe change selon la catégorie choisie')],
     'Le budget': [('tel', 'budget', 'Le budget du mois, puis le budget inversé : le revenu et l’épargne saisis, la répartition se recalcule')],
     'Des objectifs': [('tel', 'objectifs', 'Les objectifs d’épargne qui se remplissent, puis le résumé de la semaine')],
     'Saisir': [('tel', 'saisie', 'Une dépense saisie au clavier, sa catégorie choisie, puis ajoutée en tête de liste')],
@@ -143,9 +144,21 @@ def _tel(im):  # une capture d'écran de téléphone se présente dans un télé
         return ' tel' if w / h < .6 else ''
     except Exception: return ''
 
-def _carte(im):  # aperçu en 4:5 à dominante photo ou maquette, s'il existe
-    c = re.sub(r'cover-480\.webp$', 'carte-480.webp', im)
-    return c if os.path.exists(os.path.join(D, '..', c.lstrip('/'))) else im
+def _rangees(ims):
+    # images d'une rubrique en rangées justifiées : la largeur suit le format de l'image, donc même hauteur dans une rangée, sans recadrage ;
+    # la coupe entre rangées vise la même densité partout (somme des formats proche de 2,2) ; une image seule est plafonnée à la hauteur de l'écran
+    if not ims: return ''
+    D = [(int(x[2]), int(x[3])) if x[2] and x[3] else taille(x[0]) for x in ims]; R = [round(w / h, 4) for w, h in D]; n = len(R); best = None
+    for m in range(1 << max(0, n - 1)):
+        g, cur = [], [0]
+        for i in range(1, n):
+            if m >> (i - 1) & 1: g.append(cur); cur = []
+            cur.append(i)
+        g.append(cur); c = sum((sum(R[i] for i in r) - 2.2) ** 2 for r in g) / len(g)
+        if best is None or c < best[0]: best = (c, g)
+    f = lambda i: '<figure class="cs-im%s" style="--r:%s"><img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async"></figure>' % (
+        ' tel' if 'tel' in ims[i][1] else '', R[i], ims[i][0], ims[i][4], D[i][0], D[i][1])
+    return ''.join('<div class="cs-rg%s">%s</div>' % (' seule' if len(r) == 1 else '', ''.join(f(i) for i in r)) for r in best[1])
 
 def _pile(chs, t0):
     # le dossier du projet : chaque chapitre est une feuille à onglet qui vient se poser sur la précédente au défilement
@@ -157,14 +170,13 @@ def _pile(chs, t0):
         im = ims[0] if ims else None
         tels = bool(ims) and all('tel' in x[1] for x in ims)
         ims = ims[:4] if tels else ims[:5]
-        figs = ''.join('<figure class="cs-im%s%s"><img src="%s" alt="%s" width="%s" height="%s" loading="lazy" decoding="async"></figure>' % (
-            ' a' if k == 0 else ' b', ' tel' if 'tel' in x[1] else '', x[0], x[4], x[2], x[3]) for k, x in enumerate(ims))
+        figs = _rangees(ims)
         x = i / (n - 1) if n > 1 else 0
         h += ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span>'
               '<div class="cs-fi%s%s"><div class="cs-tx"><h2 class="d" id="c%d" style="--l:%d">%s%s</h2>%s</div>%s</div></section>') % (
             t, ' data-dark' if t == 'u-noir' else '', i, x, i % 3, i + 1, titre, ' inv' if i % 2 else '', '' if (ims or li) else ' seul', i + 1, max(len(titre), 9), titre,
             '<span class="it">%s</span>' % se if se else '', ''.join('<p>%s</p>' % p for p in ps),
-            '<div class="cs-fg %s">%s</div>' % ('tels' if tels else 'n%d' % len(ims), figs) if ims else
+            '<div class="cs-fg%s">%s</div>' % (' tels' if tels else '', figs) if ims else
             ('<ul class="cs-li">%s</ul>' % ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li) if li else ''))
     return '<div class="cs-pile" style="--n:%d">%s</div>' % (n, h)
 
@@ -209,8 +221,8 @@ def etude(slug):
         h += ('<section class="sec feuille cs-vo %s"%s aria-labelledby="t-vo"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-vo">Autres projets<span class="it">%s</span></h2></div></div>'
               '<div class="rail rv" role="region" aria-label="Autres projets">%s</div>'
               '<p class="sc-ac rv"><a class="bt ct" href="/metiers/%s/">Voir %s %s</a></p></div></section>') % (
-            T[j], ' data-dark' if sombre else '', {'culture': 'Des lieux, des saisons', 'sites': 'D’autres sites', 'outils': 'D’autres outils'}.get(d['rub'], ''),
-            ''.join('<a class="rc" href="%s"><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (l, _carte(i), b, sp) for l, i, b, sp in d['vois']),
+            T[j], ' data-dark' if sombre else '', 'Des lieux, des saisons' if d['rub'] == 'culture' else 'Sites et outils',
+            ''.join('<a class="rc" href="%s"><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (pj_url(s), pj_img(s, True), PROJETS[s][0], PROJETS[s][1]) for s in d['vois']),
             d['rub'], {'culture': 'la culture', 'sites': 'les sites', 'outils': 'les outils'}.get(d['rub'], ''), ar())
     h += contact_r(contact_t, g)
     page('projets/' + slug, d['title'], d['desc'], 'https://studioes.fr/projets/%s/' % slug, AG(h), ld=d['ld'], og='projets/%s/img/og.jpg' % slug)

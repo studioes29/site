@@ -98,14 +98,14 @@ PETITS = [
     ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '/projets/ellipse-saison-septembre-decembre-2026/img/cover-480.webp', '#2D5C46', 'Saison septembre-décembre 2026', 'Saison culturelle 2026/2027'),
     ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '/projets/festin-d-mouettes-2026/img/cover-480.webp', '#1F4F9E', 'Festival, édition 2026', 'Édition 2026'),
     ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2025/', '/projets/festin-d-mouettes-2025/img/cover-480.webp', '#7E1F2A', 'Festival, édition 2025', 'Édition 2025'),
-    ('Affiches', '#r=affiches', 't/affiches-6', '#2E2B28', 'Sélection', 'Galerie'),
 ]
 def _ix(t, lien, img, coul, k, liv):
     g = lien[3:] if lien.startswith('#r=') else ''
     return '<a class="ix-r rv" href="%s"%s><b class="d">%s</b><span>%s</span><span>%s</span><span class="ix-i"><img src="%s" alt="" loading="lazy"></span></a>' % (
         '/%s/' % g if g else lien, ' data-r="%s"' % g if g else '', t, k, liv, img if img.startswith('/') else '/p/%s.webp' % img if '/' in img else '/p/n/%s.webp' % img)
 index_cu = '<div class="ix">%s</div>' % ''.join(_ix(*x) for x in PETITS)
-SCENE_CU = [('helena', 'Helena', '/p/t/helena-2.webp', 1), ('franglish', 'Franglish', '/p/t/franglish-5.webp', 0), ('rimk', 'Rim’K', '/p/t/rimk-1.webp', 1),
+# du plus récent (juillet 2026) au plus ancien (mai 2026)
+SCENE_CU = [('rimk', 'Rim’K', '/p/t/rimk-1.webp', 1), ('franglish', 'Franglish', '/p/t/franglish-5.webp', 0), ('helena', 'Helena', '/p/t/helena-2.webp', 1),
             ('matmatah', 'Matmatah', '/p/t/matmatah-10.webp', 0)]
 _rc = lambda l, r, im, t, k, rare=0: '<a class="rc%s" href="%s"%s><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (' rare' if rare else '', l, ' data-r="%s"' % r if r else '', im, t, k)
 sur_scene = ''.join(_rc('/%s/' % r, r, im, t, 'Concert', r in RARES_ART) for r, t, im, ra in SCENE_CU)
@@ -138,15 +138,9 @@ saison = ('<div class="cz rv" data-sz><div class="cz-g">'
              'Prise de vue, traitement et trajet, droits d’utilisation inclus, sélection livrée sous trois jours.', False)
   + '</div></div>')
 
-REAL_CU = [('La Soute', '/projets/la-soute/', '', '/projets/la-soute/img/carte.webp', 'Saison culturelle 2026/2027'),
-           ('La Marelle', '/projets/mjc-la-marelle/', '', '/projets/mjc-la-marelle/img/carte.webp', 'Saison culturelle 2026/2027'),
-           ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '', '/projets/ellipse-saison-septembre-decembre-2026/img/affiches.webp', 'Saison culturelle 2026/2027'),
-           ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '', '/projets/festin-d-mouettes-2026/img/abri.webp', 'Édition 2026'),
-           ('L’Ellipse', '/projets/ellipse-saison-2025-2026/', '', '/projets/ellipse-saison-2025-2026/img/s25.webp', 'Saison culturelle 2025/2026'),
-           ('Atrium', '/projets/atrium/', '', '/p/t/atrium-5.webp', 'Saison culturelle 2025/2026'),
-           ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2025/', '', '/projets/festin-d-mouettes-2025/img/f25.webp', 'Édition 2025'),
-           ('Affiches', '/affiches/', 'affiches', '/p/t/affiches-6.webp', 'Sélection')]
-real_cu = ''.join(_rc(l, r, im, t, k) for t, l, r, im, k in REAL_CU)
+def rangee(*rub):  # réalisations d'une rubrique, du plus récent au plus ancien (registre _src/projets.py)
+    return ''.join(_rc(pj_url(s), '', pj_img(s), PROJETS[s][0], PROJETS[s][1]) for s in pj_liste(*rub))
+real_cu = rangee('culture')
 cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets/la-soute/img/affiche.webp" alt=""><img class="b" src="/projets/mjc-la-marelle/img/p1.webp" alt="">'
              '<img class="c" src="/p/t/atrium-1.webp" alt=""></div>')
 cu_act = '<div class="mh-ac"><a class="bt" href="#saison">Composer ma saison %s</a></div>' % AR
@@ -232,10 +226,7 @@ def _pj(k, ar_, ims):
     v = _V[k]; return (v[1], v[2], v[3], ar_, [(e[0], e[1], im) for e, im in zip(v[5], ims)])
 _d = lambda p, L: ['/projets/%s/img/d-%s-800.webp' % (p, x) for x in L]
 # réalisations en cartes, comme la culture et la photographie : un aperçu à dominante photo ou maquette par projet
-real_si = '<div class="rail rv" role="region" aria-label="Réalisations">' + ''.join(_rc(l, '', im, t, k) for t, l, im, k in [
-    ('Pierceval Tattoo', '/projets/pierceval-tattoo/', '/projets/pierceval-tattoo/img/carte.webp', 'Site, réservation et carte cadeau'),
-    ('La Soute', '/projets/la-soute/', '/projets/la-soute/img/carte.webp', 'Saison culturelle 2026/2027'),
-    ('Fill', '/projets/fill/', '/projets/fill/img/carte.webp', 'Marque, site et outils en ligne')]) + '</div>'
+real_si = '<div class="rail rv" role="region" aria-label="Réalisations">' + rangee('sites') + '</div>'
 si_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 si = entete('Sites', 'Un site', 'sans le chantier.', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels.',
             ' u-papier mh-wb-s', '', wb_droite, si_act)
@@ -259,9 +250,7 @@ FQ_OU = [
     ('L’outil utilise-t-il l’intelligence artificielle ?', 'Par défaut, non : nous concevons avec l’IA, mais l’outil fonctionne sans elle. Si une fonction en a besoin, nous vous le disons avant et vous décidez.'),
     ('Et si nos besoins changent ?', 'L’outil évolue avec vous. Chaque ajout est chiffré à part, avant d’être fait.'),
 ]
-real_ou = '<div class="rail rv" role="region" aria-label="Réalisations">' + ''.join(_rc(l, '', im, t, k) for t, l, im, k in [
-    ('flouz.', '/projets/flouz/', '/projets/flouz/img/carte.webp', 'Application de budget'),
-    ('Pli', '/projets/plateforme-interne/', '/projets/plateforme-interne/img/carte.webp', 'Outil de gestion')]) + '</div>'
+real_ou = '<div class="rail rv" role="region" aria-label="Réalisations">' + rangee('outils') + '</div>'
 # l'audit : une troisième carte, en négatif des deux autres
 carte_au = ('<article class="of ph au rv rare" data-fm="Audit (dès 450 € par service)"><div class="im"><img src="/p/t/fl-auto-photo-4.webp" alt="" loading="lazy"></div>'
             '<div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Nous observons vos services, puis vous disons par écrit quoi outiller en premier.</p>'
