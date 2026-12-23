@@ -2,7 +2,7 @@ import ctypes as ct,numpy as np,cv2,os,io,contextlib
 from concurrent.futures import ThreadPoolExecutor
 with contextlib.redirect_stdout(io.StringIO()): import plate as Q
 f32=ct.c_float;fp=ct.POINTER(f32)
-class Obj(ct.Structure):_fields_=[(n,f32) for n in('tx','ty','c','s','z0','H')]+[(n,ct.c_int) for n in('cu0','ncu','cap0','ncap')]+[(n,f32) for n in('x0','x1','zm')]
+class Obj(ct.Structure):_fields_=[(n,f32) for n in('tx','ty','c','s','z0','H')]+[(n,ct.c_int) for n in('cu0','ncu','cap0','ncap')]+[(n,f32) for n in('x0','x1','zm','ray')]
 class Cur(ct.Structure):_fields_=[(n,ct.c_int) for n in('p0','n','texF','texB','mat')]+[(n,f32) for n in('x0','x1','z0','z1','uoff','ulen')]
 class Cap(ct.Structure):_fields_=[('x0',f32),('x1',f32),('n',ct.c_int),('o',ct.c_int),('ns',f32)]
 class Tex(ct.Structure):_fields_=[('w',ct.c_int),('h',ct.c_int),('d',ct.c_void_p)]
@@ -38,7 +38,7 @@ class Scene:
             for x,z,u,a,b,F,B,m,u0,ul in o['cu']:
                 cu.append(Cur(len(px),len(x),F,B,m,x.min()-1e-3,x.max()+1e-3,z.min()-1e-3,z.max()+1e-3,u0,ul));px+=list(x);pz+=list(z);pu+=list(u);nx+=list(a);nz+=list(b)
             for x0,x1,l,h,ns in o['cap']: ca.append(Cap(x0,x1,len(l),len(cl),ns));cl+=list(l);ch+=list(h)
-            K=cu[c0:];ob.append(Obj(o['tx'],o['ty'],np.cos(o['r']),np.sin(o['r']),o['z0'],o['H'],c0,len(cu)-c0,k0,len(ca)-k0,min(k.x0 for k in K),max(k.x1 for k in K),max(k.z1 for k in K)+.01))
+            K=cu[c0:];ob.append(Obj(o['tx'],o['ty'],np.cos(o['r']),np.sin(o['r']),o['z0'],o['H'],c0,len(cu)-c0,k0,len(ca)-k0,min(k.x0 for k in K),max(k.x1 for k in K),max(k.z1 for k in K)+.01,o.get('ray',0)))
         c=Sc();keep=[]
         def arr(t,l): a=(t*max(1,len(l)))(*l);keep.append(a);return a
         def fl(l): a=np.ascontiguousarray(l if len(l) else [0],np.float32);keep.append(a);return a.ctypes.data_as(fp)
@@ -71,31 +71,31 @@ def profil(T,a,B,n=40,L=W_):
     """dessus d'un bloc de pages : monte depuis la pliure, se bombe, retombe vers la gouttière extérieure"""
     x=np.r_[0,np.geomspace(.03,L,n)];z=T*(1-np.exp(-x/a))+B*(x/2.4)*np.exp(1-x/2.4)
     s=np.r_[0,np.cumsum(np.hypot(np.diff(x),np.diff(z)))];X=np.interp(L,s,x) if s[-1]>L else x[-1];k=x<X;x=np.r_[x[k],X];return x,T*(1-np.exp(-x/a))+B*(x/2.4)*np.exp(1-x/2.4)
-def ferme(S,tx,ty,rot,couv,p2,dos,p3,T=.34,lift=.42,z0=0,h=None):
+def ferme(S,tx,ty,rot,couv,p2,dos,p3,T=.34,lift=.42,z0=0,h=None,W_=14.8,H_=21.0,ns=9):
     """brochure fermée, couverture un peu entrouverte"""
-    o=S.obj(tx,ty,rot,H_,z0);x,z=profil(T,.10,.05);zl=np.zeros_like(x)
+    o=S.obj(tx,ty,rot,H_,z0);x,z=profil(T,min(.10,T*.4),.05*min(1,T/.3),L=W_);zl=np.zeros_like(x)
     t=[S.tex(p,h) for p in(couv,p2,p3,dos)]
-    S.cur(o,x,z,t[2],t[2]);S.tranche(o,x[-1],.0,z[-1],9);g=np.linspace(0,x[-1],80);S.capu(o,0,x[-1],np.zeros(80),np.interp(g,x,z),9)
+    S.cur(o,x,z,t[2],t[2]);S.tranche(o,x[-1],.0,z[-1],ns);g=np.linspace(0,x[-1],80);S.capu(o,0,x[-1],np.zeros(80),np.interp(g,x,z),ns)
     # la couverture épouse le bloc, arrondie à la pliure, puis s'entrouvre vers l'extérieur
     q=np.linspace(0,np.pi/2,9);xr=.17*(1-np.cos(q))-.05;zr=(T+.035)*np.sin(q)
     xs=np.r_[.2,.3,.45,.7,np.linspace(1,W_,34)];zs=T*(1-np.exp(-np.maximum(xs,.12)/.10))+.05*(xs/2.4)*np.exp(1-xs/2.4)+.035+lift*np.clip((xs-.6)/(W_-.6),0,1)**2.1
     xc=np.r_[xr,xs];zc=np.r_[zr,zs]
     d=np.hypot(np.diff(xc),np.diff(zc)).sum();S.cur(o,xc,zc,t[0],t[1],mat=2);return o
-def ouvert(S,tx,ty,rot,g_,d_,TG=.2,TD=.2,B=.42,z0=0,h=None):
+def ouvert(S,tx,ty,rot,g_,d_,TG=.2,TD=.2,B=.42,z0=0,h=None,W_=14.8,H_=21.0):
     """brochure ouverte sur une double page (g_, d_)"""
-    o=S.obj(tx,ty,rot,H_,z0);a,b=S.tex(g_,h),S.tex(d_,h);x,z=profil(TD,.45,B);S.cur(o,x,z,b,b);S.tranche(o,x[-1],0,z[-1],6);g=np.linspace(0,x[-1],80);S.capu(o,0,x[-1],np.zeros(80),np.interp(g,x,z),6)
-    x,z=profil(TG,.45,B);S.cur(o,-x,z,a,a);S.tranche(o,-x[-1],0,z[-1],6);S.capu(o,-x[-1],0,np.zeros(80),np.interp(g,x,z)[::-1],6);return o
+    o=S.obj(tx,ty,rot,H_,z0);a,b=S.tex(g_,h),S.tex(d_,h);x,z=profil(TD,.45,B,L=W_);S.cur(o,x,z,b,b);S.tranche(o,x[-1],0,z[-1],6);g=np.linspace(0,x[-1],80);S.capu(o,0,x[-1],np.zeros(80),np.interp(g,x,z),6)
+    x,z=profil(TG,.45,B,L=W_);S.cur(o,-x,z,a,a);S.tranche(o,-x[-1],0,z[-1],6);S.capu(o,-x[-1],0,np.zeros(80),np.interp(g,x,z)[::-1],6);return o
 
-def pose(px,py,rot,z=0):
+def pose(px,py,rot,z=0,W_=14.8,H_=21.0):
     """coin (pliure, haut) d'une brochure fermée dont le centre tombe au pixel (px, py) de la photo"""
     c=Q.i2w([[px,py]])[0];r=np.radians(rot);return c[0]-(np.cos(r)*W_/2-np.sin(r)*H_/2),c[1]-(np.sin(r)*W_/2+np.cos(r)*H_/2)
-def ferme_dos(S,tx,ty,rot,dos,p23,T=.34,lift=.14,z0=0,h=None):
+def ferme_dos(S,tx,ty,rot,dos,p23,T=.34,lift=.14,z0=0,h=None,**k):
     """brochure fermée vue de dos : la pliure est à droite. (tx, ty) = pliure, haut"""
-    n=len(S.o);ferme(S,tx,ty,rot,dos,p23,dos,p23,T=T,lift=lift,z0=z0,h=h);o=S.o[n]
+    n=len(S.o);ferme(S,tx,ty,rot,dos,p23,dos,p23,T=T,lift=lift,z0=z0,h=h,**k);o=S.o[n]
     o['cu']=[(-x,z,u,-a,b,(B if m!=1 else F),(F if m!=1 else B),m,u0,ul) for x,z,u,a,b,F,B,m,u0,ul in o['cu']]
     o['cu']=[(x,z,u,-a,-b,F,B,m,u0,ul) if m!=1 else (x,z,u,a,b,F,B,m,u0,ul) for x,z,u,a,b,F,B,m,u0,ul in o['cu']]
     o['cap']=[(-x1,-x0,l[::-1],h_[::-1],ns) for x0,x1,l,h_,ns in o['cap']];return o
-def pose_dos(px,py,rot):
+def pose_dos(px,py,rot,W_=14.8,H_=21.0):
     c=Q.i2w([[px,py]])[0];r=np.radians(rot);return c[0]+(np.cos(r)*W_/2+np.sin(r)*H_/2),c[1]+(np.sin(r)*W_/2-np.cos(r)*H_/2)
 def feuillet(S,o,p,xr,zr,xl,zl,F,B,n=44,av=.45):
     """feuillet en vol : le bord part devant, la pliure suit ; il quitte et rejoint exactement les pages posées"""
@@ -105,3 +105,13 @@ def feuillet(S,o,p,xr,zr,xl,zl,F,B,n=44,av=.45):
     sm=(s[1:]+s[:-1])/2/W_;a=np.clip(p*(1+av)-av*(1-sm),0,1);a=a*a*(3-2*a)
     tR,tL=ang(xr,zr),np.pi-ang(xl,zl);th=tR+(tL-tR)*a;d=np.diff(s);x=np.r_[0,np.cumsum(np.cos(th)*d)];z=np.r_[0,np.cumsum(np.sin(th)*d)]
     e=.03*np.clip(s/.6,0,1);S.cur(o,x,np.maximum(z,0)+e+.004,F,B,mat=2)
+
+def feuille(S,tx,ty,rot,w,h_,F,B=None,z0=0,h=None,coins=(.05,.08),creux=.10,ray=0,pli=None,axe='x'):
+    """feuille posée à plat : elle n'est jamais tout à fait plane. coins = hauteur des bords gauche et droit ; pli = position d'un pli marqué"""
+    o=S.obj(tx,ty,rot,h_,z0);x=np.linspace(0,w,41);t=x/w;z=.012+coins[0]*np.clip(1-t/.45,0,1)**2.2+coins[1]*np.clip((t-.55)/.45,0,1)**2.2
+    if pli is not None: z=.012+creux*np.sin(np.pi*np.clip(np.where(t<pli,t/pli,(t-pli)/(1-pli)),0,1))**.8+coins[0]*np.clip(1-t/.3,0,1)**2+coins[1]*np.clip((t-.7)/.3,0,1)**2
+    a=S.tex(F,h);b=S.tex(B,h) if B is not None else a;S.cur(o,x,z,a,b);o['ray']=ray;return o
+def plie(S,tx,ty,rot,w,h_,couv,int_g,int_d,dos,z0=0,h=None,ouv=1.6):
+    """dépliant à un pli, fermé, qui bâille : panneau du dessous, panneau de couverture relevé"""
+    o=S.obj(tx,ty,rot,h_,z0);t=[S.tex(p,h) for p in(couv,int_g,int_d,dos)];x=np.linspace(0,w,40);u=x/w
+    S.cur(o,x,.015+.05*u**2,t[2],t[3]);S.cur(o,x,.03+.10*(1-np.exp(-x/.25))+ouv*u**1.25*(1-.18*u),t[0],t[1],mat=2);return o

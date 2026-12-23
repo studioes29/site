@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <stdlib.h>
-typedef struct{float tx,ty,c,s,z0,H;int cu0,ncu,cap0,ncap;float x0,x1,zm;}Obj;
+typedef struct{float tx,ty,c,s,z0,H;int cu0,ncu,cap0,ncap;float x0,x1,zm,ray;}Obj;
 typedef struct{int p0,n,texF,texB,mat;float x0,x1,z0,z1,uoff,ulen;}Cur; // mat 0 page 1 tranche 2 feuillet en vol
 typedef struct{float x0,x1;int n,o;float ns;}Cap;
 typedef struct{int w,h;const uint8_t*d;}Tex;
@@ -26,7 +26,7 @@ static int trace(const Sc*c,const float*ro,const float*rd,float tmax,Hit*h,int a
    for(int j=0;j<n;j++){float ex=px[j+1]-px[j],ez=pz[j+1]-pz[j],ax=px[j]-ox,az=pz[j]-oz,d=1/(dx*ez-dz*ex),t=(ax*ez-az*ex)*d,s=(ax*dz-az*dx)*d,y=oy+t*dy;
     int ok=(t>1e-4f)&(t<lim)&(s>=-1e-3f)&(s<=1.001f)&(y>=0)&(y<=H);tt[j]=ok?t:1e9f;}
    float m=1e9f;for(int j=0;j<n;j++)m=tt[j]<m?tt[j]:m;
-   if(m<h->t){if(any){h->t=m;h->ob=i;return 1;}int j=0;while(tt[j]!=m)j++;float ex=px[j+1]-px[j],ez=pz[j+1]-pz[j],ax=px[j]-ox,az=pz[j]-oz;h->s=fminf(1,fmaxf(0,(ax*dz-az*dx)/(dx*ez-dz*ex)));h->t=m;h->ob=i;h->cu=k;h->seg=j;h->cap=-1;h->y=oy+m*dy;}}
+   if(m<h->t){if(o->ray>0){float xx=ox+m*dx,yy=oy+m*dy,r=o->ray,ax=xx<o->x0+r?o->x0+r-xx:xx>o->x1-r?xx-o->x1+r:0,ay=yy<r?r-yy:yy>H-r?yy-H+r:0;if(ax>0&&ay>0&&ax*ax+ay*ay>r*r)continue;}if(any){h->t=m;h->ob=i;return 1;}int j=0;while(tt[j]!=m)j++;float ex=px[j+1]-px[j],ez=pz[j+1]-pz[j],ax=px[j]-ox,az=pz[j]-oz;h->s=fminf(1,fmaxf(0,(ax*dz-az*dx)/(dx*ez-dz*ex)));h->t=m;h->ob=i;h->cu=k;h->seg=j;h->cap=-1;h->y=oy+m*dy;}}
   if(!any)for(int q=0;q<2;q++){float yy=q?o->H:0,t=(yy-oy)*iy;if(t<1e-4f||t>=h->t)continue;float x=ox+t*dx,z=oz+t*dz;
    for(int k=o->cap0;k<o->cap0+o->ncap;k++){const Cap*p=&c->cap[k];if(x<p->x0||x>p->x1)continue;float f=(x-p->x0)/(p->x1-p->x0)*(p->n-1);int j=(int)f;if(j>p->n-2)j=p->n-2;f-=j;float a=c->cl[p->o+j]*(1-f)+c->cl[p->o+j+1]*f,b=c->ch[p->o+j]*(1-f)+c->ch[p->o+j+1]*f;
     if(z>=a&&z<=b){h->t=t;h->ob=i;h->cap=k;h->seg=q;h->s=(z-a)/(b-a+1e-6f);h->y=x;}}}

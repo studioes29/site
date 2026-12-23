@@ -29,6 +29,104 @@ FICHES = {
     'planche': ('La brochure posée sur une table au soleil : couverture, dos et cinq doubles pages', 'une brochure, deux fichiers',
         [('Brochure de saison', 'A5, 24 pages'), ('Fichier pour l’imprimeur', 'PDF avec fonds perdus et traits de coupe'), ('Version en ligne', 'PDF en doubles pages')]),
  },
+ 'ellipse-saison-septembre-decembre-2026': {
+    'titre': 'L’Ellipse, saison culturelle 2026/2027 · Studio ES',
+    'desc': 'L’Ellipse, saison culturelle 2026/2027 : brochure de 24 pages de septembre à décembre, affiches, programme trimestriel et publications. Un projet Studio ES, basé en Bretagne.',
+    'og': 'Une photographie coupée par une vague, un titre très noir : la même grille pour la brochure, l’affiche et la publication de la semaine.',
+    'mots': 'saison culturelle, brochure de saison, pôle culturel, médiathèque, affiche, programme, Bretagne',
+    'rub': 'culture', 'nom': 'L’Ellipse', 'se': 'Une vague, une grille', 'cat': 'Pôle culturel', 'quoi': 'Saison culturelle 2026/2027',
+    'couv': 'Deux brochures de l’Ellipse au soleil d’une fenêtre : la couverture, deux jongleurs devant un mur de pierre, et le dos beige',
+    'ctx': 'L’Ellipse réunit une salle de spectacle et une médiathèque. Pour 2026/2027, la programmation passe à deux brochures par an, la première de septembre à décembre.',
+    'meta': [('Lieu', 'Salle de spectacle et médiathèque'), ('Intervention', 'Saison, septembre à décembre 2026'), ('Discipline', 'Direction artistique, édition'), ('Livrables', 'Brochure, affiches, programme, publications')],
+    'rubriques': [
+        ('signes', 'L’identité', 'une vague sous la photographie', 'Une vague coupe le bas de chaque photographie. Dessous, le titre très noir, le nom de la compagnie posé sur un aplat bleu pâle, puis la date et le lieu.',
+            [('large', 'titre.webp', 'Le titre', 'Shoe & Shoes, Scopitone & cie, titre et compagnie d’un spectacle'), ('couleur', '#E2EDF6', 'Bleu pâle', ''), ('', 'date.webp', 'La date', 'Jeudi 3 décembre à 9 h 30'), ('bord', 'vague.webp', 'La vague', 'Le bas d’une photographie coupé par une vague blanche'), ('haut', 'pastilles.svg', 'Les repères', 'Les couleurs qui classent les rendez-vous dans l’agenda')]),
+        ('image', 'La composition', 'un spectacle par page', 'La photographie ouvre la page, le titre suit. Les informations pratiques tiennent dans une colonne étroite à gauche, le texte à droite, toujours au même endroit.',
+            [('compo', 'La brochure ouverte sur deux spectacles, Baktana et Dømåj : photographie, vague, titre et informations pratiques')]),
+        ('film', 'Les pages', 'quatre mois en 24 pages', 'Le sommaire et l’agenda ouvrent la brochure. Les rendez-vous suivent mois par mois, avec une couleur pour chaque temps fort.',
+            [('pages', 'La brochure se feuillette de la couverture au dos : sommaire, édito, agenda, spectacles, ateliers et animations')]),
+        ('image', 'Les affiches', 'une par rendez-vous', 'Un atelier de la médiathèque a droit à la même affiche qu’un concert. La grille ne bouge pas : seules la photographie et les informations changent.',
+            [('affiches', 'Des affiches côte à côte, Ciné club, Shoe & Shoes et Café Litté, sur la même grille')]),
+        ('film', 'Les publications', 'la semaine en ligne', 'Chaque rendez-vous a sa publication et sa story. On y retrouve la vague, le titre et la date dans le même ordre que sur l’affiche.',
+            [('publications', 'Les publications et les stories de la saison défilent sur trois colonnes')]),
+    ],
+    'comme': ('Culture', 'Déclinaisons de la saison'),
+    'planche': ('Les supports posés sur une table au soleil : programme d’automne, brochure fermée et doubles pages', 'une saison complète',
+        [('Brochure', '24 pages, de septembre à décembre'), ('Affiches', 'A2 et A3, une par rendez-vous'), ('Programme trimestriel', 'A3, l’automne à la médiathèque'), ('Publications et stories', 'Une par rendez-vous')]),
+ },
+ 'ellipse-saison-2025-2026': {
+    'titre': 'L’Ellipse, saison culturelle 2025/2026 · Studio ES',
+    'desc': 'L’Ellipse, saison culturelle 2025/2026 : visuel de saison, brochure de 44 pages, kakémono, marque-pages, programmes trimestriels et affiches. Un projet Studio ES, basé en Bretagne.',
+    'og': 'Un portrait traversé de ciel pour toute la saison, du panneau d’affichage au marque-page.',
+    'mots': 'saison culturelle, visuel de saison, brochure, kakémono, pôle culturel, médiathèque, Bretagne',
+    'rub': 'culture', 'nom': 'L’Ellipse', 'se': 'Un visuel, une saison', 'cat': 'Pôle culturel', 'quoi': 'Saison culturelle 2025/2026',
+    'couv': 'Deux brochures de l’Ellipse au soleil d’une fenêtre : la couverture, un portrait traversé de ciel, et le dos bleu',
+    'ctx': 'L’Ellipse réunit une salle de spectacle et une médiathèque : concerts, théâtre, expositions et ateliers. Un seul visuel annonce toute la saison, de septembre à juillet.',
+    'meta': [('Lieu', 'Salle de spectacle et médiathèque'), ('Intervention', 'Saison culturelle 2025/2026'), ('Discipline', 'Direction artistique, édition'), ('Livrables', 'Visuel, brochure, affiches, kakémono')],
+    'rubriques': [
+        ('comparer', 'Le visuel', 'un portrait traversé de ciel', 'Un visage, une fleur jaune et le nom de l’Ellipse en capitales condensées. La même image sert au grand panneau d’affichage, au kakémono et au marque-page.',
+            [('panneau', 'Panneau', 'Le visuel de saison sur un grand panneau d’affichage au crépuscule'), ('kakemono', 'Kakémono', 'Le visuel de saison sur un kakémono, avec les têtes d’affiche')]),
+        ('signes', 'L’identité', 'des capitales hautes et étroites', 'Les titres sont hauts, étroits, tout en capitales. Les compagnies et les dates sont dans un caractère rond et léger. Le bleu vient du ciel de la couverture.',
+            [('large plein', 'titre.webp', 'Le titre', 'Piano Piano, Babx et Adrien Mondot, titre d’un spectacle', '#131211'), ('couleur', '#DBEFF6', 'Bleu pâle', ''), ('', 'date.webp', 'La date', 'Du 1er juillet au 29 août'), ('plein', 'ellipse.webp', 'Le nom', 'Ellipse, saison culturelle, blanc sur le bleu du ciel', '#3A8BD3'), ('haut pose', 'marque.webp', 'Le marque-page', 'Le marque-page, recto et verso : Lire, c’est rêver les yeux ouverts, puis les horaires')]),
+        ('image', 'La composition', 'la photographie en pleine page', 'Pour un concert, la photographie occupe toute la page et le texte se pose sur sa partie sombre. Tarifs et billetterie restent en bas, au même endroit.',
+            [('compo', 'La brochure ouverte sur deux concerts, Sémaphore et Lupo : photographie en pleine page, titre condensé, informations en bas')]),
+        ('film', 'Les pages', 'onze mois en 44 pages', 'L’agenda de la saison tient sur une double page. Les rendez-vous suivent dans l’ordre du calendrier : les concerts en pleine page, les ateliers par deux.',
+            [('pages', 'La brochure se feuillette de la couverture au dos : sommaire, édito, agenda, concerts, expositions et ateliers')]),
+        ('image', 'Les affiches', 'une grille, tous les formats', 'La photographie en grand, le titre par-dessus, les informations sur une bande blanche en bas. Une affiche se reconnaît de loin, quel que soit le rendez-vous.',
+            [('affiches', 'Des affiches côte à côte, Pyjama Party, Aux portes de la lumière et Piano Piano, sur la même grille')]),
+    ],
+    'comme': ('Culture', 'Déclinaisons de la saison'),
+    'planche': ('Les supports posés sur une table au soleil : kakémono, brochure, programmes trimestriels et marque-pages', 'une saison complète',
+        [('Brochure', '44 pages, de septembre à juillet'), ('Kakémono', '99 × 204 cm'), ('Programmes', 'Automne, hiver, printemps'), ('Affiches', 'Du A3 au grand format'), ('Marque-pages', 'Recto verso, avec les horaires')]),
+ },
+ 'festin-d-mouettes-2026': {
+    'titre': 'Fest’in d’mouettes 2026 · Studio ES',
+    'desc': 'Fest’in d’mouettes 2026 : affiche, dépliant menu et publications d’un festival d’été gratuit. Direction artistique et campagne par Studio ES, basé en Bretagne.',
+    'og': 'Une mouette en tablier, un menu, une couleur par soirée : la campagne d’un festival d’été gratuit.',
+    'mots': 'festival, affiche de festival, dépliant, campagne, réseaux sociaux, Finistère, Bretagne',
+    'rub': 'culture', 'nom': 'Fest’in d’mouettes', 'nomh': 'Fest’in<br>d’mouettes', 'se': 'La mouette en cuisine', 'cat': 'Festival d’été', 'quoi': 'Édition 2026',
+    'couv': 'Le dépliant du festival au soleil d’une fenêtre : la mouette en tablier en couverture, posée sur le menu ouvert et ses cinq couleurs',
+    'ctx': 'Quatrième édition d’un festival d’été gratuit : cinq jeudis de concerts et d’animations, du 16 juillet au 13 août 2026. Le programme se lit toujours comme un menu.',
+    'meta': [('Dates', '16 juillet au 13 août 2026'), ('Intervention', 'Campagne du festival'), ('Discipline', 'Direction artistique, édition'), ('Livrables', 'Affiche, dépliant, coloriage, publications')],
+    'rubriques': [
+        ('image', 'L’affiche', 'la mouette passe au tablier', 'Tablier, fouet, lunettes de soleil, et la plage au couchant derrière elle. L’affiche annonce d’abord que tout est gratuit, puis les cinq dates.',
+            [('affiche', 'Trois affiches du festival dans un panneau, sur un mur de briques, devant un passant')]),
+        ('signes', 'L’identité', 'une couleur par soirée', 'Jaune, rose, vert, bleu, orange : chaque jeudi a la sienne. Elle tient lieu de repère sur le dépliant, la publication et la story.',
+            [('large logo', 'logo.webp', 'Le logo', 'Fest’in d’mouettes, le logo du festival'), ('bord', 'couleurs.svg', 'Cinq soirées', 'Jaune, rose, vert, bleu et orange'), ('', 'mot.webp', 'Le titre', 'Menu, titre du dépliant'), ('couleur', '#F732A1', 'Rose', ''), ('bord', 'cadre.webp', 'Le cadre', 'La photographie dans un cadre arrondi de la couleur de la soirée')]),
+        ('image', 'Le menu', 'le programme à emporter', 'Fermé, le dépliant montre la mouette. Ouvert, il se lit comme une carte de restaurant : de l’apéro au digestif, une case par soirée.',
+            [('menu', 'Le dépliant fermé tenu au-dessus du dépliant ouvert, avec le menu et ses cinq cases de couleur')]),
+        ('film', 'Les publications', 'des cadres qui se suivent', 'La photographie se pose dans un cadre arrondi de la couleur de la soirée. D’une publication à l’autre, les cadres se suivent comme une seule bande.',
+            [('publications', 'Les publications et les stories du festival défilent sur trois colonnes')]),
+    ],
+    'comme': ('Culture', 'Déclinaisons de la saison'),
+    'planche': ('Les supports posés sur une table au soleil : affiche, dépliant ouvert et fermé, stories', 'la campagne d’un été',
+        [('Affiche', 'Du A3 au 120 × 176 cm'), ('Dépliant', '148 × 296 mm ouvert'), ('Coloriage', 'Pour les enfants'), ('Publications et stories', 'Une par soirée')]),
+ },
+ 'festin-d-mouettes-2025': {
+    'titre': 'Fest’in d’mouettes 2025 · Studio ES',
+    'desc': 'Fest’in d’mouettes 2025 : affiche, bâche, dépliant, bracelets, sous-bocks et publications d’un festival d’été gratuit. Direction artistique et campagne par Studio ES, basé en Bretagne.',
+    'og': 'Apéro, entrée, plat, dessert, digestif : un festival d’été gratuit qui se lit comme un menu.',
+    'mots': 'festival, affiche de festival, bâche, dépliant, goodies, campagne, Finistère, Bretagne',
+    'rub': 'culture', 'nom': 'Fest’in d’mouettes', 'nomh': 'Fest’in<br>d’mouettes', 'se': 'Un festival à la carte', 'cat': 'Festival d’été', 'quoi': 'Édition 2025',
+    'couv': 'Le dépliant du festival au soleil d’une fenêtre : la mouette au foulard en couverture, posée sur le menu',
+    'ctx': 'Troisième édition d’un festival d’été gratuit, du 17 juillet au 14 août 2025. Apéro, entrée, plat, dessert, digestif : chaque soirée prend le nom d’un plat.',
+    'meta': [('Dates', '17 juillet au 14 août 2025'), ('Intervention', 'Campagne du festival'), ('Discipline', 'Direction artistique, édition'), ('Livrables', 'Affiche, bâche, dépliant, objets, publications')],
+    'rubriques': [
+        ('comparer', 'L’affiche', 'une terrasse au coucher du soleil', 'La mouette au foulard tient la carte sur une terrasse. La même scène, au trait, devient un coloriage pour les enfants.',
+            [('affiche', 'Affiche', 'L’affiche du festival dans un panneau de rue, devant un mur de briques'), ('coloriage', 'Coloriage', 'Le coloriage tiré de l’affiche, posé sur une pierre')]),
+        ('image', 'La bâche', 'quatre mètres à l’entrée', 'En très large, la mouette garde sa place à gauche et la liste des groupes prend le reste. Le logo et les dates font le lien entre les deux.',
+            [('bache', 'La bâche du festival tendue sur son cadre, avec la mouette à gauche et la liste des groupes')]),
+        ('signes', 'L’identité', 'l’encre d’une carte de restaurant', 'Un rouge sombre sur un papier crème, un titre épais, des dates inclinées comme un coup de tampon : le programme prend l’allure d’une carte.',
+            [('large plein logo', 'logo.webp', 'Le logo', 'Fest’in d’mouettes, le logo du festival', '#F3E2CC'), ('couleur', '#A9293A', 'Rouge carte', ''), ('plein', 'mot.webp', 'Le titre', 'Menu, titre du dépliant', '#F3E2CC'), ('plein', 'plat.webp', 'Le plat', 'Entrée, le 24 juillet, titre de soirée', '#F3E2CC'), ('haut pose plein', 'etiquette.webp', 'L’étiquette', 'Le nom du groupe sur un cadre de papier, avec l’étiquette du plat', '#F3E2CC')]),
+        ('image', 'Le menu', 'le programme à emporter', 'Le dépliant se présente comme une carte de restaurant : les plats deviennent des soirées, les prix deviennent des horaires.',
+            [('menu', 'Le dépliant du festival, ouvert sur le menu, puis retourné sur la mouette')]),
+        ('film', 'Les publications', 'un plat, une publication', 'La photographie est prise dans un cadre de papier, le nom du groupe écrit en grand, l’étiquette du plat posée dans l’angle.',
+            [('publications', 'Les publications et les stories du festival défilent sur trois colonnes')]),
+    ],
+    'comme': ('Culture', 'Déclinaisons de la saison'),
+    'planche': ('Les supports posés sur une table au soleil : affiche, dépliant, publications et stories', 'la campagne d’un été',
+        [('Affiche', 'Du A3 au 120 × 176 cm'), ('Bâche', '4 × 1,2 m'), ('Dépliant', '148 × 148 mm fermé'), ('Objets', 'Bracelets, sous-bocks, coloriage'), ('Publications et stories', 'Une par soirée')]),
+ },
 }
 
 def _f_img(slug, n, alt, tailles='(max-width:860px) 92vw, 60vw', tot=False):
@@ -57,10 +155,10 @@ def fiche(slug):
     r = '/projets/%s/img/' % slug
     h = ('<section class="sec feuille cs-hs u-noir" data-dark aria-labelledby="h1"><div class="w">'
          '<p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/%s/">%s</a></p>'
-         '<div class="cs-hero fp-h"><span class="im"><picture><source media="(max-width:860px)" srcset="%scover-43.webp"><source media="(max-aspect-ratio:13/10)" srcset="%scover-m.webp">'
+         '<div class="cs-hero fp-h%s"><span class="im"><picture><source media="(max-width:860px)" srcset="%scover-43.webp"><source media="(max-aspect-ratio:13/10)" srcset="%scover-m.webp">'
          '<img src="%scover.webp" alt="%s" fetchpriority="high" decoding="async"></picture></span>'
          '<span class="lab"><h1 class="d" id="h1">%s<span class="it">%s</span></h1></span><span class="lab-d"><small>%s</small><em>%s</em></span></div></div>%s</section>') % (
-        f['rub'], rub, r, r, r, f['couv'], f['nom'], f['se'], f['cat'], f['quoi'], '' if T[0] == 'u-noir' else ctx)
+        f['rub'], rub, ' long' if 'nomh' in f else '', r, r, r, f['couv'], f.get('nomh', f['nom']), f['se'], f['cat'], f['quoi'], '' if T[0] == 'u-noir' else ctx)
     if T[0] == 'u-noir': h += '<section class="sec feuille cs-ct u-papier" aria-label="Le projet en bref">%s</section>' % ctx
     h += '<div class="cs-pile" style="--n:%d">' % n
     for i, (fmt, t, se, p, L) in enumerate(R):

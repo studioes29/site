@@ -86,20 +86,6 @@ MOTION = {'pierceval-tattoo': {
     'Des objectifs': [('tel', 'objectifs', 'Les objectifs d’épargne qui se remplissent, puis le résumé de la semaine')],
     'Saisir': [('tel', 'saisie', 'Une dépense saisie au clavier, sa catégorie choisie, puis ajoutée en tête de liste')],
  },
- 'ellipse-saison-2025-2026': {
-    'La brochure': [('plan', 'brochure', 'La brochure se feuillette de la couverture à la quatrième : sommaire, agenda, puis une page par rendez-vous')],
-    'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui débordent du cadre et défilent en sens opposés : les publications, les stories, les affiches, puis les programmes, les marque-pages et le kakémono')],
- },
- 'ellipse-saison-septembre-decembre-2026': {
-    'La brochure': [('plan', 'brochure', 'La brochure se feuillette de la couverture à la quatrième : sommaire, agenda, puis les rendez-vous mois par mois')],
-    'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui débordent du cadre et défilent en sens opposés : les publications, les stories, puis les affiches')],
- },
- 'festin-d-mouettes-2025': {
-    'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui défilent en sens opposés : les publications de chaque soirée, les stories, puis l’affiche et le menu')],
- },
- 'festin-d-mouettes-2026': {
-    'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui défilent en sens opposés : les publications de chaque soirée, les stories, puis l’affiche et le menu')],
- },
  'fill': {
     'Un fil': [('nav', 'accueil', 'Les créations pendent au fil de l’accueil, puis la bascule entre collectivité et entreprise change les exemples et la page défile')],
     'Estimer': [('nav', 'simu', 'La composition du mois : un profil de commune, quelques supports ajoutés, la formule et le prix qui suivent'),

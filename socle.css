@@ -602,6 +602,7 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 /* ---------- Fiches projet : le gabarit unique (_src/fiches.py) ----------
    Toutes les rubriques tiennent dans le même cadre 16/10 : même hauteur d'une rubrique à l'autre, d'un projet à l'autre. */
 .fp-h{container-type:inline-size}.fp-h .im img{object-position:85% 45%}@media (min-width:861px){.fp-h h1{font-size:clamp(56px,10cqw,150px)}}
+@media (min-width:861px){.fp-h.long h1{font-size:clamp(48px,7.4cqw,112px)}}
 .fp-v{--g:clamp(10px,1.2vw,16px);--rr:20px;--e:#F1EBDF;--et:#171717;aspect-ratio:16/10;min-width:0}
 .cs-f:not([data-dark]) .fp-v{--e:#171717;--et:#F6F1E7}
 .fp-v>img,.fp-v>video{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--rr);box-shadow:0 2px 3px rgba(0,0,0,.2),0 40px 70px -36px rgba(0,0,0,.6)}
@@ -620,6 +621,10 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 .fp-s .im img{display:block;width:74%;height:auto;max-height:60%;object-fit:contain;transform:translateY(-14%)}
 .fp-s.large .im img{width:76%;max-height:62%}
 .fp-s.haut .im img{position:absolute;right:15%;top:9%;width:auto;height:82%;max-height:none;transform:none}
+.fp-s.logo .im img{position:absolute;left:0;right:0;top:22%;margin:auto;width:auto;height:52%;max-height:none;transform:none}
+.fp-s.haut.pose .im img{height:66%;top:10%;right:12%}
+.fp-s.bord .im img{width:100%;height:100%;max-height:none;object-fit:cover;transform:none}
+.fp-s.bord .im img[src$=".svg"]{object-fit:fill}
 .fp-s .lab{position:absolute;left:0;bottom:0;z-index:2;padding:12px 15px 4px 10px}
 .fp-s .lab b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(17px,1.35vw,20px);letter-spacing:-.045em;line-height:1;white-space:nowrap}
 .fp-s .lab small{display:block;margin-top:4px;font-size:12.5px;line-height:1.2;opacity:.75}
