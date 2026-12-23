@@ -66,10 +66,54 @@ EH=21.3
 dos=bloc('dos',W,EH,.42,1.05,.12,alu,(0,EH/2+.12,-.42),ch,dessous=True);vit=bloc('vitre',W-.24,EH-.24,.05,.98,.02,noir,(0,EH/2+.12,-.015),ch)
 verre=mat('verre',(.004,.004,.005),.09,coat=0);vit.data.materials[0]=verre
 SW=W-1.1;SH=SW*10/16
-me=bpy.data.materials.new('ecran');me.use_nodes=True;t=me.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.004,.004,.005,1);b.inputs['Roughness'].default_value=.10;i=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(os.path.abspath(C['ecran']));i.interpolation='Cubic';t.links.new(i.outputs['Color'],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=C.get('lum',1.0)
+me=me_ecran=bpy.data.materials.new('ecran');me.use_nodes=True;t=me.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.004,.004,.005,1);b.inputs['Roughness'].default_value=.10;i=i_ecran=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(os.path.abspath(C['ecran']));i.interpolation='Cubic';t.links.new(i.outputs['Color'],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=C.get('lum',1.0)
 plan('ecran',SW,SH,me,(0,EH/2+.12+.12,.0375),ch)
 bpy.ops.mesh.primitive_cylinder_add(radius=.11,depth=.004,vertices=32,location=(0,EH+.12-.36,.0375));cm=bpy.context.object;cm.parent=ch;cm.data.materials.append(mat('cam',(.01,.012,.02),.05))
 port.rotation_euler=(0,0,math.radians(C.get('rot',-14)));port.location=(*C.get('pos',(0,0)),0)
+def dalle(n,w,h,r,z,m,parent,loc=(0,0),seg=16):
+    """rectangle aux coins arrondis, plat, avec ses coordonnées d'image"""
+    P=[]
+    for cx,cy,a0 in((w/2-r,h/2-r,0),(-w/2+r,h/2-r,90),(-w/2+r,-h/2+r,180),(w/2-r,-h/2+r,270)):
+        for i in range(seg+1): a=math.radians(a0+90*i/seg);P.append((cx+r*math.cos(a),cy+r*math.sin(a),0))
+    me=bpy.data.meshes.new(n);me.from_pydata(P,[],[list(range(len(P)))]);uv=me.uv_layers.new()
+    for k,(x,y,_) in enumerate(P): uv.data[k].uv=(x/w+.5,y/h+.5)
+    o=bpy.data.objects.new(n,me);sc.collection.objects.link(o);o.location=(loc[0],loc[1],z);o.parent=parent;me.materials.append(m);return o
+def allume(img,lum,ro=.10):
+    m=bpy.data.materials.new('al');m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.004,.004,.005,1);b.inputs['Roughness'].default_value=ro;i=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(os.path.abspath(img),check_existing=True);i.interpolation='Cubic';i.extension='EXTEND';t.links.new(i.outputs['Color'],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=lum;return m
+def papier(img):
+    m=bpy.data.materials.new('pa');m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.55;b.inputs['Specular IOR Level'].default_value=.35;i=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(os.path.abspath(img),check_existing=True);i.interpolation='Cubic';i.extension='EXTEND';t.links.new(i.outputs['Color'],b.inputs['Base Color']);return m
+def vide(n,loc,rot=(0,0,0),parent=None): o=bpy.data.objects.new(n,None);sc.collection.objects.link(o);o.location=loc;o.rotation_euler=rot;o.parent=parent;return o
+def ote_portable():
+    for o in list(bpy.data.objects):
+        if o.type=='MESH': o.hide_render=True;o.hide_viewport=True
+if C.get('planche'):
+    ote_portable()
+    for k,(typ,img,x,y,w,h) in enumerate(C['planche']):
+        p=vide('p%d'%k,(x+w/2,-(y+h/2),0))
+        if typ=='papier':
+            bloc('f',w,h,.045,.06,.008,papier(img),(0,0,.01),p);dalle('i',w-.01,h-.01,.055,.056,papier(img),p)
+        else:   # écran seul : une vitre fine, bord noir, qui éclaire la table autour d'elle
+            r=.55 if typ=='ecran' else 1.15;b_=.32 if typ=='ecran' else .30
+            bloc('d',w,h,.55,r,.09,noir,(0,0,.03),p,seg=16,dessous=True);bloc('v',w-.10,h-.10,.05,r-.05,.02,verre,(0,0,.545),p,seg=16);dalle('e',w-2*b_,h-2*b_,r-b_*.8,.5975,allume(img,C.get('lum',1.0)),p)
+if C.get('tel'):
+    ote_portable();T=C['tel'];PW,PH,PT=7.16,14.98,.80
+    pied=vide('pied',(*C.get('pos',(0,0)),0),(0,0,math.radians(C.get('rot',-14))))
+    tit=mat('titane',lin(C.get('cadre','#77747A')),.30,1,noise=700,bump=.05);jnt=mat('joint',(.05,.05,.055),.5);vb=mat('vitre_tel',(.003,.003,.004),.045)
+    ax=vide('axe',(0,0,T.get('z',.9)),(math.radians(T.get('incl',72)),0,0),pied)      # le téléphone se dresse, légèrement couché vers l'arrière
+    c=vide('corps',(0,PH/2,0),(0,0,0),ax)
+    bloc('cadre',PW,PH,PT,1.22,.20,tit,(0,0,-PT),c,seg=24,dessous=True)
+    bloc('vitre',PW-.10,PH-.10,.10,1.17,.07,vb,(0,0,-.055),c,seg=24)
+    EW,EHh=PW-.44,PH-.44;dalle('ecran_tel',EW,EHh,1.02,.0462,allume(T['img'],C.get('lum',1.0),.045),c,seg=24)
+    if T.get('ile',1): dalle('ile',2.02,.58,.289,.0466,mat('ile',(.001,.001,.0015),.05),c,(0,EHh/2-.52),seg=20);T.get('ile',1) and dalle('obj',.20,.20,.099,.0469,mat('obj',(.004,.006,.02),.03),c,(.66,EHh/2-.52),seg=20)
+    for sx,yy,hh in((-1,3.9,.55),(-1,2.35,1.05),(-1,.95,1.05),(1,1.9,1.65)):   # touches de côté
+        o=bloc('bt',hh,.27,.10,.13,.03,tit,(sx*(PW/2-.025),yy,-PT/2),c,seg=10);o.rotation_euler=(math.pi/2,0,math.pi/2*sx) if 0 else (math.radians(90),0,math.radians(90)*sx)
+    for sx in(-1,1):
+        for yy in(PH/2-1.55,-PH/2+1.55): bloc('ant',.12,PT-.12,.012,.01,0,jnt,(sx*(PW/2-.0112),yy,-PT/2),c).rotation_euler=(math.radians(90),0,math.radians(90)*sx)
+    if T.get('socle',1):   # support de bureau : un disque lourd, une tige, une plaque
+        so=mat('socle',lin(C.get('socle_c','#2B2A2E')),.42,1,noise=700,bump=.05)
+        def cyl(r,h,loc,rot,m,par,b=.06):
+            bpy.ops.mesh.primitive_cylinder_add(radius=r,depth=h,vertices=96,location=loc,rotation=rot);o=bpy.context.object;o.parent=par;o.data.materials.append(m);[setattr(q,'use_smooth',True) for q in o.data.polygons];k=o.modifiers.new('b','BEVEL');k.width=b;k.segments=4;k.limit_method='ANGLE';n=o.modifiers.new('n','WEIGHTED_NORMAL');return o
+        cyl(4.1,.75,(0,2.2,.375),(0,0,0),so,pied,.12);cyl(2.9,.55,(0,PH*.56-PH/2,-PT-.30),(0,0,0),so,c,.1);cyl(.42,9.0,(0,4.15,4.6),(math.radians(-6),0,0),so,pied,.05)
 # plan de travail et mur
 tb=mat('table',lin(C.get('table','#2A2230')),C.get('rt',.42),0,spec=.45)
 t=tb.node_tree;b=t.nodes['Principled BSDF'];tc=t.nodes.new('ShaderNodeTexCoord')
@@ -87,8 +131,24 @@ for a in C.get('lampes',[]): aire(*a)
 wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[0].default_value=(*C.get('ciel',(.5,.55,.8)),1);wd.node_tree.nodes['Background'].inputs[1].default_value=C.get('amb',.02)
 # prise de vue
 F=C['cadres'][V];Wp,Hp=F['px'];cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;from mathutils import Vector as Ve
-vz=Ve(F['vise']);az,el,di=[math.radians(F.get('az',0)),math.radians(F.get('el',14)),F['dist']];co.location=vz+Ve((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*di;co.rotation_euler=(vz-co.location).to_track_quat('-Z','Y').to_euler()
+vz=Ve(F['vise']);az,el,di=[math.radians(F.get('az',0)),math.radians(F.get('el',14)),F['dist']];co.location=vz+Ve((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*di;co.rotation_euler=(vz-co.location).to_track_quat('-Z','Y').to_euler() if F.get('el',14)<89 else (0,0,0)
 cam.sensor_width=36;cam.lens=F.get('mm',85);cam.sensor_fit='HORIZONTAL';cam.shift_x,cam.shift_y=F.get('dec',(0,0));cam.dof.use_dof=True;cam.dof.focus_distance=di+F.get('map',0);cam.dof.aperture_fstop=F.get('f',.05);cam.clip_end=5000;cam.clip_start=1
 sc.render.engine='CYCLES';cy=sc.cycles;cy.device='CPU';cy.samples=C.get('spp',96);cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.use_adaptive_sampling=True;cy.adaptive_threshold=.035;cy.max_bounces=6;cy.sample_clamp_indirect=6;cy.caustics_reflective=False
-sc.render.resolution_x=Wp//Q;sc.render.resolution_y=Hp//Q;sc.render.resolution_percentage=100;sc.view_settings.view_transform='Raw';sc.render.image_settings.file_format='OPEN_EXR';sc.render.image_settings.color_depth='32';sc.render.filepath=os.path.abspath(C['sortie']+'.exr');bpy.ops.render.render(write_still=True)
-r=bpy.data.images.load(sc.render.filepath);a=np.empty(r.size[0]*r.size[1]*4,np.float32);r.pixels.foreach_get(a);np.save(C['sortie']+'.npy',a.reshape(r.size[1],r.size[0],4)[::-1,:,2::-1].astype(np.float16))
+sc.render.resolution_x=Wp//Q;sc.render.resolution_y=Hp//Q;sc.render.resolution_percentage=100;sc.view_settings.view_transform='Raw';sc.render.image_settings.file_format='OPEN_EXR';sc.render.image_settings.color_depth='32';sc.render.filepath=os.path.abspath(C['sortie']+'.exr');
+def tirer(nom):
+    sc.render.filepath=os.path.abspath(nom+'.exr');bpy.ops.render.render(write_still=True)
+    r=bpy.data.images.load(sc.render.filepath);a=np.empty(r.size[0]*r.size[1]*4,np.float32);r.pixels.foreach_get(a);np.save(nom+'.npy',a.reshape(r.size[1],r.size[0],4)[::-1,:,2::-1].astype(np.float16));bpy.data.images.remove(r)
+if not C.get('passes'): tirer(C['sortie'])
+else:
+    # la lumière s'additionne : une passe pour la pièce, écran éteint, puis une passe par région de l'écran (12 régions qui se fondent l'une dans l'autre).
+    # Chaque image d'un film n'a plus qu'à être pondérée : le clavier et la table reçoivent vraiment la couleur affichée.
+    from bpy_extras.object_utils import world_to_camera_view as wv
+    d=C['sortie'];os.makedirs(d,exist_ok=True);bpy.context.view_layer.update();e=bpy.data.objects['ecran'];co4=[wv(sc,co,e.matrix_world@v.co) for v in e.data.vertices];json.dump([[c.x*sc.render.resolution_x,(1-c.y)*sc.render.resolution_y] for c in co4],open(d+'/coins.json','w'))
+    t=me_ecran.node_tree;b=t.nodes['Principled BSDF'];L0=b.inputs['Emission Strength'].default_value
+    b.inputs['Emission Strength'].default_value=0;tirer(d+'/piece')
+    for o in bpy.data.objects:
+        if o.type=='LIGHT':o.hide_render=True
+    wd.node_tree.nodes['Background'].inputs[1].default_value=0;pr.inputs['Emission Strength'].default_value=0;b.inputs['Emission Strength'].default_value=L0
+    NX,NY=4,3;gx,gy=np.meshgrid((np.arange(128)+.5)/128*NX-.5,(np.arange(80)+.5)/80*NY-.5);gx=np.clip(gx,0,NX-1);gy=np.clip(gy,0,NY-1)
+    for k in range(NX*NY):
+        w_=np.clip(1-abs(gx-k%NX),0,1)*np.clip(1-abs(gy-k//NX),0,1);im_=bpy.data.images.new('z%d'%k,128,80,float_buffer=True,is_data=True);q_=np.ones((80,128,4),np.float32);q_[...,:3]=w_[::-1,:,None];im_.pixels.foreach_set(q_.ravel());im_.update();i_ecran.image=im_;i_ecran.interpolation='Linear';tirer(d+'/z%02d'%k)

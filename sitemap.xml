@@ -460,14 +460,13 @@
   <url><loc>https://studioes.fr/projets/fill/</loc><lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://studioes.fr/og/fill.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/marque.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-accueil.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-creations.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-formules.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-relais.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-fonctionnement.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-bilan.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/m-publication.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/titre.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/corde.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/supports.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/tel-accueil.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/tel-espace.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/fill/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
@@ -514,14 +513,16 @@
   <url><loc>https://studioes.fr/projets/pierceval-tattoo/</loc><lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://studioes.fr/og/pierceval-tattoo.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/id-logo.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/id-vitrine.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/id-cadeau.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/identite.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/titre.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/badge.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/trait.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/chiffres.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/tel-menu.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/tel-soins.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/flouz/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/plateforme-interne/</loc><lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://studioes.fr/og/plateforme-interne.jpg</image:loc></image:image>

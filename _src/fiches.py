@@ -181,6 +181,56 @@ FICHES = {
     'planche': ('Les supports posés sur une table au soleil : le visuel en grand, la brochure fermée et ouverte', 'une brochure, une bâche',
         [('Brochure de saison', 'A5, couverture et pages intérieures'), ('Pages de spectacle', 'Un modèle pour toute la saison'), ('Bâche', 'La couverture en grand format')]),
  },
+ 'pierceval-tattoo': {
+    'titre': 'Pierceval Tattoo, site internet et prise de rendez-vous · Studio ES',
+    'desc': 'Pierceval Tattoo, studio de tatouage et de piercing à Scaër : identité, site internet, prise de rendez-vous et carte cadeau en ligne. Un projet Studio ES, basé en Bretagne.',
+    'og': 'Trente ans de métier et un premier site : rendez-vous, galerie et carte cadeau, aux couleurs du studio.',
+    'mots': 'site internet, tatoueur, pierceur, prise de rendez-vous en ligne, carte cadeau, identité visuelle, Scaër, Finistère',
+    'rub': 'sites', 'nom': 'Pierceval Tattoo', 'nomh': 'Pierceval<br>Tattoo', 'se': 'Un premier site après trente ans', 'cat': 'Tatouage et piercing', 'quoi': 'Site internet',
+    'couv': 'Un ordinateur portable ouvert sur le site de Pierceval Tattoo, dans une pièce couleur prune éclairée par l’écran',
+    'ctx': 'Un studio de tatouage et de piercing ouvert depuis trente ans, sans site internet : les rendez-vous se prenaient par téléphone et sur Instagram.',
+    'meta': [('Client', 'Pierceval Tattoo, Scaër'), ('Intervention', 'Identité, site internet'), ('Discipline', 'Direction artistique, rédaction, développement'), ('Livrables', 'Site, prise de rendez-vous, carte cadeau')],
+    'rubriques': [
+        ('film', 'Le site', 'du salon à l’écran', 'Le site reprend l’aubergine, le rose et le mélange d’une écriture grasse et d’une italique fine : les clients reconnaissent le studio dès la première page.',
+            [('site', 'Le site parcouru sur un ordinateur portable : les deux métiers, la galerie et ses filtres, la prise de rendez-vous, la carte cadeau')]),
+        ('film', 'Le rendez-vous', 'cinq étapes, sans téléphoner', 'Le tatouage et le piercing ne se réservent pas de la même façon : chacun a son propre parcours. Le calendrier ne propose que les jours ouverts.',
+            [('rdv', 'Une demande de piercing complète : le bijou, le jour, l’heure, les coordonnées, le récapitulatif puis l’envoi')]),
+        ('film', 'La carte cadeau', 'de l’achat au comptoir', 'On choisit le montant, on écrit un mot, la carte se remplit à mesure. Elle arrive aussitôt en PDF, puis le studio vérifie son numéro au comptoir.',
+            [('cadeau', 'Une carte cadeau de 100 euros composée en ligne : le montant, les prénoms, le petit mot, puis la carte prête à télécharger')]),
+        ('signes', 'L’identité', 'le rose sur l’aubergine', 'Le badge du studio, avec ses deux machines et sa date, existait sur la vitrine et les cartes. Le site en garde les couleurs et ajoute un trait, celui de l’oreille à percer.',
+            [('large plein', 'titre.webp', 'Le titre', 'Tatouage et piercing en caractère gras, depuis 1995 en italique fine', '#351D3A'), ('bord', 'couleurs.svg', 'Quatre couleurs', 'Encre, aubergine, rose et peau'), ('plein logo', 'badge.webp', 'Le badge', 'Le badge du studio : deux machines à tatouer croisées dans un cercle', '#E68DCA'), ('bord', 'trait.webp', 'Le trait', 'Une oreille dessinée d’un trait rose, avec les points de perçage'), ('plein', 'chiffres.webp', 'Les chiffres', '100 euros, en chiffres étroits et très hauts, sur la carte cadeau', '#351D3A')]),
+        ('comparer', 'Sur téléphone', 'le menu sous le pouce', 'Une version pensée à part pour le téléphone : un menu en six lignes, toujours à portée de pouce, et des rubriques qui se lisent d’une main.',
+            [('tel-menu', 'Le menu', 'Le menu du site sur téléphone : réalisations, rendez-vous, carte cadeau, suivi des soins, questions, contact'), ('tel-soins', 'Les soins', 'Le suivi de cicatrisation sur téléphone : où en est la peau et les gestes du jour')]),
+    ],
+    'comme': ('Sites', 'Site sur mesure'),
+    'planche': ('Les écrans du site et les cartes imprimées, posés sur une table couleur prune : accueil, rendez-vous, carte cadeau, vues sur téléphone, cartes de visite', 'un site et ses cartes',
+        [('Site internet', 'Rendez-vous, galerie, carte cadeau, soins'), ('Vérification des cartes', 'Une page installée sur le téléphone du studio'), ('Référencement local', 'Fiche du studio, textes, données structurées'), ('Cartes imprimées', 'Carte de visite et carte cadeau'), ('Kit de stories', 'Treize visuels pour annoncer le site')]),
+ },
+ 'fill': {
+    'titre': 'Fill, marque, site internet et espace client · Studio ES',
+    'desc': 'Fill, service de communication externalisée : nom, identité, site internet, outils en ligne et espace client. Un projet Studio ES, basé en Bretagne.',
+    'og': 'Un fil relie tout : le logo, les créations accrochées à l’accueil et l’espace où chaque pièce se valide.',
+    'mots': 'création de marque, nom, logo, site internet, espace client, simulateur de prix, communication externalisée, Bretagne',
+    'rub': 'sites', 'nom': 'Fill', 'se': 'Un nom, un fil, un service', 'cat': 'Communication externalisée', 'quoi': 'Marque, site et espace client',
+    'couv': 'Un ordinateur portable ouvert sur le site de Fill, dans une pièce lavande éclairée par l’écran',
+    'ctx': 'Beaucoup de communes et d’entreprises n’ont pas le temps de tenir leur communication. Fill s’en charge chaque mois, à prix connu. Il fallait un nom, une marque et un endroit où tout se passe.',
+    'meta': [('Projet', 'Fill, développé par Studio ES'), ('Intervention', 'Nom, identité, site, espace client'), ('Discipline', 'Direction artistique, design, développement'), ('Livrables', 'Marque, site, outils en ligne, plateforme')],
+    'rubriques': [
+        ('film', 'Le site', 'trois lignes, une affiche', 'Les créations pendent à un fil. En descendant, trois lignes de mail deviennent une affiche, puis une story, puis une publication : le service se comprend en le regardant travailler.',
+            [('site', 'Le site parcouru sur un ordinateur portable : les créations accrochées au fil, puis un mail qui devient l’affiche d’une fête du port')]),
+        ('signes', 'La marque', '« fil », puis « fill »', 'Deux lettres pleines, puis deux « l » tracés d’un seul fil : le nom se lit deux fois. Le fil tient aussi les supports, avec des pinces en bois.',
+            [('large plein', 'titre.webp', 'Le titre', 'Votre communication, sans perdre le fil : caractère très gras, puis italique fine', '#F8F5F2'), ('bord', 'couleurs.svg', 'Quatre couleurs', 'Sable, noir, lavande et corail'), ('logo', 'logo.webp', 'Le logo', 'Le logo Fill : « fi » en noir, un « l » lavande et un « l » corail tracés d’un seul fil'), ('bord', 'corde.webp', 'Le fil', 'Une affiche orange tenue par une pince en bois sur une corde corail'), ('bord', 'supports.webp', 'Les supports', 'Une affiche et une publication accrochées au fil de l’accueil')]),
+        ('film', 'Le prix', 'il se compose à la main', 'On touche un support, il s’accroche au fil. Le nombre d’unités monte, la formule et le prix suivent, sans coordonnées à laisser.',
+            [('mois', 'La composition d’un mois : une lettre, une story, une actualité et un kakémono s’accrochent au fil, le total passe de 5 à 14 unités')]),
+        ('film', 'L’espace client', 'trois pièces à valider', 'Les épreuves attendent sur la corde. Un bouton pour valider, un autre pour corriger, puis les demandes en cours et les rendez-vous à prévoir.',
+            [('espace', 'L’espace client d’une commune : deux pièces validées, un reportage accepté, les demandes en cours puis les dates à prévoir')]),
+        ('comparer', 'Sur téléphone', 'tout tient dans la main', 'Le site et l’espace client gardent les mêmes gestes sur petit écran : lire, valider ou corriger.',
+            [('tel-accueil', 'Le site', 'L’accueil de Fill sur téléphone'), ('tel-espace', 'L’espace client', 'Trois pièces à valider dans l’espace client, sur téléphone')]),
+    ],
+    'comme': ('Sites', 'Site sur mesure'),
+    'planche': ('Les écrans de Fill posés sur une table lavande : accueil, exemples, formules, espace client et vues sur téléphone', 'une marque et sa plateforme',
+        [('Marque', 'Nom, logo, couleurs, caractères'), ('Site internet', 'Offre, formules, exemples, méthode'), ('Outils en ligne', 'Estimation, bilan, calendrier'), ('Espace client', 'Demander, valider, suivre')]),
+ },
 }
 
 def _f_img(slug, n, alt, tailles='(max-width:860px) 92vw, 60vw', tot=False):
@@ -201,6 +251,10 @@ def _f_cadre(slug, fmt, L):
         h += '<figure class="fp-s %s"%s><span class="im">%s</span><figcaption class="lab"><b>%s</b>%s</figcaption></figure>' % ('co' if coul else t[0], ' style="--c:%s"' % c if c else '', dessin, t[2], '<small>%s</small>' % t[1] if coul else '')
     return h
 
+def _fr(t):
+    """espaces insécables devant les deux-points et dans les guillemets ; « rendez-vous » ne se coupe pas"""
+    return re.sub(r'rendez-vous', '<span class="nw">rendez-vous</span>', re.sub(r' ([:;?!»])', '\u00a0\\1', t).replace('« ', '«\u00a0'))
+
 def fiche(slug, vue=None):
     f = dict(FICHES[slug]); chemin = 'projets/' + slug + ('/' + vue if vue else '')
     if vue:  # le même projet, abordé par une autre rubrique du site : autre ordre, même contenu, adresse de référence inchangée
@@ -209,7 +263,7 @@ def fiche(slug, vue=None):
     rub, contact_t, g = _RUB[f['rub']]; R = f['rubriques']; n = len(R)
     # teintes en alternance depuis le contact (noir) : autres projets clair, livrables noir, rubriques, puis contexte
     T = ['u-noir' if (n - i) % 2 == 0 else 'u-papier' for i in range(n)]
-    ctx = '<div class="w cs-b"><p class="pv-c">%s</p><dl class="cs-m">%s</dl></div>' % (f['ctx'], ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % x for x in f['meta']))
+    ctx = '<div class="w cs-b"><p class="pv-c">%s</p><dl class="cs-m">%s</dl></div>' % (_fr(f['ctx']), ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % x for x in f['meta']))
     r = '/projets/%s/img/' % slug
     h = ('<section class="sec feuille cs-hs u-noir" data-dark aria-labelledby="h1"><div class="w">'
          '<p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/%s/">%s</a></p>'
@@ -221,7 +275,7 @@ def fiche(slug, vue=None):
     h += '<div class="cs-pile" style="--n:%d">' % n
     for i, (fmt, t, se, p, L) in enumerate(R):
         h += ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span><div class="cs-fi%s"><div class="cs-tx"><h2 class="d" id="c%d" style="--l:%d">%s<span class="it">%s</span></h2><p>%s</p></div>'
-              '<div class="fp-v v-%s">%s</div></div></section>') % (T[i], ' data-dark' if T[i] == 'u-noir' else '', i, i / max(1, n - 1), i % 3, i + 1, t, ' inv' if i % 2 else '', i + 1, max(9, len(t)), t, se, p, fmt, _f_cadre(slug, fmt, L))
+              '<div class="fp-v v-%s">%s</div></div></section>') % (T[i], ' data-dark' if T[i] == 'u-noir' else '', i, i / max(1, n - 1), i % 3, i + 1, t, ' inv' if i % 2 else '', i + 1, max(9, len(t)), t, _fr(se), _fr(p), fmt, _f_cadre(slug, fmt, L))
     h += '</div>'
     alt, sous, li = f['planche']
     h += ('<section class="sec feuille fp-l u-noir" data-dark aria-labelledby="t-sp"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-sp">Les livrables<span class="it">%s</span></h2></div></div>'
