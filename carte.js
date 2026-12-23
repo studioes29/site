@@ -37,7 +37,7 @@
       <span class="cc-w"><span class="cc-hd"><span class="cc-p" aria-hidden="true">${ETAPES.map(() => '<i></i>').join('')}</span><button type="button" class="cc-ret">← Retour</button></span>
       <span class="cc-e" data-e="0"><small class="cc-q">Plusieurs choix possibles</small>${pas(M, 1)}</span>
       <span class="cc-e" data-e="1" hidden><small class="cc-q">Plusieurs choix possibles</small><span class="cc-bes"></span></span>
-      <span class="cc-e" data-e="2" hidden>${pas(QUAND, 0)}<span class="cc-ou" hidden><label>La date<input type="date" data-date></label><label>Le lieu<input type="text" data-lieu placeholder="Ville, salle ou site" autocomplete="off"></label><small class="cc-q">Date encore ouverte ? Laissez vide.</small></span></span>
+      <span class="cc-e" data-e="2" hidden><small class="cc-q cc-co" hidden></small>${pas(QUAND, 0)}<span class="cc-ou" hidden><label>La date<input type="date" data-date></label><label>Le lieu<input type="text" data-lieu placeholder="Ville, salle ou site" autocomplete="off"></label><small class="cc-q">Date encore ouverte ? Laissez vide.</small></span></span>
       <span class="cc-e" data-e="3" hidden><textarea name="message" placeholder="Une date, un lieu, un lien, ce qui vous semble utile" aria-label="Un mot sur le projet"></textarea></span>
       <span class="cc-e cc-l" data-e="4" hidden><input name="nom" type="text" autocomplete="name" placeholder="Votre nom ou votre structure" aria-label="Nom ou structure" required><input name="email" type="email" autocomplete="email" placeholder="Votre e-mail" aria-label="E-mail" required><input name="tel" type="tel" autocomplete="tel" placeholder="Téléphone (facultatif)" aria-label="Téléphone (facultatif)"></span>
       <small class="cc-err" role="alert" hidden></small></span>
@@ -45,7 +45,7 @@
       <span class="lab-d"><small>Étape</small><em>1 sur 5</em></span>
       <button type="submit" class="cc-b" aria-label="Étape suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </span><span class="cc-d" aria-hidden="true"><b>Bien reçu</b><span>Réponse sous 48&nbsp;heures.</span></span></div></div>`;
-  let n = 0;
+  let n = 0, comme = '';  // comme : le projet dont le visiteur est parti, s'il a cliqué sur « Demander un projet similaire »
   const choix = e => $$(`.cc-e[data-e="${e}"] [aria-pressed=true]`, f).map(x => x.textContent);
   const err = $('.cc-err', f);
   // un reportage se cale sur une date et un lieu, pas sur un délai
@@ -97,13 +97,22 @@
     if (!d.nom || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) { const z = f.elements[d.nom ? 'email' : 'nom']; if (z) z.focus({ preventScroll: true }); return faute(!d.nom ? 'Indiquez votre nom.' : 'Indiquez une adresse e-mail valide.'); }
     const dt = $('[data-date]', f).value, li = $('[data-lieu]', f).value.trim().replace(/\.+$/, '');
     src.nom.value = d.nom; src.email.value = d.email; if (src.tel) src.tel.value = d.tel || '';
-    src.message.value = 'Métier : ' + choix(0).join(', ') + '.\nBesoins : ' + choix(1).join(', ') + '.' + (photo() ? (dt ? '\nDate : ' + jour(dt) + '.' : '') + (li ? '\nLieu : ' + li + '.' : '') : '\nDélai : ' + choix(2).join('') + '.') + (d.message ? '\n\n' + d.message : '');
+    src.message.value = (comme ? 'Projet vu : ' + comme + '.\n' : '') + 'Métier : ' + choix(0).join(', ') + '.\nBesoins : ' + choix(1).join(', ') + '.' + (photo() ? (dt ? '\nDate : ' + jour(dt) + '.' : '') + (li ? '\nLieu : ' + li + '.' : '') : '\nDélai : ' + choix(2).join('') + '.') + (d.message ? '\n\n' + d.message : '');
     attente = true; src.requestSubmit(); setTimeout(() => { attente = false; }, 15000); });
   // envoi réussi : le formulaire du site se vide, la carte se retourne (le message de confirmation habituel est masqué, la carte le dit déjà)
   src.addEventListener('reset', () => { if (!attente) return; attente = false;
     const h = document.documentElement; h.classList.add('cc-ok'); setTimeout(() => h.classList.remove('cc-ok'), 4500);
-    f.reset(); $$('.cc-m button', f).forEach(b => b.setAttribute('aria-pressed', 'false')); setTimeout(() => montre(0), 1200);
+    comme = ''; $('.cc-co', f).hidden = true; f.reset(); $$('.cc-m button', f).forEach(b => b.setAttribute('aria-pressed', 'false')); setTimeout(() => montre(0), 1200);
     f.classList.add('envoyee'); setTimeout(() => f.classList.remove('envoyee'), 9000); });
+
+  // fin d'un projet : la carte de contact s'ouvre déjà remplie (métier et besoin), à l'étape « Pour quand » ; « Retour » permet de tout changer
+  $$('[data-comme]').forEach(b => b.addEventListener('click', () => {
+    const [m, q, p] = b.dataset.comme.split('|'); comme = p;
+    const coche = (e, t) => $$(`.cc-e[data-e="${e}"] .cc-m button`, f).forEach(x => x.setAttribute('aria-pressed', String(x.textContent === t)));
+    const r = $('.cc-co', f); r.textContent = `Comme ${p} : ${q.charAt(0).toLowerCase() + q.slice(1)}`; r.hidden = false;
+    coche(0, m); $('.cc-bes', f).innerHTML = ''; montre(1); coche(1, q); montre(2);
+    f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => { const c = $('.cc-e[data-e="2"] button', f); if (c) c.focus({ preventScroll: true }); }, 900); }));
 
   const face = $('.cc-f', f); decoupe(face);
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => decoupe(face)); [face, $('.lab', face), $('.lab-d', face)].forEach(x => ro.observe(x)); }

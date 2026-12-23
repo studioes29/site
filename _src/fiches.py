@@ -24,6 +24,8 @@ FICHES = {
         ('film', 'Les pages', 'de la couverture au dos', 'Les ateliers se rangent sur deux colonnes, à côté d’un titre écrit à la verticale. L’édito, la page jeunesse et les ressources passent sur fond vert d’eau.',
             [('pages', 'La brochure se feuillette de la couverture au dos : édito, rendez-vous, spectacles, ateliers, école de musique, friperie, informations pratiques')]),
     ],
+    # ce que coche le bouton de fin de projet dans la carte de contact : métier, besoin (libellés de carte.js)
+    'comme': ('Culture', 'Brochure de saison'),
     'planche': ('La brochure posée sur une table au soleil : couverture, dos et cinq doubles pages', 'une brochure, deux fichiers',
         [('Brochure de saison', 'A5, 24 pages'), ('Fichier pour l’imprimeur', 'PDF avec fonds perdus et traits de coupe'), ('Version en ligne', 'PDF en doubles pages')]),
  },
@@ -68,7 +70,8 @@ def fiche(slug):
     alt, sous, li = f['planche']
     h += ('<section class="sec feuille fp-l u-noir" data-dark aria-labelledby="t-sp"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-sp">Les livrables<span class="it">%s</span></h2></div></div>'
           '<div class="fp-p rv"><picture><source media="(max-width:860px)" srcset="%splanche-m.webp">%s</picture></div>'
-          '<ul class="fp-li rv">%s</ul></div></section>') % (sous, r, _f_img(slug, 'planche', alt, '92vw'), ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li))
+          '<ul class="fp-li rv">%s</ul><p class="fp-co rv"><button type="button" class="bt" data-comme="%s|%s|%s">Demander un projet similaire %s</button></p></div></section>') % (
+        sous, r, _f_img(slug, 'planche', alt, '92vw'), ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li), f['comme'][0], f['comme'][1], f['nom'], ar())
     h += ('<section class="sec feuille cs-vo u-papier" aria-labelledby="t-vo"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-vo">Autres projets<span class="it">%s</span></h2></div></div>'
           '<div class="rail rv" role="region" aria-label="Autres projets">%s</div><p class="sc-ac rv"><a class="bt ct" href="/metiers/%s/">Voir %s %s</a></p></div></section>') % (
         'Des lieux, des saisons' if f['rub'] == 'culture' else 'Sites et outils',
