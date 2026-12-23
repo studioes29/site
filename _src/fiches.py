@@ -1,30 +1,30 @@
 # ---------- Fiches projet : le gabarit unique (La Marelle d'abord, les autres suivent) ----------
 # Une fiche = une scène d'ouverture, le contexte, 3 à 5 rubriques, puis une planche de livrables. Rien d'autre.
 # Chaque rubrique prend un des quatre formats, tous dans le même cadre 16/10, donc toujours à la même hauteur :
-#   comparer : deux vues côte à côte, nommées (avant et après)      image  : un support en gros plan
+#   comparer : deux vues côte à côte, nommées      image  : une photo ou un détail à plat, plein cadre
 #   signes   : couleur, caractères, détails de la charte             film   : le support en mouvement
-# Les prises de vue viennent de _src/mockups/studio3d (même lumière, même papier, même table pour tous les projets).
+# Aucun rendu 3D : les mises en situation partent de vraies photos de mockups (_src/mockups/photo), les autres vues sont à plat.
 FICHES = {
  'mjc-la-marelle': {
-    'titre': 'MJC La Marelle, refonte de la brochure de saison · Studio ES',
-    'desc': 'MJC Centre social La Marelle, à Scaër : refonte de la brochure de saison 2025/2026, 24 pages au format A5. Un projet Studio ES, basé en Bretagne.',
+    'titre': 'MJC La Marelle, brochure de saison 2025/2026 · Studio ES',
+    'desc': 'MJC Centre social La Marelle, à Scaër : identité et mise en page de la brochure de saison 2025/2026, 24 pages au format A5. Un projet Studio ES, basé en Bretagne.',
     'og': 'La brochure de saison d’une MJC change d’identité : une couverture en puzzle, une seule couleur, deux caractères.',
-    'mots': 'brochure de saison, refonte, identité visuelle, MJC, centre social, mise en page, Scaër, Finistère',
-    'rub': 'culture', 'nom': 'La Marelle', 'se': 'Une saison, une couleur', 'cat': 'MJC et centre social', 'quoi': 'Refonte de la brochure de saison',
-    'couv': 'La brochure 2025/2026 de La Marelle, fermée puis ouverte sur deux pages de spectacles',
-    'ctx': 'Chaque été, la MJC de Scaër imprime son année : spectacles, ateliers, école de musique, jeunesse, laverie, friperie. Pour 2025/2026, sa brochure change d’identité.',
-    'meta': [('Client', 'MJC Centre social La Marelle, Scaër'), ('Intervention', 'Refonte de la brochure de saison 2025/2026'), ('Discipline', 'Direction artistique, mise en page'), ('Livrables', 'Brochure A5 de 24 pages, version en ligne')],
+    'mots': 'brochure de saison, identité visuelle, MJC, centre social, mise en page, Scaër, Finistère',
+    'rub': 'culture', 'nom': 'La Marelle', 'se': 'Une saison, une couleur', 'cat': 'MJC et centre social', 'quoi': 'Brochure de saison 2025/2026',
+    'couv': 'Une pile de brochures 2025/2026 de La Marelle, couverture en puzzle de visages',
+    'ctx': 'Chaque été, la MJC de Scaër imprime son année : spectacles, ateliers, école de musique, jeunesse, laverie, friperie. Pour 2025/2026, sa brochure prend une nouvelle identité.',
+    'meta': [('Client', 'MJC Centre social La Marelle, Scaër'), ('Intervention', 'Brochure de saison 2025/2026'), ('Discipline', 'Direction artistique, mise en page'), ('Livrables', 'Brochure A5 de 24 pages, version en ligne')],
     'rubriques': [
-        ('comparer', 'La refonte', 'd’une saison à l’autre', 'La brochure précédente donnait une couleur à chaque rubrique, en fond plein sur presque toutes les pages. La nouvelle n’en garde qu’une, un vert d’eau, et rend le blanc au texte.',
-            [('avant', '2024/2025', 'La brochure 2024/2025 : couverture orange, pages vertes, roses et bleues'), ('apres', '2025/2026', 'La brochure 2025/2026 : couverture illustrée, pages blanches et titres vert d’eau')]),
-        ('image', 'La couverture', 'un puzzle de visages', 'Des visages tous différents, un par pièce, réunis dans une seule image. C’est l’idée d’une maison ouverte à tous, comprise avant même de lire le titre.',
-            [('macro', 'La couverture en gros plan : des visages illustrés sur des pièces de puzzle, le nom de la MJC surligné de vert d’eau')]),
+        ('image', 'La couverture', 'un puzzle de visages', 'Des visages tous différents, répartis sur les pièces, réunis dans une seule image. C’est l’idée d’une maison ouverte à tous, comprise avant même de lire le titre.',
+            [('couv', 'Détail de la couverture : des visages illustrés sur des pièces de puzzle, le nom de la MJC souligné de vert d’eau')]),
         ('signes', 'L’identité', 'une couleur, deux caractères', 'Hagrid, large et très grasse, porte les titres. Elza, plus fine, donne les informations. Un aplat clair glissé sous les mots signale ce qu’il faut retenir.',
             [('couleur', '#508885', 'Vert d’eau', ''), ('large', 'hagrid.svg', 'Hagrid', 'Pleure pas bonhomme, titre d’un spectacle'), ('plein', 'edito.svg', 'L’aplat', 'Edito, titre blanc posé sur un aplat plus clair', '#508885'), ('', 'infos.svg', 'Elza', 'Durée 1 h, à partir de 10 ans, extrait de l’encadré pratique'), ('haut', 'ecole.svg', 'À la verticale', 'École de musique, titre de rubrique écrit à la verticale')]),
-        ('film', 'Les pages', 'une grille qui se répète', 'Un spectacle, une page : la photographie, le titre, l’encadré pratique, le texte, toujours au même endroit. Les ateliers se rangent sur deux colonnes, à côté d’un titre écrit à la verticale.',
-            [('pages', 'La brochure se feuillette : édito, spectacles, ateliers, école de musique, friperie')]),
+        ('image', 'La composition', 'un spectacle par page', 'La photographie occupe le haut de la page, coupée net. Viennent ensuite le titre, l’encadré pratique et le texte sur trois colonnes, toujours dans cet ordre.',
+            [('compo', 'La brochure ouverte sur deux spectacles : photographie en haut de page, titre vert d’eau, encadré pratique et colonnes de texte')]),
+        ('film', 'Les pages', 'de la couverture au dos', 'Les ateliers se rangent sur deux colonnes, à côté d’un titre écrit à la verticale. L’édito, la page jeunesse et les ressources passent sur fond vert d’eau.',
+            [('pages', 'La brochure se feuillette de la couverture au dos : édito, rendez-vous, spectacles, ateliers, école de musique, friperie, informations pratiques')]),
     ],
-    'planche': ('La brochure à plat : couverture, quatrième de couverture et cinq doubles pages, toutes à la même échelle',
+    'planche': ('La brochure à plat : couverture, dos et cinq doubles pages', 'une brochure, deux fichiers',
         [('Brochure de saison', 'A5, 24 pages'), ('Fichier pour l’imprimeur', 'PDF avec fonds perdus et traits de coupe'), ('Version en ligne', 'PDF en doubles pages')]),
  },
 }
@@ -54,7 +54,7 @@ def fiche(slug):
     r = '/projets/%s/img/' % slug
     h = ('<section class="sec feuille cs-hs u-noir" data-dark aria-labelledby="h1"><div class="w">'
          '<p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/%s/">%s</a></p>'
-         '<div class="cs-hero fp-h"><span class="im"><picture><source media="(max-width:860px)" srcset="%scarte.webp"><source media="(max-aspect-ratio:13/10)" srcset="%scover-m.webp">'
+         '<div class="cs-hero fp-h"><span class="im"><picture><source media="(max-width:860px)" srcset="%scover-43.webp"><source media="(max-aspect-ratio:13/10)" srcset="%scover-m.webp">'
          '<img src="%scover.webp" alt="%s" fetchpriority="high" decoding="async"></picture></span>'
          '<span class="lab"><h1 class="d" id="h1">%s<span class="it">%s</span></h1></span><span class="lab-d"><small>%s</small><em>%s</em></span></div></div>%s</section>') % (
         f['rub'], rub, r, r, r, f['couv'], f['nom'], f['se'], f['cat'], f['quoi'], '' if T[0] == 'u-noir' else ctx)
@@ -64,10 +64,10 @@ def fiche(slug):
         h += ('<section class="cs-f %s"%s style="--k:%d;--x:%.3f;--xm:%d" aria-labelledby="c%d"><span class="cs-o" aria-hidden="true">%s</span><div class="cs-fi%s"><div class="cs-tx"><h2 class="d" id="c%d" style="--l:%d">%s<span class="it">%s</span></h2><p>%s</p></div>'
               '<div class="fp-v v-%s">%s</div></div></section>') % (T[i], ' data-dark' if T[i] == 'u-noir' else '', i, i / max(1, n - 1), i % 3, i + 1, t, ' inv' if i % 2 else '', i + 1, max(9, len(t)), t, se, p, fmt, _f_cadre(slug, fmt, L))
     h += '</div>'
-    alt, li = f['planche']
-    h += ('<section class="sec feuille fp-l u-noir" data-dark aria-labelledby="t-sp"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-sp">Les livrables<span class="it">à la même échelle</span></h2></div></div>'
+    alt, sous, li = f['planche']
+    h += ('<section class="sec feuille fp-l u-noir" data-dark aria-labelledby="t-sp"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-sp">Les livrables<span class="it">%s</span></h2></div></div>'
           '<div class="fp-p rv"><picture><source media="(max-width:860px)" srcset="%splanche-m.webp">%s</picture></div>'
-          '<ul class="fp-li rv">%s</ul></div></section>') % (r, _f_img(slug, 'planche', alt, '92vw'), ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li))
+          '<ul class="fp-li rv">%s</ul></div></section>') % (sous, r, _f_img(slug, 'planche', alt, '92vw'), ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li))
     h += ('<section class="sec feuille cs-vo u-papier" aria-labelledby="t-vo"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-vo">Autres projets<span class="it">%s</span></h2></div></div>'
           '<div class="rail rv" role="region" aria-label="Autres projets">%s</div><p class="sc-ac rv"><a class="bt ct" href="/metiers/%s/">Voir %s %s</a></p></div></section>') % (
         'Des lieux, des saisons' if f['rub'] == 'culture' else 'Sites et outils',
