@@ -626,18 +626,19 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 .fp-s .lab small{display:block;margin-top:4px;font-size:12.5px;line-height:1.2;opacity:.75}
 .fp-p{border-radius:28px;overflow:hidden;box-shadow:0 2px 3px rgba(0,0,0,.3),0 50px 70px -40px rgba(0,0,0,.85)}
 .fp-p img{display:block;width:100%;height:auto}
-.fp-li{list-style:none;margin:clamp(22px,2.4vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 clamp(20px,3vw,44px)}
+.fp-li{list-style:none;margin:clamp(22px,2.4vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(24px,2.4vw,34px) clamp(20px,3vw,44px)}
 .fp-li li{padding:16px 0 0;border-top:1px solid rgba(127,127,127,.4)}
 .fp-co{margin:clamp(28px,3vw,46px) 0 0}
 .fp-li b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.03em}
-.fp-li span{display:block;margin-top:4px;font-size:15px;line-height:1.45;opacity:.75}
+.fp-li span{display:block;margin-top:4px;font-size:15px;line-height:1.45;opacity:.75;text-wrap:balance}
+@media (min-width:861px) and (max-width:1279px){.fp-li:has(li:nth-child(5)){grid-template-columns:repeat(3,1fr)}}
 @media (max-width:860px){
   .fp-v{--rr:14px;--g:8px}
   .v-signes{aspect-ratio:auto;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:calc((100vw - 60px) * .46)}
   .v-signes,.v-comparer{--f:8px;border-radius:22px}.fp-s{--r:13px}.fp-s,.fp-s.large{grid-column:auto}.fp-s.large{grid-column:1/-1;order:-1}
   .v-comparer{aspect-ratio:auto;grid-template-columns:1fr 1fr;grid-template-rows:none}.v-comparer .fp-s{aspect-ratio:4/5}
   .fp-s.haut{order:-1}.fp-s.haut .im img{right:10%}.fp-s .lab b{font-size:16px}
-  .fp-p{border-radius:20px}.fp-li{grid-template-columns:1fr}.fp-li li{padding:13px 0}
+  .fp-p{border-radius:20px}.fp-li{grid-template-columns:1fr;gap:0}.fp-li li{padding:13px 0}
 }
 /* fiches et études : « Autres projets » et « Les livrables » tiennent toujours sur une ligne */
 .cs-vo .sec-t,.fp-l .sec-t{container-type:inline-size;display:block}.cs-vo .sec-t h2,.fp-l .sec-t h2{white-space:nowrap;max-width:none;font-size:min(clamp(52px,8vw,120px),15.2cqi)}

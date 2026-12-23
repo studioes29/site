@@ -699,14 +699,14 @@
 1.12
 ],
 [
-"/projets/pierceval-tattoo/img/cover.webp",
+"/projets/pierceval-tattoo/img/carte.webp",
 1.3,
-"86% 60%"
+"50% 26%"
 ],
 [
 "/projets/fill/img/carte.webp",
 1.3,
-"50% 60%"
+"50% 26%"
 ]
 ]
 ],
@@ -833,19 +833,9 @@
 "Un nom, un fil, un service",
 [
 [
-"/projets/fill/img/d-accueil.webp",
-2,
-"0% 30%"
-],
-[
-"/projets/fill/img/carte.webp",
-1.4,
-"50% 60%"
-],
-[
-"/projets/fill/img/d-creations.webp",
-1.2,
-"2% 50%"
+"/projets/fill/img/cover.webp",
+1,
+"82% 45%"
 ]
 ]
 ],
@@ -884,22 +874,12 @@
 ],
 "pierceval-tattoo": [
 "Pierceval Tattoo",
-"Trente ans de métier, un premier site",
+"Un premier site après trente ans",
 [
-[
-"/projets/pierceval-tattoo/img/carte.webp",
-2,
-"50% 60%"
-],
 [
 "/projets/pierceval-tattoo/img/cover.webp",
-1.35,
-"86% 60%"
-],
-[
-"/projets/pierceval-tattoo/img/d-metiers.webp",
-1.35,
-"35% 60%"
+1,
+"82% 45%"
 ]
 ]
 ],

@@ -8,7 +8,7 @@
   {
     const RE = /(^|[\s(«])((?:de|des|du|d’un|d’une|et|ou|à|au|aux|en|la|le|les|un|une|sur|par|pour|avec|sans|dès|puis|vos|votre|nos|notre|sa|son|ses|ce|ces|qui|que|il|est|ne|se)) (?=\S)/gi;
     const lie = n => { let t = n.nodeValue, u; do { u = t; t = t.replace(RE, '$1$2\u00a0'); } while (t !== u); if (t !== n.nodeValue) n.nodeValue = t; };
-    document.querySelectorAll('h1, h2, h3, .lab, .ds, .inc li, .ck-t, .cz-q label, .lead, .manif, .note, .fq-i summary, .q button, .sec-t, .obj, .fiche, .ca, .mh p, .hero p, summary').forEach(el => {
+    document.querySelectorAll('h1, h2, h3, .lab, .ds, .inc li, .ck-t, .cz-q label, .lead, .manif, .note, .fq-i summary, .q button, .sec-t, .obj, .fiche, .ca, .mh p, .hero p, summary, .fp-li, .cs-tx p, .pv-c, .cs-m').forEach(el => {
       const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) lie(n);
     });
   }

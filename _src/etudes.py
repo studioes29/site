@@ -50,18 +50,7 @@ def _lit(slug):
     return d
 
 # films des sites et outils : nav = navigateur (1280 × 800), tel = téléphone (390 × 844) ; le texte alternatif dit ce qu'on voit
-MOTION = {'pierceval-tattoo': {
-    'Du papier': [('nav', 'accueil', 'La page d’accueil défile de l’en-tête jusqu’aux deux métiers du studio, que le curseur survole')],
-    'Réserver': [('nav', 'rdv', 'Une demande de piercing complète : prestation, bijou, jour et créneau, coordonnées, récapitulatif puis envoi')],
-    'Une galerie': [('nav', 'galerie', 'Les filtres de la galerie, puis une pièce ouverte en grand et parcourue au clavier'),
-                    ('tel', 'galerie-m', 'La galerie sur téléphone : filtres, défilement et ouverture d’une pièce')],
-    'La carte cadeau': [('nav', 'cadeau', 'Le choix du montant, la carte qui se remplit au fil de la saisie, puis la carte prête à télécharger'),
-                        ('tel', 'verif', 'Au comptoir : un numéro de carte valable, puis une carte déjà utilisée')],
-    'Après': [('nav', 'soins', 'Le suivi de cicatrisation change de conseils selon la prestation et la date de la séance'),
-              ('tel', 'soins-m', 'Le suivi de cicatrisation sur téléphone')],
-    'Passer': [('nav', 'contact', 'Le plan dessiné jusqu’au studio, puis les horaires, les téléphones et les réseaux')],
-    'Pensé pour': [('tel', 'mobile', 'Le site parcouru sur téléphone : menu, métiers, galerie, prise de rendez-vous, carte cadeau et questions')],
-},
+MOTION = {
  'plateforme-interne': {
     'À quoi': [('pair', ('m-papiers', 'Un bureau couvert de papiers : mail annoté, devis, liste, post-its, tickets'), ('=m-jour', 'L’application Pli : la première chose à faire, puis la suite'))],
     'Le programme': [('nav', 'ordi', 'L’application sur ordinateur : le message relu et envoyé, puis les clients, les comptes et la veille'), ('tel', 'jour', 'Le même programme sur téléphone')],
@@ -79,14 +68,7 @@ MOTION = {'pierceval-tattoo': {
     'Des objectifs': [('tel', 'objectifs', 'Les objectifs d’épargne qui se remplissent, puis le résumé de la semaine')],
     'Saisir': [('tel', 'saisie', 'Une dépense saisie au clavier, sa catégorie choisie, puis ajoutée en tête de liste')],
  },
- 'fill': {
-    'Un fil': [('nav', 'accueil', 'Les créations pendent au fil de l’accueil, puis la bascule entre collectivité et entreprise change les exemples et la page défile')],
-    'Estimer': [('nav', 'simu', 'La composition du mois : un profil de commune, quelques supports ajoutés, la formule et le prix qui suivent'),
-                ('tel', 'simu-m', 'La même composition sur téléphone, avec la formule en bas de l’écran')],
-    'Un bilan': [('nav', 'bilan', 'Une adresse saisie, trois questions, puis le bilan canal par canal et une publication composée sur les vœux de la commune'),
-                 ('tel', 'bilan-m', 'Le même bilan sur téléphone')],
-    'La méthode': [('nav', 'fonct', 'Une demande racontée en quatre messages, les étapes pour démarrer, puis le calendrier des trois mois à venir')],
-}}
+}
 
 NOM_AV = {'plateforme-interne': 'Pli'}
 def _film(i, n, t, titre, se, ps, fl):
