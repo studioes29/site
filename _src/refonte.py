@@ -93,7 +93,7 @@ def _img(src):
 grands = '<div class="du rv">%s</div>' % ''.join('<a class="du-c" href="%s"><span class="du-i"><img src="%s" alt="%s, %s" loading="lazy"></span><span class="du-l"><b class="d">%s</b><span>%s</span><small>%s</small></span></a>' % (
     l, _img(im), t, k.lower(), t, k, liv) for t, l, im, k, liv in GRANDS)
 PETITS = [
-    ('La Marelle', '/projets/mjc-la-marelle/', 'mjc-la-marelle', '#1F4A33', 'Maison des jeunes et de la culture', 'Saison culturelle 2026/2027'),
+    ('La Marelle', '/projets/mjc-la-marelle/', 'mjc-la-marelle', '#1F4A33', 'Maison des jeunes et de la culture', 'Saison culturelle 2025/2026'),
     ('Atrium', '#r=atrium', 't/atrium-1', '#1F2A52', 'Scène de musiques actuelles', 'Saison culturelle 25/26'),
     ('L’Ellipse', '/projets/ellipse-saison-septembre-decembre-2026/', '/projets/ellipse-saison-septembre-decembre-2026/img/cover-480.webp', '#2D5C46', 'Saison septembre-décembre 2026', 'Saison culturelle 2026/2027'),
     ('Fest’in d’mouettes', '/projets/festin-d-mouettes-2026/', '/projets/festin-d-mouettes-2026/img/cover-480.webp', '#1F4F9E', 'Festival, édition 2026', 'Édition 2026'),

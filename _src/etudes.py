@@ -100,9 +100,6 @@ MOTION = {'pierceval-tattoo': {
  'festin-d-mouettes-2026': {
     'Les déclinaisons': [('plan', 'declinaisons', 'Des murs de supports qui défilent en sens opposés : les publications de chaque soirée, les stories, puis l’affiche et le menu')],
  },
- 'mjc-la-marelle': {
-    'Un pôle': [('plan', 'pages', 'La brochure se feuillette : activités, école de musique, jeunesse et familles, insertion et culture, chaque pôle dans la même grammaire')],
- },
  'fill': {
     'Un fil': [('nav', 'accueil', 'Les créations pendent au fil de l’accueil, puis la bascule entre collectivité et entreprise change les exemples et la page défile')],
     'Estimer': [('nav', 'simu', 'La composition du mois : un profil de commune, quelques supports ajoutés, la formule et le prix qui suivent'),
@@ -227,4 +224,5 @@ def etude(slug):
     h += contact_r(contact_t, g)
     page('projets/' + slug, d['title'], d['desc'], 'https://studioes.fr/projets/%s/' % slug, AG(h), ld=d['ld'], og='projets/%s/img/og.jpg' % slug)
 
-for _s in ETUDES: etude(_s)
+exec(open(os.path.join(D, 'fiches.py'), encoding='utf8').read())
+for _s in ETUDES: (fiche if _s in FICHES else etude)(_s)

@@ -940,23 +940,13 @@
 ]
 ],
 "mjc-la-marelle": [
-"MJC La Marelle",
-"Une saison, vingt-quatre pages",
+"La Marelle",
+"Une saison, une couleur",
 [
 [
-"/projets/mjc-la-marelle/img/hero.webp",
-2,
-"28% 30%"
-],
-[
-"/projets/mjc-la-marelle/img/p3.webp",
-1.2,
-"50% 50%"
-],
-[
-"/projets/mjc-la-marelle/img/p5.webp",
-1.2,
-"50% 40%"
+"/projets/mjc-la-marelle/img/cover.webp",
+1,
+"62% 40%"
 ]
 ]
 ],

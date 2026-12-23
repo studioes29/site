@@ -237,7 +237,7 @@ IDS = [
 ]
 CAMP = [
     ('La Soute', '/projets/la-soute/', 'la-soute', '#171A52', 'Saison culturelle', 'Saison culturelle 2026/2027'),
-    ('La Marelle', '/projets/mjc-la-marelle/', 'mjc-la-marelle', '#1F4A33', 'Brochure de saison', 'Saison culturelle 2026/2027'),
+    ('La Marelle', '/projets/mjc-la-marelle/', 'mjc-la-marelle', '#1F4A33', 'Brochure de saison', 'Saison culturelle 2025/2026'),
     ('L’Ellipse', '/projets/ellipse-saison-2025-2026/', 'saisons-ellipse', '#E0457B', 'Saison culturelle', 'Saison culturelle 2025/2026'),
     ('Campagnes de recrutement', '/projets/campagnes-de-recrutement/', 'campagnes-de-recrutement', '#3A3631', 'Recrutement', 'Campagne'),
     ('Budget participatif', '/projets/budget-participatif/', 'budget-participatif', '#E8D41A', 'Participation citoyenne', 'Campagne'),

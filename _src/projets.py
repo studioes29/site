@@ -9,10 +9,10 @@ PROJETS = {
     'pierceval-tattoo': ('Pierceval Tattoo', 'Site, réservation et carte cadeau', '2026-11-20', ('sites',)),
     'la-soute': ('La Soute', 'Saison culturelle 2026/2027', '2026-10-09', ('culture', 'sites')),
     'ellipse-saison-septembre-decembre-2026': ('L’Ellipse', 'Saison culturelle 2026/2027', '2026-09-12', ('culture',)),
-    'mjc-la-marelle': ('La Marelle', 'Saison culturelle 2026/2027', '2026-09-05', ('culture',)),
     'festin-d-mouettes-2026': ('Fest’in d’mouettes', 'Édition 2026', '2026-07-16', ('culture',)),
     'flouz': ('flouz.', 'Application de budget', '2026-05-11', ('outils',)),
     'ellipse-saison-2025-2026': ('L’Ellipse', 'Saison culturelle 2025/2026', '2025-09-10', ('culture',)),
+    'mjc-la-marelle': ('La Marelle', 'Saison culturelle 2025/2026', '2025-09-06', ('culture',)),
     'atrium': ('Atrium', 'Saison culturelle 2025/2026', '2025-09-05', ('culture',)),
     'festin-d-mouettes-2025': ('Fest’in d’mouettes', 'Édition 2025', '2025-07-17', ('culture',)),
 }
