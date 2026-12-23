@@ -22,7 +22,7 @@ def pj_img(s, petit=False):
     f = '/projets/%s/img/carte%s.webp' % (s, '-480' if petit else '')
     if petit and not os.path.exists(os.path.join(RACINE, f.lstrip('/'))):
         im = Image.open(os.path.join(RACINE, 'projets', s, 'img', 'carte.webp')).convert('RGB')
-        im.resize((480, 600), Image.LANCZOS).save(os.path.join(RACINE, f.lstrip('/')), quality=86, method=6)
+        im.resize((480, round(480 * im.height / im.width)), Image.LANCZOS).save(os.path.join(RACINE, f.lstrip('/')), quality=86, method=6)
     return f
 def pj_liste(*rub, sauf=None):
     """Les projets d'une ou plusieurs rubriques, du plus récent au plus ancien."""

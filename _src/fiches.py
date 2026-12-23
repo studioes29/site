@@ -66,7 +66,7 @@ FICHES = {
     'rubriques': [
         ('comparer', 'Le visuel', 'un portrait traversé de ciel', 'Un visage, une fleur jaune et le nom de l’Ellipse en capitales condensées. La même image sert au grand panneau d’affichage, au kakémono et au marque-page.',
             [('panneau', 'Panneau', 'Le visuel de saison sur un grand panneau d’affichage au crépuscule'), ('kakemono', 'Kakémono', 'Le visuel de saison sur un kakémono, avec les têtes d’affiche')]),
-        ('signes', 'L’identité', 'des capitales hautes et étroites', 'Les titres sont hauts, étroits, tout en capitales. Les compagnies et les dates sont dans un caractère rond et léger. Le bleu vient du ciel de la couverture.',
+        ('signes', 'L’identité', 'des capitales hautes et étroites', 'Les titres sont hauts, étroits, tout en capitales. Les noms et les lieux s’écrivent dans un caractère rond, plus fin. Le bleu vient du ciel de la couverture.',
             [('large plein', 'titre.webp', 'Le titre', 'Piano Piano, Babx et Adrien Mondot, titre d’un spectacle', '#131211'), ('couleur', '#DBEFF6', 'Bleu pâle', ''), ('', 'date.webp', 'La date', 'Du 1er juillet au 29 août'), ('plein', 'ellipse.webp', 'Le nom', 'Ellipse, saison culturelle, blanc sur le bleu du ciel', '#3A8BD3'), ('haut pose', 'marque.webp', 'Le marque-page', 'Le marque-page, recto et verso : Lire, c’est rêver les yeux ouverts, puis les horaires')]),
         ('image', 'La composition', 'la photographie en pleine page', 'Pour un concert, la photographie occupe toute la page et le texte se pose sur sa partie sombre. Tarifs et billetterie restent en bas, au même endroit.',
             [('compo', 'La brochure ouverte sur deux concerts, Sémaphore et Lupo : photographie en pleine page, titre condensé, informations en bas')]),
