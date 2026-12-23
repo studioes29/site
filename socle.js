@@ -169,7 +169,7 @@
     new MutationObserver(maj).observe(tq, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'hidden'] }); maj();
   }
   // l'encoche suit aussi le prix quand il change
-  const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b, .cs-hero');  // (les cartes des rangées redessinées sont reprises plus bas)
+  const cartes = $$('.rc, .grp > .of, .ck, .tq.deck .tl-b, .cs-hero, .fp-s');  // (les cartes des rangées redessinées sont reprises plus bas)
   if (cartes.length && 'ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => decoupe(e.target.matches('.lab, .lab-d') ? e.target.parentElement : e.target))); cartes.forEach(c => { decoupe(c); ro.observe(c); $$(':scope > .lab, :scope > .lab-d', c).forEach(x => ro.observe(x)); }); }
   if (document.fonts) document.fonts.ready.then(() => cartes.forEach(decoupe));
   // rangées défilantes de choix (Saison, audit) : atteignables au clavier

@@ -42,8 +42,9 @@ def _f_cadre(slug, fmt, L):
         return '<video muted loop playsinline preload="none" poster="%s.webp" aria-label="%s" data-mo><source src="%s.mp4" type="video/mp4"></video>' % (r, alt, r)
     h = ''
     for t in L:
-        if t[0] == 'couleur': h += '<figure class="fp-s co" style="--c:%s"><figcaption>%s<small>%s</small></figcaption></figure>' % (t[1], t[2], t[1])
-        else: h += '<figure class="fp-s %s"%s><img src="/projets/%s/img/%s" alt="%s" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (t[0], ' style="--c:%s"' % t[4] if len(t) > 4 else '', slug, t[1], t[3], t[2])
+        coul = t[0] == 'couleur'; c = t[1] if coul else t[4] if len(t) > 4 else ''
+        dessin = '' if coul else '<img src="/projets/%s/img/%s" alt="%s" loading="lazy" decoding="async">' % (slug, t[1], t[3])
+        h += '<figure class="fp-s %s"%s><span class="im">%s</span><figcaption class="lab"><b>%s</b>%s</figcaption></figure>' % ('co' if coul else t[0], ' style="--c:%s"' % c if c else '', dessin, t[2], '<small>%s</small>' % t[1] if coul else '')
     return h
 
 def fiche(slug):
