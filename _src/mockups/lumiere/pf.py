@@ -1,7 +1,8 @@
 import sys;from hf import *
 A=lambda n,i:P+f'{n}/a{i:02d}.jpg'
 HA={'e26':20.97,'e25':21.14,'sou':20.97,'atr':21.0};NP={'e26':24,'e25':44,'sou':32,'atr':24}
-def cadre(S,larg,cx,cy,k,vers,W,H,tab,q,incl=5,ks=.3):
+def cadre(S,larg,cx,cy,k,vers,W,H,tab,q,incl=5,ks=None):
+    ks=ks if ks is not None else next((KS[n] for n in KS if PR[n][1]==tab),.3)
     d=np.float64(Q.i2w([vers])[0]);la=[k,0,d[0]-k*cx,0,k,d[1]-k*cy]
     r=S.rendu(W//q,H//q,cam_dessus(cx,cy,larg,W//q,H//q,incl=incl,dist=larg*3.2),la,lin(tab),spp=9 if q>1 else 25,nl=3,na=3,rl=3 if q>1 else 6,gmode=1,gs=W/q/larg*1.4,ks=ks)
     return sortie(r,expo=1.0,grain=.007)

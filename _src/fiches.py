@@ -152,7 +152,7 @@ FICHES = {
     'planche': ('Les supports posés sur une table au soleil : affiche, brochure fermée et doubles pages', 'une saison complète',
         [('Identité', 'Logo, symbole, couleurs, règles d’usage'), ('Brochure de saison', 'A5, 32 pages'), ('Affiches', 'Une par soirée, déclinées pour les réseaux'), ('Site internet', 'Agenda, fiches concerts, billetterie')]),
     # le même projet, abordé par son site quand on vient de la page Sites (/projets/la-soute/site/)
-    'vue_site': {'cov': 'site-cover', 'couv': 'La brochure de La Soute et, posé dessus, un téléphone ouvert sur le site de la saison', 'se': 'Le site avant la scène', 'rub': 'sites', 'quoi': 'Site internet et billetterie', 'comme': ('Sites', 'Site sur mesure'),
+    'vue_site': {'cov': 'site-cover', 'couv': 'Un ordinateur portable ouvert sur le site de La Soute, dans une pièce bleu nuit éclairée par l’écran', 'se': 'Le site avant la scène', 'rub': 'sites', 'quoi': 'Site internet et billetterie', 'comme': ('Sites', 'Site sur mesure'),
         'ctx': 'Une salle de concerts dans un ancien entrepôt du port, dix-huit rendez-vous d’octobre à juin. Le site prolonge la brochure : la même couleur par soirée, le même hublot, et la réservation en plus.',
         'ordre': ['Le site', '+', 'L’identité', 'Les pages', 'Les affiches'],
         'plus': [('comparer', 'Sur téléphone', 'deux gestes pour réserver', 'La page du concert reprend l’affiche en plein écran. Le choix des tarifs s’ouvre par-dessus, le total se calcule à mesure et le bouton reste sous le pouce.',

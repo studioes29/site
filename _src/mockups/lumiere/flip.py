@@ -1,5 +1,5 @@
 import sys,time;from scene import *
-NL=12;TAB='#C3D9D3';PG_=PAGES;H_=21.0;a=lambda n:PG_+f'a{n:02d}.jpg'
+KS_=.35;NL=12;TAB='#C3D9D3';PG_=PAGES;H_=21.0;a=lambda n:PG_+f'a{n:02d}.jpg'
 es=lambda x:(lambda x:np.where(x<.5,2*x*x,1-(-2*x+2)**2/2))(np.clip(x,0,1));sm=lambda x:(lambda x:x*x*(3-2*x))(np.clip(x,0,1))
 T0,PAS,DU=.7,.62,1.5
 def regle(**k):
@@ -25,7 +25,7 @@ def image(t,base,W=W,H=H,spp=4,sub=1,nl=4,na=3,**k):
         S,cx=scene(t+(j/sub-.5)*.32/30,base,h=round(1000*W/1600));cam=cam_dessus(cx,H_/2-1.5,49,W,H,incl=23)
         # la lumière reste fixe par rapport à la table ; le cadre glisse avec la brochure
         la=[.82,0,7.4,0,.82,-3.2-.82*H_/2+.8]
-        acc=acc+S.rendu(W,H,cam,la,lin(TAB),spp=spp,nl=nl,na=na,gmode=1,gs=44*W/1600,seed=j,rl=4,ks=.35,**k)
+        acc=acc+S.rendu(W,H,cam,la,lin(TAB),spp=spp,nl=nl,na=na,gmode=1,gs=44*W/1600,seed=j,rl=4,ks=KS_,**k)
     return acc/sub
 if __name__=='__main__':
     b=Scene();o=[]

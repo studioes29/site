@@ -1,6 +1,6 @@
 """Registre des projets : une seule source pour le nom, la ligne, la date et l'aperçu de chaque carte.
 Toutes les rangées du site (accueil, Culture, Sites, Outils, « Autres projets ») lisent ce fichier : même aperçu et même texte partout,
-ordre du plus récent au plus ancien. Un nouveau projet s'ajoute ici, avec son aperçu 4:5 dans projets/<slug>/img/carte.webp (960 × 1200).
+ordre du plus récent au plus ancien. Un nouveau projet s'ajoute ici, avec son aperçu 5:8 dans projets/<slug>/img/carte.webp (1000 × 1600) et carte-480.webp (480 × 768).
 Lancé par build.py avant refonte.py (variables RACINE et Image)."""
 # slug : (nom, ligne sous le nom, date [saison : son ouverture ; festival, site, outil : sa sortie], rubriques)
 PROJETS = {

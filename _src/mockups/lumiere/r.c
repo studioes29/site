@@ -45,7 +45,7 @@ static void surf(const Sc*c,const Hit*h,const float*rd,float*n,float*al,float*bk
  else{const Cur*u=&c->cu[h->cu];int j=u->p0+h->seg;float s=h->s;ln[0]=c->nx[j]*(1-s)+c->nx[j+1]*s;ln[2]=c->nz[j]*(1-s)+c->nz[j+1]*s;ln[1]=0;float U_=c->pu[j]*(1-s)+c->pu[j+1]*s,V=h->y/o->H;*mat=u->mat;
   float dx=o->c*rd[0]+o->s*rd[1];int fr=dx*ln[0]+rd[2]*ln[2]<0;
   if(u->mat==1){float f=U_*u->ulen;f-=floorf(f);float v=.80f-.30f*powf(fabsf(2*f-1),4);al[0]=v;al[1]=v*.985f;al[2]=v*.955f;}
-  else{int a=fr?u->texF:u->texB,b=fr?u->texB:u->texF;U_=u->uoff+U_*u->ulen;tex(&c->tx[a],fr?U_:1-U_,V,al);if(u->mat==2)tex(&c->tx[b],fr?1-U_:U_,V,bk);for(int k=0;k<3;k++)al[k]=.02f+.90f*al[k];}}
+  else{int a=fr?u->texF:u->texB,b=fr?u->texB:u->texF;U_=u->uoff+U_*u->ulen;tex(&c->tx[a],fr?U_:1-U_,V,al);if(u->mat==2)tex(&c->tx[b],fr?1-U_:U_,V,bk);for(int k=0;k<3;k++)al[k]=.02f*fminf(1,c->ks/.3f)+.90f*al[k];}}
  n[0]=o->c*ln[0]-o->s*ln[1];n[1]=o->s*ln[0]+o->c*ln[1];n[2]=ln[2];float l=1/sqrtf(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]);if((n[0]*rd[0]+n[1]*rd[1]+n[2]*rd[2])>0)l=-l;for(int k=0;k<3;k++)n[k]*=l;}
 static float ombre(const Sc*c,const float*p,const float*n,float sg,uint32_t*rs,float*ld,int i,int N,float r0){ // un tirage sur le disque de la lampe
  float a=6.2831853f*((i+r0)/N+U(rs)*.12f),r=c->lr*sqrtf((((i*7)%N)+U(rs))/N);float d[3]={c->L[0]-p[0],c->L[1]-p[1],c->L[2]-p[2]};float D=sqrtf(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);for(int k=0;k<3;k++)d[k]/=D;

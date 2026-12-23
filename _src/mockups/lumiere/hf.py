@@ -38,12 +38,13 @@ def pie(S,p1,p2,f):
     feuille(S,*at(c[0]-215,c[1]+75,-60,8.5*k,5.5*k),-60,8.5*k,5.5*k,d+'cv2.jpg',coins=(.03,.05),z0=.02,h=800)
     feuille(S,*at(c[0]-130,c[1]+235,-47,8.5*k,5.5*k),-47,8.5*k,5.5*k,d+'cv1.jpg',coins=(.04,.10),z0=.14,h=800)
     H=7.15*k*(844+24)/(390+24);x,y=at(c[0]+290,c[1]+95,-55,7.15*k,H);telephone(S,x,y,-55,d+'tel.png',z0=.42,w=7.15*k,h=1500)
-PR={'ssi':(ssi,'#E9DFA6'),'pie':(pie,'#DCCBDA'),'atr':(atr,'#EBCBD3'),'sou':(sou,'#E9DFA6'),'mar':(mar,'#C3D9D3'),'e26':(e26,'#CBDDE8'),'e25':(e25,'#DDE6CB'),'f26':(f26,'#F0D2BE'),'f25':(f25,'#C4CBE0')}
+KS={'sou':.10}  # encre mate : le bleu nuit reste bleu nuit au soleil
+PR={'ssi':(ssi,'#E9DFA6'),'pie':(pie,'#DCCBDA'),'atr':(atr,'#EBCBD3'),'sou':(sou,'#24275F'),'mar':(mar,'#C3D9D3'),'e26':(e26,'#CBDDE8'),'e25':(e25,'#DDE6CB'),'f26':(f26,'#F0D2BE'),'f25':(f25,'#C4CBE0')}
 def rend(n,noms=None,q=1):
     f,tab=PR[n];out=[]
     for m,(W,H,e,x,y,p1,p2,l) in F.items():
         if noms and m not in noms: continue
-        S=Scene();f(S,p1,p2,m);r=S.rendu(W//q,H//q,cam_photo(x,y,e*q),lum(*l),lin(tab),spp=9 if q>1 else 25,nl=2,na=2,rl=3 if q>1 else 6,ks=.36,gmode=1,gs=62)
+        S=Scene();f(S,p1,p2,m);r=S.rendu(W//q,H//q,cam_photo(x,y,e*q),lum(*l),lin(tab),spp=9 if q>1 else 25,nl=2,na=2,rl=3 if q>1 else 6,ks=KS.get(n,.36),gmode=1,gs=62)
         im=sortie(r,expo=1.02,grain=.009);os.makedirs(f's_{n}',exist_ok=True);cv2.imwrite(f's_{n}/{m}.png',im);out.append(im)
     return out
 if __name__=='__main__':
