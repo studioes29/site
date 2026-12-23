@@ -18,6 +18,8 @@ for f in sorted(glob.glob(os.path.join(R, '**/index.html'), recursive=True)):
     h = open(f, encoding='utf8').read()
     if 'http-equiv="refresh"' in h or re.search(r'<meta name="robots" content="[^"]*noindex', h): continue
     url = 'https://studioes.fr/' + (os.path.dirname(rel) + '/' if os.path.dirname(rel) else '')
+    can = re.search(r'<link rel="canonical" href="([^"]+)"', h)
+    if can and can.group(1) != url: continue  # autre entrée d'une même page (La Soute vue par son site)
     imgs = []
     og = re.search(r'<meta property="og:image" content="([^"]+)"', h)
     if og: imgs.append(og.group(1))

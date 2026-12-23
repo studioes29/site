@@ -16,7 +16,9 @@ PROJETS = {
     'atrium': ('Atrium', 'Saison culturelle 2025/2026', '2025-09-05', ('culture',)),
     'festin-d-mouettes-2025': ('Fest’in d’mouettes', 'Édition 2025', '2025-07-17', ('culture',)),
 }
-def pj_url(s): return '/projets/%s/' % s
+def pj_url(s, *rub):
+    """L'adresse d'un projet ; La Soute s'ouvre sur son site quand on vient de Sites ou d'Outils."""
+    return '/projets/la-soute/site/' if s == 'la-soute' and rub and 'culture' not in rub else '/projets/%s/' % s
 def pj_img(s, petit=False):
     """L'aperçu du projet, le même partout ; la version légère sert aux rangées de bas de page."""
     f = '/projets/%s/img/carte%s.webp' % (s, '-480' if petit else '')

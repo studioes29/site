@@ -62,13 +62,6 @@ MOTION = {'pierceval-tattoo': {
     'Passer': [('nav', 'contact', 'Le plan dessiné jusqu’au studio, puis les horaires, les téléphones et les réseaux')],
     'Pensé pour': [('tel', 'mobile', 'Le site parcouru sur téléphone : menu, métiers, galerie, prise de rendez-vous, carte cadeau et questions')],
 },
- 'la-soute': {
-    'Un hublot': [('clip', 'hublot', 'Le hublot se construit, ses huit rivets en place, puis prend la place du O dans le nom')],
-    'La saison': [('clip', 'saison', 'Le visuel de saison, puis les pages de la brochure qui défilent')],
-    'Les affiches': [('clip', 'affiches', 'Les affiches de la saison qui viennent s’empiler, une par soirée')],
-    'Le site': [('nav', 'site', 'Le site : le menu de l’agenda, le filtre par style, la page d’un concert puis le panier de la billetterie'),
-                ('tel', 'site-m', 'Le site sur téléphone : accueil, menu, agenda, concert et réservation')],
- },
  'plateforme-interne': {
     'À quoi': [('pair', ('m-papiers', 'Un bureau couvert de papiers : mail annoté, devis, liste, post-its, tickets'), ('=m-jour', 'L’application Pli : la première chose à faire, puis la suite'))],
     'Le programme': [('nav', 'ordi', 'L’application sur ordinateur : le message relu et envoyé, puis les clients, les comptes et la veille'), ('tel', 'jour', 'Le même programme sur téléphone')],
@@ -205,10 +198,11 @@ def etude(slug):
               '<div class="rail rv" role="region" aria-label="Autres projets">%s</div>'
               '<p class="sc-ac rv"><a class="bt ct" href="/metiers/%s/">Voir %s %s</a></p></div></section>') % (
             T[j], ' data-dark' if sombre else '', 'Des lieux, des saisons' if d['rub'] == 'culture' else 'Sites et outils',
-            ''.join('<a class="rc" href="%s"><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (pj_url(s), pj_img(s, True), PROJETS[s][0], PROJETS[s][1]) for s in d['vois']),
+            ''.join('<a class="rc" href="%s"><span class="im"><img src="%s" alt="" loading="lazy" decoding="async"></span><span class="lab"><b>%s</b><span>%s</span></span></a>' % (pj_url(s, d['rub']), pj_img(s, True), PROJETS[s][0], PROJETS[s][1]) for s in d['vois']),
             d['rub'], {'culture': 'la culture', 'sites': 'les sites', 'outils': 'les outils'}.get(d['rub'], ''), ar())
     h += contact_r(contact_t, g)
     page('projets/' + slug, d['title'], d['desc'], 'https://studioes.fr/projets/%s/' % slug, AG(h), ld=d['ld'], og='projets/%s/img/og.jpg' % slug)
 
 exec(open(os.path.join(D, 'fiches.py'), encoding='utf8').read())
 for _s in ETUDES: (fiche if _s in FICHES else etude)(_s)
+fiche('la-soute', 'site')

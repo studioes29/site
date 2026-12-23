@@ -387,14 +387,17 @@
   <url><loc>https://studioes.fr/projets/atrium/</loc><lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://studioes.fr/og/atrium.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/atrium/img/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/atrium/img/couv.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/atrium/img/page.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/atrium/img/bache.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/couverture.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/titre.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/symbole.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/ciel.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/edito.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/compo.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/bache-g.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/atrium/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/ellipse-saison-2025-2026/</loc><lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://studioes.fr/og/ellipse-saison-2025-2026.jpg</image:loc></image:image>
@@ -487,17 +490,15 @@
   <url><loc>https://studioes.fr/projets/la-soute/</loc><lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://studioes.fr/og/la-soute.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/soute-4.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/soute-1.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/soute-7.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/brochure.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/soute-5.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/affiche.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/soute-6.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/soute-9.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/soute-8.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/titre.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/hublot.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/compo.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/affiches.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/mjc-la-marelle/</loc><lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://studioes.fr/og/mjc-la-marelle.jpg</image:loc></image:image>

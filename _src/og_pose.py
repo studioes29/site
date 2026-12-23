@@ -10,6 +10,7 @@ for f in glob.glob(os.path.join(R, '**/index.html'), recursive=True):
     h = open(f, encoding='utf8').read()
     if '<meta property="og:image" ' not in h: continue
     slug = 'accueil' if rel == 'index.html' else os.path.basename(os.path.dirname(rel))
+    if slug == 'site': slug = os.path.basename(os.path.dirname(os.path.dirname(rel)))  # seconde entrée d'un projet
     if slug not in C or not os.path.exists(os.path.join(R, 'og', slug + '.jpg')): sans.append(rel); continue
     t = C[slug]; alt = html.escape((t[0] + (' : ' + t[1] if t[1] else '') + '. Studio ES').replace('Studio ES. Studio ES', 'Studio ES'), quote=True)
     u = 'https://studioes.fr/og/' + slug + '.jpg'

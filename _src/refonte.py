@@ -139,7 +139,7 @@ saison = ('<div class="cz rv" data-sz><div class="cz-g">'
   + '</div></div>')
 
 def rangee(*rub):  # réalisations d'une rubrique, du plus récent au plus ancien (registre _src/projets.py)
-    return ''.join(_rc(pj_url(s), '', pj_img(s), PROJETS[s][0], PROJETS[s][1]) for s in pj_liste(*rub))
+    return ''.join(_rc(pj_url(s, *rub), '', pj_img(s), PROJETS[s][0], PROJETS[s][1]) for s in pj_liste(*rub))
 real_cu = rangee('culture')
 cu_droite = ('<div class="mh-gr" aria-hidden="true"><img class="a" src="/projets/la-soute/img/affiche.webp" alt=""><img class="b" src="/projets/mjc-la-marelle/img/p1.webp" alt="">'
              '<img class="c" src="/p/t/atrium-1.webp" alt=""></div>')
