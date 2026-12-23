@@ -36,7 +36,7 @@ window.STUDIO_CGV = [
     "Pour un site ou une application, le client reçoit le droit d'exploiter et de faire évoluer l'outil livré. Les briques techniques génériques du prestataire, réutilisables d'un projet à l'autre, restent sa propriété.",
     "Les photographies portent le crédit « Studio ES » lorsque le support le permet. Toute revente ou cession à un tiers demande un accord écrit."]],
   ["8. Prix, facturation et paiement", [
-    "Les prix sont ceux du devis accepté. TVA non applicable, article 293 B du CGI, tant que le prestataire relève de la franchise en base ; si elle devient applicable, elle s'ajoute aux prix indiqués à compter de la date fixée par la loi.",
+    "Les prix sont ceux du devis accepté. TVA non applicable, franchise en base, tant que le prestataire relève de la franchise en base ; si elle devient applicable, elle s'ajoute aux prix indiqués à compter de la date fixée par la loi.",
     "Client privé : acompte de 30 % à la commande, réglé par carte bancaire en ligne ou par virement, solde à la livraison, payable sous 15 jours (pour un mariage, solde avant le jour J). Acheteur public : facture après service fait, déposée sur Chorus Pro, réglée par mandat administratif dans le délai légal.",
     "Pour un client professionnel, tout retard entraîne des pénalités au taux d'intérêt de la Banque centrale européenne majoré de 10 points et une indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce). Pour un acheteur public, les intérêts moratoires du code de la commande publique s'appliquent."]],
   ["9. Abonnements et suivis", [
