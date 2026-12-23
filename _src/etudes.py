@@ -168,6 +168,10 @@ def _pile(chs, t0):
             ('<ul class="cs-li">%s</ul>' % ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li) if li else ''))
     return '<div class="cs-pile" style="--n:%d">%s</div>' % (n, h)
 
+def _couv(slug, c):  # fenêtre presque carrée ou en hauteur : une composition resserrée, si le projet en a une, pour ne rien couper sur les côtés
+    if not os.path.exists(os.path.join(D, '..', 'projets', slug, 'img', 'cover-m.webp')): return '', c[0], c[1], ''
+    r = '/projets/%s/img/' % slug
+    return ('<picture><source media="(max-width:860px)" srcset="%scover.webp"><source media="(max-aspect-ratio:1/1)" srcset="%scarte.webp"><source media="(max-aspect-ratio:13/10)" srcset="%scover-m.webp">' % (r, r, r)), c[0], c[1], '</picture>'
 def etude(slug):
     d = _lit(slug); rub, contact_t, g = _RUB.get(d['rub'], _RUB['culture'])
     bref = dict(d['bref']); ctx = bref.get('Contexte', ''); nb = bref.get('Supports produits', '')
@@ -185,10 +189,10 @@ def etude(slug):
     ctx_h = '<div class="w cs-b"><p class="pv-c">%s</p><dl class="cs-m">%s</dl></div>' % (ctx, ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % x for x in meta))
     h = ('<section class="sec feuille cs-hs u-noir" data-dark aria-labelledby="h1"><div class="w">'
          '<p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/%s/">%s</a></p>'
-         '<div class="cs-hero"><span class="im"><img src="%s" alt="%s" fetchpriority="high" decoding="async"></span>'
+         '<div class="cs-hero"><span class="im">%s<img src="%s" alt="%s" fetchpriority="high" decoding="async">%s</span>'
          '<span class="lab"><h1 class="d" id="h1">%s<span class="it">%s</span></h1></span>'
          '<span class="lab-d"><small>%s</small><em>%s</em></span></div></div>%s</section>') % (
-        d['rub'], rub, d['cover'][0], d['cover'][1], d['nom'], d['se'], k[1] if len(k) > 1 else rub, k[0] if k else '', '' if seul else ctx_h)
+        d['rub'], rub, *_couv(slug, d['cover']), d['nom'], d['se'], k[1] if len(k) > 1 else rub, k[0] if k else '', '' if seul else ctx_h)
     if seul: h += '<section class="sec feuille cs-ct u-papier" aria-label="Le projet en bref">%s</section>' % ctx_h
     if n: h += _pile(d['ch'], 0 if C[0] == 'u-papier' else 1)
     T = C[n:]
