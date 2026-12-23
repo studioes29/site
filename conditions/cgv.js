@@ -1,7 +1,7 @@
 /* Conditions générales de vente de Studio ES : SOURCE UNIQUE.
    Lue par la page https://studioes.fr/conditions/ et par le générateur de devis de dossiers.studioes.fr.
    Toute modification passe ici, avec une nouvelle date de version. */
-window.STUDIO_CGV_VERSION = "2026-12-20";
+window.STUDIO_CGV_VERSION = "2026-12-23";
 window.STUDIO_CGV_URL = "https://studioes.fr/conditions/";
 window.STUDIO_CGV_INTRO = "Les relations entre Studio ES (le prestataire) et le client sont régies par les présentes conditions générales de vente, complétées par le devis et ses conditions particulières. En cas de divergence, les conditions particulières prévalent. L'acceptation du devis implique l'adhésion à ces conditions. Les prestations de Fill, service de communication externalisée, relèvent de leurs propres conditions, publiées sur fill.studioes.fr/conditions.";
 window.STUDIO_CGV = [
@@ -10,9 +10,9 @@ window.STUDIO_CGV = [
     "Les présentes conditions s'appliquent aux prestations de photographie, de création de sites internet, d'applications et d'outils, de création graphique et d'accompagnement en communication, pour des clients professionnels, publics ou particuliers."]],
   ["2. Devis et commande", [
     "Toute prestation fait l'objet d'un devis détaillé, gratuit et valable 30 jours.",
-    "Pour un client privé, la commande est ferme à l'acceptation du devis, en ligne ou signé, et au versement de l'acompte prévu. L'acceptation en ligne vaut signature.",
+    "Le devis peut être signé sur papier ou en ligne : la commande est alors ferme et le client reçoit son devis signé par mail.",
     "Pour un acheteur public, la commande est ferme à réception du devis signé par une personne habilitée ou d'un bon de commande qui y fait référence.",
-    "Le prestataire commence la prestation après réception de l'acompte ou du bon de commande."]],
+    "Le travail commence à réception du premier règlement, ou dès la commande pour un acheteur public. Pour un client privé, sans règlement sous 15 jours, la date peut être libérée et la commande annulée."]],
   ["3. Déroulement et validations", [
     "Chaque projet suit les étapes indiquées au devis : cadrage, conception, retours, corrections, validation, livraison.",
     "Deux allers-retours de corrections sont compris par livrable, sauf mention contraire. Une demande hors du périmètre du devis fait l'objet d'un devis complémentaire.",
@@ -37,7 +37,7 @@ window.STUDIO_CGV = [
     "Les photographies portent le crédit « Studio ES » lorsque le support le permet. Toute revente ou cession à un tiers demande un accord écrit."]],
   ["8. Prix, facturation et paiement", [
     "Les prix sont ceux du devis accepté. TVA non applicable, article 293 B du CGI, tant que le prestataire relève de la franchise en base ; si elle devient applicable, elle s'ajoute aux prix indiqués à compter de la date fixée par la loi.",
-    "Client privé : acompte de 30 % à la commande, réglé en ligne par carte bancaire, solde à la livraison, payable sous 15 jours (pour un mariage, solde avant le jour J). Acheteur public : facture après service fait, déposée sur Chorus Pro, réglée par mandat administratif dans le délai légal.",
+    "Client privé : acompte de 30 % à la commande, réglé par carte bancaire en ligne ou par virement, solde à la livraison, payable sous 15 jours (pour un mariage, solde avant le jour J). Acheteur public : facture après service fait, déposée sur Chorus Pro, réglée par mandat administratif dans le délai légal.",
     "Pour un client professionnel, tout retard entraîne des pénalités au taux d'intérêt de la Banque centrale européenne majoré de 10 points et une indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce). Pour un acheteur public, les intérêts moratoires du code de la commande publique s'appliquent."]],
   ["9. Abonnements et suivis", [
     "Les suivis mensuels de photographie sont conclus pour la durée minimale indiquée au devis, puis se poursuivent de mois en mois.",
