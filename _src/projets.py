@@ -4,6 +4,7 @@ ordre du plus récent au plus ancien. Un nouveau projet s'ajoute ici, avec son a
 Lancé par build.py avant refonte.py (variables RACINE et Image)."""
 # slug : (nom, ligne sous le nom, date [saison : son ouverture ; festival, site, outil : sa sortie], rubriques)
 PROJETS = {
+    'gros-temps': ('Gros Temps', 'Site d’auberge et réservation', '2026-12-24', ('sites',)),
     'plateforme-interne': ('Pli', 'Outil de gestion', '2026-12-23', ('outils',)),
     'fill': ('Fill', 'Marque, site et outils en ligne', '2026-12-22', ('sites',)),
     'pierceval-tattoo': ('Pierceval Tattoo', 'Site, réservation et carte cadeau', '2026-11-20', ('sites',)),
