@@ -281,7 +281,7 @@ def fiche(slug, vue=None):
     h += ('<section class="sec feuille fp-l u-noir" data-dark aria-labelledby="t-sp"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-sp">Les livrables<span class="it">%s</span></h2></div></div>'
           '<div class="fp-p rv"><picture><source media="(max-width:860px)" srcset="%splanche-m.webp">%s</picture></div>'
           '<ul class="fp-li rv">%s</ul><p class="fp-co rv"><button type="button" class="bt" data-comme="%s|%s|%s">Demander un projet similaire %s</button></p></div></section>') % (
-        sous, r, _f_img(slug, 'planche', alt, '92vw'), ''.join('<li><b>%s</b><span>%s</span></li>' % x for x in li), f['comme'][0], f['comme'][1], f['nom'], ar())
+        sous, r, _f_img(slug, 'planche', alt, '92vw'), ''.join('<li><b>%s</b><span>%s</span></li>' % (_fr(b), _fr(x)) for b, x in li), f['comme'][0], f['comme'][1], f['nom'], ar())
     h += ('<section class="sec feuille cs-vo u-papier" aria-labelledby="t-vo"><div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-vo">Autres projets<span class="it">%s</span></h2></div></div>'
           '<div class="rail rv" role="region" aria-label="Autres projets">%s</div><p class="sc-ac rv"><a class="bt ct" href="/metiers/%s/">Voir %s %s</a></p></div></section>') % (
         'Des lieux, des saisons' if f['rub'] == 'culture' else 'Sites et outils',
