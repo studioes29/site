@@ -133,7 +133,7 @@ saison = ('<div class="cz rv" data-sz><div class="cz-g">'
   + carte_ck('bro', 'Brochure de saison', 'Jusqu’à 28 pages.', '1&nbsp;490' + E, '/p/t/atrium-4.webp',
              'Au-delà de 28 pages, 180' + E + ' par cahier de 4 pages. Mise en page complète, vos relectures comprises, fichier aux normes de votre imprimeur et suivi du bon à tirer.', True)
   + carte_ck('dec', 'Déclinaisons', '10 événements compris.', '1&nbsp;490' + E, '/p/t/affiches-15.webp',
-             'Votre saison déclinée sur tous vos supports. Pour la saison : affiche, programme de poche, annonce sur vos réseaux, habillage de vos comptes, bannières du site et de la billetterie, gabarits. Pour chaque événement : affiche, publication, story, vignette pour le site, visuel pour écran. <span class="nw">Au-delà</span> de 10&nbsp;événements, 75' + E + ' par événement.', False)
+             'Votre saison déclinée sur tous vos supports. Pour la saison : affiche, programme de poche, annonce sur vos réseaux, habillage de vos comptes, bannières du site et de la billetterie, gabarits. Pour chaque événement : affiche, publication, story, bannière pour le site, visuel pour écran. <span class="nw">Au-delà</span> de 10&nbsp;événements, 75' + E + ' par événement.', False)
   + carte_ck('ph', 'Photographie de scène', '350' + E + ' la soirée.', '0' + E, '/p/t/danakil-2.webp',
              'Prise de vue, traitement et trajet, droits d’utilisation inclus, sélection livrée sous trois jours.', False)
   + '</div></div>')
