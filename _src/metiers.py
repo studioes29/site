@@ -114,12 +114,12 @@ VITRINE = [
         ('Tableau de bord', 'Le solde, le mois en cours et les dépenses épinglées sur un seul écran.', 'image', '/projets/flouz/img/tableau.webp', '', ''),
         ('Budgets', 'Chaque catégorie a sa jauge ; l’application prévient avant le dépassement.', 'image', '/projets/flouz/img/budget.webp', '', ''),
         ('Objectifs', 'Ce qu’il reste à mettre de côté chaque mois pour atteindre un objectif à temps.', 'image', '/projets/flouz/img/objectifs.webp', '', '')]),
-    ('plateforme', 'Plateforme interne', 'Outil de gestion', '/projets/plateforme-interne/',
-     'Une base claire, un vert d’eau pour ce qui attend une action, des cartes qui se lisent d’un coup d’œil.', [
-        ('Accueil', 'Ce qui attend, dans l’ordre : la prochaine action d’abord, puis le reste.', 'ecran', '/projets/plateforme-interne/img/' + 'd-maintenant.webp', '/projets/plateforme-interne/img/' + 't-maintenant.webp', ''),
-        ('Prospection', 'Chaque matin, des prospects vérifiés, un message rédigé et ses relances : il ne reste qu’à valider.', 'ecran', '/projets/plateforme-interne/img/' + 'd-prospection.webp', '/projets/plateforme-interne/img/' + 't-prospection.webp', ''),
-        ('Clients', 'Du premier contact au paiement, chaque relation avance d’étape en étape.', 'ecran', '/projets/plateforme-interne/img/' + 'd-clients.webp', '/projets/plateforme-interne/img/' + 't-clients.webp', ''),
-        ('Argent', 'Encaissé, attendu, à relancer : relevé automatiquement depuis la banque.', 'ecran', '/projets/plateforme-interne/img/' + 'd-argent.webp', '/projets/plateforme-interne/img/' + 't-argent.webp', '')]),
+    ('plateforme', 'Pli', 'Outil de gestion', '/projets/plateforme-interne/',
+     'Des titres d’imprimerie, un rouge pour ce qui attend une action, une bande pliée pour le logo et le parcours des projets.', [
+        ('Aujourd’hui', 'Par quoi commencer, puis la suite. Le message à envoyer est déjà écrit.', 'ecran', '/projets/plateforme-interne/img/' + 'd-maintenant.webp', '/projets/plateforme-interne/img/' + 't-maintenant.webp', ''),
+        ('Projets', 'Du premier contact à l’avis, chaque projet avance d’étape en étape.', 'ecran', '/projets/plateforme-interne/img/' + 'd-clients.webp', '/projets/plateforme-interne/img/' + 't-clients.webp', ''),
+        ('Argent', 'Ce qui est rentré, relevé depuis la banque, et ce qui reste à encaisser.', 'ecran', '/projets/plateforme-interne/img/' + 'd-argent.webp', '/projets/plateforme-interne/img/' + 't-argent.webp', ''),
+        ('Veille', 'Les annonces trouvées pendant la nuit : on garde ou on passe, le dossier se prépare.', 'ecran', '/projets/plateforme-interne/img/' + 'd-veille.webp', '/projets/plateforme-interne/img/' + 't-veille.webp', '')]),
 ]
 def scene_v(t, typ, d, m, url):
     if typ == 'ecran':

@@ -24,7 +24,7 @@ Prix d'entrée publics : saison culturelle dès 1 490 € (brochure jusqu'à 28 
 - [Pierceval Tattoo](https://studioes.fr/projets/pierceval-tattoo/) : site avec réservation en ligne et carte cadeau.
 - [Fill](https://studioes.fr/projets/fill/) : nom, identité, site, estimation et bilan en ligne, organisation du service.
 - [flouz.](https://studioes.fr/projets/flouz/) : application mobile de gestion de budget.
-- [Plateforme interne](https://studioes.fr/projets/plateforme-interne/) : application web de gestion d'un cabinet de conseil.
+- [Pli](https://studioes.fr/projets/plateforme-interne/) : outil de gestion sur mesure (programme du jour, relances, devis signés en ligne, encaissements, veille, automatismes), ordinateur et téléphone.
 - [Affiches](https://studioes.fr/affiches/) : galerie d'affiches de spectacles et d'événements.
 
 ## Reportages photo

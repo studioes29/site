@@ -261,7 +261,7 @@ FQ_OU = [
 ]
 real_ou = '<div class="rail rv" role="region" aria-label="Réalisations">' + ''.join(_rc(l, '', im, t, k) for t, l, im, k in [
     ('flouz.', '/projets/flouz/', '/projets/flouz/img/carte.webp', 'Application de budget'),
-    ('Plateforme interne', '/projets/plateforme-interne/', '/projets/plateforme-interne/img/carte.webp', 'Prospection, clients et encaissements')]) + '</div>'
+    ('Pli', '/projets/plateforme-interne/', '/projets/plateforme-interne/img/carte.webp', 'Outil de gestion')]) + '</div>'
 # l'audit : une troisième carte, en négatif des deux autres
 carte_au = ('<article class="of ph au rv rare" data-fm="Audit (dès 450 € par service)"><div class="im"><img src="/p/t/fl-auto-photo-4.webp" alt="" loading="lazy"></div>'
             '<div class="lab"><p class="au-k">Plusieurs services à équiper ?</p><h3 class="d">Audit</h3><p class="ds">Nous observons vos services, puis vous disons par écrit quoi outiller en premier.</p>'

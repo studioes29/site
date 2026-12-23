@@ -53,7 +53,7 @@ TR = [
     ('Inauguration', '#r=inauguration', '/p/t/inaug-digue-7.webp', 'photo', 'Événementiel et institutions'),
     ('FL Auto', '/projets/fl-auto/', '/projets/fl-auto/img/cover-800.webp', 'graph photo', 'Identité, signalétique et reportage'),
     ('flouz.', '/projets/flouz/', '/projets/flouz/img/cover-800.webp', 'web graph', 'Application de budget'),
-    ('Plateforme interne', '/projets/plateforme-interne/', '/projets/plateforme-interne/img/cover-800.webp', 'web', 'Outil de gestion d’un cabinet de conseil'),
+    ('Pli', '/projets/plateforme-interne/', '/projets/plateforme-interne/img/cover-800.webp', 'web', 'Outil de gestion'),
     ('Fill', '/projets/fill/', '/projets/fill/img/cover-800.webp', 'web graph', 'Marque, site et outils en ligne'),
     ('Philippe Katerine', '#r=philippe-katerine', '/p/t/philippe-katerine-2.webp', 'photo', 'Concert'),
     ('Identités visuelles', '#r=identites', '/p/t/maison-ble-1.webp', 'graph', 'Logotypes, univers et déclinaisons'),
@@ -74,7 +74,7 @@ TR = [
     ('Festidreuz', '#r=pub-festidreuz', '/p/t/pub-festidreuz-1.webp', 'photo', 'Festival'),
 ]
 # refonte 2027 : seuls les projets des quatre services restent publiés
-GARDE = ('Pierceval Tattoo', 'Matmatah', 'La Soute', 'Les Petites Folies', 'La Marelle', 'L’Ellipse', 'Fest’in d’mouettes', 'flouz.', 'Plateforme interne', 'Fill',
+GARDE = ('Pierceval Tattoo', 'Matmatah', 'La Soute', 'Les Petites Folies', 'La Marelle', 'L’Ellipse', 'Fest’in d’mouettes', 'flouz.', 'Pli', 'Fill',
          'Philippe Katerine', 'Le Chant de l’Eucalyptus', 'Affiches', 'Fatal Bazooka', 'Danakil', 'Festidreuz')
 TR = [t for t in TR if t[0] in GARDE]
 NOM = {'photo': 'Photographie', 'web': 'Web', 'graph': 'Graphisme'}
