@@ -205,6 +205,8 @@
     if (calme) { v.controls = true; return; }
     new IntersectionObserver(es => { if (es[0].isIntersecting) { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }, { threshold: .25 }).observe(v);
   });
+  // Pli : le papier se barre au crayon pendant que l'écran règle la question
+  $$('.ma-ph').forEach(f => { if (calme) { f.classList.add('fait'); return; } const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => f.classList.add('fait'), 1500); } }, { threshold: .55 }); o.observe(f); });
   // texte d'appui : il s'allume mot à mot au fil du défilement, comme le texte du studio sur l'accueil
   $$('.pv-c').forEach(el => {
     el.innerHTML = el.textContent.trim().split(/[ \n\t]+/).map(w => `<span class="m">${w}</span>`).join(' ');
