@@ -114,7 +114,7 @@ FICHES = {
     'rubriques': [
         ('comparer', 'L’affiche', 'une terrasse au coucher du soleil', 'La mouette au foulard tient la carte sur une terrasse. La même scène, au trait, devient un coloriage pour les enfants.',
             [('affiche', 'Affiche', 'L’affiche du festival dans un panneau de rue, devant un mur de briques'), ('coloriage', 'Coloriage', 'Le coloriage tiré de l’affiche, posé sur une pierre')]),
-        ('image', 'La bâche', 'quatre mètres à l’entrée', 'En très large, la mouette garde sa place à gauche et la liste des groupes prend le reste. Le logo et les dates font le lien entre les deux.',
+        ('image', 'La bâche', 'quatre mètres de large', 'En très large, la mouette garde sa place à gauche et la liste des groupes prend le reste. Le logo et les dates font le lien entre les deux.',
             [('bache', 'La bâche du festival tendue sur son cadre, avec la mouette à gauche et la liste des groupes')]),
         ('signes', 'L’identité', 'l’encre d’une carte de restaurant', 'Un rouge sombre sur un papier crème, un titre épais, des dates inclinées comme un coup de tampon : le programme prend l’allure d’une carte.',
             [('large plein logo', 'logo.webp', 'Le logo', 'Fest’in d’mouettes, le logo du festival', '#F3E2CC'), ('couleur', '#A9293A', 'Rouge carte', ''), ('plein', 'mot.webp', 'Le titre', 'Menu, titre du dépliant', '#F3E2CC'), ('plein', 'plat.webp', 'Le plat', 'Entrée, le 24 juillet, titre de soirée', '#F3E2CC'), ('haut pose plein', 'etiquette.webp', 'L’étiquette', 'Le nom du groupe sur un cadre de papier, avec l’étiquette du plat', '#F3E2CC')]),
