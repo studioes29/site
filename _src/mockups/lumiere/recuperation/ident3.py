@@ -16,7 +16,7 @@ from PIL import Image
 C='/mnt/user-data/uploads/CLIENTS/'
 def deux(im,s,n,W_=2000):
     im=im.convert('RGB');im=im.resize((W_,round(im.height*W_/im.width)),3) if im.width>W_ else im;im.save(D+f'{s}/img/{n}.webp',quality=90,method=6);im.resize((900,round(900*im.height/im.width)),3).save(D+f'{s}/img/{n}-900.webp',quality=86,method=6);print(s,n,im.size)
-P_=C+'LA SOUTE/Site internet/';deux(Image.open(P_+'m_concert.jpg').crop((0,640,1170,2102)),S,'tel-concert');deux(Image.open(P_+'m_drawer.jpg').crop((0,628,1170,2090)),S,'tel-reserver')
+P_=C+'LA SOUTE/Site internet/';deux(Image.open(P_+'m_concert.jpg').crop((0,600,1170,2062)),S,'tel-concert');q_=Image.new('RGB',(1304,1630),(255,243,227));q_.paste(Image.open(P_+'m_drawer.jpg').convert('RGB').crop((0,768,1170,2144)),(67,0));deux(q_,S,'tel-reserver')
 S='atrium';subprocess.run(['pdftoppm','-r','600','-f','8','-l','8','-png',C+'ATRIUM/cc.pdf','/tmp/at8'],stderr=-3);subprocess.run(['pdftoppm','-r','600','-f','3','-l','3','-png',C+'ATRIUM/cc.pdf','/tmp/at3'],stderr=-3);subprocess.run(['pdftoppm','-r','900','-f','14','-l','14','-png',C+'ATRIUM/cc.pdf','/tmp/at14'],stderr=-3)
 a=cv2.imread('/tmp/at8-08.png');h,W_=a.shape[:2];print(a.shape);cv2.imwrite('/tmp/at8.jpg',cv2.resize(a[int(.44*h):int(.7*h)],None,fx=.4,fy=.4))
 b=cv2.imread('/tmp/at3-03.png');h,W_=b.shape[:2];cv2.imwrite('/tmp/at3.jpg',cv2.resize(b[int(.2*h):int(.33*h),int(.12*W_):int(.75*W_)],None,fx=.4,fy=.4))
