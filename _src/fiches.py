@@ -127,6 +127,29 @@ FICHES = {
     'planche': ('Les supports posés sur une table au soleil : affiche, dépliant, publications et stories', 'la campagne d’un été',
         [('Affiche', 'Du A3 au 120 × 176 cm'), ('Bâche', '4 × 1,2 m'), ('Dépliant', '148 × 148 mm fermé'), ('Objets', 'Bracelets, sous-bocks, coloriage'), ('Publications et stories', 'Une par soirée')]),
  },
+ 'atrium': {
+    'titre': 'Atrium, saison culturelle 2025/2026 · Studio ES',
+    'desc': 'Atrium, saison culturelle 2025/2026 : couverture, brochure de saison et bâche grand format pour un lieu de spectacle. Un projet Studio ES, basé en Bretagne.',
+    'og': 'Un ciel rose et bleu, deux silhouettes : la même image sur la brochure et sur la bâche.',
+    'mots': 'brochure de saison, bâche, lieu de spectacle, saison culturelle, mise en page, Bretagne',
+    'rub': 'culture', 'nom': 'Atrium', 'se': 'Un ciel pour la saison', 'cat': 'Lieu de spectacle', 'quoi': 'Saison culturelle 2025/2026',
+    'couv': 'Deux brochures de l’Atrium au soleil d’une fenêtre : la couverture, deux silhouettes devant un ciel rose et bleu, et le dos bleu nuit',
+    'ctx': 'Un lieu de spectacle et sa saison 2025/2026 : une brochure à mettre en page et une bâche pour l’annoncer sur place.',
+    'meta': [('Lieu', 'Atrium, lieu de spectacle'), ('Intervention', 'Saison culturelle 2025/2026'), ('Discipline', 'Direction artistique, mise en page'), ('Livrables', 'Brochure de saison, bâche')],
+    'rubriques': [
+        ('image', 'La couverture', 'deux silhouettes, un ciel', 'Une femme et un enfant se tiennent la main devant un ciel qui passe du bleu au rose. Le nom du lieu et l’année s’y posent en blanc.',
+            [('couverture', 'Une pile de brochures de l’Atrium sur un fond rose, la couverture au ciel rose et bleu')]),
+        ('signes', 'L’identité', 'le bleu de la nuit', 'Un bleu nuit pour les titres et les aplats, tiré du haut de l’image. Un caractère rond et très gras pour les spectacles, une italique fine pour les compagnies.',
+            [('large', 'titre.webp', 'Le titre', 'Le songe d’une nuit d’été, compagnie Théâtre du prisme'), ('couleur', '#1F2B51', 'Bleu nuit', ''), ('plein logo', 'symbole.webp', 'Le symbole', 'Une arche et cinq rayons', '#1F2B51'), ('bord', 'ciel.webp', 'Le ciel', 'Détail de l’image de saison'), ('bord', 'edito.webp', 'L’aplat', 'Edito, titre blanc posé sur un aplat')]),
+        ('image', 'La composition', 'un spectacle par page', 'La photographie en tête, la date dans l’image, puis le titre au centre. Durée, tarif et distribution suivent, toujours au même endroit.',
+            [('compo', 'La brochure ouverte sur deux spectacles, Le songe d’une nuit d’été et Vive')]),
+        ('image', 'La bâche', 'la couverture en grand format', 'La même image, agrandie pour le lieu. Le nom et la saison se lisent de loin.',
+            [('bache-g', 'La bâche de la saison 2025/2026 suspendue à une structure, dans le noir')]),
+    ],
+    'comme': ('Culture', 'Brochure de saison'),
+    'planche': ('Les supports posés sur une table au soleil : le visuel en grand, la brochure fermée et ouverte', 'une brochure, une bâche',
+        [('Brochure de saison', 'A5, couverture et pages intérieures'), ('Pages de spectacle', 'Un modèle pour toute la saison'), ('Bâche', 'La couverture en grand format')]),
+ },
 }
 
 def _f_img(slug, n, alt, tailles='(max-width:860px) 92vw, 60vw', tot=False):
@@ -147,18 +170,22 @@ def _f_cadre(slug, fmt, L):
         h += '<figure class="fp-s %s"%s><span class="im">%s</span><figcaption class="lab"><b>%s</b>%s</figcaption></figure>' % ('co' if coul else t[0], ' style="--c:%s"' % c if c else '', dessin, t[2], '<small>%s</small>' % t[1] if coul else '')
     return h
 
-def fiche(slug):
-    f = FICHES[slug]; rub, contact_t, g = _RUB[f['rub']]; R = f['rubriques']; n = len(R)
+def fiche(slug, vue=None):
+    f = dict(FICHES[slug]); chemin = 'projets/' + slug + ('/' + vue if vue else '')
+    if vue:  # le même projet, abordé par une autre rubrique du site : autre ordre, même contenu, adresse de référence inchangée
+        v = f['vue_' + vue]; R0 = {r[1]: r for r in f['rubriques']}
+        f.update({k: v[k] for k in ('se', 'rub', 'quoi', 'comme', 'ctx', 'cov', 'couv')}); f['rubriques'] = [r for o in v['ordre'] for r in (v['plus'] if o == '+' else [R0[o]])]
+    rub, contact_t, g = _RUB[f['rub']]; R = f['rubriques']; n = len(R)
     # teintes en alternance depuis le contact (noir) : autres projets clair, livrables noir, rubriques, puis contexte
     T = ['u-noir' if (n - i) % 2 == 0 else 'u-papier' for i in range(n)]
     ctx = '<div class="w cs-b"><p class="pv-c">%s</p><dl class="cs-m">%s</dl></div>' % (f['ctx'], ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % x for x in f['meta']))
     r = '/projets/%s/img/' % slug
     h = ('<section class="sec feuille cs-hs u-noir" data-dark aria-labelledby="h1"><div class="w">'
          '<p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/metiers/%s/">%s</a></p>'
-         '<div class="cs-hero fp-h%s"><span class="im"><picture><source media="(max-width:860px)" srcset="%scover-43.webp"><source media="(max-aspect-ratio:13/10)" srcset="%scover-m.webp">'
-         '<img src="%scover.webp" alt="%s" fetchpriority="high" decoding="async"></picture></span>'
+         '<div class="cs-hero fp-h%s"><span class="im"><picture><source media="(max-width:860px)" srcset="%s-43.webp"><source media="(max-aspect-ratio:13/10)" srcset="%s-m.webp">'
+         '<img src="%s.webp" alt="%s" fetchpriority="high" decoding="async"></picture></span>'
          '<span class="lab"><h1 class="d" id="h1">%s<span class="it">%s</span></h1></span><span class="lab-d"><small>%s</small><em>%s</em></span></div></div>%s</section>') % (
-        f['rub'], rub, ' long' if 'nomh' in f else '', r, r, r, f['couv'], f.get('nomh', f['nom']), f['se'], f['cat'], f['quoi'], '' if T[0] == 'u-noir' else ctx)
+        f['rub'], rub, ' long' if 'nomh' in f else '', *[r + f.get('cov', 'cover')] * 3, f['couv'], f.get('nomh', f['nom']), f['se'], f['cat'], f['quoi'], '' if T[0] == 'u-noir' else ctx)
     if T[0] == 'u-noir': h += '<section class="sec feuille cs-ct u-papier" aria-label="Le projet en bref">%s</section>' % ctx
     h += '<div class="cs-pile" style="--n:%d">' % n
     for i, (fmt, t, se, p, L) in enumerate(R):
@@ -181,4 +208,4 @@ def fiche(slug):
     ld = json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": url + "#projet", "name": f['titre'].split(' · ')[0], "url": url, "inLanguage": "fr-FR", "image": url + "img/og.jpg",
         "creator": {"@id": "https://studioes.fr/#studio"}, "keywords": f['mots'], "description": f['desc']},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Studio ES", "item": "https://studioes.fr/"}, {"@type": "ListItem", "position": 2, "name": rub, "item": "https://studioes.fr/metiers/%s/" % f['rub']}, {"@type": "ListItem", "position": 3, "name": f['nom'], "item": url}]}]}, ensure_ascii=False)
-    page('projets/' + slug, f['titre'], f['desc'], url, AG(h), ld=ld, og='projets/%s/img/og.jpg' % slug)
+    page(chemin, f['titre'], f['desc'], url, AG(h), ld=ld, og='projets/%s/img/og.jpg' % slug)

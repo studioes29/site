@@ -1,11 +1,12 @@
 import sys;from hf import *
 A=lambda n,i:P+f'{n}/a{i:02d}.jpg'
+HA={'e26':20.97,'e25':21.14,'sou':20.97,'atr':21.0};NP={'e26':24,'e25':44,'sou':32,'atr':24}
 def cadre(S,larg,cx,cy,k,vers,W,H,tab,q,incl=5,ks=.3):
     d=np.float64(Q.i2w([vers])[0]);la=[k,0,d[0]-k*cx,0,k,d[1]-k*cy]
     r=S.rendu(W//q,H//q,cam_dessus(cx,cy,larg,W//q,H//q,incl=incl,dist=larg*3.2),la,lin(tab),spp=9 if q>1 else 25,nl=3,na=3,rl=3 if q>1 else 6,gmode=1,gs=W/q/larg*1.4,ks=ks)
     return sortie(r,expo=1.0,grain=.007)
 def B(S,n,x,y,i,h):
-    H_=20.97 if n=='e26' else 21.14;N={'e26':24,'e25':44}[n];T=.34 if N<30 else .52;k=dict(H_=H_,T=T,h=h,lift=.30)
+    H_=HA[n];N=NP[n];T=.34 if N<30 else .42 if N<40 else .52;k=dict(H_=H_,T=T,h=h,lift=.30)
     if i==1: ferme(S,x,y,0,A(n,1),A(n,2),A(n,N),A(n,N-1),**k)
     elif i==N: ferme_dos(S,x+14.8,y,0,A(n,N),A(n,N-1),**k)
     else: ouvert(S,x+14.8,y,0,A(n,i),A(n,i+1),TG=.05+T/N*.85*i,TD=.05+T/N*.85*(N-i),h=h,H_=H_)
@@ -45,9 +46,21 @@ def pf(n):
         for i,q in enumerate(['story00','story02','story03','story04']): F_(S,X+(i%2)*(s+G),(i//2)*(a+G),s,a,d+q+'.jpg',h,ray=.45)
         return X+2*s+G,T
     return f
-PL={'e26':pe26,'e25':pe25,'f26':pf('f26'),'f25':pf('f25')}
-AF={'e26':['aff00','aff03','aff02','aff01','aff04'],'e25':['aff02','aff00','aff03','aff01','aff04']}
-CO={'e26':6,'e25':28}
+def psou(S,m,h):
+    n='sou';H=20.97
+    if m: B(S,n,0,0,1,h);B(S,n,18.8,0,32,h);B(S,n,2.4,H+4,8,h);F_(S,0,2*H+8,33.6,47.5,P+n+'/aff_louve.jpg',int(h*1.6));return 33.6,2*H+8+47.5
+    T=2*H+G;F_(S,0,0,33.2,T,P+n+'/aff_louve.jpg',int(h*1.7));x=33.2+G
+    for i,dx in((1,0),(32,14.8+G),(4,29.6+2*G)): B(S,n,x+dx,0,i,h)
+    for i,dx in((8,0),(20,29.6+2*G)): B(S,n,x+dx,H+G,i,h)
+    return x+68.2,T
+def patr(S,m,h):
+    n='atr';H=21.0
+    if m: B(S,n,0,0,1,h);B(S,n,18.8,0,24,h);B(S,n,2.4,H+4,8,h);F_(S,0,2*H+8,33.6,47.5,P+n+'/a01.jpg',int(h*1.6));return 33.6,2*H+8+47.5
+    T=2*H+G;F_(S,0,0,33.2,T,P+n+'/a01.jpg',int(h*1.7));x=33.2+G
+    B(S,n,x,0,1,h);B(S,n,x,H+G,24,h);x+=14.8+G;B(S,n,x,0,8,h);B(S,n,x,H+G,4,h);return x+29.6,T
+PL={'sou':psou,'atr':patr,'e26':pe26,'e25':pe25,'f26':pf('f26'),'f25':pf('f25')}
+AF={'sou':['aff_sayo','aff_keza','aff_louve','aff_noemie','aff_velodrome'],'e26':['aff00','aff03','aff02','aff01','aff04'],'e25':['aff02','aff00','aff03','aff01','aff04']}
+CO={'sou':8,'atr':8,'e26':6,'e25':28}
 def planche(n,q=1):
     S=Scene();w,t=PL[n](S,0,900//q);a=cadre(S,max(w*1.095,(t+9.5)*1.94),w/2,t/2,.355,(1480,1040),2600,1340,PR[n][1],q);S=Scene();w,t=PL[n](S,1,1100//q);h=int(1100*(t+7.5)/(w+6.5));b=cadre(S,w+6.5,w/2,t/2,.46,(1500,1000),1100,h,PR[n][1],q);return a,b
 def affiches(n,q=1):
@@ -55,10 +68,11 @@ def affiches(n,q=1):
     for i,f in enumerate(AF[n]): F_(S,(i-2.5)*L+(i-2)*g,0,L,H,P+f'{n}/{f}.jpg',1200//q,c=[(.1,.2),(.22,.1),(.12,.25),(.2,.1),(.1,.1)][i])
     return cadre(S,99,0,H/2,.52,(1560,960),2000,1250,PR[n][1],q)
 def compo(n,q=1):
-    S=Scene();H=20.97 if n=='e26' else 21.14;N={'e26':24,'e25':44}[n];i=CO[n];T=.34 if N<30 else .52
+    S=Scene();H=HA[n];N=NP[n];i=CO[n];T=.34 if N<30 else .42 if N<40 else .52
     ouvert(S,0,0,0,A(n,i),A(n,i+1),TG=.05+T/N*.85*i,TD=.05+T/N*.85*(N-i),h=1500//q,H_=H);return cadre(S,40,0,H/2-.2,.78,(1540,930),2000,1250,PR[n][1],q,incl=12)
 if __name__=='__main__':
     q=int(sys.argv[1])
     for n in sys.argv[2:]:
         os.makedirs(f's_{n}',exist_ok=True);a,b=planche(n,q);cv2.imwrite(f's_{n}/planche.png',a);cv2.imwrite(f's_{n}/planche-m.png',b)
-        if n[0]=='e': cv2.imwrite(f's_{n}/affiches.png',affiches(n,q));cv2.imwrite(f's_{n}/compo.png',compo(n,q))
+        if n in AF: cv2.imwrite(f's_{n}/affiches.png',affiches(n,q))
+        if n in CO: cv2.imwrite(f's_{n}/compo.png',compo(n,q))

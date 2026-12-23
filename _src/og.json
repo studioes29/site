@@ -786,24 +786,12 @@
 ],
 "atrium": [
 "Atrium",
-"Un ciel pour toute la saison",
+"Saison culturelle 2025/2026",
 [
 [
-"/projets/atrium/img/bache.webp",
-2,
-"50% 40%",
-1.25
-],
-[
-"/projets/atrium/img/couv.webp",
-1.35,
-"50% 50%",
-1.2
-],
-[
-"/projets/atrium/img/page.webp",
-1.2,
-"40% 50%"
+"/projets/atrium/img/cover.webp",
+1,
+"78% 45%"
 ]
 ]
 ],

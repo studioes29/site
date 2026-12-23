@@ -62,10 +62,11 @@ void rend(const Sc*c,int y0,int y1,float*out,float*amb,float*gb){for(int i=0;i<2
    if(trace(c,ro,rd,tp,&h,0,-1)){surf(c,&h,rd,n,al,bk,&mat);id=1+h.ob*64+(h.cap>=0?60:h.cu-c->o[h.ob].cu0);}
    else{h.t=tp;float q[3];for(int k=0;k<3;k++)q[k]=ro[k]+rd[k]*tp;float g=tgrain(c,q);for(int k=0;k<3;k++)al[k]=c->tab[k]*g;}
    for(int k=0;k<3;k++)p[k]=ro[k]+rd[k]*h.t;if(mat<0)p[2]=0;
+   if(mat==3)for(int k=0;k<3;k++){float e=(al[k]-.02f)/.90f;if(e<0)e=0;O[k]+=.70f*e;al[k]=.006f+.16f*e;} // écran allumé : il éclaire de lui-même, la vitre garde un peu de la lumière de la fenêtre
    // direct
    float D=direct(c,p),E=0,T=0,Sp=0;float lz=0;{float dx=c->L[0]-p[0],dy=c->L[1]-p[1],dz=c->L[2]-p[2];lz=dz/sqrtf(dx*dx+dy*dy+dz*dz);}
    if(D>0){float r0=U(&rs);for(int i=0;i<c->nl;i++){float ld[3];float dx=c->L[0]-p[0],dy=c->L[1]-p[1],dz=c->L[2]-p[2];float nl=(n[0]*dx+n[1]*dy+n[2]*dz)/sqrtf(dx*dx+dy*dy+dz*dz);if(nl<=0&&mat!=2)break;float v=ombre(c,p,n,nl>0?1:-1,&rs,ld,i,c->nl,r0);if(v==0)continue;
-     if(nl>0){E+=nl/lz;if(mat==0||mat==2){float hv[3]={ld[0]-rd[0],ld[1]-rd[1],ld[2]-rd[2]};float q=1/sqrtf(hv[0]*hv[0]+hv[1]*hv[1]+hv[2]*hv[2]);float nh=(n[0]*hv[0]+n[1]*hv[1]+n[2]*hv[2])*q,vh=-(rd[0]*hv[0]+rd[1]*hv[1]+rd[2]*hv[2])*q;float a2=c->rough*c->rough;a2*=a2;float dd=nh*nh*(a2-1)+1;float nv=-(n[0]*rd[0]+n[1]*rd[1]+n[2]*rd[2]);float F=.04f+.96f*powf(1-vh,5);Sp+=F*a2/(dd*dd)/(4*(nv>.15f?nv:.15f))/lz;}}
+     if(nl>0){E+=nl/lz;if(mat==0||mat>=2){float hv[3]={ld[0]-rd[0],ld[1]-rd[1],ld[2]-rd[2]};float q=1/sqrtf(hv[0]*hv[0]+hv[1]*hv[1]+hv[2]*hv[2]);float nh=(n[0]*hv[0]+n[1]*hv[1]+n[2]*hv[2])*q,vh=-(rd[0]*hv[0]+rd[1]*hv[1]+rd[2]*hv[2])*q;float a2=c->rough*c->rough;a2*=a2;float dd=nh*nh*(a2-1)+1;float nv=-(n[0]*rd[0]+n[1]*rd[1]+n[2]*rd[2]);float F=.04f+.96f*powf(1-vh,5);Sp+=F*a2/(dd*dd)/(4*(nv>.15f?nv:.15f))/lz;}}
      else T+=-nl/lz;}E/=c->nl;T/=c->nl;Sp/=c->nl;}
    // ambiante : ciel de la pièce + lumière renvoyée par la table et les pages
    float a[3]={0,0,0};float t1[3]={n[2],0,-n[0]};if(fabsf(n[1])>.9f){t1[0]=1;t1[1]=0;t1[2]=0;}float q=1/sqrtf(t1[0]*t1[0]+t1[1]*t1[1]+t1[2]*t1[2]+1e-9f);for(int k=0;k<3;k++)t1[k]*=q;float t2[3]={n[1]*t1[2]-n[2]*t1[1],n[2]*t1[0]-n[0]*t1[2],n[0]*t1[1]-n[1]*t1[0]};float r0=U(&rs);
@@ -75,7 +76,7 @@ void rend(const Sc*c,int y0,int y1,float*out,float*amb,float*gb){for(int i=0;i<2
     else{float q2[3],ga[3],gn_[3]={0,0,1},gb_[3];int gm=0;for(int k=0;k<3;k++)q2[k]=o[k]+d[k]*(hit?g.t:tm);if(hit)surf(c,&g,d,gn_,ga,gb_,&gm);else{q2[2]=0;for(int k=0;k<3;k++)ga[k]=c->tab[k];}
      float e=0,dd=direct(c,q2);if(dd>0){float dx=c->L[0]-q2[0],dy=c->L[1]-q2[1],dz=c->L[2]-q2[2],m=1/sqrtf(dx*dx+dy*dy+dz*dz),nl=(gn_[0]*dx+gn_[1]*dy+gn_[2]*dz)*m;if(nl>0){float ld[3];e=dd*nl/(dz*m)*ombre(c,q2,gn_,1,&rs,ld,0,1,0);}}
      for(int k=0;k<3;k++)a[k]+=ga[k]*(c->sky[k]*c->A*.45f+c->sun[k]*e);}}
-   for(int k=0;k<3;k++){a[k]/=c->na;O[k]+=c->sun[k]*D*(al[k]*E+c->trans*bk[k]*al[k]*T*1.0f+c->ks*Sp);Am[k]+=a[k];Al[k]+=al[k];gn[k]+=n[k];}gz+=h.t;if(sp==0)gi=id;else if(gi!=id)gi=-1;}
+   for(int k=0;k<3;k++){a[k]/=c->na;O[k]+=c->sun[k]*D*(al[k]*E+c->trans*bk[k]*al[k]*T*1.0f+(mat==3?.10f:1.f)*c->ks*Sp);Am[k]+=a[k];Al[k]+=al[k];gn[k]+=n[k];}gz+=h.t;if(sp==0)gi=id;else if(gi!=id)gi=-1;}
   float w=1.f/c->spp;long i=(long)y*c->W+x;for(int k=0;k<3;k++){out[3*i+k]=O[k]*w;amb[3*i+k]=Am[k]*w;gb[8*i+k]=Al[k]*w;gb[8*i+3+k]=gn[k]*w;}gb[8*i+6]=gz*w;gb[8*i+7]=gi;}}
 // lissage de la seule lumière ambiante (bruit de tirage), sans franchir les bords
 void lisse(int W,int H,int r,const float*amb,const float*gb,float*o,int y0,int y1){for(int y=y0;y<y1;y++)for(int x=0;x<W;x++){long i=(long)y*W+x;const float*g=gb+8*i;float s=0,a[3]={0,0,0};
