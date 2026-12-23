@@ -6,17 +6,17 @@ def al(a,enc,fond,lo=.12,hi=.88,p=6):
 w=lambda im,s,n,q=101:(cv2.imwrite(D+f'{s}/img/{n}.webp',im,[64,q]),print(s,n,im.shape))
 S='la-soute'
 w(cv2.resize(cv2.imread(W+'logo.png',-1),None,fx=.8,fy=.8,interpolation=3),S,'logo')
-g=cv2.imread(W+'guideA.jpg');z=g[960:1215,130:640];f='#%02X%02X%02X'%tuple(int(v) for v in np.median(z[:20].reshape(-1,3),0)[::-1]);print(f);w(al(z,'#141210',f),S,'titre')
+g=cv2.imread(W+'guideA.jpg');z=g[925:1215,130:640];f='#%02X%02X%02X'%tuple(int(v) for v in np.median(z[:20].reshape(-1,3),0)[::-1]);print(f);w(al(z,'#141210',f),S,'titre')
 y=cv2.imread(W+'sym.jpg');w(cv2.resize(y[60:1940,60:1940],(900,900),interpolation=3),S,'hublot',92)
 exec(open(W+'post.py').read().split('with P()')[0].split('L=[')[0].replace("T=open('post.html').read()",'').replace('from playwright.sync_api import sync_playwright as P',''))
 sv=lambda s,n,c,w_,h,x='':open(D+f'{s}/img/{n}.svg','w').write(f'<svg {x}xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w_} {h}" width="{w_}" height="{h}">{c}</svg>')
-sv(S,'eclats',''.join(f'<g transform="translate({x} {y})">{c}</g>' for x,y,c in((0,0,SO('#FFE45C')),(240,0,FL('#F8C6D2')),(480,0,ET('#FF6A54')),(720,0,E5('#4A52E0')))),920,200)
+sv(S,'eclats',''.join(f'<g transform="translate({x} {y})">{c}</g>' for x,y,c in((0,0,SO('#FFE45C')),(240,0,FL('#F8C6D2')),(0,230,ET('#FF6A54')),(240,230,E5('#4A52E0')))),440,430)
 sv(S,'couleurs',''.join(f'<rect x="{i*100}" width="101" height="400" fill="{c}"/>' for i,c in enumerate(['#13153E','#FFE45C','#FF6A54','#CAC2F3','#F8C6D2','#FFD3AE','#BFDAF7','#C8EBD7'])),800,400,'preserveAspectRatio="none" ')
 from PIL import Image
 C='/mnt/user-data/uploads/CLIENTS/'
 def deux(im,s,n,W_=2000):
     im=im.convert('RGB');im=im.resize((W_,round(im.height*W_/im.width)),3) if im.width>W_ else im;im.save(D+f'{s}/img/{n}.webp',quality=90,method=6);im.resize((900,round(900*im.height/im.width)),3).save(D+f'{s}/img/{n}-900.webp',quality=86,method=6);print(s,n,im.size)
-P_=C+'LA SOUTE/Site internet/';deux(Image.open(P_+'m_concert.jpg').crop((0,0,1170,1462)),S,'tel-concert');deux(Image.open(P_+'m_drawer.jpg').crop((0,164,1170,1626)),S,'tel-reserver')
+P_=C+'LA SOUTE/Site internet/';deux(Image.open(P_+'m_concert.jpg').crop((0,640,1170,2102)),S,'tel-concert');deux(Image.open(P_+'m_drawer.jpg').crop((0,628,1170,2090)),S,'tel-reserver')
 S='atrium';subprocess.run(['pdftoppm','-r','600','-f','8','-l','8','-png',C+'ATRIUM/cc.pdf','/tmp/at8'],stderr=-3);subprocess.run(['pdftoppm','-r','600','-f','3','-l','3','-png',C+'ATRIUM/cc.pdf','/tmp/at3'],stderr=-3);subprocess.run(['pdftoppm','-r','900','-f','14','-l','14','-png',C+'ATRIUM/cc.pdf','/tmp/at14'],stderr=-3)
 a=cv2.imread('/tmp/at8-08.png');h,W_=a.shape[:2];print(a.shape);cv2.imwrite('/tmp/at8.jpg',cv2.resize(a[int(.44*h):int(.7*h)],None,fx=.4,fy=.4))
 b=cv2.imread('/tmp/at3-03.png');h,W_=b.shape[:2];cv2.imwrite('/tmp/at3.jpg',cv2.resize(b[int(.2*h):int(.33*h),int(.12*W_):int(.75*W_)],None,fx=.4,fy=.4))

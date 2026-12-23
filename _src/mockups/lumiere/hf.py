@@ -26,6 +26,11 @@ def f25(S,p1,p2,f):
     feuille(S,tx,ty,r0,w,w,m[:,897:],coins=(.05,.1));feuille(S,tx,ty,r0,w,w,m[:,:898],coins=(.10,.30),z0=.05)
     r=np.radians(r0);x,y=(.16 if f=='carte' else .37)*w,.72*w;tx,ty=tx+np.cos(r)*x-np.sin(r)*y,ty+np.sin(r)*x+np.cos(r)*y
     plie(S,tx,ty,r0-6.6,w,w,im[:,905:],im[:,:895],im[:,:895],im[:,:895],z0=.40,ouv=1.3)
+def ssi(S,p1,p2,f):
+    """La Soute vue par son site : la brochure dessous, le téléphone posé en travers"""
+    k=1.18;c=((p1[0]+p2[0])/2,(p1[1]+p2[1])/2);a=lambda i:P+f'sou/a{i:02d}.jpg';ox={'carte':-20}.get(f,-10)
+    ferme(S,*pose(c[0]-215+ox,c[1]-50,-47,H_=20.97),-47,a(1),a(2),a(32),a(31),z0=0,lift=.45,T=.42,H_=20.97)
+    H=7.15*k*(844+24)/(390+24);x,y=pose(c[0]+275+ox,c[1]+85,-57,W_=7.15*k,H_=H);telephone(S,x,y,-57,P+'sou/tel.png',z0=.95,w=7.15*k,h=1500)
 def pie(S,p1,p2,f):
     d=P+'pie/';c=((p1[0]+p2[0])/2,(p1[1]+p2[1])/2);k={'cover':1.42,'cover-m':1.40,'cover-43':1.45,'carte':1.22}[f];ox,oy={'carte':(40,-60),'cover':(-20,-40)}.get(f,(-20,-20));c=(c[0]+ox,c[1]+oy)
     at=lambda px,py,rot,w,h:pose(px,py,rot,W_=w,H_=h)
@@ -33,7 +38,7 @@ def pie(S,p1,p2,f):
     feuille(S,*at(c[0]-215,c[1]+75,-60,8.5*k,5.5*k),-60,8.5*k,5.5*k,d+'cv2.jpg',coins=(.03,.05),z0=.02,h=800)
     feuille(S,*at(c[0]-130,c[1]+235,-47,8.5*k,5.5*k),-47,8.5*k,5.5*k,d+'cv1.jpg',coins=(.04,.10),z0=.14,h=800)
     H=7.15*k*(844+24)/(390+24);x,y=at(c[0]+290,c[1]+95,-55,7.15*k,H);telephone(S,x,y,-55,d+'tel.png',z0=.42,w=7.15*k,h=1500)
-PR={'pie':(pie,'#DCCBDA'),'atr':(atr,'#EBCBD3'),'sou':(sou,'#E9DFA6'),'mar':(mar,'#C3D9D3'),'e26':(e26,'#CBDDE8'),'e25':(e25,'#DDE6CB'),'f26':(f26,'#F0D2BE'),'f25':(f25,'#C4CBE0')}
+PR={'ssi':(ssi,'#E9DFA6'),'pie':(pie,'#DCCBDA'),'atr':(atr,'#EBCBD3'),'sou':(sou,'#E9DFA6'),'mar':(mar,'#C3D9D3'),'e26':(e26,'#CBDDE8'),'e25':(e25,'#DDE6CB'),'f26':(f26,'#F0D2BE'),'f25':(f25,'#C4CBE0')}
 def rend(n,noms=None,q=1):
     f,tab=PR[n];out=[]
     for m,(W,H,e,x,y,p1,p2,l) in F.items():
