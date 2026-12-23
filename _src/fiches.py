@@ -11,7 +11,7 @@ FICHES = {
     'og': 'La brochure de saison d’une MJC change d’identité : une couverture en puzzle, une seule couleur, deux caractères.',
     'mots': 'brochure de saison, identité visuelle, MJC, centre social, mise en page, Scaër, Finistère',
     'rub': 'culture', 'nom': 'La Marelle', 'se': 'Une saison, une couleur', 'cat': 'MJC et centre social', 'quoi': 'Brochure de saison 2025/2026',
-    'couv': 'Une pile de brochures 2025/2026 de La Marelle, couverture en puzzle de visages',
+    'couv': 'Deux brochures 2025/2026 de La Marelle au soleil d’une fenêtre : la couverture en puzzle de visages et le dos vert d’eau',
     'ctx': 'Chaque été, la MJC de Scaër imprime son année : spectacles, ateliers, école de musique, jeunesse, laverie, friperie. Pour 2025/2026, sa brochure prend une nouvelle identité.',
     'meta': [('Client', 'MJC Centre social La Marelle, Scaër'), ('Intervention', 'Brochure de saison 2025/2026'), ('Discipline', 'Direction artistique, mise en page'), ('Livrables', 'Brochure A5 de 24 pages, version en ligne')],
     'rubriques': [
@@ -24,7 +24,7 @@ FICHES = {
         ('film', 'Les pages', 'de la couverture au dos', 'Les ateliers se rangent sur deux colonnes, à côté d’un titre écrit à la verticale. L’édito, la page jeunesse et les ressources passent sur fond vert d’eau.',
             [('pages', 'La brochure se feuillette de la couverture au dos : édito, rendez-vous, spectacles, ateliers, école de musique, friperie, informations pratiques')]),
     ],
-    'planche': ('La brochure à plat : couverture, dos et cinq doubles pages', 'une brochure, deux fichiers',
+    'planche': ('La brochure posée sur une table au soleil : couverture, dos et cinq doubles pages', 'une brochure, deux fichiers',
         [('Brochure de saison', 'A5, 24 pages'), ('Fichier pour l’imprimeur', 'PDF avec fonds perdus et traits de coupe'), ('Version en ligne', 'PDF en doubles pages')]),
  },
 }
