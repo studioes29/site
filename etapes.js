@@ -40,6 +40,7 @@
     photo = estPhoto(recap); $('.et-d', e1).hidden = !photo; $('.et-c', e1).hidden = photo; $$('.et-t', e1)[1].textContent = photo ? 'Quand et où' : 'Pour quand';
     $$('.et-d input', e1).forEach(i => { i.value = ''; }); $('[data-date]', e1).min = new Date().toLocaleDateString('sv-SE');
     if (photo) msg.placeholder = 'Les horaires, les artistes, ce qui compte pour vous';
+    if (recap && location.pathname.includes('/outils/')) { labMsg.firstChild.nodeValue = 'Ce que vous voulez simplifier'; msg.placeholder = 'Ce qui vous prend du temps, qui l’utilisera, ce que vous utilisez aujourd’hui'; }
     montre(0, true); };
   // à chaque ouverture de la feuille
   new MutationObserver(() => { const on = sh.classList.contains('on'); if (on && !sh.dataset.vu) { sh.dataset.vu = '1'; setTimeout(prepare, 0); } else if (!on) delete sh.dataset.vu; }).observe(sh, { attributes: true, attributeFilter: ['class'] });
