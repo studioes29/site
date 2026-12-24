@@ -263,7 +263,7 @@ FICHES = {
     'mots': 'outil de gestion, application web, devis, relances, suivi de chantier, artisan, indépendant, Bretagne',
     'rub': 'outils', 'nom': 'Pli', 'se': 'Le bureau dans la poche', 'cat': 'Artisans et indépendants', 'quoi': 'Outil de gestion',
     'couv': 'Un téléphone posé sur un support, dans une pièce rouge : le programme du mercredi 13 janvier et la première chose à faire',
-    'ctx': 'Dans un atelier de menuiserie, le suivi des clients tient sur des devis imprimés, des post-its et une bonne mémoire. Pli réunit tout, et dit chaque matin par quoi commencer.',
+    'ctx': 'Dans un atelier de menuiserie, le suivi des clients tient sur des devis imprimés, des post-its et une bonne mémoire. Pli réunit tout et donne chaque matin la première chose à faire.',
     'meta': [('Pour qui', 'Artisans, indépendants, petites équipes'), ('Intervention', 'Nom, identité, écrans, développement'), ('Discipline', 'Direction artistique, conception, développement'), ('Livrables', 'Marque et application web')],
     'rubriques': [
         ('comparer', 'La relance', 'du papier à l’écran', 'Un devis attend une réponse depuis neuf jours. Pli le signale et prépare le message : il reste à le relire.',
