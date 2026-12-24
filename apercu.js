@@ -178,30 +178,30 @@
   /* ---------- la démonstration : le vrai moteur d'aperçu, dans le cadre de droite ----------
      Trois exemples fictifs se relaient ; dès que le visiteur tape, l'aperçu prend son nom, sa ville, puis son logo. */
   var scene = $('.ae-dem'), cadre = scene && scene.querySelector('iframe'), url = scene && scene.querySelector('.bb em'), marque = scene && scene.querySelector('.bb small');
-  var pret = false, soi = null, tour, rang = 0, visible = false;
-  var TEINTES = { table: ['#1d1a16', '#f1ebe1', '#c8863a'], chantier: ['#15191c', '#eef0ee', '#e4672c'], atelier: ['#1a1518', '#f2ebe8', '#d98f7e'], cabinet: ['#17302c', '#f2f4ef', '#4f8d79'], vitrine: ['#231d3a', '#f5f0ea', '#e25b43'] };
+  var pret = false, dernier = null, soi = null, tour, rang = 0, visible = false;
   var J = ['Fermé', '9h à 19h', '9h à 19h', '9h à 19h', '9h à 19h', '9h à 17h', 'Fermé'];
   var EX = [
-    { nom: 'Maison Gwenn', ville: 'Quimper', activite: 'boulangerie', h1: ['Boulangerie', 'au levain', 'à\u00a0Quimper'], sous: 'Pains au levain, viennoiseries et gâteaux du week-end, préparés chaque matin dans le fournil.' },
-    { nom: 'Atelier Brume', ville: 'Concarneau', activite: 'menuiserie', h1: ['Menuiserie', 'sur mesure', 'à\u00a0Concarneau'], sous: 'Escaliers, cuisines et rangements dessinés pour votre maison, fabriqués à l’atelier.' },
-    { nom: 'Studio Ombelle', ville: 'Lorient', activite: 'coiffure', h1: ['Coiffure', 'et couleur', 'à\u00a0Lorient'], sous: 'Coupes, couleurs végétales et soins, sur rendez-vous du mardi au samedi.' }
+    { nom: 'Maison Gwenn', ville: 'Quimper', activite: 'boulangerie', h1: ['Boulangerie', 'au levain', 'à\u00a0Quimper'], sous: 'Pains au levain et viennoiseries, préparés chaque matin dans le fournil.' },
+    { nom: 'Studio Ombelle', ville: 'Lorient', activite: 'coiffure', h1: ['Coiffure', 'et couleur', 'à\u00a0Lorient'], sous: 'Coupes, couleurs végétales et soins, sur rendez-vous.' },
+    { nom: 'La Table de Noroît', ville: 'Concarneau', activite: 'restaurant', h1: ['Restaurant', 'de saison', 'à\u00a0Concarneau'], sous: 'Une carte courte, qui suit la criée et les maraîchers.' },
+    { nom: 'Atelier Brume', ville: 'Douarnenez', activite: 'menuiserie', h1: ['Menuiserie', 'sur mesure', 'à\u00a0Douarnenez'], sous: 'Escaliers, cuisines et rangements, fabriqués à l’atelier.' },
+    { nom: 'Belle Corolle', ville: 'Vannes', activite: 'fleuriste', h1: ['Fleuriste', '', 'à\u00a0Vannes'], sous: 'Bouquets de saison, mariages et compositions sur commande.' }
   ];
+  var MOTS = [['Boulangerie', /boulang/i], ['Pâtisserie', /p[aâ]tiss/i], ['Garage', /garage|m[ée]cani/i], ['Coiffure', /coiff|barb(ier|er)/i], ['Menuiserie', /menuis/i], ['Charpente', /charpent/i], ['Plomberie', /plomb/i], ['Électricité', /[ée]lectri/i], ['Couverture', /couvr|toitur/i], ['Maçonnerie', /ma[cç]on/i], ['Fleuriste', /fleur/i], ['Jardins', /jardin|paysag/i], ['Restaurant', /restau|table|auberge/i], ['Crêperie', /cr[eê]p/i], ['Pizzeria', /pizz/i], ['Bar', /\bbar\b/i], ['Tatouage', /tatou|tattoo/i], ['Ostéopathie', /ost[ée]o/i], ['Institut', /institut|beaut/i], ['Architecture', /archi/i], ['Étude', /[ée]tude|notaire/i]];
+  function metier(n) { for (var i = 0; i < MOTS.length; i++) if (MOTS[i][1].test(n)) return MOTS[i][0]; return 'Votre activité'; }
   function envoyer(d, st2) {
     if (!pret) return;
-    var dir = 'vitrine', M = cadre.contentWindow.ApercuMoteur;
-    try { dir = M.direction({ activite: d.activite, site: d }); } catch (e) { /* cadre isolé : direction par défaut */ }
-    var t = TEINTES[dir] || TEINTES.vitrine, style = st2 && st2.pal ? { fond: st2.pal.fond, clair: st2.pal.clair, accent: st2.pal.accent } : { fond: t[0], clair: t[1], accent: t[2] };
+    // sans logo, les teintes viennent de la matière choisie pour le métier
+    var style = st2 && st2.pal ? { fond: st2.pal.fond, clair: st2.pal.clair, accent: st2.pal.accent } : {};
     if (st2 && st2.logo) style.logo = st2.logo;
-    scene.classList.add('change');
+    var fondu = !!d.h1 || !dernier || !!dernier.h1; dernier = d;
+    if (fondu) scene.classList.add('change');
     setTimeout(function () {
       cadre.contentWindow.postMessage({ apercu: { id: 'scene', site: { nom: d.nom, activite: d.activite || '', categorie: '', ville: d.ville, commune: d.ville, adresse: '', tel: '+33199001234', telAffiche: '01 99 00 12 34', horaires: d.h1 ? J : null, statut: 'OPERATIONAL', photos: [], avis: [] },
-        textes: { h1: d.h1 || [d.nom, '', d.ville ? 'à\u00a0' + d.ville : ''], sous: d.sous || 'Vos horaires, vos avis et vos photos prendront place ici.', cta: 'Nous appeler', services: [], ruban: d.h1 ? [d.activite, d.ville] : [d.nom] }, style: style } }, '*');
-      url.textContent = (d.nom || 'votre site').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '') + '.fr';
-      marque.hidden = !d.h1;
-      setTimeout(function () { scene.classList.remove('change'); }, 90);
+        textes: { h1: d.h1 || [metier(d.nom), d.ville ? 'à\u00a0' + d.ville : ''], sous: d.sous || 'Vos horaires, vos avis et vos photos prendront place ici.', cta: 'Nous appeler', services: [], ruban: d.h1 ? [d.activite, d.ville] : [d.nom] }, style: style } }, '*');
     }, d.h1 ? 320 : 60);
   }
-  function relais() { clearTimeout(tour); if (soi || !visible) return; envoyer(EX[rang % EX.length]); rang++; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) tour = setTimeout(relais, 4600); }
+  function relais() { clearTimeout(tour); if (soi || !visible) return; envoyer(EX[rang % EX.length]); rang++; }
   var attente;
   function montrer(x) {
     if (!scene) return;
@@ -212,10 +212,26 @@
   }
   if (scene) {
     f1.addEventListener('input', function () { if (soi) soi.fiche = ''; montrer({}); });
-    addEventListener('message', function (e) { if (e.source === cadre.contentWindow && e.data && e.data.apercuPret) { pret = true; scene.classList.add('la'); if (soi) montrer({}); else relais(); } });
+    // le site n'apparaît qu'une fois dessiné : sur un appareil lent, l'image fixe reste en place
+    addEventListener('message', function (e) {
+      if (e.source !== cadre.contentWindow || !e.data || !e.data.apercuVu) return;
+      var d = dernier || {};
+      url.textContent = (d.nom || 'votre site').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '') + '.fr';
+      marque.hidden = !d.h1;
+      scene.classList.add('la'); scene.classList.remove('change');
+      if (!soi && visible && !matchMedia('(prefers-reduced-motion: reduce)').matches) { clearTimeout(tour); tour = setTimeout(relais, 5200); }
+    });
+    addEventListener('message', function (e) { if (e.source === cadre.contentWindow && e.data && e.data.apercuPret) { pret = true; if (soi) montrer({}); else relais(); } });
     // le site est dessiné à sa taille d'ordinateur (ou de téléphone), puis réduit au cadre
     var taille = function () { var b = scene.querySelector('.vue'), w = b.clientWidth, l = innerWidth > 860 ? 1180 : 400, k = w / l; cadre.style.width = l + 'px'; cadre.style.height = Math.ceil(b.clientHeight / k) + 'px'; cadre.style.transform = 'scale(' + k + ')'; };
     addEventListener('resize', taille); taille();
+    // la lumière suit la souris ou le doigt : le cadre ne reçoit aucun geste, il ne retient donc jamais le défilement de la page
+    var suivre = function (x, y) { var b = scene.querySelector('.vue').getBoundingClientRect(); if (pret) cadre.contentWindow.postMessage({ pointeur: [(x - b.left) / b.width, (y - b.top) / b.height] }, '*'); };
+    var lacher = function () { if (pret) cadre.contentWindow.postMessage({ pointeur: null }, '*'); };
+    scene.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') suivre(e.clientX, e.clientY); });
+    scene.addEventListener('pointerleave', lacher);
+    scene.addEventListener('touchmove', function (e) { suivre(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    scene.addEventListener('touchend', lacher);
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !cadre.src) { taille(); cadre.src = cadre.dataset.src; } if (visible && pret) relais(); if (!visible) clearTimeout(tour); }, { rootMargin: '300px' }).observe(scene);
   }
 })();

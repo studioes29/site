@@ -21,9 +21,15 @@
   // démonstration dans le module « Votre site » : la page parente envoie les données, rien n'est demandé au serveur
   if (q.has('scene')) {
     site.innerHTML = '';
+    // rien ne défile dans la démonstration : le doigt et la molette restent à la page qui l'accueille
+    document.documentElement.style.overflow = document.body.style.overflow = 'hidden';
     addEventListener('message', function (e) {
-      if (e.source !== parent || !e.data || !e.data.apercu) return;
-      window.ApercuMoteur.rendre(site, e.data.apercu, { commande: false, variante: 0 });
+      if (e.source !== parent || !e.data) return;
+      if (e.data.apercu) window.ApercuMoteur.rendre(site, e.data.apercu, { commande: false, variante: 0, scene: true, vu: function () { parent.postMessage({ apercuVu: true }, '*'); } });
+      if ('pointeur' in e.data && site._mat) {
+        var p = e.data.pointeur, b = site._mat.cadre.getBoundingClientRect();
+        if (p) site._mat.i.pointeur((p[0] * innerWidth - b.left) / b.width, (p[1] * innerHeight - b.top) / b.height); else site._mat.i.pointeur(null);
+      }
     });
     parent.postMessage({ apercuPret: true }, '*');
     return;

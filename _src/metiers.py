@@ -205,7 +205,7 @@ wb += '''
           <div class="ae-nav"><div class="bb"><i></i><i></i><i></i><em></em></div><iframe title="Aperçu de votre site" loading="lazy"></iframe></div>
         </div>
       </div>
-      <script src="/apercu.js?v=10" defer></script>
+      <script src="/apercu.js?v=11" defer></script>
     </div>
   </div>
 </section>

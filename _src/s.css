@@ -1509,8 +1509,8 @@ body{color:var(--encre)}
 @media (max-width:860px){
   .fl-g{display:flex;flex-direction:column;align-items:stretch;gap:26px}
   .fl-t .fl-lg{margin-bottom:16px}
-  .fl-x .lead{margin-top:0}
-  .fl-v{order:1}.fl-x{order:2}
+  .fl-x .lead{margin-top:-6px}
+  .fl-x{order:1}.fl-v{order:2}
 }
 .fl-f .bt.cl{background:transparent;color:#1A1A1A;box-shadow:inset 0 0 0 1.5px #1A1A1A}.fl-f .bt.cl .ar{background:rgba(26,26,26,.08);color:#1A1A1A}
 

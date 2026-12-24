@@ -75,7 +75,7 @@ def regle(id, val, mn, mx, lab, cls=''):
             '<input id="%s" type="number" inputmode="numeric" min="%d" max="%d" value="%d" aria-label="%s">'
             '<button type="button" data-d="1" aria-label="Un de plus">+</button></span>') % (cls, id, mn, mx, val, lab)
 
-SCRIPT_OFFRE = '<script src="/offre.js?v=14" defer></script>'
+SCRIPT_OFFRE = '<script src="/offre.js?v=15" defer></script>'
 
 # ---------- Culture ----------
 FQ_CU = [
@@ -351,7 +351,11 @@ def _exemple(t, d, q):
         for a in filter(None, [_LG[k][7]]): mois += _LG[a][2]
     return ('<li><button type="button" data-ex="%s"><b class="d">%s</b><span class="ds">%s</span><span class="px"><b class="d">%s</b>%s</span></button></li>') % (
         ' '.join('%s:%d' % x for x in n.items()), t, d, _px(sum(_LG[k][2] * v for k, v in n.items())), '<small>puis %d%s par mois</small>' % (mois, E) if mois else '')
-tf = tf.replace('@@EXEMPLES@@', '<div class="tx"><p id="t-ex">Trois exemples</p><ul aria-labelledby="t-ex">%s</ul></div>' % ''.join(_exemple(*x) for x in EXEMPLES))
+_EXS = ''.join(_exemple(*x) for x in EXEMPLES)
+# sur téléphone, l'en-tête donne le prix d'entrée des cinq services (il mène à chacun) ; les trois exemples passent sous la liste complète
+_RESUME = {'Culture': 'saison, déclinaisons, pièces', 'Photographie': 'soirée, journée, festival', 'Sites': 'vitrine ou sur mesure', 'Outils': 'simple ou sur mesure', 'Audit': 'un service ou plusieurs'}
+_ENTREE = ''.join('<li><a href="#tq-%s"><b class="d">%s</b><span class="ds">%s</span><span class="px"><b class="d"><small>dès</small> %s</b></span></a></li>' % (n.lower(), n, _RESUME[n], _px(min(x[2] for x in L if x[3] != 'par mois' and not x[6]))) for n, _, L in LIGNES)
+tf = tf.replace('@@EXEMPLES@@', '<div class="tx tx-h"><p id="t-ex">Trois exemples</p><ul aria-labelledby="t-ex">%s</ul></div><nav class="tx tx-i" aria-label="Tarifs par service"><ul>%s</ul></nav>' % (_EXS, _ENTREE))
 _TQ_IM = {'Culture': '/accueil/m_culture.webp', 'Photographie': '/accueil/m_photo.webp', 'Sites': '/accueil/fm_mesure.webp', 'Outils': '/accueil/fm_outils.webp', 'Audit': '/p/t/fl-auto-photo-4.webp'}
 _TL_IM = {'bro': '/p/t/atrium-4.webp', 'cah': '/p/t/atrium-2.webp', 'dec': '/p/t/affiches-15.webp', 'evt': '/p/t/affiches-12.webp', 'pie': '/p/t/editions-1.webp',
           'soi': '/p/t/danakil-2.webp', 'jou': '/p/t/pub-petites-folies-1.webp', 'vit': '/accueil/fm_vitrine.webp', 'pag': '/accueil/fm_vitrine.webp', 'mes': '/accueil/fm_mesure.webp', 'sui': '/accueil/fm_vitrine.webp',
@@ -367,9 +371,9 @@ tf += ('<section class="sec feuille u-p2" aria-label="Tarifs"><div class="w tq" 
        '<aside class="tk rv" aria-live="polite"><p class="tk-h d">Votre devis</p><p class="tk-v" data-vide hidden></p><ul class="tk-u" data-liste></ul>'
        '<p class="tk-t"><small data-lib>Total</small><b class="d" data-tot>0' + E + '</b><span data-mois hidden></span></p>'
        '<button type="button" class="bt" data-est>Demander ce devis ' + AR + '</button><p class="tk-n">Identité d’un lieu, site de saison avec billetterie, outil sur mesure : sur devis, sous 48 heures. <a href="/conditions/"><u>Les conditions</u></a>.</p></aside>'
-       '<div class="tb" data-barre hidden><p><small data-lib2>Total</small><b class="d" data-tot2>0' + E + '</b><span data-mois2></span></p><button type="button" class="bt" data-est>Demander<span class="tb-l"> ce devis</span> ' + AR + '</button></div></div></section>') % ''.join(
-    '<div class="tq-g rv"><a class="rc tq-c" href="%s" aria-hidden="true" tabindex="-1"><span class="im"><img src="%s" alt="" loading="lazy"></span><span class="lab"><b>%s</b></span></a>'
-    '<div class="tq-d"><h2 class="d"><a href="%s">%s</a></h2><div class="tq-r">%s</div></div></div>' % (l, _TQ_IM.get(n, '/accueil/m_outils.webp'), n, l, n, ''.join(_ligne(*x) for x in L)) for n, l, L in LIGNES)
+       '<div class="tb" data-barre hidden><p><small data-lib2>Total</small><b class="d" data-tot2>0' + E + '</b><span data-mois2></span></p><button type="button" class="bt" data-est>Demander<span class="tb-l"> ce devis</span> ' + AR + '</button></div></div></section>') % (''.join(
+    '<div class="tq-g rv" id="tq-%s"><a class="rc tq-c" href="%s" aria-hidden="true" tabindex="-1"><span class="im"><img src="%s" alt="" loading="lazy"></span><span class="lab"><b>%s</b></span></a>'
+    '<div class="tq-d"><h2 class="d"><a href="%s">%s</a></h2><div class="tq-r">%s</div></div></div>' % (n.lower(), l, _TQ_IM.get(n, '/accueil/m_outils.webp'), n, l, n, ''.join(_ligne(*x) for x in L)) for n, l, L in LIGNES) + '<div class="tx tx-b"><p id="t-ex2">Trois exemples de devis</p><ul aria-labelledby="t-ex2">%s</ul></div>' % _EXS)
 tf += SCRIPT_OFFRE
 tf += contact_r('Votre projet, chiffré sous 48 heures')
 page('tarifs', 'Tarifs : saisons culturelles, photo, sites, outils · Studio ES', 'Les tarifs de Studio ES : saison culturelle à partir de 1 490 €, photographie à partir de 350 €, sites et outils à partir de 490 €, audit à partir de 450 €.',

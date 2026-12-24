@@ -180,6 +180,24 @@
     '@container (max-width:560px){.ap .es{border-radius:22px}.ap .es span{display:none}}',
     '@media (prefers-reduced-motion:reduce){.ap *,.ap *::before{animation:none!important;transition:none!important}}',
 
+    /* ================= OUVERTURE EN MATIÈRE ================= */
+    '.ap .ouv{--mg:max(14px,1.7cqi);position:relative;background:var(--c);color:var(--f);padding:0 var(--mg) clamp(38px,5cqi,72px)}',
+    '.ap .ouv-h{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:70px;font-size:.98rem}',
+    '.ap .ouv-h a{text-decoration:none}.ap .ouv-h .mq{display:flex;align-items:center;gap:12px;font:inherit;font-weight:650;letter-spacing:-.015em}.ap .ouv-h .mq img{height:44px;width:auto;max-width:120px;object-fit:contain}',
+    '.ap .ouv-h nav{display:flex;gap:26px}.ap .ouv-h nav a,.ap .ouv-h .tl{padding:10px 0}.ap .ouv-h .tl{font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}',
+    '.ap .ouv .mat{position:relative;overflow:hidden;border-radius:clamp(18px,2cqi,26px);height:clamp(380px,50cqi,600px);background:var(--f);touch-action:pan-y}',
+    '.ap .ouv-b{display:grid;grid-template-columns:minmax(0,1.35fr) auto;gap:32px 6cqi;align-items:end;padding-top:clamp(24px,2.8cqi,38px)}',
+    '.ap .ouv h1{font:inherit;font-weight:650;font-size:clamp(1.75rem,3.5cqi,2.9rem)!important;line-height:1.04;letter-spacing:-.035em;color:inherit;text-transform:none}',
+    '.ap .ouv .sous{margin-top:12px;max-width:44ch;font-size:1.1rem;line-height:1.45;color:color-mix(in oklab,var(--f) 74%,var(--c))}',
+    '.ap .ouv .dr{display:grid;gap:16px;justify-items:end}.ap .ouv .cta{display:flex;flex-wrap:wrap;gap:10px;margin:0}.ap .ouv .bt{border-radius:14px;text-transform:none;letter-spacing:-.01em}.ap .ouv .bt-a{background:var(--f);color:var(--c)}.ap .ouv .bt-l{background:none;color:var(--f);box-shadow:inset 0 0 0 1.5px var(--f)}',
+    '.ap .ouv .inf{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.96rem;color:color-mix(in oklab,var(--f) 78%,var(--c))}.ap .ouv .etat{display:inline-flex;align-items:center;gap:8px;padding:0;background:none;box-shadow:none;font:inherit;color:inherit}.ap .ouv .etat i{width:8px;height:8px;border-radius:50%;background:#c2452d}.ap .ouv .etat.on i{background:#2f9e5b}',
+    '.ap .ouv-p{display:grid;gap:var(--mg);margin-top:clamp(26px,3cqi,42px)}.ap .ouv-p.n3{grid-template-columns:1.5fr 1fr 1fr}.ap .ouv-p.n2{grid-template-columns:1.5fr 1fr}.ap .ouv-p figure{overflow:hidden;border-radius:clamp(14px,1.6cqi,20px);height:clamp(190px,27cqi,330px)}.ap .ouv-p img{width:100%;height:100%;object-fit:cover}',
+    '@container (max-width:860px){.ap .ouv-h nav{display:none}}',
+    '@container (max-width:700px){.ap .ouv-h{min-height:60px}.ap .ouv .mat{height:min(98cqi,440px)}.ap .ouv-b{grid-template-columns:minmax(0,1fr)}.ap .ouv .dr{justify-items:start}.ap .ouv-p.n3{grid-template-columns:1fr 1fr}.ap .ouv-p.n3 figure:first-child{grid-column:1/-1}}',
+
+    /* dans le module de studioes.fr : l'ouverture occupe toute la fenêtre */
+    '.ap.scene{height:100vh;overflow:hidden;background:var(--c)}.ap.scene>:not(.ouv){display:none}.ap.scene .ouv .mat{height:max(300px,calc(100vh - 262px))}@container (max-width:700px){.ap.scene .ouv .mat{height:max(260px,calc(100vh - 290px))}.ap.scene .ouv .inf{display:none}}',
+
     /* ================= ATELIER (Pierceval) ================= */
     '.ap-atelier{--bg:var(--f);--fg:var(--t);font-family:"Rubik",system-ui,sans-serif;font-weight:350}',
     '.ap-atelier em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}',
@@ -609,6 +627,40 @@
     return out;
   }
 
+  /* ================= OUVERTURE COMMUNE : le nom, inscrit dans la matière du métier (matiere.js) ================= */
+  var webgl = null;
+  function ouverture(ctx, el, liens, cible) {
+    var S = ctx.S, m = ctx.matiere, st = statut(ctx.horaires), v = str(S.ville || S.commune), cadre;
+    var cle = [m, el.style.getPropertyValue('--f'), el.style.getPropertyValue('--a'), el.style.getPropertyValue('--c')].join();
+    if (el._mat && el._mat.cle === cle) { cadre = el._mat.cadre; el._mat.i.nom(ctx.nom); if (ctx.vu) ctx.vu(); }
+    else {
+      if (el._mat) el._mat.i.fin(); el._mat = null;
+      cadre = h('div', 'mat');
+      var i = window.Matiere.creer(cadre, { matiere: m, nom: ctx.nom, fond: el.style.getPropertyValue('--f'), clair: el.style.getPropertyValue('--c'), accent: el.style.getPropertyValue('--a'), graine: ctx.seed % 90 + 3, fleurs: /fleur/i.test(ctx.metier), base: ctx.base, vu: ctx.vu });
+      if (!i) return null;
+      el._mat = { i: i, cadre: cadre, cle: cle };
+      var suivre = function (e) { var b = cadre.getBoundingClientRect(); i.pointeur((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); };
+      cadre.addEventListener('pointermove', suivre); cadre.addEventListener('pointerleave', function () { i.pointeur(null); });
+    }
+    var titre = ctx.h1.filter(Boolean).join(' ');
+    return h('section', 'ouv', [
+      h('header', 'ouv-h', [
+        ctx.logo ? h('a', 'mq', [h('img', null, null, { src: ctx.logo, alt: '' }), h('span', null, ctx.nom)], { href: '#haut' }) : null,
+        h('nav', null, liens.map(function (l) { return h('a', null, l[1], { href: l[0] }); })),
+        S.tel ? h('a', 'tl', S.telAffiche || S.tel, { href: 'tel:' + S.tel }) : null
+      ]),
+      cadre,
+      h('div', 'ouv-b', [
+        h('div', null, [h('h1', null, [h('span', 'sr', ctx.nom + ' : '), titre]), ctx.T.sous ? h('p', 'sous', str(ctx.T.sous)) : null]),
+        h('div', 'dr', [
+          h('div', 'cta', [h('a', 'bt bt-a', [ctx.cta, h('span', 'arr', '→')], { href: S.tel ? 'tel:' + S.tel : cible }), ctx.adr.length ? h('a', 'bt bt-l', 'Itinéraire', { href: ctx.itin, target: '_blank', rel: 'noopener' }) : null]),
+          st || ctx.note ? h('p', 'inf', [st ? h('span', 'etat' + (st.ouvert ? ' on' : ''), [h('i'), st.texte]) : null, ctx.note ? h('span', null, noteFr(ctx.note) + ' sur 5, ' + ctx.nbAvis + ' avis Google') : null]) : null
+        ])
+      ]),
+      ctx.enTete.length ? h('div', 'ouv-p n' + ctx.enTete.length, ctx.enTete.map(function (p) { return h('figure', null, img(p)); })) : null
+    ], { id: 'haut' });
+  }
+
   var DIRECTIONS = { atelier: atelier, table: table, chantier: chantier, cabinet: cabinet, vitrine: vitrine };
 
   /* ---------- point d'entrée ---------- */
@@ -637,10 +689,24 @@
       toast: function (t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 3200); },
       fin: function () { return h('div', 'fin', [h('span', null, '© ' + new Date().getFullYear() + ' ' + nom), h('span', null, 'Avis et photos : Google'), h('span', null, ['Site réalisé par ', h('a', null, 'Studio ES', { href: 'https://studioes.fr', target: '_blank', rel: 'noopener' })])]); }
     };
-    el.textContent = '';
-    el.className = 'ap ap-' + dir + ' v' + variante;
+    // l'ouverture en matière remplace l'en-tête et la bannière de la direction ; sans WebGL 2, la direction garde les siens
+    if (webgl == null) webgl = !!(window.Matiere && window.Matiere.possible());
+    ctx.metier = [D.activite, S.activite, S.categorie, nom].map(str).join(' '); ctx.base = o.base || ''; ctx.vu = o.vu;
+    if (webgl) { ctx.matiere = ST.matiere || window.Matiere.pour(ctx.metier); if (!ST.logo) ST = Object.assign({}, ST, window.Matiere.tons(ctx.matiere, seed)); }
+    // jamais deux fois la même photo : l'ouverture en prend trois s'il y en a assez, la suite de la page garde les autres
+    var enTete = webgl ? (photos.length >= 6 ? photos.slice(0, 3) : photos.length < 3 ? photos.slice() : []) : [];
+    if (enTete.length) { var suite = photos.slice(enTete.length); ctx.photos = suite; ctx.ph = function (i) { return suite.length ? suite[i % suite.length] : null; }; }
     couleurs(el, ST);
-    DIRECTIONS[dir](ctx).forEach(function (x) { el.appendChild(x); });
+    var parties = DIRECTIONS[dir](ctx);
+    if (webgl) {
+      var liens = [].map.call(parties[0].querySelectorAll('nav a'), function (a) { return [a.getAttribute('href'), a.textContent]; });
+      if (!liens.length) liens = [['#demande', 'Votre demande'], ctx.horaires ? ['#horaires', 'Horaires'] : null, ['#contact', 'Nous trouver']].filter(Boolean);
+      ctx.enTete = enTete; var ouv = ouverture(ctx, el, liens, '#contact'); if (ouv) parties.splice(0, dir === 'atelier' || dir === 'chantier' ? 3 : 2, ouv); else webgl = false;
+    }
+    if (!webgl && o.vu) o.vu();
+    el.textContent = '';
+    el.className = 'ap ap-' + dir + ' v' + variante + (o.scene ? ' scene' : '');
+    parties.forEach(function (x) { el.appendChild(x); });
     el.appendChild(toastEl);
     if (o.commande !== false) {
       var exp = D.expire ? dateFr(D.expire) : '';
@@ -649,7 +715,7 @@
     ajusterTitres(el); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajusterTitres(el); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { ajusterTitres(el); }, 150); });
     // visionneuse simple pour les galeries qui l'utilisent
-    el.querySelectorAll('[data-lb]').forEach(function (b) { b.addEventListener('click', function () { var p = photos[+b.dataset.lb]; if (p) ctx.toast(p.credit ? 'Photo : ' + p.credit + ', via Google' : 'Photo via Google'); }); });
+    el.querySelectorAll('[data-lb]').forEach(function (b) { b.addEventListener('click', function () { var p = ctx.photos[+b.dataset.lb]; if (p) ctx.toast(p.credit ? 'Photo : ' + p.credit + ', via Google' : 'Photo via Google'); }); });
     return { direction: dir, variante: variante };
   }
 
