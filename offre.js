@@ -110,6 +110,15 @@
         regles(); majT()
       })
     })
+    // les exemples de l'en-tête composent le devis d'un appui, puis amènent la page dessus
+    document.querySelectorAll('[data-ex]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        lignes.forEach(function (l) { pose(l, false) })
+        b.dataset.ex.split(' ').forEach(function (x) { var y = x.split(':'), l = par[y[0]]; if (!l) return; l._q = +y[1]; pose(l, true) })
+        regles(); majT()
+        var c = innerWidth > 860 ? tq.closest('section') : par[b.dataset.ex.split(':')[0]].closest('.tq-g'); c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+      })
+    })
 
   }
 })()

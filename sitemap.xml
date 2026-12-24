@@ -333,8 +333,8 @@
     <image:image><image:loc>https://studioes.fr/accueil/m_photo.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/danakil-2.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/pub-petites-folies-1.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/accueil/m_sites.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/accueil/m_vitrine.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/fm_mesure.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/fm_vitrine.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/culture/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/culture.jpg</image:loc></image:image>
@@ -355,8 +355,8 @@
     <image:image><image:loc>https://studioes.fr/og/outils.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/carte.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/accueil/m_outils.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/accueil/r_plateforme.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/fm_outil.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/fm_outils.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/fl-auto-photo-4.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/photographie/</loc><lastmod>2026-12-24</lastmod>
@@ -380,8 +380,8 @@
     <image:image><image:loc>https://studioes.fr/projets/fill/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/accueil/m_vitrine.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/accueil/m_sites.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/fm_vitrine.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/accueil/fm_mesure.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/images/fill-site.webp?v=2</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/images/fill-mobile.webp?v=2</image:loc></image:image>
   </url>

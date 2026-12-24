@@ -75,7 +75,7 @@ def regle(id, val, mn, mx, lab, cls=''):
             '<input id="%s" type="number" inputmode="numeric" min="%d" max="%d" value="%d" aria-label="%s">'
             '<button type="button" data-d="1" aria-label="Un de plus">+</button></span>') % (cls, id, mn, mx, val, lab)
 
-SCRIPT_OFFRE = '<script src="/offre.js?v=13" defer></script>'
+SCRIPT_OFFRE = '<script src="/offre.js?v=14" defer></script>'
 
 # ---------- Culture ----------
 FQ_CU = [
@@ -213,14 +213,18 @@ VITRINE = [v for v in _VIT if v[0] in ('flouz', 'plateforme')]
 vit_outils = vitrine()
 VITRINE = _VIT
 apercu = re.search(r'<div class="ae rv" id="apercu".*?<script src="/apercu.js[^>]*></script>\s*</div>', wb, re.S).group(0).replace('de la formule Essentiel', 'de la formule Vitrine').replace('href="#web"', 'href="#offre"')
-# refonte du module : le titre en tête de rubrique, les étapes dans la colonne du titre, le formulaire dans une carte sombre (carte sombre sur fond clair)
-apercu = apercu.replace('<h3 class="d" id="t-ae">', '<h2 class="d" id="t-ae">').replace('avant même d’en parler.</span></h3>', 'avant même d’en parler.</span></h2>')
+# le module mis en scène : à gauche le titre et la carte à remplir, à droite un vrai aperçu qui change de style puis prend le nom du visiteur
 _pas = re.search(r'<ol class="ae-pas".*?</ol>', apercu, re.S).group(0)
 apercu = apercu.replace(_pas, '').replace('aussi envoyé par e-mail<input', 'aussi envoyé par <span class="nw">e-mail</span><input')
-apercu = apercu.replace('</p>\n      </div>\n      <div class="ae-c"', '</p>\n' + re.sub(r'(<li[^>]*>)', r'\1<i></i>', _pas) + '\n      </div>\n      <div class="ae-c"', 1)
+apercu = re.sub(r'<div class="ae-g">.*?</div>\s*(?=<div class="ae-c")',
+    '<div class="ae-g"><h2 class="d" id="t-ae">Votre site<span class="it">avant même d’en parler</span></h2>'
+    '<p class="lead">Vos horaires, vos avis et vos photos, repris de votre fiche Google et mis en page dans un style propre à votre activité. L’aperçu est gratuit.</p></div>\n'
+    '<div class="ae-dem" aria-hidden="true"><div class="ae-nav"><div class="bb"><i></i><i></i><i></i><em>maisongwenn.fr</em><small>Exemple</small></div>'
+    '<div class="vue"><iframe tabindex="-1" title="" data-src="/apercu/voir/?scene"></iframe></div></div></div>\n', apercu, count=1, flags=re.S)
+apercu = apercu.replace('<div class="ae-c" aria-live="polite">', '<div class="ae-c" aria-live="polite">' + _pas, 1)
 cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois avec chaque site : hébergement et nom de domaine. Un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
-    carte_of('Vitrine', 'Une page à votre identité. 120' + E + ' par page supplémentaire, jusqu’à quatre pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/m_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"'),
-    carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Chiffré sur devis, sous 48 heures', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/m_sites.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
+    carte_of('Vitrine', 'Une page à votre identité. 120' + E + ' par page supplémentaire, jusqu’à quatre pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/fm_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"'),
+    carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Chiffré sur devis, sous 48 heures', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/fm_mesure.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
 _V = {v[0]: v for v in _VIT}
 def _pj(k, ar_, ims):
     v = _V[k]; return (v[1], v[2], v[3], ar_, [(e[0], e[1], im) for e, im in zip(v[5], ims)])
@@ -258,8 +262,8 @@ carte_au = ('<article class="of ph au rv rare" data-fm="Audit (dès 450 € par 
             '<div class="pied"><a class="bt sm" href="/audit/">Voir l’audit %s</a></div></div></article>') % (
     ''.join('<li><svg class="i"><use href="#ok"/></svg>%s</li>' % x for x in ['Une demi-journée sur place, avec vos équipes', 'Par service : tâches relevées, temps passé, outil proposé et son prix', 'Dès deux services, une synthèse remise à la direction']), AR)
 cartes_ou = ('<div class="grp grp3">%s%s%s</div><p class="note rv">Suivi à 9, 19 ou 39%s par mois avec chaque outil, précisé au devis : hébergement et maintenance.</p>') % (
-    carte_of('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Hébergement ouvert à votre nom', 'Pris en main avec vous'], '/accueil/m_outils.webp', '', 'Décrire mon besoin', 'data-est data-k="app"', 'dès'),
-    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Documenté, donc reprenable par un autre prestataire'], '/accueil/r_plateforme.webp', '', 'Décrire mon projet', 'data-est data-k="app"'), carte_au, E)
+    carte_of('Outil', 'Un outil pour une tâche précise, accessible depuis un navigateur.', '490', ['Sur ordinateur comme sur téléphone', 'Hébergement ouvert à votre nom', 'Pris en main avec vous'], '/accueil/fm_outil.webp', '', 'Décrire mon besoin', 'data-est data-k="app"', 'dès'),
+    carte_of('Sur mesure', 'Plusieurs fonctions, plusieurs utilisateurs, des droits d’accès.', 'Sur&nbsp;devis', ['Conçu à partir de votre façon de travailler', 'Livré par étapes', 'Documenté, donc reprenable par un autre prestataire'], '/accueil/fm_outils.webp', '', 'Décrire mon projet', 'data-est data-k="app"'), carte_au, E)
 ou_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 ou = entete('Outils', 'Un outil', 'à la place du tableur.', 'Outils de gestion sur mesure pour les entreprises et les collectivités : suivi de clients, de budget, de demandes, de planning.',
             ' u-noir mh-wb-s', '', '', ou_act, True)
@@ -325,7 +329,7 @@ TARIFS = [
     ('Outils', '/metiers/outils/', [('Outil', 'À partir de 490' + E), ('Suivi', '9, 19 ou 39' + E + ' par mois')]),
     ('Audit', '/audit/', [('Par service', '450' + E), ('Synthèse et restitution, à partir de deux services', '450' + E)]),
 ]
-tf = entete('Tarifs', 'Les tarifs', '', 'Un prix d’entrée pour chaque service, et le <span class="nw">sur-mesure</span> sur devis.', ' u-noir', FG('Tarifs', 'right:-2vw;bottom:-.42em;font-size:calc(var(--fg-t) * .95)'), '', '', True)
+tf = entete('Tarifs', 'Les tarifs', '', 'Un prix d’entrée pour chaque service, et&nbsp;le&nbsp;<span class="nw">sur-mesure</span> sur devis.', ' u-noir', FG('Tarifs', 'right:-2vw;bottom:-.42em;font-size:calc(var(--fg-t) * .95)'), '', '@@EXEMPLES@@', True)
 # Tarifs : on touche les lignes dont on a besoin, le devis se compose à côté. (libellé, prix, unité, « à partir de »)
 # (identifiant, libellé, prix, unité, « à partir de », quantité possible, ligne exigée, ligne ajoutée d'office)
 LIGNES = [
@@ -338,10 +342,20 @@ LIGNES = [
     ('Audit', '/audit/', [('aud', 'Audit d’un service', 450, '', 0, 1, '', ''), ('syn', 'Synthèse et restitution, à partir de deux services', 450, '', 0, 0, 'aud', '')]),
 ]
 def _px(n): return ('{:,}'.format(n)).replace(',', '&nbsp;') + E
-_TQ_IM = {'Culture': '/accueil/m_culture.webp', 'Photographie': '/accueil/m_photo.webp', 'Sites': '/accueil/m_sites.webp', 'Outils': '/accueil/m_outils.webp', 'Audit': '/p/t/fl-auto-photo-4.webp'}
+# trois exemples complets dans l'en-tête : un appui compose le devis correspondant (prix calculés à partir des lignes, jamais écrits à la main)
+EXEMPLES = [('Une saison', 'dix événements, brochure et déclinaisons', {'bro': 1, 'dec': 1}), ('Un festival', 'deux jours de reportage photo', {'jou': 2}), ('Un site', 'trois pages, mis en ligne et suivi', {'vit': 1, 'pag': 2})]
+_LG = {x[0]: x for _, _, L in LIGNES for x in L}
+def _exemple(t, d, q):
+    n = dict(q); mois = 0
+    for k in q:
+        for a in filter(None, [_LG[k][7]]): mois += _LG[a][2]
+    return ('<li><button type="button" data-ex="%s"><b class="d">%s</b><span class="ds">%s</span><span class="px"><b class="d">%s</b>%s</span></button></li>') % (
+        ' '.join('%s:%d' % x for x in n.items()), t, d, _px(sum(_LG[k][2] * v for k, v in n.items())), '<small>puis %d%s par mois</small>' % (mois, E) if mois else '')
+tf = tf.replace('@@EXEMPLES@@', '<div class="tx"><p id="t-ex">Trois exemples</p><ul aria-labelledby="t-ex">%s</ul></div>' % ''.join(_exemple(*x) for x in EXEMPLES))
+_TQ_IM = {'Culture': '/accueil/m_culture.webp', 'Photographie': '/accueil/m_photo.webp', 'Sites': '/accueil/fm_mesure.webp', 'Outils': '/accueil/fm_outils.webp', 'Audit': '/p/t/fl-auto-photo-4.webp'}
 _TL_IM = {'bro': '/p/t/atrium-4.webp', 'cah': '/p/t/atrium-2.webp', 'dec': '/p/t/affiches-15.webp', 'evt': '/p/t/affiches-12.webp', 'pie': '/p/t/editions-1.webp',
-          'soi': '/p/t/danakil-2.webp', 'jou': '/p/t/pub-petites-folies-1.webp', 'vit': '/accueil/m_vitrine.webp', 'pag': '/accueil/m_vitrine.webp', 'mes': '/accueil/m_sites.webp', 'sui': '/accueil/r_soute.webp',
-          'out': '/accueil/m_outils.webp', 'suo': '/accueil/r_plateforme.webp', 'aud': '/p/t/fl-auto-photo-4.webp', 'syn': '/accueil/m_synthese.webp'}
+          'soi': '/p/t/danakil-2.webp', 'jou': '/p/t/pub-petites-folies-1.webp', 'vit': '/accueil/fm_vitrine.webp', 'pag': '/accueil/fm_vitrine.webp', 'mes': '/accueil/fm_mesure.webp', 'sui': '/accueil/fm_vitrine.webp',
+          'out': '/accueil/fm_outil.webp', 'suo': '/accueil/fm_outil.webp', 'aud': '/p/t/fl-auto-photo-4.webp', 'syn': '/accueil/m_synthese.webp'}
 def _ligne(k, lab, px, u, d, q, req, add):
     return ('<div class="tl" data-id="%s" data-p="%d" data-m="%d" data-d="%d" data-n="%s"%s%s%s>'
             '<button type="button" class="tl-b" aria-pressed="false"><span class="im" aria-hidden="true"><img src="' + _TL_IM.get(k, '/accueil/m_outils.webp') + '" alt="" loading="lazy"></span>'

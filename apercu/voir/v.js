@@ -18,6 +18,16 @@
     m.content = getComputedStyle(site).getPropertyValue('--bg') ? getComputedStyle(site).backgroundColor : '#141414';
     return r;
   }
+  // démonstration dans le module « Votre site » : la page parente envoie les données, rien n'est demandé au serveur
+  if (q.has('scene')) {
+    site.innerHTML = '';
+    addEventListener('message', function (e) {
+      if (e.source !== parent || !e.data || !e.data.apercu) return;
+      window.ApercuMoteur.rendre(site, e.data.apercu, { commande: false, variante: 0 });
+    });
+    parent.postMessage({ apercuPret: true }, '*');
+    return;
+  }
   if (q.has('demo') || !id) {
     fetch('demo.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(rendre)
       .catch(function () { etat('Aperçu introuvable', 'Ce lien ne correspond à aucun aperçu.', ['Préparer un aperçu', '/metiers/sites/#apercu']); });

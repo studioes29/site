@@ -3,9 +3,9 @@ import sys,os,json,math
 n_,Q,SPP,OUT=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),os.path.abspath(sys.argv[4]);X=[float(v) for v in sys.argv[5:]]
 EL,OUV,ROT=(X+[84,108,0][len(X):])
 os.chdir('/home/claude/w/ecr')
-Cf=dict(ecran='/home/claude/w/acc/t/gt.png',ouv=OUV,rot=ROT,lum=float(os.environ.get('ECR',1.)),metal=os.environ.get('MET','#8E8B90'),cadre='#B9B4AE')
-if n_=='tel': Cf['tel']=dict(img='/home/claude/w/app/e/pli_home.png',ile=1,socle=0,incl=0,z=.9);Cf['rot']=0
-sys.argv=['x',json.dumps(Cf)];src=open('scene.py',encoding='utf8').read().split('# plan de travail et mur')[0];exec(src);os.chdir('/home/claude/w/acc')
+Cf=dict(ecran=os.environ.get('EC','/home/claude/w/acc/t/gt.png'),ouv=OUV,rot=ROT,lum=float(os.environ.get('ECR',1.)),metal=os.environ.get('MET','#8E8B90'),cadre='#B9B4AE')
+if n_=='tel': Cf['tel']=dict(img=os.environ.get('EC','/home/claude/w/app/e/pli_home.png'),ile=1,socle=0,incl=0,z=.9);Cf['rot']=0
+sys.argv=['x',json.dumps(Cf)];src=open('scene.py',encoding='utf8').read().split('# plan de travail et mur')[0];_q=(Q,SPP,OUT,n_);exec(src);Q,SPP,OUT,n_=_q;os.chdir('/home/claude/w/acc')
 from mathutils import Vector as V
 w,h=(7.16,14.98) if n_=='tel' else (31.6,34.)
 import numpy as np
@@ -34,7 +34,7 @@ from bpy_extras.object_utils import world_to_camera_view as wv
 cam.sensor_width=36;cam.sensor_fit='HORIZONTAL';cam.lens=60;sc.render.resolution_x=sc.render.resolution_y=1000
 P=[wv(sc,co,o.matrix_world@V(c)) for o in bpy.data.objects if o.type=='MESH' and not o.hide_render and o.name!='Plane' for c in o.bound_box]
 x0,x1,y0,y1=min(p.x for p in P),max(p.x for p in P),min(p.y for p in P),max(p.y for p in P);mg=.02*max(x1-x0,y1-y0);x0-=mg;x1+=mg;y0-=mg;y1+=mg
-cam.lens=60/(x1-x0);cam.shift_x=((x0+x1)/2-.5)/(x1-x0);cam.shift_y=((y0+y1)/2-.5)/(x1-x0);L=760 if n_=='tel' else 1700;H_,W_=(y1-y0),(x1-x0)
+cam.lens=60/(x1-x0);cam.shift_x=((x0+x1)/2-.5)/(x1-x0);cam.shift_y=((y0+y1)/2-.5)/(x1-x0);L=int(os.environ.get('LG',640 if n_=='tel' else 1300));H_,W_=(y1-y0),(x1-x0)
 sc.render.engine='CYCLES';cy=sc.cycles;cy.device='CPU';cy.samples=SPP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.use_adaptive_sampling=True;cy.adaptive_threshold=.02;cy.max_bounces=5
 sc.render.film_transparent=True;sc.render.resolution_x=L//Q;sc.render.resolution_y=round(L*H_/W_)//Q;sc.view_settings.view_transform='Raw';sc.render.image_settings.file_format='OPEN_EXR';sc.render.image_settings.color_depth='32';sc.render.image_settings.color_mode='RGBA';sc.render.filepath=os.path.abspath(OUT+'.exr');bpy.ops.render.render(write_still=True)
 r=bpy.data.images.load(sc.render.filepath);a=np.empty(r.size[0]*r.size[1]*4,np.float32);r.pixels.foreach_get(a);np.save(OUT+'.npy',a.reshape(r.size[1],r.size[0],4)[::-1].astype(np.float16))
