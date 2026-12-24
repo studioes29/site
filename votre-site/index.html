@@ -270,7 +270,7 @@ iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#
   document.title = nom + ' · Votre site';
   const fond = $('#fond'), tit = $('#tit');
   const f = document.createElement('iframe'); f.title = 'Le site de ' + nom; cadre.append(f); carte.hidden = false;
-  const page = plus => d.html.replace(/<\/head>/i, '<style>#ses{display:none!important}body{padding-bottom:0!important}html{scrollbar-width:thin}' + plus + '</style></head>');
+  const page = plus => d.html.replace(/<\/head>/i, '<style>#ses{display:none!important}body{padding-bottom:0!important}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}' + plus + '</style></head>');
   const ecrit = (cadre, plus = '') => { const x = cadre.contentDocument; x.open(); x.write(page(plus)); x.close(); return x; };
   let commande = d.statut === 'paye' || d.statut === 'en_ligne' || qs.includes('etat=recue');
 
