@@ -8,7 +8,7 @@ BANDEAU = {'Culture': ('/projets/festin-d-mouettes-2025/img/cover.webp', '1&nbsp
 def entete(nom, titre, it, lead, cls='', fg='', droite='', actions='', dark=False):
     # bandeau des pages de la refonte : uniquement typographique, sur fond neutre ; le prix d'entrée termine la ligne de texte
     prix = BANDEAU[nom][1]; it = it.rstrip('.'); titre = titre.rstrip('.')
-    sombre = nom in ('Photographie', 'Outils', 'Audit', 'Tarifs')
+    sombre = nom in ('Photographie', 'Sites', 'Outils', 'Audit', 'Tarifs')
     return ('<section class="mh rh %s"%s aria-labelledby="h1"><div class="w">\n  <p class="fil"><a href="/">Studio ES</a><span>/</span><span>%s</span></p>\n'
             '  <h1 class="d" id="h1">%s%s</h1>\n  <div class="rh-b"><p class="lead">%s%s</p>%s</div>\n</div></section>') % (
         'u-noir' if sombre else 'u-papier', ' data-dark' if sombre else '', nom, titre, '<span class="it">%s</span>' % it if it else '', lead,
@@ -212,16 +212,6 @@ vit_sites = vitrine()
 VITRINE = [v for v in _VIT if v[0] in ('flouz', 'plateforme')]
 vit_outils = vitrine()
 VITRINE = _VIT
-apercu = re.search(r'<div class="ae rv" id="apercu".*?<script src="/apercu.js[^>]*></script>\s*</div>', wb, re.S).group(0).replace('de la formule Essentiel', 'de la formule Vitrine').replace('href="#web"', 'href="#offre"')
-# le module mis en scène : à gauche le titre et la carte à remplir, à droite un vrai aperçu qui change de style puis prend le nom du visiteur
-_pas = re.search(r'<ol class="ae-pas".*?</ol>', apercu, re.S).group(0)
-apercu = apercu.replace(_pas, '').replace('aussi envoyé par e-mail<input', 'aussi envoyé par <span class="nw">e-mail</span><input')
-apercu = re.sub(r'<div class="ae-g">.*?</div>\s*(?=<div class="ae-c")',
-    '<div class="ae-g"><h2 class="d" id="t-ae">Votre site<span class="it">avant même d’en parler</span></h2>'
-    '<p class="lead">Vos horaires, vos avis et vos photos, repris de votre fiche Google et mis en page dans un style propre à votre activité. L’aperçu est gratuit.</p></div>\n'
-    '<div class="ae-dem" aria-hidden="true"><div class="ae-nav"><div class="bb"><i></i><i></i><i></i><em>maisongwenn.fr</em><small>Exemple</small></div>'
-    '<div class="vue"><iframe tabindex="-1" title="" data-src="/apercu/voir/?scene"></iframe></div></div></div>\n', apercu, count=1, flags=re.S)
-apercu = apercu.replace('<div class="ae-c" aria-live="polite">', '<div class="ae-c" aria-live="polite">' + _pas, 1)
 cartes_si = '<div class="grp grp2">%s%s</div><p class="note rv">Suivi à 9%s par mois avec chaque site : hébergement et nom de domaine. Un mois de préavis suffit pour l’arrêter. Paiement en plusieurs fois possible.</p>' % (
     carte_of('Vitrine', 'Une page à votre identité. 120' + E + ' par page supplémentaire, jusqu’à quatre pages.', '490', ['Mise en ligne sous dix jours', 'Rédigé et référencé pour vous', 'Lisible sur téléphone comme sur ordinateur'], '/accueil/fm_vitrine.webp', '', 'Démarrer mon site', 'data-est data-k="site"'),
     carte_of('Sur mesure', 'Plusieurs pages et des modules : réservation, billetterie, vente et devis en ligne.', '990', ['Chiffré sur devis, sous 48 heures', 'Un module par besoin', 'Les mêmes soins que la formule Vitrine'], '/accueil/fm_mesure.webp', '', 'Décrire mon projet', 'data-est data-k="site"', 'dès', rare=True), E)
@@ -233,10 +223,9 @@ _d = lambda p, L: ['/projets/%s/img/d-%s-800.webp' % (p, x) for x in L]
 real_si = '<div class="rail rv" role="region" aria-label="Réalisations">' + rangee('sites') + '</div>'
 si_act = '<div class="mh-ac"><a class="bt" href="#offre">Voir les formules %s</a></div>' % AR
 si = entete('Sites', 'Un site', 'sans le chantier.', 'Sites vitrines et sites sur mesure pour les commerces, les indépendants et les lieux culturels.',
-            ' u-papier mh-wb-s', '', wb_droite, si_act)
-si += ('<section class="sec feuille dk u-noir" data-dark id="vitrine" aria-labelledby="t-vi">'
+            ' u-noir mh-wb-s', '', wb_droite, si_act, True)
+si += ('<section class="sec feuille u-papier" id="vitrine" aria-labelledby="t-vi">'
        '<div class="w"><div class="sec-t rv"><div><h2 class="d" id="t-vi">Réalisations<span class="it">Un projet, un usage</span></h2></div></div>' + real_si + '</div></section>'
-       '<section class="sec feuille libre ap-f u-papier" aria-label="Votre site en aperçu"><div class="w">' + apercu + '</div></section>'
        + offre('02', 'offre', 'Formules', 'à partir de 490' + E, '', cartes_si, 'u-noir')
        + faq(FQ_SI, fill=('Un site vit.', 'Actualités, nouvelles pages, publications : Fill le tient à jour, au mois.'))
        + contact_r('Votre site, chiffré sous 48 heures', 'Web'))

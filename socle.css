@@ -481,64 +481,6 @@ html:has(.sheet.on) .bulle{opacity:0!important;pointer-events:none!important;tra
 .cs-tel .cs-ec{aspect-ratio:390/844;border-radius:23px}.cs-vt.v-tel .cs-tel .cs-ec{border-radius:31px}
 @media (max-width:860px){.cs-clip{width:72%;border-radius:18px}.cs-vt.v-duo{padding:clamp(34px,13vw,64px) 22% 26px 0}.cs-tel{width:34%;border-radius:22px;padding:5px}.cs-tel .cs-ec{border-radius:17px}.cs-vt.v-tel .cs-tel{width:68%;border-radius:34px;padding:7px}.cs-vt.v-tel .cs-tel .cs-ec{border-radius:27px}.cs-nav{border-radius:11px}.cs-bar{padding:7px 9px;gap:5px}.cs-bar i{width:7px;height:7px}}
 
-/* « Votre site, avant même d'en parler » : titre en tête de rubrique, étapes dans la colonne du titre,
-   formulaire dans une carte sombre (carte sombre sur fond clair) */
-.ap-f{overflow:hidden}
-.ap-f .ae{padding-top:0!important;border-top:0!important;margin:0!important;display:grid;gap:0 clamp(32px,4.4vw,72px);align-items:start;grid-template-columns:minmax(340px,.62fr) minmax(0,1fr);grid-template-rows:auto 1fr}
-.ap-f .ae-g{grid-column:1}
-.ap-f .ae-g h2{margin:0;font-size:clamp(46px,6.6vw,104px);letter-spacing:-.05em;line-height:.92}
-.ap-f .ae-g h2 .it{display:block;margin-top:.3em;font-size:clamp(24px,2.5vw,40px);letter-spacing:-.02em;line-height:1.1}
-.ap-f .ae-g .lead{margin-top:24px;max-width:27em;color:rgba(20,20,20,.68)}
-/* l'aperçu, dans une fenêtre qui file jusqu'au bord de la feuille */
-.ap-f .ae-dem{touch-action:pan-y;grid-column:2;grid-row:1/3;align-self:stretch;min-height:660px;display:grid}
-.ap-f .ae-dem .ae-nav{display:grid;grid-template-rows:44px minmax(0,1fr);border-radius:22px;background:#171615;box-shadow:0 1px 2px rgba(20,20,20,.3),0 34px 60px -34px rgba(20,20,20,.6)}
-.ap-f .ae-dem .bb{height:44px;background:none;padding:0 20px;color:var(--sx-beige)}
-.ap-f .ae-dem .bb i{background:rgba(247,244,236,.24)}
-.ap-f .ae-dem .bb em{background:rgba(247,244,236,.1);font-size:13px;min-width:11em;text-align:center}
-.ap-f .ae-dem .bb small{margin:0 0 0 auto;font-size:12.5px;opacity:.6}
-.ap-f .ae-dem .vue{position:relative;overflow:hidden;background:#f3ece0 url(/accueil/ap_gwenn.webp) 50% 0/100% auto no-repeat}
-.ap-f .ae-dem iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:none;opacity:0;transition:opacity .3s linear}
-.ap-f .ae-dem.la iframe{opacity:1}
-.ap-f .ae-dem.la .vue{background-image:none!important}
-.ap-f .ae-pas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 26px}
-.ap-f .ae-pas li{position:relative;padding:0;height:4px;font-size:0;color:transparent}
-.ap-f .ae-pas li::before{content:"";position:absolute;inset:0;height:4px;border-radius:2px;background:rgba(247,244,236,.18)!important;animation:none!important}
-.ap-f .ae-pas li.on::before,.ap-f .ae-pas li.ok::before{background:var(--sx-beige)!important}
-.ap-f .ae-c{background:var(--sx-nuit),var(--sx-noir)!important;background-blend-mode:screen!important;color:var(--sx-beige)!important;border:0!important;border-radius:28px!important;min-height:0!important;padding:clamp(24px,3vw,42px)!important;
-  box-shadow:0 2px 3px rgba(20,20,20,.22),0 42px 64px -36px rgba(20,20,20,.62)!important}
-.ap-f .ae-c h4{color:var(--sx-beige)}
-.ap-f .ae-c h4 .it,.ap-f .ae-c .ae-s,.ap-f .ae-c .ae-f label{color:rgba(247,244,236,.66)}
-.ap-f .ae-c .ae-f label{margin-top:4px}
-.ap-f .ae-c .ae-e h4{margin-bottom:22px}
-.ap-f .ae-c .ae-e h4:has(+ .ae-s){margin-bottom:0}
-.ap-f .ae-c input[type=text],.ap-f .ae-c input[type=email]{background:rgba(247,244,236,.07)!important;box-shadow:inset 0 0 0 1px rgba(247,244,236,.2)!important;color:var(--sx-beige)!important;border:0!important}
-.ap-f .ae-c input:focus{background:rgba(247,244,236,.12)!important;box-shadow:inset 0 0 0 1.6px var(--sx-beige)!important}
-.ap-f .ae-c .bt{background:var(--sx-beige)!important;color:var(--sx-noir)!important;border-color:var(--sx-beige)!important;margin-top:10px}
-.ap-f .ae-c .bt.ct{background:none!important;color:var(--sx-beige)!important}
-.ap-f .ae-res button{background:rgba(247,244,236,.07);color:var(--sx-beige)}
-@media (hover:hover){.ap-f .ae-res button:hover{background:rgba(247,244,236,.13)}}
-.ap-f .ae-res .pin{background:var(--sx-beige);color:var(--sx-noir)}
-.ap-f .ae-res small,.ap-f .ae-res .fl,.ap-f .ae-ret,.ap-f .ae-rgpd,.ap-f .ae-logo button{color:rgba(247,244,236,.62)}
-.ap-f .ae-rgpd a{color:var(--sx-beige)}
-.ap-f .ae-vide{background:rgba(247,244,236,.07);color:rgba(247,244,236,.75)}
-.ap-f .ae-logo label{box-shadow:inset 0 0 0 1px rgba(247,244,236,.3);color:var(--sx-beige)}
-.ap-f .ae-logo img{background:var(--sx-beige)}
-.ap-f .ae-prog{background:rgba(247,244,236,.08)}
-.ap-f .ae-c{grid-column:1;margin-top:clamp(28px,3vw,42px)}
-.ap-f .ae-c .r2{grid-template-columns:1fr}
-.ap-f .ae.vu{grid-template-columns:1fr}
-.ap-f .ae.vu .ae-dem,.ap-f .ae.vu .ae-pas{display:none}
-.ap-f .ae.vu .ae-c{grid-column:1/-1}
-@media (max-width:860px){
-  .ap-f .ae{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-  .ap-f .ae-dem{grid-column:1;grid-row:auto;order:3;min-height:0;height:auto;aspect-ratio:342/600;margin:14px 0 0}
-  .ap-f .ae-dem .bb small{margin-right:0}
-  .ap-f .ae-dem .ae-nav{border-radius:20px}
-  .ap-f .ae-v iframe{pointer-events:none;height:min(74svh,620px)!important}
-  .ap-f .ae-c{order:2;margin:26px 0 0!important}
-  .ap-f .ae-dem .vue{background-image:url(/accueil/ap_gwenn-m.webp)}
-  .ap-f .ae-c{padding:24px 20px 26px!important;border-radius:23px!important}
-}
 .nw{white-space:nowrap}
 /* titres de reportage : le plus long groupe insécable (« Les Ramoneurs ») tient dans la largeur du téléphone */
 @media (max-width:760px){.mh-rp h1[style]{font-size:min(58px,calc((100vw - 48px) / (var(--l) * .56)))!important}}
