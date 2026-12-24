@@ -1,42 +1,405 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nfnbseonwgmtouxsaajd.supabase.co https://tile.openstreetmap.org; media-src 'self' data: https://nfnbseonwgmtouxsaajd.supabase.co; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co; frame-src 'self' https://www.openstreetmap.org https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nfnbseonwgmtouxsaajd.supabase.co https://tile.openstreetmap.org; media-src 'self' data: https://nfnbseonwgmtouxsaajd.supabase.co; connect-src 'self' https://nfnbseonwgmtouxsaajd.supabase.co; frame-src 'self' https://www.openstreetmap.org https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#141414">
 <title>Votre site · Studio ES</title>
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="/f/br.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Adresse privée d'un site préparé pour un prospect : https://studioes.fr/votre-site/?<jeton>
-     La page est lue dans la base (fonction site_lire) et retirée 30 jours après sa préparation s'il n'y a pas de suite.
-     Aucun lien du site ne mène ici, la page n'est pas référencée. ?<jeton>&moi : lecture sans compter la visite. -->
+     Le site est lu dans la base (fonction site_lire) et retiré 30 jours après sa préparation s'il n'y a pas de suite.
+     Aucun lien du site ne mène ici, la page n'est pas référencée. ?<jeton>&moi : lecture sans compter la visite.
+     Un site de projet client (site_lire rend commande = false) s'affiche seul, sans commande.
+     Plan : tout tient dans .fond, qui défile. Le site du client tourne dans un cadre isolé (.carte), plein écran, découpé
+     par l'encoche du coin. « Commander ce site » le fait reculer : il devient une carte posée sur la première feuille (.ouv),
+     à la place de .pl.a ; sa version sur l'autre appareil arrive à côté (.bis). Suivent le règlement (.reg), la suite (.sui)
+     et le contact (.con), en feuilles alternées comme sur studioes.fr. ?…&etat=recue montre la confirmation. -->
 <style>
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#F0EEE9;color:#141414;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.etat{min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px}
-.etat h1{margin:0;font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-.04em;line-height:1.02}
-.etat p{margin:18px auto 26px;max-width:42ch;color:#65615A}
-.etat a{display:inline-flex;background:#141414;color:#F0EEE9;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:600;margin:4px}
-.etat a.o{background:transparent;color:#141414;box-shadow:inset 0 0 0 1.5px #141414}
-.pt{width:10px;height:10px;border-radius:50%;background:#141414;margin:0 auto;animation:p 1.2s ease-in-out infinite}
-@keyframes p{50%{opacity:.25;transform:scale(.6)}}
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(/f/br.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:100 900;font-display:swap;src:url(/f/it.woff2) format("woff2")}
+@font-face{font-family:"Urbanist";font-style:italic;font-weight:100 900;font-display:swap;src:url(/f/ur-i.woff2) format("woff2")}
+:root{--noir:#141414;--beige:#F7F4EC;--papier:#F1EBDF;--creux:#E1D9C9;--m:12px;--ray:28px;
+  --titre:"Bricolage Grotesque",system-ui,sans-serif;--ital:"Urbanist",system-ui,sans-serif;--texte:"Inter Tight",system-ui,sans-serif;
+  --pap:url(/accueil/t_clair.webp) 0 0/1024px;--doux:url(/accueil/t_doux.webp) 0 0/1024px;--nuit:url(/accueil/t_sombre.webp) 0 0/1024px;--fond:url(/accueil/t_fond.webp) 0 0/1024px;
+  --e:cubic-bezier(.72,0,.18,1);--dx:cubic-bezier(.22,1,.36,1)}
+@media (max-width:600px),(max-width:860px) and (orientation:portrait){:root{--m:8px;--ray:24px}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;color:var(--noir);font:400 16px/1.5 var(--texte);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{background:var(--fond),var(--noir);background-blend-mode:screen}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
+[hidden]{display:none!important}
+.papier{background:var(--doux),var(--papier);background-blend-mode:multiply}
+.table,.msg{background:var(--pap),var(--papier);background-blend-mode:multiply}
+.d{font-family:var(--titre);font-weight:800;letter-spacing:-.05em;line-height:.92}
+.it{display:block;font-family:var(--ital);font-style:italic;font-weight:300;letter-spacing:-.015em;line-height:1.12}
+
+/* l'onglet noir découpé dans le coin d'une feuille : le même que sur l'accueil */
+.onglet{--r:20px;position:absolute;right:-1px;bottom:-1px;z-index:5;display:flex;align-items:center;gap:12px;padding:17px 26px 16px;background:var(--fond),var(--noir);background-blend-mode:screen;color:var(--beige);border-top-left-radius:var(--r);font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:-.025em;text-decoration:none;white-space:nowrap}
+.onglet::before,.onglet::after{content:"";position:absolute;width:calc(var(--r) + 1px);height:calc(var(--r) + 1px);background:radial-gradient(circle at 0 0,transparent calc(var(--r) - .8px),var(--noir) calc(var(--r) - .1px));pointer-events:none}
+.onglet::before{right:calc(100% - 1px);bottom:0}.onglet::after{right:0;bottom:calc(100% - 1px)}
+.fl{position:relative;flex:none;width:15px;height:15px;overflow:hidden}
+.fl svg{position:absolute;inset:0;width:15px;height:15px;stroke:currentColor;stroke-width:2.2;fill:none;transition:transform .5s var(--e)}
+.fl svg+svg{transform:translateX(-120%)}.fl.g{transform:scaleX(-1)}
+@media (hover:hover){:is(a,button):hover>.fl svg{transform:translateX(120%)}:is(a,button):hover>.fl svg+svg{transform:none}}
+.onglet:focus-visible{outline-offset:-6px;border-radius:14px}
+.onglet[disabled]{cursor:progress}.onglet[disabled] b{opacity:.6}
+
+/* la carte : le site, et le papier noir du studio autour. Position, taille et rotation sont posées par le script */
+.fond{position:fixed;inset:0;z-index:10;overflow:hidden;overscroll-behavior:contain;scrollbar-width:none}.fond::-webkit-scrollbar{display:none}
+.vu .fond{overflow-y:auto}
+.carte{position:absolute;left:0;top:0;z-index:20;transform-origin:50% 50%;will-change:transform}
+.carte .dos{position:absolute;inset:0;border-radius:inherit;background:var(--fond),var(--noir);background-blend-mode:screen}
+.cadre{position:absolute;overflow:hidden;background:#1b1b1b}
+iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.lab{position:absolute;right:0;bottom:0;display:block;color:var(--beige);padding:11px 26px 14px 24px;white-space:nowrap;transition:opacity .3s}
+.lab small{display:block;font:400 13px/1.2 var(--texte);opacity:.72;margin-bottom:3px}
+.lab .l{display:flex;align-items:center;gap:12px;font-family:var(--titre);font-weight:800;font-size:19px;line-height:1.15;letter-spacing:-.025em}
+@media (hover:hover){.lab:hover .fl svg{transform:translateX(120%)}.lab:hover .fl svg+svg{transform:none}}
+.lab:focus-visible{outline-offset:-5px;border-radius:14px}
+.lab.court small{display:none}.lab.court{padding-top:24px}
+.tit{position:absolute;left:0;bottom:0;color:var(--beige);padding:12px 22px 15px 22px;max-width:84%;opacity:0;transition:opacity .4s;pointer-events:none}
+.tit b,.pc b.d{display:block;font-size:clamp(24px,2vw,30px);letter-spacing:-.05em;line-height:.98}
+.tit small,.pc small{display:block;margin-top:5px;font-size:13px;line-height:1.35;opacity:.75}
+.rev{position:absolute;inset:0;z-index:3;display:none;border-radius:inherit}
+.pose .rev{display:block}.pose .lab,.bouge .lab{opacity:0;pointer-events:none}.pose .tit{opacity:1}
+.pose .cadre iframe,.bouge .cadre iframe{pointer-events:none}
+
+/* les feuilles, posées sur le noir comme sur studioes.fr */
+.f{position:relative;margin:0 var(--m) var(--m);border-radius:var(--ray);overflow:hidden;visibility:hidden}
+.vu .f{visibility:visible}.f:first-of-type{margin-top:var(--m)}
+.noir{background:var(--nuit),var(--noir);background-blend-mode:screen;color:var(--beige)}
+.f .in{padding:clamp(72px,8vw,124px) clamp(22px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:start}
+.f h2{font-size:clamp(52px,6.4vw,100px)}
+.f h2 .it,.ouv h1 .it{font-size:.44em;margin-top:.24em;letter-spacing:-.025em}
+.bt{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 22px;border-radius:14px;background:var(--beige);color:var(--noir);font-family:var(--titre);font-weight:800;font-size:18px;letter-spacing:-.02em}
+.bt[disabled]{cursor:progress;opacity:.7}.bt .fl{height:16px}
+
+/* l'ouverture : le site sur la table */
+.ouv{height:calc(100svh - var(--m)*2);min-height:620px}
+.nom{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);overflow:hidden;pointer-events:none;user-select:none}
+.nom div{display:flex;width:max-content;font-size:clamp(130px,17vw,300px);line-height:.86;letter-spacing:-.055em;white-space:nowrap;animation:defile 60s linear infinite}
+.nom span{padding-right:.22em;font-family:var(--titre);font-weight:800}.nom span:nth-child(even){font-family:var(--ital);font-style:italic;font-weight:300;letter-spacing:-.04em}
+@keyframes defile{to{transform:translateX(-50%)}}
+.sigle{position:absolute;z-index:3;left:50%;top:14px;margin-left:-12px}
+.sigle svg,.att svg{display:block;width:25px;height:48px;overflow:visible}
+.ct{fill:none;stroke:currentColor;stroke-width:2.2}.mg{fill:currentColor}
+.retour{position:absolute;z-index:6;left:clamp(18px,3.2vw,48px);top:22px;display:flex;align-items:center;gap:10px;min-height:34px;font-family:var(--titre);font-weight:800;font-size:17px;letter-spacing:-.025em}
+.retour svg{width:9px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .4s var(--dx)}
+@media (hover:hover){.retour:hover svg{transform:translateX(-4px)}}
+.pl{position:absolute;pointer-events:none}
+.pl.a{--h:min(56svh,43vw);height:var(--h);width:calc(var(--h)*1.52);left:50%;top:86px;margin-left:calc(var(--h)*-.98)}
+.pl.b{--h:min(51svh,39vw);height:var(--h);width:calc(var(--h)*.49);left:50%;top:128px;margin-left:calc(min(56svh,43vw)*.44)}
+.bis{z-index:21;border-radius:30px;background:var(--fond),var(--noir);background-blend-mode:screen;box-shadow:0 1px 2px rgba(20,20,20,.35),0 26px 34px -20px rgba(20,20,20,.6);opacity:0;transform:translateY(70px) rotate(9deg);transition:opacity .5s,transform 1.1s var(--dx)}
+.bis .v{position:absolute;inset:8px;border-radius:23px;overflow:hidden;background:#1b1b1b}
+.pose .bis.la{opacity:1;transform:rotate(3.4deg)}
+.ouv .bas{position:absolute;z-index:4;left:clamp(22px,3.4vw,52px);bottom:clamp(26px,3vw,44px)}
+.ouv h1{font-size:clamp(56px,min(7.4vw,12svh),124px)}
+.ouv .mot{position:absolute;z-index:4;right:clamp(22px,3.4vw,52px);bottom:92px;text-align:right;font-size:17px;line-height:1.45}
+
+/* le règlement : les lignes de la page Tarifs, et le site découpé en autant de parts que de mensualités */
+.reg .in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr}
+.reg .g{grid-column:1}.reg .pc{grid-column:2;grid-row:1/3;align-self:center}
+.lignes{margin-top:clamp(30px,3.4vw,50px);border-top:1px solid rgba(247,244,236,.2);max-width:620px}
+.lignes button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:17px 0;border-bottom:1px solid rgba(247,244,236,.2);font-size:17px}
+.lignes i{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(247,244,236,.55);transition:border-width .35s var(--dx),border-color .3s}
+.lignes [aria-checked=true] i{border-width:7px;border-color:var(--beige)}
+.lignes b{font-family:var(--titre);font-weight:800;letter-spacing:-.02em}
+@media (hover:hover){.lignes button:hover i{border-color:var(--beige)}}
+.jour{margin-top:clamp(26px,2.6vw,38px)}
+.jour small{display:block;font-size:15px;opacity:.75}
+.jour .d{font-size:clamp(60px,6vw,92px);line-height:1;margin:4px 0 10px}
+.jour p{max-width:33em;font-size:16px;opacity:.82}
+.pay{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px}.pay small{font-size:14px;line-height:1.35;opacity:.75}
+.er{margin-top:16px;font-weight:600;color:#FFB4A2}.er:empty{display:none}
+.pc{position:relative;width:clamp(300px,min(29vw,46svh),440px);aspect-ratio:.66;border-radius:23px;background:var(--doux),var(--papier);background-blend-mode:multiply;color:var(--noir);transform:rotate(2.2deg);box-shadow:0 1px 1px rgba(0,0,0,.4),0 24px 34px -18px rgba(0,0,0,.7)}
+.pc .v,.pc .t{position:absolute;overflow:hidden}.pc .v{inset:10px}.pc .t{inset:0;background:#1b1b1b}
+.pc iframe{pointer-events:none}
+.pc .lb{position:absolute;left:0;bottom:0;padding:13px 20px 21px 23px}
+.pc .hd{position:absolute;right:0;top:0;text-align:right;padding:18px 21px 11px 18px;font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:-.04em;line-height:1.05;white-space:nowrap}
+.pc .hd small{font:400 12px/1.2 var(--texte);letter-spacing:0;margin-top:3px}
+
+/* la suite : ce qui est compris à gauche, les étapes à droite, avec les filets de la page Questions */
+.co{margin-top:clamp(28px,3vw,44px);font-family:var(--titre);font-weight:800;font-size:20px;letter-spacing:-.03em}.ok{margin-top:10px}
+.f p{text-wrap:pretty}
+.ok li{position:relative;padding:5px 0 5px 28px;font-size:16.5px}
+.ok svg{position:absolute;left:0;top:11px;width:15px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}
+.pas{border-top:1px solid rgba(20,20,20,.18);margin-top:10px}
+.pas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:baseline;padding:24px 0 25px;border-bottom:1px solid rgba(20,20,20,.18)}
+.pas h3{font-family:var(--titre);font-weight:800;font-size:clamp(24px,2.1vw,31px);letter-spacing:-.045em;line-height:1.05}
+.pas span{font-size:15px;color:#5B554A;white-space:nowrap}
+.pas p{grid-column:1/-1;max-width:36em;font-size:16.5px;color:#3A362F}
+.pas .fait h3{opacity:.45}
+
+.con .in{align-items:end;padding-bottom:clamp(48px,5vw,72px)}
+.tel{border-top:1px solid rgba(247,244,236,.2)}
+.tel a{display:block;padding:17px 0 18px;border-bottom:1px solid rgba(247,244,236,.2);font-family:var(--titre);font-weight:800;font-size:clamp(23px,2vw,30px);letter-spacing:-.04em;line-height:1.15;text-decoration:none}
+.fin{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:22px calc(var(--m) + clamp(22px,3.4vw,52px)) 30px;font-size:14px;color:rgba(247,244,236,.72);visibility:hidden}.vu .fin{visibility:visible}
+.fin a{text-decoration:none}
+/* arrivée du texte quand la commande s'ouvre */
+.ouv .bas,.ouv .mot,.ouv .retour{opacity:0;transform:translateY(26px)}
+.pose .ouv .bas,.pose .ouv .mot,.pose .ouv .retour{opacity:1;transform:none;transition:opacity .7s var(--dx) .15s,transform .9s var(--dx) .15s}
+.ouv .onglet{transform:translateY(110%);transition:transform .7s var(--dx) .35s}.pose .ouv .onglet{transform:none}
+
+/* attente et messages */
+.att{position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:var(--beige);transition:opacity .4s}
+.att.fin{opacity:0;pointer-events:none}
+.att .ct{stroke-dasharray:1;animation:trace 1.7s var(--e) infinite}
+@keyframes trace{0%{stroke-dashoffset:1}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.msg{position:fixed;inset:var(--m);z-index:30;border-radius:var(--ray);overflow:hidden}
+.msg .nom{top:36%}
+.msg .bas{position:absolute;left:clamp(22px,3vw,44px);right:clamp(22px,3vw,44px);bottom:clamp(96px,9vw,120px)}
+.msg h1{font-size:clamp(44px,6.6vw,104px)}.msg h1 .it{font-size:.5em;margin-top:.2em}.msg p{margin-top:20px;max-width:32em;font-size:17px}
+
+@media (max-width:600px),(max-width:860px) and (orientation:portrait){
+  .onglet{font-size:17px;padding:14px 20px 13px;gap:10px}
+  .lab{padding:9px 20px 12px 20px}.lab .l{font-size:17px;gap:10px}.lab small{font-size:12.5px}
+  .tit{padding:10px 14px 13px 15px}.tit b{font-size:min(21px,2.5svh)}.tit small{font-size:12px;margin-top:3px}
+  .f .in,.reg .in,.con .in{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:64px 18px 60px}
+  .f h2{font-size:min(14.6vw,84px)}.f h2 .it,.ouv h1 .it{font-size:min(6.4vw,38px);margin-top:.3em}
+  .con h2{font-size:min(12.4vw,84px)}
+  .ouv{min-height:560px}
+  .ouv h1{font-size:min(15.6vw,11svh,92px)}
+  .nom{top:34%}.nom div{font-size:min(36vw,26svh)}
+  .retour span{display:none}.retour{min-width:44px;min-height:44px;top:16px;left:12px;justify-content:center}
+  .pl.a{--h:calc(100svh - 384px);height:var(--h);width:calc(var(--h)*.53);left:45%;top:76px;margin-left:max(calc(var(--h)*-.33),calc(-45vw + 26px))}
+  .pl.b{--h:calc((100svh - 384px)*.31);height:var(--h);width:calc(var(--h)*1.5);left:auto;right:12px;top:calc(76px + (100svh - 384px)*.49);margin:0}
+  .bis{border-radius:15px}.bis .v{inset:5px;border-radius:11px}
+  .ouv .bas{left:18px;right:18px;bottom:72px}.ouv .mot{position:static;text-align:left;font-size:16px;margin-top:14px}
+  .reg .pc{order:2;align-self:center;width:min(74vw,340px);margin:38px 0 6px}.reg .g2{order:3}
+  .lignes button{padding:16px 0}
+  .bt{min-height:56px}
+  .pas{margin-top:44px}.pas li{padding:20px 0 21px}
+  .tel{margin-top:34px}.fin{padding-bottom:26px}
+}
+@media (max-height:560px) and (min-width:601px){.ouv{min-height:0;height:auto;aspect-ratio:1.5}.pl.a{--h:37vw}.pl.b{--h:33vw;margin-left:16vw}.ouv .nom{top:36%}.ouv .mot{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="etat" id="etat"><div><div class="pt" role="status" aria-label="Chargement"></div></div></div>
+<div class="att" id="att" role="status" aria-label="Chargement du site"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" pathLength="1" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg></div>
+
+<div class="fond" id="fond">
+<div class="carte" id="carte" hidden>
+  <div class="dos"></div>
+  <div class="cadre" id="cadre"></div>
+  <button class="lab" id="ouvrir" type="button" aria-expanded="false" aria-controls="cde"><small id="labP">Prêt, pas encore en ligne</small><span class="l"><span id="labT">Commander ce site</span><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg><svg viewBox="0 0 16 16"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg></span></span></button>
+  <div class="tit" id="tit" aria-hidden="true"><b class="d" id="titN"></b><small id="titS"></small></div>
+  <button class="rev" type="button" tabindex="-1" aria-hidden="true" data-revenir></button>
+</div>
+<main id="cde" tabindex="-1" style="outline:0" aria-label="Commande du site"></main>
+<footer class="fin"><span>Studio ES, en Bretagne</span><a href="https://studioes.fr/conditions/" target="_blank" rel="noopener">Conditions générales</a></footer>
+</div>
+
+<!-- l'ouverture, commune à la commande et à sa confirmation -->
+<template id="t-ouv">
+<section class="f table ouv">
+  <div class="nom" aria-hidden="true"><div><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span><span>Studio ES</span></div></div>
+  <button class="retour" type="button" data-revenir aria-label="Revenir au site"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M8 1 1.5 8 8 15"/></svg><span>Revenir au site</span></button>
+  <div class="sigle" role="img" aria-label="Studio ES"><svg viewBox="102 58 96 184" aria-hidden="true"><rect class="ct" x="103.67" y="60" width="92.65" height="179.98"/><polygon class="mg" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg></div>
+  <div class="pl a"></div>
+  <div class="pl b bis" id="bis" aria-hidden="true"><div class="v"></div></div>
+  <div class="bas"><h1 class="d" id="h1"></h1><p class="mot" id="mot"></p></div>
+  <button class="onglet" id="aller" type="button"><b></b><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.5v12M3 9l5 5 5-5"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5v12M3 9l5 5 5-5"/></svg></span></button>
+</section>
+</template>
+
+<!-- la commande -->
+<template id="t-cde">
+<section class="f noir reg" id="reglement" aria-labelledby="t-reg"><div class="in">
+  <div class="g"><h2 class="d" id="t-reg">490&nbsp;€ <span class="it">en 1, 6 ou 12&nbsp;fois, sans&nbsp;frais</span></h2>
+    <div class="lignes" role="radiogroup" aria-label="Règlement du site"><button type="button" role="radio" data-f="1"><i></i><span>En une fois</span><b>490&nbsp;€</b></button><button type="button" role="radio" data-f="6"><i></i><span>En 6&nbsp;fois</span><b>81,66&nbsp;€ par&nbsp;mois</b></button><button type="button" role="radio" data-f="12"><i></i><span>En 12&nbsp;fois</span><b>40,83&nbsp;€ par&nbsp;mois</b></button></div></div>
+  <div class="pc" id="pc" aria-hidden="true"><div class="v"><div class="t"></div></div><div class="hd" id="pcH"></div><div class="lb"><b class="d" id="pcB"></b><small id="pcS"></small></div></div>
+  <div class="g g2"><div class="jour" aria-live="polite"><small>À régler aujourd’hui</small><b class="d" id="jourB" style="display:block"></b><p id="jourP"></p></div>
+    <div class="pay"><button class="bt" id="payer" type="button"><span>Payer par carte</span><span class="fl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg><svg viewBox="0 0 16 16"><path d="M1.5 8h12M9 3l5 5-5 5"/></svg></span></button><small>Sur la page sécurisée de&nbsp;Stripe</small></div><p class="er" id="er" role="alert"></p></div>
+</div></section>
+<section class="f papier sui" aria-labelledby="t-sui"><div class="in">
+  <div><h2 class="d" id="t-sui">La suite <span class="it">rien n’est publié sans votre&nbsp;accord</span></h2>
+    <p class="co">Compris dans les 490&nbsp;€</p><ul class="ok"><li><svg viewBox="0 0 15 13" aria-hidden="true"><path d="M1.5 7 5.5 11 13.5 1.5"/></svg>Le site et ses textes</li><li><svg viewBox="0 0 15 13" aria-hidden="true"><path d="M1.5 7 5.5 11 13.5 1.5"/></svg>Deux séries d’ajustements</li><li><svg viewBox="0 0 15 13" aria-hidden="true"><path d="M1.5 7 5.5 11 13.5 1.5"/></svg>Le référencement local</li><li><svg viewBox="0 0 15 13" aria-hidden="true"><path d="M1.5 7 5.5 11 13.5 1.5"/></svg>La mise en ligne à&nbsp;votre nom de&nbsp;domaine</li><li><svg viewBox="0 0 15 13" aria-hidden="true"><path d="M1.5 7 5.5 11 13.5 1.5"/></svg>Une heure de prise en&nbsp;main</li></ul></div>
+  <ol class="pas" style="list-style:none;padding:0;margin-bottom:0"><li><h3>Vous commandez</h3><span>aujourd’hui</span><p>Le paiement se fait par carte, sur la page sécurisée de Stripe. La confirmation arrive par&nbsp;e-mail.</p></li><li><h3>Vous ajustez</h3><span>sous 24&nbsp;heures</span><p>Nous vous écrivons. Textes, photos, horaires, couleurs&nbsp;: vous dites ce&nbsp;qu’il faut&nbsp;changer.</p></li><li><h3>Il est mis en&nbsp;ligne</h3><span>sous dix&nbsp;jours</span><p>Après votre accord, à&nbsp;votre nom de domaine, réservé à&nbsp;votre&nbsp;nom.</p></li></ol>
+</div></section>
+</template>
+
+<!-- la commande est passée -->
+<template id="t-recue">
+<section class="f papier sui" id="reglement" aria-labelledby="t-sui"><div class="in">
+  <div><h2 class="d" id="t-sui">La suite <span class="it">rien n’est publié sans votre&nbsp;accord</span></h2></div>
+  <ol class="pas" style="list-style:none;padding:0;margin-bottom:0"><li class="fait"><h3>Commandé</h3><span>c’est fait</span><p>Votre site reste visible à&nbsp;cette adresse jusqu’à sa mise en&nbsp;ligne.</p></li><li><h3>Vous ajustez</h3><span>sous 24&nbsp;heures</span><p>Nous vous écrivons. Notez ce&nbsp;qu’il faut changer&nbsp;: textes, photos, horaires, couleurs. Deux séries d’ajustements sont&nbsp;comprises.</p></li><li><h3>Il est mis en&nbsp;ligne</h3><span>sous dix&nbsp;jours</span><p>Après votre accord, à&nbsp;votre nom de domaine, réservé à&nbsp;votre&nbsp;nom.</p></li></ol>
+</div></section>
+</template>
+
+<template id="t-con">
+<section class="f noir con" aria-labelledby="t-con"><div class="in"><h2 class="d">Une question&nbsp;? <span class="it">écrivez-nous ou appelez-nous</span></h2><div class="tel"><a href="mailto:contact@studioes.fr">contact@studioes.fr</a><a href="tel:+33651222107">06&nbsp;51&nbsp;22&nbsp;21&nbsp;07</a></div></div></section>
+</template>
+
 <script>
-(async function(){
-  var q=location.search.slice(1).split('&'),id=(q[0]||'').replace(/[^a-z0-9-]/g,'').slice(0,80),moi=q.indexOf('moi')>0;
-  if(id.indexOf('essai-')===0){location.replace('/votre-site/essai/'+location.search);return}
-  function message(t,p){document.getElementById('etat').innerHTML='<div><h1>'+t+'</h1><p>'+p+'</p><a href="mailto:contact@studioes.fr">contact@studioes.fr</a><a class="o" href="tel:+33651222107">06 51 22 21 07</a></div>'}
-  if(!id)return message('Adresse incomplète','Le lien que vous avez suivi semble coupé. Écrivez-nous, nous vous le renvoyons.');
-  try{
-    var r=await fetch('https://nfnbseonwgmtouxsaajd.supabase.co/rest/v1/rpc/site_lire',{method:'POST',headers:{apikey:'sb_publishable_MxiZLadQLogoTmBYHi0ZJw_mNmcW38Q','Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_compter:!moi})});
-    var d=await r.json();
-    if(d.etat==='ok'){document.open();document.write(d.html);document.close();return}
-    if(d.etat==='retire')return message('Ce site n’est plus en ligne ici','Le site préparé pour '+String(d.nom).replace(/</g,'')+' est resté visible 30 jours à cette adresse, puis a été retiré. Écrivez-nous ou appelez : nous pouvons le préparer de nouveau.');
-    message('Site introuvable','Cette adresse ne correspond à aucun site. Si vous avez reçu ce lien de notre part, écrivez-nous.');
-  }catch(e){message('Le site ne se charge pas','Vérifiez votre connexion, puis rechargez la page.')}
+(async () => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const B = 'https://nfnbseonwgmtouxsaajd.supabase.co', PRIX = 490, SUIVI = 9;
+  const qs = location.search.slice(1).split('&'), id = (qs[0] || '').replace(/[^a-z0-9-]/g, '').slice(0, 80), moi = qs.includes('moi');
+  const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, mq = matchMedia('(max-width:600px),(max-width:860px) and (orientation:portrait)'), petit = () => mq.matches;
+  const att = $('#att'), carte = $('#carte'), cadre = $('#cadre'), lab = $('#ouvrir'), cde = $('#cde'), H = document.documentElement;
+  const sur = t => String(t).replace(/[<>&]/g, '');
+
+  /* une adresse coupée, expirée ou inconnue */
+  function message(t, i, p) {
+    att.classList.add('fin');
+    const m = document.createElement('main'), o = $('#t-ouv').content; m.className = 'msg'; cde.remove(); H.classList.add('vu');
+    m.innerHTML = `${o.querySelector('.nom').outerHTML}<div class="bas"><h1 class="d">${t} <span class="it">${i}</span></h1><p>${p}</p></div><a class="onglet" href="mailto:contact@studioes.fr?subject=Le%20site%20que%20vous%20avez%20pr%C3%A9par%C3%A9"><b>Nous écrire</b>${lab.querySelector('.fl').outerHTML}</a>`;
+    document.body.append(m);
+  }
+  if (!id) return message('Adresse incomplète', 'le lien semble coupé', 'Écrivez-nous, nous vous le renvoyons.');
+
+  let d;
+  try {
+    const r = await fetch(B + '/rest/v1/rpc/site_lire', { method: 'POST', headers: { apikey: 'sb_publishable_MxiZLadQLogoTmBYHi0ZJw_mNmcW38Q', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id, p_compter: !moi }) });
+    d = await r.json();
+  } catch (e) { return message('Pas de connexion', 'le site ne se charge pas', 'Vérifiez votre connexion, puis rechargez la page.'); }
+  if (d.etat === 'retire') return message('Ce site est retiré', 'il est resté visible 30&nbsp;jours', 'Écrivez-nous&nbsp;: nous pouvons préparer de nouveau le site de ' + sur(d.nom) + '.');
+  if (d.etat !== 'ok') return message('Site introuvable', 'aucun site à&nbsp;cette adresse', 'Si ce lien vient de nous, écrivez-nous.');
+
+  /* le site d'un projet en cours n'a rien à commander : il s'affiche seul */
+  if (d.commande === false) { document.open(); document.write(d.html); document.close(); return; }
+
+  /* le site du client, seul dans son cadre : ses styles et les nôtres ne se mélangent pas */
+  const nom = sur(d.nom).replace(/^Essai /, '');
+  document.title = nom + ' · Votre site';
+  const fond = $('#fond'), tit = $('#tit');
+  const f = document.createElement('iframe'); f.title = 'Le site de ' + nom; cadre.append(f); carte.hidden = false;
+  const page = plus => d.html.replace(/<\/head>/i, '<style>#ses{display:none!important}body{padding-bottom:0!important}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}' + plus + '</style></head>');
+  const ecrit = (cadre, plus = '') => { const x = cadre.contentDocument; x.open(); x.write(page(plus)); x.close(); return x; };
+  let commande = d.statut === 'paye' || d.statut === 'en_ligne' || qs.includes('etat=recue');
+
+  /* géométrie : plein écran, ou carte posée sur la première feuille, à la place de .pl.a */
+  let etat = 0, cours = 0, G = null, L = 0;
+  const M = () => petit() ? 8 : 12;
+  const plein = () => ({ x: 0, y: 0, w: innerWidth, h: innerHeight, a: 0, f: M(), r: petit() ? 24 : 28, R: 0, o: 0, lw: lab.offsetWidth, lh: lab.offsetHeight, tw: 0, th: 0 });
+  function pose() {
+    const t = $('.pl.a').getBoundingClientRect(), p = petit();
+    return { x: t.left, y: t.top + fond.scrollTop, w: t.width, h: t.height, a: p ? -3 : -2.2, f: p ? 7 : 10, r: p ? 15 : 16, R: p ? 21 : 24, o: 1, lw: 0, lh: 0, tw: tit.offsetWidth, th: tit.offsetHeight };
+  }
+  /* une fenêtre et ses encoches, en bas à droite, en bas à gauche, en haut à droite : mêmes angles que les cartes de studioes.fr */
+  function chemin(W, H, r, bd = [0, 0], bg = [0, 0], hd = [0, 0], Q = 16) {
+    const n = v => v.toFixed(2), A = (x, y, s, k = r) => `A${n(k)} ${n(k)} 0 0 ${s} ${n(x)} ${n(y)}`, la = e => e[0] > 1 && e[1] > 1, q = e => Math.min(Q, e[0] / 2, e[1] / 2);
+    let p = `M0 ${n(r)}${A(r, 0, 1)}`;
+    if (la(hd)) { const [w, h] = hd, k = q(hd); p += `H${n(W - w - k)}${A(W - w, k, 1, k)}V${n(h - k)}${A(W - w + k, h, 0, k)}H${n(W - k)}${A(W, h + k, 1, k)}`; } else p += `H${n(W - r)}${A(W, r, 1)}`;
+    if (la(bd)) { const [w, h] = bd, k = q(bd); p += `V${n(H - h - k)}${A(W - k, H - h, 1, k)}H${n(W - w + k)}${A(W - w, H - h + k, 0, k)}V${n(H - k)}${A(W - w - k, H, 1, k)}`; } else p += `V${n(H - r)}${A(W - r, H, 1)}`;
+    if (la(bg)) { const [w, h] = bg, k = q(bg); p += `H${n(w + k)}${A(w, H - k, 1, k)}V${n(H - h + k)}${A(w - k, H - h, 0, k)}H${n(k)}${A(0, H - h - k, 1, k)}`; } else p += `H${n(r)}${A(0, H - r, 1)}`;
+    return `path('${p}Z')`;
+  }
+  /* un site affiché à la largeur d'un appareil, réduit à la taille de son cadre */
+  function loge(fr, w, h, l) { const s = w / l; fr.style.width = l + 'px'; fr.style.height = Math.ceil(h / s) + 1 + 'px'; fr.style.transform = s === 1 ? 'none' : `scale(${s})`; }
+  function dessine(g) {
+    G = g; const cw = g.w - 2 * g.f, ch = g.h - 2 * g.f, e = (a, b) => [Math.max(0, a - g.f), Math.max(0, b - g.f)];
+    carte.style.cssText = `width:${g.w}px;height:${g.h}px;border-radius:${g.R}px;transform:translate3d(${g.x}px,${g.y}px,0) rotate(${g.a}deg);box-shadow:0 1px 2px rgba(20,20,20,${.35 * g.o}),0 26px 34px -20px rgba(20,20,20,${.6 * g.o})`;
+    cadre.style.cssText = `left:${g.f}px;top:${g.f}px;width:${cw}px;height:${ch}px;clip-path:${chemin(cw, ch, g.r, e(g.lw, g.lh), e(g.tw, g.th), [0, 0], g.o > .5 ? 14 : 20)}`;
+    if (!L) L = innerWidth - 2 * M(); loge(f, cw, ch, L);
+  }
+  const doux = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
+  function vers(cible, ms, apres, discret) {
+    const de = G, t0 = performance.now(), k = ++cours; if (calme || !ms) { dessine(cible()); apres && apres(); return; }
+    if (!discret) H.classList.add('bouge');
+    (function pas(t) { if (k !== cours) return; const u = Math.min(1, Math.max(0, (t - t0) / ms)), e = doux(u), c = cible(), g = {}; for (const n in c) g[n] = de[n] + (c[n] - de[n]) * e; dessine(g); if (u < 1) requestAnimationFrame(pas); else { H.classList.remove('bouge'); apres && apres(); } })(t0);
+  }
+
+  /* les feuilles */
+  const eur = n => n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + '\u00a0€';
+  const long = k => { const j = new Date(); return new Date(j.getFullYear(), j.getMonth() + k, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }).replace(' ', '\u00a0'); };
+  let redecoupe = () => { };
+  const lots = { bis: null, parts: null };
+  function remplit() {
+    cde.replaceChildren(...['#t-ouv', commande ? '#t-recue' : '#t-cde', '#t-con'].map(t => $(t).content.cloneNode(true))); lots.bis = lots.parts = null; redecoupe = () => { };
+    $('#titN').textContent = nom; $('#titS').textContent = petit() ? 'Votre site' : 'Votre site, sur ordinateur et téléphone';
+    $('#h1').innerHTML = commande ? 'Commande <span style="white-space:nowrap">bien reçue</span> <span class="it">rien n’est publié pour&nbsp;l’instant</span>' : 'Votre site <span style="white-space:nowrap">est prêt</span> <span class="it">il n’est pas encore en&nbsp;ligne</span>';
+    $('#mot').innerHTML = commande ? 'La confirmation est partie par e-mail.' : d.expire ? 'Cette adresse est privée,<br>ouverte jusqu’au&nbsp;' + new Date(d.expire).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(' ', '\u00a0') + '.' : 'Cette adresse est privée.';
+    if (!petit()) $('.ouv').append($('#mot'));
+    $('#aller b').textContent = commande ? 'Voir la suite' : 'Commander';
+    $('#aller').onclick = () => $('#reglement').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
+    $('.retour').addEventListener('click', revient);
+    if (commande) { $('#labP').textContent = 'Site commandé'; $('#labT').textContent = 'Voir la suite'; return; }
+
+    let fois = 6; const bs = $$('.lignes button'), payer = $('#payer');
+    const choisir = (n, anime) => {
+      fois = n; const m = n > 1 ? Math.floor(PRIX * 100 / n) / 100 : PRIX;
+      bs.forEach(b => { const o = +b.dataset.f === n; b.setAttribute('aria-checked', String(o)); b.tabIndex = o ? 0 : -1; });
+      $('#jourB').textContent = eur(m + SUIVI);
+      const s = 'hébergement, nom de domaine et sauvegardes. Un mois de préavis suffit pour l’arrêter.';
+      $('#jourP').innerHTML = n > 1 ? `${eur(m)} pour le site et ${eur(SUIVI)} de suivi, chaque mois jusqu’en&nbsp;${long(n - 1)}. Ensuite, le suivi seul&nbsp;: ${s}` : `${eur(PRIX)} pour le site et ${eur(SUIVI)} pour le premier mois de suivi. Ensuite, ${eur(SUIVI)} par&nbsp;mois&nbsp;: ${s}`;
+      $('#pcH').innerHTML = n > 1 ? `${n}&nbsp;fois<small>sans frais</small>` : '1&nbsp;fois'; $('#pcB').textContent = eur(m); $('#pcS').textContent = n > 1 ? `par mois, pendant ${n} mois` : 'le site, en une fois'; $('#er').textContent = '';
+      parts(n, anime);
+    };
+    bs.forEach((b, i) => { b.addEventListener('click', () => choisir(+b.dataset.f, true)); b.addEventListener('keydown', e => { const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!s) return; e.preventDefault(); const c = bs[(i + s + 3) % 3]; choisir(+c.dataset.f, true); c.focus(); }); });
+    choisir(6); redecoupe = () => choisir(fois);
+    payer.onclick = async () => {
+      if (payer.disabled) return; const t = payer.firstChild; payer.disabled = true; t.textContent = 'Ouverture…'; $('#er').textContent = '';
+      const rend = () => { payer.disabled = false; t.textContent = 'Payer par carte'; }; addEventListener('pageshow', rend, { once: true });
+      try { const r = await (await fetch(B + '/functions/v1/mise-en-ligne', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: id, fois }) })).json(); if (r.url) { location.href = r.url; return; } throw Error(r.erreur || ''); }
+      catch (e) { rend(); $('#er').textContent = e.message && !/fetch|load/i.test(e.message) ? e.message : 'Le paiement ne s’ouvre pas. Vérifiez votre connexion et réessayez.'; $('#er').scrollIntoView({ block: 'center' }); }
+    };
+  }
+
+  /* le site découpé en autant de parts que de mensualités : on referme, puis on recoupe */
+  let coupe = 0, ici = { n: 1, e: 0 };
+  function parts(n, anime) {
+    const pc = $('#pc'), v = pc.querySelector('.v'), t = pc.querySelector('.t'), W = pc.clientWidth - 20, Ht = pc.clientHeight - 20, lb = pc.querySelector('.lb'), hd = pc.querySelector('.hd');
+    const forme = () => v.style.clipPath = chemin(W, Ht, 16, [0, 0], [lb.offsetWidth - 10, lb.offsetHeight - 10], [hd.offsetWidth - 10, hd.offsetHeight - 10], 14); forme();
+    const col = { 1: 1, 6: 2, 12: 3 }, lig = { 1: 1, 6: 3, 12: 4 }, bas = lb.offsetHeight - 10;
+    const trace = (k, e) => { const c = col[k], l = lig[k], w = W / c, h = (Ht - bas) / l, r = 7 * Math.min(1, e / 2); let p = ''; for (let y = 0; y < l; y++) for (let x = 0; x < c; x++) { const a = x ? x * w + e / 2 : -1, b = x < c - 1 ? (x + 1) * w - e / 2 : W + 1, u = y ? y * h + e / 2 : -1, z = y < l - 1 ? (y + 1) * h - e / 2 : Ht + 1; p += `M${(a + r).toFixed(1)} ${u.toFixed(1)}H${(b - r).toFixed(1)}q${r} 0 ${r} ${r}V${(z - r).toFixed(1)}q0 ${r} ${-r} ${r}H${(a + r).toFixed(1)}q${-r} 0 ${-r} ${-r}V${(u + r).toFixed(1)}q0 ${-r} ${r} ${-r}Z`; } t.style.clipPath = `path('${p}')`; ici = { n: k, e }; };
+    const E = n > 1 ? 7 : 0, k = ++coupe; if (lots.parts) loge(lots.parts, W, Ht, 390);
+    if (!anime || calme) return trace(n, E);
+    const de = ici, t0 = performance.now(), d1 = de.e ? 240 : 0;
+    (function pas(now) { if (k !== coupe) return; const u = now - t0; if (u < d1) trace(de.n, de.e * (1 - u / d1)); else { const q = Math.min(1, (u - d1) / 520); trace(n, E * (1 - (1 - q) ** 4)); if (q === 1) return; } requestAnimationFrame(pas); })(t0);
+  }
+
+  /* les deux autres vues du site, chargées quand la commande s'ouvre, jamais avant */
+  const fige = '*{scroll-behavior:auto!important}html{overflow:hidden}';
+  function vues() {
+    const b = $('#bis .v');
+    if (!lots.bis) { const x = document.createElement('iframe'); x.tabIndex = -1; x.title = ''; x.setAttribute('inert', ''); b.append(x); lots.bis = x; loge(x, b.clientWidth, b.clientHeight, petit() ? 1280 : 390); ecrit(x, fige); setTimeout(() => $('#bis').classList.add('la'), 350); }
+    if (!commande && !lots.parts) setTimeout(() => { if (lots.parts || commande) return; const x = document.createElement('iframe'); x.tabIndex = -1; x.title = ''; x.setAttribute('inert', ''); $('#pc .t').append(x); lots.parts = x; loge(x, $('#pc').clientWidth - 20, $('#pc').clientHeight - 20, 390); ecrit(x, fige); }, 700);
+  }
+
+  /* reculer vers la table, revenir au site */
+  function revient() { if (history.state && history.state.c) history.back(); else ferme(); }
+  function ouvre(h = true) {
+    if (etat) return; etat = 1; if (h) history.pushState({ c: 1 }, ''); H.classList.add('vu'); lab.setAttribute('aria-expanded', 'true'); lab.tabIndex = -1; f.tabIndex = -1; f.setAttribute('inert', '');
+    fond.scrollTop = 0; H.classList.remove('pose'); lab.style.opacity = ''; redecoupe();
+    vers(pose, 1000, vues); setTimeout(() => { if (etat) { H.classList.add('pose'); cde.focus({ preventScroll: true }); } }, calme ? 0 : 420);
+  }
+  function ferme() {
+    if (!etat) return; etat = 0;
+    const part = () => { fond.scrollTop = 0; H.classList.remove('pose'); vers(plein, 900, () => { H.classList.remove('vu'); f.removeAttribute('inert'); f.removeAttribute('tabindex'); lab.removeAttribute('tabindex'); lab.setAttribute('aria-expanded', 'false'); lab.focus({ preventScroll: true }); }); };
+    if (fond.scrollTop > 40 && !calme) { fond.scrollTo({ top: 0, behavior: 'smooth' }); let n = 0; (function att() { if (fond.scrollTop < 4 || ++n > 60) part(); else requestAnimationFrame(att); })(); } else part();
+  }
+  remplit();
+  lab.addEventListener('click', () => ouvre()); $('.rev').addEventListener('click', revient);
+  addEventListener('popstate', e => { if (e.state && e.state.c) ouvre(false); else ferme(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && etat) revient(); });
+  let larg = innerWidth, sm = petit();
+  addEventListener('resize', () => {
+    if (sm !== petit()) { sm = petit(); remplit(); if (etat) vues(); } else if (innerWidth !== larg && !commande) redecoupe();
+    larg = innerWidth; L = 0; cours++; H.classList.remove('bouge'); dessine(etat ? pose() : plein());
+    if (lots.bis) loge(lots.bis, $('#bis .v').clientWidth, $('#bis .v').clientHeight, petit() ? 1280 : 390);
+  });
+
+  /* l'encoche se découpe à l'arrivée, une fois le site affiché */
+  dessine({ ...plein(), lw: 0, lh: 0 }); lab.style.opacity = 0; lab.style.transform = 'translateY(100%)';
+  const doc = ecrit(f);
+  const montre = () => { if (att.classList.contains('fin')) return; att.classList.add('fin'); setTimeout(() => { if (etat) return; lab.style.transition = 'opacity .5s .35s,transform .8s cubic-bezier(.22,1,.36,1) .25s'; lab.style.opacity = lab.style.transform = ''; vers(plein, 700, () => lab.style.transition = ''); if (commande && qs.some(q => q.startsWith('etat=') || q.startsWith('paye='))) ouvre(); }, calme ? 0 : 900); };
+  f.addEventListener('load', montre); setTimeout(montre, 2500);
+
+  /* un lien du site qui mène ailleurs s'ouvre hors du cadre */
+  doc.addEventListener('click', e => { const l = e.target.closest && e.target.closest('a[href]'); if (!l) return; const h = l.getAttribute('href'); if (/^(tel|mailto|sms):/i.test(h)) l.target = '_top'; else if (/^https?:/i.test(h)) { l.target = '_blank'; l.rel = 'noopener'; } }, true);
+  /* dès qu'on parcourt le site, l'encoche se fait plus petite */
+  f.contentWindow.addEventListener('scroll', () => { const c = f.contentWindow.scrollY > 80; if (etat || c === lab.classList.contains('court')) return; lab.classList.toggle('court', c); vers(plein, 380, null, true); }, { passive: true });
+
+  /* retour de Stripe : la commande est confirmée par la base */
+  const s = /[?&]paye=(cs_[A-Za-z0-9_]+)/.exec(location.search);
+  if (s && !commande) { let n = 0; (async function voir() { try { const r = await (await fetch(B + '/functions/v1/mise-en-ligne?session=' + s[1])).json(); if (r.statut === 'paye') { commande = true; history.replaceState(null, '', location.pathname + '?' + id); const o = etat; remplit(); if (o) { fond.scrollTop = 0; vues(); } else setTimeout(() => ouvre(), 1500); return; } } catch (e) { } if (++n < 6) setTimeout(voir, 2500); })(); }
 })();
 </script>
 </body>
