@@ -35,6 +35,23 @@ if n_.startswith('tir_'):
     w,h=24,24*1734/1322
     f=lambda u,v:.05+.55*(abs(u-.5)*2)**3.2*(.35+.65*v)+.35*max(0,(u+(1-v)-1.45))**1.5
     feuille('t',w,h,f,[mat('f',f't/{n_}.png',ro=.42,coat=.55,cro=.22,grain=.05),pap],.045)
+if n_ in('avant','arriere'):   # carte de visite : une fenêtre de 36 x 54 mm la traverse
+    w,h=5.4,8.5;ep=.12;from shapely.geometry import box;X=lambda g:g.buffer(-.21).buffer(.42).buffer(-.21)
+    fen=X(box(.32,.32,5.08,8.18).difference(box(-1,-1,3.5,2.42)).difference(box(3.78,6.52,9,9)));sg=1 if n_=='avant' else -1;fen=[((x-2.7)*sg,y-4.25) for x,y in list(fen.exterior.coords)[:-1]]
+    def rr(cx,cy,a,b,r,k=14):
+        P=[]
+        for x,y,q in((cx+a/2-r,cy+b/2-r,0),(cx-a/2+r,cy+b/2-r,90),(cx-a/2+r,cy-b/2+r,180),(cx+a/2-r,cy-b/2+r,270)):
+            for i in range(k+1): t=math.radians(q+90*i/k);P.append((x+r*math.cos(t),y+r*math.sin(t)))
+        return P
+    cu=bpy.data.curves.new('c','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';cu.extrude=ep/2;cu.bevel_depth=.006;cu.bevel_resolution=2;cu.offset=-.006
+    for P in(rr(0,0,w,h,.38,24),fen):
+        sp=cu.splines.new('POLY');sp.points.add(len(P)-1);sp.use_cyclic_u=True
+        for q,(x,y) in zip(sp.points,P): q.co=(x,y,0,1)
+    o=bpy.data.objects.new('c',cu);sc.collection.objects.link(o);o.location=(0,0,ep/2+.02)
+    m=mat('f',col=lin('#E9E0D0'),ro=.66,grain=.5,ech=5.);t=m.node_tree;b=t.nodes['Principled BSDF'];c=t.nodes.new('ShaderNodeTexCoord');mp=t.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/w,1/h,1);mp.inputs['Location'].default_value=(.5,.5,0);i=t.nodes.new('ShaderNodeTexImage');i.image=im(f't/{n_}.png');i.interpolation='Cubic';i.extension='EXTEND'
+    g=t.nodes.new('ShaderNodeNewGeometry');z=t.nodes.new('ShaderNodeSeparateXYZ');k=t.nodes.new('ShaderNodeMath');k.operation='GREATER_THAN';k.inputs[1].default_value=.8;x=t.nodes.new('ShaderNodeMix');x.data_type='RGBA';x.inputs[6].default_value=(*lin('#E9E0D0'),1)
+    for a_,b_ in((c.outputs['Object'],mp.inputs[0]),(mp.outputs[0],i.inputs[0]),(g.outputs['True Normal'],z.inputs[0]),(z.outputs[2],k.inputs[0]),(k.outputs[0],x.inputs[0]),(i.outputs[0],x.inputs[7]),(x.outputs[2],b.inputs['Base Color'])): t.links.new(a_,b_)
+    cu.materials.append(m)
 if n_ in('carte','dos'):
     w,h=5.4,8.5;feuille('c',w,h,lambda u,v:.06+.05*(abs(u-.5)*2)**2.5,[mat('f',f't/{n_}.png',ro=.62,grain=.55,ech=5.),mat('n',col=lin('#A08BE6'),ro=.7,grain=0)],.07,r=.24)
 if n_=='devis':
@@ -64,7 +81,7 @@ k=M/30
 aire((-60*k,55*k,62*k),(38*k,38*k),21000*k*k*float(os.environ.get('LUM',1)),(1,.965,.92));aire((70*k,-30*k,80*k),(70*k,70*k),2600*k*k,(.93,.95,1))
 wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[0].default_value=(1,.98,.95,1);wd.node_tree.nodes['Background'].inputs[1].default_value=.42
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;d=200*k;el=math.radians(84);co.location=(0,-d*math.cos(el),d*math.sin(el));co.rotation_euler=(-V(co.location)).to_track_quat('-Z','Y').to_euler()
-W_,H_=w*1.09,h*1.075;cam.sensor_width=36;cam.sensor_fit='HORIZONTAL';cam.lens=36*d/W_;L={'brochure':1300,'devis':1200,'dos':700}.get(n_,1300)
+W_,H_=w*1.09,h*1.075;cam.sensor_width=36;cam.sensor_fit='HORIZONTAL';cam.lens=36*d/W_;L={'brochure':1300,'devis':1200,'dos':700,'avant':760,'arriere':760}.get(n_,1300)
 sc.render.engine='CYCLES';cy=sc.cycles;cy.device='CPU';cy.samples=SPP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.use_adaptive_sampling=True;cy.adaptive_threshold=.02;cy.max_bounces=5
 sc.render.film_transparent=True;sc.render.resolution_x=L//Q;sc.render.resolution_y=round(L*H_/W_)//Q;sc.view_settings.view_transform='Raw';sc.render.image_settings.file_format='OPEN_EXR';sc.render.image_settings.color_depth='32';sc.render.image_settings.color_mode='RGBA';sc.render.filepath=os.path.abspath(OUT+'.exr');bpy.ops.render.render(write_still=True)
 r=bpy.data.images.load(sc.render.filepath);a=np.empty(r.size[0]*r.size[1]*4,np.float32);r.pixels.foreach_get(a);np.save(OUT+'.npy',a.reshape(r.size[1],r.size[0],4)[::-1].astype(np.float16))
