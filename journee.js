@@ -1,20 +1,29 @@
 (() => {
   const s = document.querySelector('#jour'); if (!s) return;
-  const L = [...document.querySelectorAll('#pile li')], r = document.querySelector('#heure'), m = document.querySelector('#moment'), a = document.querySelector('#aide'), NUIT = 6, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let n = 0, main = false, h = [];
-  const va = k => {
-    n = Math.max(0, Math.min(L.length - 1, k)); L.forEach((li, i) => { li.classList.toggle('off', i > n); li.classList.toggle('vue', i === n); li.setAttribute('aria-hidden', i !== n); });
-    s.classList.toggle('nuit', n >= NUIT); document.querySelector('.top#hd').classList.toggle('clair', n < NUIT); s.style.setProperty('--k', n / (L.length - 1));
-    const t = L[n].querySelector('.fe-l').dataset.m; m.textContent = t; r.value = n; r.setAttribute('aria-valuetext', t);
+  const P = [...s.querySelectorAll('#photos li')], B = [...s.querySelectorAll('#moments button')], mom = s.querySelector('#mom'), lieu = s.querySelector('#lieu'), bt = s.querySelector('#pause'), ph = s.querySelector('#photos'), hd = document.querySelector('#hd');
+  const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, NUIT = 5, PAS = 2800;
+  let n = 0, t = 0, joue = !calme, vu = true, a1 = null;
+  const va = (k, vite) => {
+    k = (k + P.length) % P.length; if (k === n) return; const d = k > n ? 1 : -1, av = P[n], on = P[k];
+    if (a1) a1.finish(); P.forEach(x => x.classList.remove('on', 'av')); av.classList.add('av'); on.classList.add('on');
+    if (!calme) { const o = { duration: vite ? 300 : 800, easing: 'cubic-bezier(.7,0,.2,1)' };
+      a1 = on.animate([{ clipPath: d > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], o);
+      on.firstElementChild.animate([{ transform: `translateX(${d * 14}%) scale(1.04)` }, { transform: 'none' }], o); av.firstElementChild.animate([{ transform: 'none' }, { transform: `translateX(${-d * 9}%)` }], o); }
+    n = k; B.forEach((b, i) => { b.toggleAttribute('aria-current', i === n); if (i === n) b.setAttribute('aria-current', 'true'); b.classList.toggle('fait', i < n); });
+    mom.textContent = B[n].textContent; lieu.textContent = on.dataset.f; const nu = n >= NUIT; s.classList.toggle('nuit', nu); if (hd) hd.classList.toggle('clair', !nu);
   };
-  const prend = () => { if (main) return; main = true; h.forEach(clearTimeout); a.style.opacity = 0; };
-  r.addEventListener('input', () => { prend(); va(+r.value); });
-  /* on peut aussi balayer ou toucher la pile */
-  const p = document.querySelector('#pile'); let x = null, y = 0;
-  p.addEventListener('pointerdown', e => { x = e.clientX; y = e.clientY; });
-  p.addEventListener('pointerup', e => { if (x === null) return; const d = e.clientX - x; if (Math.abs(e.clientY - y) < 40) { prend(); va(n + (d > 30 ? -1 : 1)); } x = null; });
-  p.style.touchAction = 'pan-y'; p.addEventListener('dragstart', e => e.preventDefault());
-  va(0);
-  /* les trois premiers tirages se posent seuls, pour montrer le geste */
-  if (!calme) h = [1, 2].map(k => setTimeout(() => { if (!main) va(k); }, 1100 + k * 1300));
+  const tour = () => { clearTimeout(t); if (joue && vu) t = setTimeout(() => { va(n + 1); tour(); }, PAS); };
+  const etat = v => { joue = v; s.classList.toggle('fixe', !v); bt.setAttribute('aria-label', v ? 'Mettre en pause' : 'Faire défiler la journée'); tour(); };
+  bt.addEventListener('click', () => etat(!joue));
+  B.forEach((b, i) => { b.addEventListener('click', () => { etat(false); va(i); }); });
+  /* le doigt ou la souris traverse la photo : la journée passe avec lui */
+  let x0 = null, n0 = 0;
+  ph.addEventListener('pointerdown', e => { x0 = e.clientX; n0 = n; });
+  ph.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') { const r = ph.getBoundingClientRect(), k = Math.min(P.length - 1, Math.floor((e.clientX - r.left) / r.width * P.length)); if (k !== n) { if (joue) etat(false); va(k, true); } return; }
+    if (x0 === null) return; const d = x0 - e.clientX, k = Math.max(0, Math.min(P.length - 1, n0 + Math.round(d / (ph.clientWidth / 5)))); if (k !== n) { if (joue) etat(false); va(k, true); }
+  });
+  ['pointerup', 'pointercancel'].forEach(v => ph.addEventListener(v, () => { x0 = null; }));
+  new IntersectionObserver(e => { vu = e[0].isIntersecting; tour(); }, { threshold: .3 }).observe(s);
+  etat(joue);
 })();
