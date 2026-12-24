@@ -355,8 +355,8 @@ iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#
   const fige = '*{scroll-behavior:auto!important}html{overflow:hidden}';
   function vues() {
     const b = $('#bis .v');
-    if (!lots.bis) { const x = document.createElement('iframe'); x.tabIndex = -1; x.title = ''; b.append(x); lots.bis = x; loge(x, b.clientWidth, b.clientHeight, petit() ? 1280 : 390); ecrit(x, fige); setTimeout(() => $('#bis').classList.add('la'), 350); }
-    if (!commande && !lots.parts) setTimeout(() => { if (lots.parts || commande) return; const x = document.createElement('iframe'); x.tabIndex = -1; x.title = ''; $('#pc .t').append(x); lots.parts = x; loge(x, $('#pc').clientWidth - 20, $('#pc').clientHeight - 20, 390); ecrit(x, fige); }, 700);
+    if (!lots.bis) { const x = document.createElement('iframe'); x.tabIndex = -1; x.title = ''; x.setAttribute('inert', ''); b.append(x); lots.bis = x; loge(x, b.clientWidth, b.clientHeight, petit() ? 1280 : 390); ecrit(x, fige); setTimeout(() => $('#bis').classList.add('la'), 350); }
+    if (!commande && !lots.parts) setTimeout(() => { if (lots.parts || commande) return; const x = document.createElement('iframe'); x.tabIndex = -1; x.title = ''; x.setAttribute('inert', ''); $('#pc .t').append(x); lots.parts = x; loge(x, $('#pc').clientWidth - 20, $('#pc').clientHeight - 20, 390); ecrit(x, fige); }, 700);
   }
 
   /* reculer vers la table, revenir au site */
