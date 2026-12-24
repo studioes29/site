@@ -259,7 +259,7 @@ FICHES = {
  'flouz': {
     'titre': 'flouz., application de budget personnel · Studio ES',
     'desc': 'flouz., application de budget personnel pensée pour le téléphone : nom, logotype, écrans et développement. Un projet Studio ES, basé en Bretagne.',
-    'og': 'Une application de budget pour le téléphone : les dépenses du mois, le budget calculé à partir de l’épargne, les objectifs et la semaine.',
+    'og': 'Une application de budget pour le téléphone : les dépenses du mois, le budget calculé à partir de l’épargne, une saisie en trois gestes.',
     'mots': 'application mobile, budget personnel, design d’interface, logotype, développement, Bretagne',
     'rub': 'outils', 'nom': 'flouz.', 'se': 'Un budget dans la main', 'cat': 'Budget personnel', 'quoi': 'Application mobile',
     'couv': 'Un téléphone posé sur un disque jaune, dans une pièce violette : le budget du mois de mai, dépensé et restant',
@@ -272,8 +272,6 @@ FICHES = {
             [('large bord', 'titre.webp', 'Le nom', 'Le mot flouz en blanc sur fond violet, suivi d’un point carré jaune'), ('bord', 'couleurs.svg', 'Quatre couleurs', 'Bleu nuit, violet, jaune et vert'), ('bord', 'icone.webp', 'L’icône', 'L’icône de l’application : le logotype sur un carré bleu nuit aux coins arrondis'), ('bord', 'pictos.webp', 'Les catégories', 'Six pictogrammes ronds : logement, quotidien, sorties, transport, abonnements, santé'), ('bord', 'jauges.webp', 'Les jauges', 'Trois jauges : logement à 91 %, transport à 73 %, quotidien à 20 %')]),
         ('film', 'Le budget', 'à l’endroit et à l’envers', 'On fixe un montant par catégorie, ou on part de ce qu’on veut épargner. Dans ce cas, l’application calcule ce qu’il reste et propose une répartition.',
             [('budget', 'Le budget du mois, puis le budget inversé : le revenu et l’épargne se saisissent, le reste à allouer se recalcule')]),
-        ('comparer', 'Les objectifs', 'et la semaine', 'Chaque objectif indique la somme à mettre de côté tous les mois. Le résumé de la semaine montre le jour qui a pesé.',
-            [('tel-objectifs', 'Les objectifs', 'Les objectifs d’épargne : 4 370 € mis de côté, et les vacances d’été à 38 %'), ('tel-semaine', 'La semaine', 'Le résumé de la semaine : 329 € dépensés, un graphique par jour')]),
         ('film', 'Une dépense', 'trois gestes suffisent', 'Le montant, la catégorie, et la dépense rejoint la liste du jour.',
             [('saisie', 'Une dépense de 12,50 € saisie au clavier, rangée dans les sorties, puis ajoutée en tête de liste')]),
     ],
