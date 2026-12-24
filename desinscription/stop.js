@@ -7,7 +7,7 @@
   var secours = 'répondez simplement « stop » au message reçu, ou écrivez à contact@studioes.fr.';
   function titre(t, suite) { var em = document.createElement('em'); em.textContent = suite; $('titre').className = ''; $('titre').textContent = t; $('titre').appendChild(em); }
   function dire(x) { $('texte').textContent = x; $('texte').hidden = !x; }
-  function invalide() { ok.hidden = $('infos').hidden = true; titre('Oups', 'ce lien n’est plus valable'); dire('Pour ne plus recevoir de message, ' + secours); }
+  function invalide() { ok.hidden = $('infos').hidden = true; titre('Lien incomplet', 'ou modifié en route'); dire('Pour ne plus recevoir de message, ' + secours); }
 
   if (!e || e.indexOf('@') < 0 || !s || q.get('invalide')) return invalide();
   $('adr').textContent = e;
@@ -19,7 +19,7 @@
       .then(function (r) { return r.json().then(function (j) { return r.ok && j && j.ok === true; }); })
       .then(function (bien) {
         if (!bien) return invalide();
-        ok.hidden = true; titre('C’est noté', 'plus de message de notre part'); document.body.classList.add('ok');
+        ok.hidden = true; titre('Désinscription', 'enregistrée'); document.body.classList.add('ok');
       })
       .catch(function () { ok.disabled = false; mot.textContent = 'Réessayer'; dire('La confirmation n’a pas abouti. Réessayez dans un instant, ou ' + secours); });
   });

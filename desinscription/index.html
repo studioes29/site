@@ -18,13 +18,12 @@
 html{background:#000}
 body{background:#000;color:#f7f4ec;font:400 17px/1.5 "Inter Tight","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;padding:8px;display:flex;flex-direction:column;gap:8px}
 .n,.p{border-radius:28px;padding:26px clamp(22px,5vw,64px)}
-.n{background:#141414 url(/accueil/t_sombre.webp) 0 0/1024px;background-blend-mode:screen;flex:1 0 auto;min-height:40vh;display:flex;flex-direction:column;justify-content:space-between;gap:56px}
+.n{background:#141414 url(/accueil/t_sombre.webp) 0 0/1024px;background-blend-mode:screen;flex:1 0 auto;min-height:34vh;display:flex;flex-direction:column;justify-content:space-between;gap:56px}
 .p{background:#f1ebdf url(/accueil/t_doux.webp) 0 0/1024px;background-blend-mode:multiply;color:#141414;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}
 .lg{display:block;width:23px;color:#f7f4ec}
 .lg svg{display:block;width:100%}
-h1{font:800 clamp(50px,16vw,150px)/.9 "Bricolage Grotesque","Arial Black",sans-serif;letter-spacing:-.055em}
-h1.gr{font-size:clamp(88px,29vw,230px);line-height:.84}h1.gr em{margin-top:.5em}
-h1 em{display:block;font:italic 300 clamp(25px,6.6vw,52px)/1.15 Urbanist,"Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:.3em}
+h1{font:800 clamp(38px,10vw,84px)/1 "Bricolage Grotesque","Arial Black",sans-serif;letter-spacing:-.045em}
+h1 em{display:block;font:italic 300 clamp(23px,5.8vw,44px)/1.15 Urbanist,"Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:.12em}
 .g{display:grid;gap:30px;max-width:1180px}
 dl{border-top:1px solid rgba(20,20,20,.16)}
 dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid rgba(20,20,20,.16)}
@@ -37,8 +36,6 @@ button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offs
 .pied{font-size:15px;color:rgba(20,20,20,.72)}
 a{color:inherit;text-underline-offset:3px}
 [hidden]{display:none!important}
-/* c'est fait : la feuille du haut passe à la lavande du studio */
-.ok .n{background:#c4b1ff url(/accueil/t_doux.webp) 0 0/1024px;background-blend-mode:multiply;color:#141414}.ok .lg{color:#141414}
 @media(min-width:860px){.g{grid-template-columns:1.25fr 1fr;align-items:end;column-gap:64px}.g .pied,.g .er{grid-column:1/-1}.n{padding-top:34px;padding-bottom:40px}}
 @media(prefers-reduced-motion:no-preference){.ok h1{animation:m .7s cubic-bezier(.2,.8,.2,1)}@keyframes m{from{transform:translateY(26px);opacity:0}}}
 </style>
@@ -46,7 +43,7 @@ a{color:inherit;text-underline-offset:3px}
 <body>
 <header class="n">
 <a class="lg" href="/" aria-label="Studio ES, accueil"><svg viewBox="101 57 98 186" aria-hidden="true"><path fill="currentColor" d="M103.01,59.34h93.97s0,181.31,0,181.31h-93.97V59.34ZM195.66,60.67h-91.32v178.6s.17.18.18.18h91.14V60.67Z"/><polygon fill="currentColor" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg></a>
-<h1 id="titre" class="gr" aria-live="polite">Stop<em>plus aucun message</em></h1>
+<h1 id="titre"  aria-live="polite">Se désinscrire<em>de nos messages</em></h1>
 </header>
 <main class="p"><div class="g">
 <dl id="infos" hidden><div><dt>Adresse</dt><dd id="adr"></dd></div><div><dt>Concerne</dt><dd>Les messages de Studio&nbsp;ES et de&nbsp;Fill</dd></div><div><dt>Commandes</dt><dd>Les mails d’une commande en cours continuent</dd></div></dl>
@@ -55,6 +52,6 @@ a{color:inherit;text-underline-offset:3px}
 <p class="pied">Une question ? <a href="mailto:contact@studioes.fr">contact@studioes.fr</a></p>
 <noscript><p class="er">Pour ne plus recevoir de message, répondez simplement « stop » au message reçu.</p></noscript>
 </div></main>
-<script src="/desinscription/stop.js?v=3"></script>
+<script src="/desinscription/stop.js?v=4"></script>
 </body>
 </html>
