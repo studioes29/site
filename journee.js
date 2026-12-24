@@ -17,7 +17,4 @@
   va(0);
   /* les trois premiers tirages se posent seuls, pour montrer le geste */
   if (!calme) h = [1, 2].map(k => setTimeout(() => { if (!main) va(k); }, 1100 + k * 1300));
-  const v = document.querySelector('#livraison');
-  v.querySelectorAll('.fe-s button').forEach(b => b.addEventListener('click', () => { v.dataset.v = b.dataset.v; v.querySelectorAll('.fe-s button').forEach(c => c.setAttribute('aria-pressed', c === b)); v.querySelectorAll('[data-p]').forEach(c => { c.hidden = c.dataset.p !== b.dataset.v; }); }));
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { v.classList.add('vu'); o.disconnect(); } }, { threshold: .1 }).observe(v.querySelector('.fe-pl'));
 })();
