@@ -9,32 +9,52 @@
 <title>Ne plus recevoir de message · Studio ES</title>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
 <style>
 @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(/f/br.woff2) format("woff2")}
 @font-face{font-family:"Inter Tight";font-weight:100 900;font-display:swap;src:url(/f/it.woff2) format("woff2")}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{background:#f0eee9;color:#141414;font:400 17px/1.5 "Inter Tight","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:24px 16px}
-main{width:100%;max-width:460px;background:#fff;border-radius:26px;padding:34px 30px 30px;box-shadow:0 18px 40px -28px rgba(20,20,20,.28)}
-h1{margin:0 0 12px;font:800 30px/1.02 "Bricolage Grotesque","Arial Black",sans-serif;letter-spacing:-.04em;text-wrap:balance}
-p{margin:0;color:rgba(20,20,20,.72);text-wrap:pretty}
-p b{color:#141414;font-weight:620;overflow-wrap:anywhere}
-button{margin:24px 0 0;border:0;border-radius:999px;background:#141414;color:#f0eee9;font:620 16px/1 "Inter Tight","Helvetica Neue",Arial,sans-serif;min-height:50px;padding:0 26px;cursor:pointer}
-button[disabled]{opacity:.45;cursor:default}
-button:focus-visible,a:focus-visible{outline:2px solid #141414;outline-offset:3px}
-.pied{margin:26px 0 0;font-size:14px;color:rgba(20,20,20,.6)}
-a{color:inherit}
-[hidden]{display:none}
+@font-face{font-family:Urbanist;font-style:italic;font-weight:100 900;font-display:swap;src:url(/f/ur-i.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html{background:#000}
+body{background:#000;color:#f7f4ec;font:400 17px/1.5 "Inter Tight","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;padding:8px;display:flex;flex-direction:column;gap:8px}
+.n,.p{border-radius:28px;padding:26px clamp(22px,5vw,64px)}
+.n{background:#141414 url(/accueil/t_sombre.webp) 0 0/1024px;background-blend-mode:screen;flex:1 0 auto;min-height:40vh;display:flex;flex-direction:column;justify-content:space-between;gap:56px}
+.p{background:#f1ebdf url(/accueil/t_doux.webp) 0 0/1024px;background-blend-mode:multiply;color:#141414;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}
+.lg{display:block;width:23px;color:#f7f4ec}
+.lg svg{display:block;width:100%}
+h1{font:800 clamp(50px,16vw,150px)/.9 "Bricolage Grotesque","Arial Black",sans-serif;letter-spacing:-.055em}
+h1.gr{font-size:clamp(88px,29vw,230px);line-height:.84}h1.gr em{margin-top:.5em}
+h1 em{display:block;font:italic 300 clamp(25px,6.6vw,52px)/1.15 Urbanist,"Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:.3em}
+.g{display:grid;gap:30px;max-width:1180px}
+dl{border-top:1px solid rgba(20,20,20,.16)}
+dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid rgba(20,20,20,.16)}
+dt{font-weight:650}dd{overflow-wrap:anywhere;text-wrap:pretty}
+.er{text-wrap:pretty;max-width:34em}
+button{font:700 18px/1 "Bricolage Grotesque","Arial Black",sans-serif;letter-spacing:-.02em;width:100%;min-height:60px;border:0;border-radius:18px;background:#141414 url(/accueil/t_sombre.webp) 0 0/1024px;background-blend-mode:screen;color:#f7f4ec;padding:0 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+button svg{width:20px}
+button[disabled]{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pied{font-size:15px;color:rgba(20,20,20,.72)}
+a{color:inherit;text-underline-offset:3px}
+[hidden]{display:none!important}
+/* c'est fait : la feuille du haut passe à la lavande du studio */
+.ok .n{background:#c4b1ff url(/accueil/t_doux.webp) 0 0/1024px;background-blend-mode:multiply;color:#141414}.ok .lg{color:#141414}
+@media(min-width:860px){.g{grid-template-columns:1.25fr 1fr;align-items:end;column-gap:64px}.g .pied,.g .er{grid-column:1/-1}.n{padding-top:34px;padding-bottom:40px}}
+@media(prefers-reduced-motion:no-preference){.ok h1{animation:m .7s cubic-bezier(.2,.8,.2,1)}@keyframes m{from{transform:translateY(26px);opacity:0}}}
 </style>
 </head>
 <body>
-<main>
-<h1 id="titre">Ne plus recevoir de message</h1>
-<p id="texte">Un instant.</p>
-<button id="ok" type="button" hidden>Confirmer</button>
-<p class="pied">Studio ES et Fill · <a href="mailto:contact@studioes.fr">contact@studioes.fr</a></p>
-<noscript><p class="pied">Pour ne plus recevoir de message, répondez simplement « stop » au message reçu.</p></noscript>
-</main>
-<script src="/desinscription/stop.js"></script>
+<header class="n">
+<a class="lg" href="/" aria-label="Studio ES, accueil"><svg viewBox="101 57 98 186" aria-hidden="true"><path fill="currentColor" d="M103.01,59.34h93.97s0,181.31,0,181.31h-93.97V59.34ZM195.66,60.67h-91.32v178.6s.17.18.18.18h91.14V60.67Z"/><polygon fill="currentColor" points="179.42 76.92 179.42 158.43 136.95 158.43 136.95 174.56 179.42 174.56 179.42 223.32 120.58 223.32 120.58 207.07 163.05 207.07 163.05 190.93 120.58 190.93 120.58 142.05 163.05 142.05 163.05 125.92 120.7 125.92 120.58 109.55 163.05 109.55 163.05 93.3 120.58 93.3 120.58 76.92 179.42 76.92"/></svg></a>
+<h1 id="titre" class="gr" aria-live="polite">Stop<em>plus aucun message</em></h1>
+</header>
+<main class="p"><div class="g">
+<dl id="infos" hidden><div><dt>Adresse</dt><dd id="adr"></dd></div><div><dt>Concerne</dt><dd>Les messages de Studio&nbsp;ES et de&nbsp;Fill</dd></div><div><dt>Commandes</dt><dd>Les mails d’une commande en cours continuent</dd></div></dl>
+<p class="er" id="texte" hidden></p>
+<button id="ok" type="button" hidden><span>Confirmer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+<p class="pied">Une question ? <a href="mailto:contact@studioes.fr">contact@studioes.fr</a></p>
+<noscript><p class="er">Pour ne plus recevoir de message, répondez simplement « stop » au message reçu.</p></noscript>
+</div></main>
+<script src="/desinscription/stop.js?v=3"></script>
 </body>
 </html>
