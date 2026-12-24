@@ -1,42 +1,45 @@
-"""Une page du site, seule, dans un dossier qui s'ouvre partout : pour montrer un essai sans le publier.
-python3 _src/outils/essai.py /projets/mjc-la-marelle/ /chemin/dossier   (site servi sur le port 8772)
-Le script parcourt la page (ordinateur, téléphone, menu ouvert), note chaque fichier demandé, le copie et rend les adresses relatives ;
-les liens vers les autres pages mènent au site en ligne."""
-import sys, os, re, shutil, asyncio
-from playwright.async_api import async_playwright
-R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); URL, OUT = sys.argv[1], sys.argv[2]; B = 'http://localhost:8772'
-vus = set()
-async def main():
-    async with async_playwright() as pw:
-        b = await pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        for W, H, m in ((1920, 1080, 0), (1440, 900, 0), (1000, 1000, 0), (390, 844, 1)):
-            c = await b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=2 if m else 1, is_mobile=bool(m), has_touch=bool(m)); p = await c.new_page()
-            p.on('request', lambda r: vus.add(r.url[len(B):].split('?')[0]) if r.url.startswith(B) else None)
-            await p.goto(B + URL, wait_until='load'); h = await p.evaluate('document.documentElement.scrollHeight')
-            for y in range(0, h, 500): await p.evaluate('y=>window.scrollTo({top:y,behavior:"instant"})', y); await p.wait_for_timeout(150)
-            await p.evaluate('window.scrollTo(0,0)'); await p.wait_for_timeout(400)
-            try: await p.click('#burger, .burger, [aria-label*="enu"]', timeout=2500); await p.wait_for_timeout(1500)
-            except Exception as e: print('menu', W, str(e)[:80])
-            await c.close()
-asyncio.run(main())
-page = URL.lstrip('/') + 'index.html'; h = open(os.path.join(R, page), encoding='utf8').read()
-for m in re.findall(r'(?:src|srcset|poster)="([^"]+)"', h):
-    for x in m.split(','):
-        x = x.strip().split(' ')[0]
-        if x.startswith('/'): vus.add(x.split('?')[0])
-def rel(s, css=''):
-    s = re.sub(r'url\((["\']?)/(?!/)', lambda m: 'url(%s%s' % (m.group(1), css), s); return s
-DOS = 'accueil|projets|p|f|h|metiers|m|og'
-h = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>|<meta name="referrer"[^>]*>|<link rel="(?:manifest|icon|apple-touch-icon|canonical)"[^>]*>|<script type="application/ld\+json".*?</script>', '', h, flags=re.S)
-h = re.sub(r'(<a\b[^>]*\shref=")/(?!/)', r'\1https://studioes.fr/', h); h = re.sub(r'((?:src|href|poster|srcset)=")/(?!/)', r'\1', h); h = re.sub(r'(,\s*)/(?=[a-z0-9])', r'\1', h); h = rel(h)
-h = h.replace('<title>', '<meta name="claude:search" content="Essai d’une page projet du site studioes.fr : une brochure de saison culturelle présentée par une scène d’ouverture, un avant et après, la couverture, l’identité graphique, un film où les pages se tournent et une planche des livrables. Grandes feuilles claires et noires.">\n<title>', 1)
-shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT); open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(h); n = t = 0
-for x in sorted(vus):
-    f = os.path.join(R, x.lstrip('/'))
-    if x.endswith('/') or not os.path.isfile(f) or x == '/' + page: continue
-    d = os.path.join(OUT, x.lstrip('/')); os.makedirs(os.path.dirname(d), exist_ok=True)
-    if f.endswith('.css'): s = open(f, encoding='utf8').read(); open(d, 'w', encoding='utf8').write(rel(s))
-    elif f.endswith('.js'): s = open(f, encoding='utf8').read(); open(d, 'w', encoding='utf8').write(re.sub(r'''(["'`(])/(?=(?:%s)/)''' % DOS, r'\1', s))
-    else: shutil.copy(f, d)
-    n += 1; t += os.path.getsize(d)
-print(n + 1, 'fichiers', t // 1024, 'Ko')
+"""Pages préparées après une livraison notée dans Hors-champ : en essai (non référencées, sans lien) puis publiées après validation.
+Le registre est _src/essais.json ; build.py construit ces pages en noindex et ne les cite nulle part.
+  python3 _src/outils/essai.py photos <dossier de photos> <id> "<Nom>" <scene|public> "<Festival 2027>"   prépare une galerie /<id>/
+  python3 _src/outils/essai.py projet <slug>       met en essai une fiche déjà écrite (fiches.py, projets.py, etudes.py)
+  python3 _src/outils/essai.py publier <id|slug> [...]    page référencée, carte dans les rangées du site
+  python3 _src/outils/essai.py retirer <id|slug> [...]    sort du registre des essais et liste ce qui reste à effacer
+Relancer ensuite la construction (voir _src/FICHE-AUTO.md)."""
+import json, os, re, sys, glob, io
+from PIL import Image, ImageOps, ImageCms
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); F = os.path.join(R, '_src/essais.json')
+E = json.load(open(F, encoding='utf8')); quoi, args = sys.argv[1], sys.argv[2:]
+def ecrit(): open(F, 'w', encoding='utf8').write(json.dumps(E, ensure_ascii=False, indent=1) + '\n')
+def reps():
+    s = open(os.path.join(R, 'reps.js'), encoding='utf8').read(); i, j = s.index('['), s.index('];'); k = s.index('{', s.index('window.RAT=')); m = s.index('};', k)
+    return json.loads(s[i:j + 1]), json.loads(s[k:m + 1])
+if quoi == 'photos':
+    d, i, t, k, fest = args; assert re.fullmatch(r'[a-z0-9-]+', i) and k in ('scene', 'public')
+    assert not os.path.exists(os.path.join(R, i)) or any(x['id'] == i for x in E['reportages']), 'la page /%s/ existe déjà : ajouter l\'année à l\'identifiant' % i
+    L = sorted(x for x in glob.glob(os.path.join(d, '*')) if x.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))); assert L, 'aucune photo'; ph = []
+    for n, f in enumerate(L, 1):
+        im = Image.open(f); p = im.info.get('icc_profile'); im = ImageOps.exif_transpose(im).convert('RGB')
+        if p: im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(p)), ImageCms.createProfile('sRGB'))
+        nom = '%s-%d' % (i, n); g = im.copy(); g.thumbnail((1600, 1100), Image.LANCZOS); g.save(os.path.join(R, 'p', nom + '.jpg'), quality=86, optimize=True, progressive=True)
+        im.resize((640, round(640 * im.height / im.width)), Image.LANCZOS).save(os.path.join(R, 'p/t', nom + '.webp'), quality=82, method=6); ph.append(nom)
+    E['reportages'] = [x for x in E['reportages'] if x['id'] != i] + [{'id': i, 't': t.replace("'", '’'), 'k': k, 'fest': fest.replace("'", '’'), 'ph': ph}]; ecrit(); print('en essai : /%s/, %d photos' % (i, len(ph)))
+elif quoi == 'projet':
+    for s in args:
+        assert os.path.exists(os.path.join(R, 'projets', s, 'img', 'carte.webp')), 'aperçu projets/%s/img/carte.webp manquant' % s
+        if s not in E['projets']: E['projets'].append(s)
+    ecrit(); print('en essai :', ', '.join(args))
+elif quoi in ('publier', 'retirer'):
+    N = [x for x in E['reportages'] if x['id'] in args]; absents = set(args) - {x['id'] for x in N} - set(E['projets']); assert not absents, 'pas en essai : %s' % absents
+    if N and quoi == 'publier':
+        L, RAT = reps(); L = N + [x for x in L if x['id'] not in args]
+        for x in N:
+            for p in x['ph']: w, h = Image.open(os.path.join(R, 'p', p + '.jpg')).size; RAT[p] = round(w / h, 3)
+        c = dict(ensure_ascii=False, separators=(',', ':'))
+        open(os.path.join(R, 'reps.js'), 'w', encoding='utf8').write('window.REPS=' + json.dumps(L, **c) + ';\n\nwindow.RAT=' + json.dumps(RAT, **c) + ';\n')
+        t = os.path.join(R, '_src/tpl.html'); s = open(t, encoding='utf8').read(); v = int(re.search(r'reps\.js\?v=(\d+)', s).group(1)); nv = 'reps.js?v=%d' % (v + 1)
+        for f in [t] + glob.glob(os.path.join(R, '**/index.html'), recursive=True):
+            s = open(f, encoding='utf8').read(); z = re.sub(r'reps\.js\?v=\d+', nv, s)
+            if z != s: open(f, 'w', encoding='utf8').write(z)
+    E['reportages'] = [x for x in E['reportages'] if x['id'] not in args]; E['projets'] = [s for s in E['projets'] if s not in args]; ecrit()
+    if quoi == 'retirer': print('à effacer :', ', '.join('%s/, p/%s-*, p/t/%s-*' % (x['id'], x['id'], x['id']) for x in N) or 'projets/<slug>/ et ses lignes dans fiches.py, projets.py, etudes.py')
+    else: print('publié :', ', '.join(args))

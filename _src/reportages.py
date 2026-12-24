@@ -9,6 +9,7 @@ GALS = [{'id': i, 't': t, 'k': k, 'ph': L} for i, t, k, L in GRAPH]
 FEST = {'matmatah': 'Les Petites Folies 2026', 'fatal-bazooka': 'Les Petites Folies 2026', 'philippe-katerine': 'Les Petites Folies 2025',
         'franglish': 'Festidreuz 2026', 'helena': 'Festidreuz 2026', 'genezio': 'No Skip 2026', 'la-fouine': 'No Skip 2026',
         'rimk': 'Le Chant de l’Eucalyptus 2026', 'atipycs': 'Le Chant de l’Eucalyptus 2026', 'mentissa': 'Le Chant de l’Eucalyptus 2026'}
+FEST.update({r['id']: r['fest'] for r in REPS + ESSAIS['reportages'] if r.get('fest')})  # reportages ajoutés après une livraison
 PAGE_FEST = {'Les Petites Folies': 'pub-petites-folies', 'Festidreuz': 'pub-festidreuz', 'Le Chant de l’Eucalyptus': 'pub-eucalyptus'}
 CORP = {
     'inauguration': ('Inauguration', 'Reportage photo d’une inauguration : les prises de parole, les invités et les lieux, sur le vif.'),
@@ -150,4 +151,5 @@ def rp_page(r, gal):
     RP_PAGES.append((i, r))
 
 for r in REPS: rp_page(r, False)
+for r in ESSAIS['reportages']: rp_page(r, False); en_essai(r['id'])
 for r in GALS: rp_page(r, True)

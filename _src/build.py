@@ -9,6 +9,10 @@ P, OUT, ROBOTS = sys.argv[1], sys.argv[2], sys.argv[3]
 T = open(os.path.join(D, 'tpl.html'), encoding='utf8').read().replace('{P}', P)
 B = open(os.path.join(D, 'blocs.html'), encoding='utf8').read()
 HOME = open(os.path.join(D, 'home.html'), encoding='utf8').read()
+ESSAIS = json.load(open(os.path.join(D, 'essais.json'), encoding='utf8'))  # pages préparées après une livraison, en attente de validation : construites, non référencées, sans aucun lien
+def en_essai(chemin):
+    f = os.path.join(OUT, chemin, 'index.html'); h = open(f, encoding='utf8').read()
+    open(f, 'w', encoding='utf8').write(re.sub(r'(<meta name="robots" content=")[^"]*', r'\g<1>noindex, nofollow', h, count=1))
 exec(open(os.path.join(D, 'projets.py'), encoding='utf8').read())  # registre des projets : noms, dates, aperçus
 def sect(id, src=None):
     m = re.search(r'<section class="sec[^"]*" id="%s"[^>]*>.*?\n</section>' % id, src or (T + '\n' + B), re.S); return m.group(0)

@@ -31,4 +31,4 @@ def pj_img(s, petit=False):
     return f
 def pj_liste(*rub, sauf=None):
     """Les projets d'une ou plusieurs rubriques, du plus récent au plus ancien."""
-    return sorted((s for s, p in PROJETS.items() if s != sauf and set(rub) & set(p[3])), key=lambda s: PROJETS[s][2], reverse=True)
+    return sorted((s for s, p in PROJETS.items() if s != sauf and s not in ESSAIS['projets'] and set(rub) & set(p[3])), key=lambda s: PROJETS[s][2], reverse=True)

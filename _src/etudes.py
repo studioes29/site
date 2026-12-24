@@ -170,4 +170,5 @@ def etude(slug):
 
 exec(open(os.path.join(D, 'fiches.py'), encoding='utf8').read())
 for _s in ETUDES: (fiche if _s in FICHES else etude)(_s)
+for _s in ESSAIS['projets']: en_essai('projets/' + _s)
 fiche('la-soute', 'site')
