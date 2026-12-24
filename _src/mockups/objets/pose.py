@@ -3,14 +3,14 @@ import cv2,numpy as np,sys
 sys.path.insert(0,'/home/claude/w/acc');from dev import dev;from devs import dev as devs
 A='/home/claude/site/accueil/';O='/home/claude/w/acc/o/'
 # nom : (source, exposition, largeur du fichier, largeur affichée, épaisseur : rayon proche et haut en px)
-T={'tirage':('tir_rimk',1.45,1040,326,4.5,15),'brochure':('brochure',1.5,640,190,6,17),'cartevisite':('avant',1.45,520,128,4,12),'cartevisitedos':('arriere',1.45,520,128,4,12),'tel':('tel',1.4,420,112,6.5,17),'ordi':('ordi',1.3,1100,216,8,24)}
+T={'tirage':('tir_rimk',1.45,1040,326,4.5,15),'brochure':('brochure',1.5,640,190,6,17),'cartevisite':('avant',1.6,680,172,4,12),'cartevisitedos':('arriere',1.6,680,172,4,12),'tel':('tel',1.4,420,112,6.5,17),'ordi':('ordi',1.3,1100,216,8,24)}
 def coupe(i,m=2):
     ys,xs=np.where(i[...,3]>8);return i[max(0,ys.min()-m):ys.max()+m+1,max(0,xs.min()-m):xs.max()+m+1]
 def w(n,i,q=90): cv2.imwrite(A+n+'.webp',i,[cv2.IMWRITE_WEBP_QUALITY,q])
 only=sys.argv[1:]
 for n,(s,e,L,css,rs,rl) in T.items():
     if only and n not in only: continue
-    j=coupe(dev(O+s+'.npy','/tmp/_.png',e,noir={'tirage':.026,'cartevisite':.012}.get(n,0.)));k=L/j.shape[1];j=cv2.resize(j,(L,round(j.shape[0]*k)),interpolation=3);w('j_'+n,j)
+    j=coupe(dev(O+s+'.npy','/tmp/_.png',e,noir={'tirage':.026,'cartevisite':.014,'cartevisitedos':.014}.get(n,0.)));k=L/j.shape[1];j=cv2.resize(j,(L,round(j.shape[0]*k)),interpolation=3);w('j_'+n,j)
     h,W=j.shape[:2];cw,ch=round(W*1.6),round(h*1.6);c=np.zeros((ch,cw),np.float32);y,x=(ch-h)//2,(cw-W)//2;al=j[...,3].astype(np.float32)
     if n=='ordi':   # seul le socle touche la table ; l'écran, relevé, ne projette qu'une ombre diffuse derrière lui
         yb=int(h*.53);al2=al.copy();al2[:yb]*=np.linspace(.0,.55,yb)[:,None]**1.5;al=al2
