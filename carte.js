@@ -97,7 +97,7 @@
     if (!d.nom || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) { const z = f.elements[d.nom ? 'email' : 'nom']; if (z) z.focus({ preventScroll: true }); return faute(!d.nom ? 'Indiquez votre nom.' : 'Indiquez une adresse e-mail valide.'); }
     const dt = $('[data-date]', f).value, li = $('[data-lieu]', f).value.trim().replace(/\.+$/, '');
     src.nom.value = d.nom; src.email.value = d.email; if (src.tel) src.tel.value = d.tel || '';
-    src.message.value = (comme ? 'Projet vu : ' + comme + '.\n' : '') + 'Métier : ' + choix(0).join(', ') + '.\nBesoins : ' + choix(1).join(', ') + '.' + (photo() ? (dt ? '\nDate : ' + jour(dt) + '.' : '') + (li ? '\nLieu : ' + li + '.' : '') : '\nDélai : ' + choix(2).join('') + '.') + (d.message ? '\n\n' + d.message : '');
+    src.message.value = (comme ? 'Projet vu : ' + comme.replace(/\.$/, '') + '.\n' : '') + 'Métier : ' + choix(0).join(', ') + '.\nBesoins : ' + choix(1).join(', ') + '.' + (photo() ? (dt ? '\nDate : ' + jour(dt) + '.' : '') + (li ? '\nLieu : ' + li + '.' : '') : '\nDélai : ' + choix(2).join('') + '.') + (d.message ? '\n\n' + d.message : '');
     attente = true; src.requestSubmit(); setTimeout(() => { attente = false; }, 15000); });
   // envoi réussi : le formulaire du site se vide, la carte se retourne (le message de confirmation habituel est masqué, la carte le dit déjà)
   src.addEventListener('reset', () => { if (!attente) return; attente = false;

@@ -715,19 +715,9 @@
 "à la place du tableur",
 [
 [
-"/projets/plateforme-interne/img/carte.webp",
-2,
-"50% 25%"
-],
-[
-"/accueil/m_outils.webp",
-1.2,
-"50% 50%"
-],
-[
-"/projets/flouz/img/budget.webp",
-1.3,
-"30% 45%"
+"/projets/plateforme-interne/img/cover.webp",
+1,
+"82% 45%"
 ]
 ]
 ],
@@ -757,19 +747,14 @@
 "avant l’outil",
 [
 [
-"/projets/plateforme-interne/img/carte.webp",
-2,
-"50% 25%"
+"/projets/plateforme-interne/img/avant.webp",
+1,
+"50% 45%"
 ],
 [
-"/projets/plateforme-interne/img/m-devis.webp",
-1.3,
-"45% 45%"
-],
-[
-"/projets/plateforme-interne/mo/m-acompte.webp",
-1.2,
-"25% 50%"
+"/projets/plateforme-interne/img/avec.webp",
+1,
+"50% 40%"
 ]
 ]
 ],
@@ -841,23 +826,12 @@
 ],
 "flouz": [
 "flouz.",
-"Un budget qui se lit d’un coup d’œil",
+"Un budget dans la main",
 [
 [
-"/projets/flouz/img/main-s.webp",
-2,
-"50% 45%"
-],
-[
-"/projets/flouz/img/budget.webp",
-1.35,
-"30% 45%"
-],
-[
-"/projets/flouz/img/categories.webp",
-1.35,
-"38% 100%",
-1.18
+"/projets/flouz/img/cover.webp",
+1,
+"82% 45%"
 ]
 ]
 ],
@@ -885,22 +859,12 @@
 ],
 "plateforme-interne": [
 "Pli",
-"clients, devis et paiements réunis",
+"Le bureau dans la poche",
 [
 [
-"/projets/plateforme-interne/img/carte.webp",
-2,
-"50% 25%"
-],
-[
-"/projets/plateforme-interne/img/m-devis.webp",
-1.3,
-"45% 45%"
-],
-[
-"/projets/plateforme-interne/mo/m-acompte.webp",
-1.2,
-"25% 50%"
+"/projets/plateforme-interne/img/cover.webp",
+1,
+"82% 45%"
 ]
 ]
 ],
