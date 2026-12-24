@@ -1,6 +1,6 @@
 import sys;from hf import *
 A=lambda n,i:P+f'{n}/a{i:02d}.jpg'
-HA={'e26':20.97,'e25':21.14,'sou':20.97,'atr':21.0};NP={'e26':24,'e25':44,'sou':32,'atr':24}
+HA={'e26':20.97,'e25':21.14,'sou':20.97,'atr':21.0,'pps':20.99};NP={'e26':24,'e25':44,'sou':32,'atr':24,'pps':32}
 def cadre(S,larg,cx,cy,k,vers,W,H,tab,q,incl=5,ks=None):
     ks=ks if ks is not None else next((KS[n] for n in KS if PR[n][1]==tab),.3)
     d=np.float64(Q.i2w([vers])[0]);la=[k,0,d[0]-k*cx,0,k,d[1]-k*cy]
@@ -59,9 +59,16 @@ def patr(S,m,h):
     if m: B(S,n,0,0,1,h);B(S,n,18.8,0,24,h);B(S,n,2.4,H+4,8,h);F_(S,0,2*H+8,33.6,47.5,P+n+'/a01.jpg',int(h*1.6));return 33.6,2*H+8+47.5
     T=2*H+G;F_(S,0,0,33.2,T,P+n+'/a01.jpg',int(h*1.7));x=33.2+G
     B(S,n,x,0,1,h);B(S,n,x,H+G,24,h);x+=14.8+G;B(S,n,x,0,8,h);B(S,n,x,H+G,4,h);return x+29.6,T
-PL={'sou':psou,'atr':patr,'e26':pe26,'e25':pe25,'f26':pf('f26'),'f25':pf('f25')}
-AF={'sou':['aff_sayo','aff_keza','aff_louve','aff_noemie','aff_velodrome'],'e26':['aff00','aff03','aff02','aff01','aff04'],'e25':['aff02','aff00','aff03','aff01','aff04']}
-CO={'sou':8,'atr':8,'e26':6,'e25':28}
+def ppps(S,m,h):
+    n='pps';H=20.99;p=P+n+'/'
+    if m: B(S,n,0,0,1,h);B(S,n,18.8,0,32,h);B(S,n,2.4,H+4,16,h);F_(S,0,2*H+8,33.6,47.5,p+'affiche_saison.jpg',int(h*1.6));return 33.6,2*H+8+47.5
+    T=2*H+G;F_(S,0,0,33.2,T,p+'affiche_saison.jpg',int(h*1.7));x=33.2+G
+    for i,dx in((1,0),(32,14.8+G),(4,29.6+2*G)): B(S,n,x+dx,0,i,h)
+    for i,dx in((16,0),(28,29.6+2*G)): B(S,n,x+dx,H+G,i,h)
+    return x+68.2,T
+PL={'pps':ppps,'sou':psou,'atr':patr,'e26':pe26,'e25':pe25,'f26':pf('f26'),'f25':pf('f25')}
+AF={'pps':['aff_dernier-car-pour-kerlaouen','aff_oust-le-loup','aff_madame-personne','aff_les-marees-basses','aff_pluie-d-ete'],'sou':['aff_sayo','aff_keza','aff_louve','aff_noemie','aff_velodrome'],'e26':['aff00','aff03','aff02','aff01','aff04'],'e25':['aff02','aff00','aff03','aff01','aff04']}
+CO={'pps':10,'sou':8,'atr':8,'e26':6,'e25':28}
 def planche(n,q=1):
     S=Scene();w,t=PL[n](S,0,900//q);a=cadre(S,max(w*1.095,(t+9.5)*1.94),w/2,t/2,.355,(1480,1040),2600,1340,PR[n][1],q);S=Scene();w,t=PL[n](S,1,1100//q);h=int(1100*(t+7.5)/(w+6.5));b=cadre(S,w+6.5,w/2,t/2,.46,(1500,1000),1100,h,PR[n][1],q);return a,b
 def affiches(n,q=1):
