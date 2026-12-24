@@ -20,3 +20,6 @@ Les fichiers d'origine n'étaient pas à portée : les pages, affiches et public
 4. `monte.py e26 e25 f26 f25` : tous les formats du site. Images de partage : `_src/og.py`.
 Tables : e26 bleu #CBDDE8, e25 vert tendre #DDE6CB, f26 pêche #F0D2BE, f25 lavande #C4CBE0.
 La Soute : table bleu nuit #24275F, encre mate (`KS`) pour que les noirs et les bleus profonds le restent. Atrium : rose #EBCBD3. Aperçus de projet : 5:8, objets entre 6 et 68 % de la hauteur (le bas est couvert par le titre).
+
+## La Petite Scène (décembre 2026)
+Projet `pps`, table rouge #DE8B78, encre mate .20. Pages, affiches et publications refaites en 2026/2027 depuis les sources de la commande d'essai (dépôt dossiers). `ident_pps.py` : les fenêtres de « L'identité ». Film : `film.py '{"NL":16,"TAB":"#DE8B78","PG_":"…/pps/","H_":20.99,"PAS":0.5,"KS_":0.2,"sortie":"f_pps"}'`, puis `pub.py pps`, puis `enc2.py pages:pps publications:pps`.

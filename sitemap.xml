@@ -339,6 +339,7 @@
   <url><loc>https://studioes.fr/metiers/culture/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/culture.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/carte.webp</image:loc></image:image>
@@ -349,7 +350,6 @@
     <image:image><image:loc>https://studioes.fr/p/t/franglish-5.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/helena-2.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/p/t/matmatah-10.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/p/t/atrium-4.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/metiers/outils/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/outils.jpg</image:loc></image:image>
@@ -397,8 +397,8 @@
     <image:image><image:loc>https://studioes.fr/projets/atrium/img/bache-g.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/atrium/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/ellipse-saison-2025-2026/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/ellipse-saison-2025-2026.jpg</image:loc></image:image>
@@ -413,7 +413,7 @@
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/affiches.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/ellipse-saison-septembre-decembre-2026.jpg</image:loc></image:image>
@@ -425,9 +425,9 @@
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/affiches.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/festin-d-mouettes-2025/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/festin-d-mouettes-2025.jpg</image:loc></image:image>
@@ -442,7 +442,7 @@
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2025/img/menu.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2025/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/festin-d-mouettes-2026/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/festin-d-mouettes-2026.jpg</image:loc></image:image>
@@ -454,9 +454,9 @@
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/menu.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/fill/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/fill.jpg</image:loc></image:image>
@@ -500,6 +500,19 @@
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/carte-480.webp</image:loc></image:image>
   </url>
+  <url><loc>https://studioes.fr/projets/la-petite-scene/</loc><lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/la-petite-scene.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/heure.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/objet.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/salle.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/compo.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/affiches.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/planche.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/carte-480.webp</image:loc></image:image>
+  </url>
   <url><loc>https://studioes.fr/projets/la-soute/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/la-soute.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/cover.webp</image:loc></image:image>
@@ -509,9 +522,9 @@
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/compo.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/affiches.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/planche.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/mjc-la-marelle/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/mjc-la-marelle.jpg</image:loc></image:image>
@@ -520,9 +533,9 @@
     <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/compo.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/mjc-la-marelle/img/planche.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-septembre-decembre-2026/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/festin-d-mouettes-2026/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/ellipse-saison-2025-2026/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/pierceval-tattoo/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/pierceval-tattoo.jpg</image:loc></image:image>
