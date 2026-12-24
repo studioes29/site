@@ -31,12 +31,12 @@ def feuille(n,w,h,f,ms,ep=.03,r=0.,nx=90,ny=120,dx=0,dy=0):
     s=o.modifiers.new('e','SOLIDIFY');s.thickness=ep;s.offset=-1;s.material_offset=len(ms)-1;s.material_offset_rim=len(ms)-1
     k=o.modifiers.new('b','BEVEL');k.width=min(ep*.3,.012);k.segments=2;k.limit_method='ANGLE';k.angle_limit=math.radians(60);return o
 pap=mat('pap',col=lin('#F4EFE6'),ro=.8,grain=.15)
-if n_=='tirage':
-    w,h=24*940/980,24*1160/980;w,h=24,24*1160/940
+if n_.startswith('tir_'):
+    w,h=24,24*1734/1322
     f=lambda u,v:.05+.55*(abs(u-.5)*2)**3.2*(.35+.65*v)+.35*max(0,(u+(1-v)-1.45))**1.5
-    feuille('t',w,h,f,[mat('f','t/tirage.png',ro=.42,coat=.55,cro=.22,grain=.05),pap],.045)
+    feuille('t',w,h,f,[mat('f',f't/{n_}.png',ro=.42,coat=.55,cro=.22,grain=.05),pap],.045)
 if n_ in('carte','dos'):
-    w,h=8.5,8.5*780/1260;feuille('c',w,h,lambda u,v:.06+.05*(abs(u-.5)*2)**2.5,[mat('f',f't/{n_}.png',ro=.62,grain=.55,ech=5.),mat('n',col=lin('#201E1E'),ro=.7,grain=0)],.07,r=.34)
+    w,h=5.4,8.5;feuille('c',w,h,lambda u,v:.06+.05*(abs(u-.5)*2)**2.5,[mat('f',f't/{n_}.png',ro=.62,grain=.55,ech=5.),mat('n',col=lin('#A08BE6'),ro=.7,grain=0)],.07,r=.24)
 if n_=='devis':
     w,h=21,29.7
     def f(u,v):
@@ -64,7 +64,7 @@ k=M/30
 aire((-60*k,55*k,62*k),(38*k,38*k),21000*k*k*float(os.environ.get('LUM',1)),(1,.965,.92));aire((70*k,-30*k,80*k),(70*k,70*k),2600*k*k,(.93,.95,1))
 wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[0].default_value=(1,.98,.95,1);wd.node_tree.nodes['Background'].inputs[1].default_value=.42
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;d=200*k;el=math.radians(84);co.location=(0,-d*math.cos(el),d*math.sin(el));co.rotation_euler=(-V(co.location)).to_track_quat('-Z','Y').to_euler()
-W_,H_=w*1.09,h*1.075;cam.sensor_width=36;cam.sensor_fit='HORIZONTAL';cam.lens=36*d/W_;L={'tirage':1500,'brochure':1300,'devis':1200}.get(n_,1000)
+W_,H_=w*1.09,h*1.075;cam.sensor_width=36;cam.sensor_fit='HORIZONTAL';cam.lens=36*d/W_;L={'brochure':1300,'devis':1200,'dos':700}.get(n_,1300)
 sc.render.engine='CYCLES';cy=sc.cycles;cy.device='CPU';cy.samples=SPP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.use_adaptive_sampling=True;cy.adaptive_threshold=.02;cy.max_bounces=5
 sc.render.film_transparent=True;sc.render.resolution_x=L//Q;sc.render.resolution_y=round(L*H_/W_)//Q;sc.view_settings.view_transform='Raw';sc.render.image_settings.file_format='OPEN_EXR';sc.render.image_settings.color_depth='32';sc.render.image_settings.color_mode='RGBA';sc.render.filepath=os.path.abspath(OUT+'.exr');bpy.ops.render.render(write_still=True)
 r=bpy.data.images.load(sc.render.filepath);a=np.empty(r.size[0]*r.size[1]*4,np.float32);r.pixels.foreach_get(a);np.save(OUT+'.npy',a.reshape(r.size[1],r.size[0],4)[::-1].astype(np.float16))
