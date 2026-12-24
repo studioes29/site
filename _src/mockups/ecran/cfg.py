@@ -17,8 +17,9 @@ SOU=dict(ecran='sou.png',mur='#30357C',table='#1A1D42',metal='#55565F',lum=1.05,
 FIL=dict(ecran='fil.png',mur='#B3A2F2',table='#6A5BA8',metal='#5B5963',lum=.92,lampes=[['fenetre',(-95,-30,90),(10,40,10),26,60,235000,(1.0,.88,.84)],['lisere',(85,48,60),(6,8,14),14,60,90000,(.80,.80,1.0)]])
 PLI=dict(ecran='pie.png',mur='#B8402F',table='#5E1E19',metal='#5B5963',cadre='#6E6B70',lum=.92,rot=-16,pos=(0,0),tel=dict(img='/home/claude/w/app/e/pli_home.png',ile=0),lampes=[['fenetre',(-95,-30,90),(10,40,10),26,60,170000,(1.0,.86,.78)],['lisere',(60,34,40),(2,4,10),14,50,70000,(1.0,.90,.84)]])
 FLZ=dict(ecran='pie.png',mur='#4A25B5',table='#20134F',metal='#5B5963',cadre='#6A6672',lum=1.0,rot=-16,pos=(0,0),tel=dict(img="/home/claude/w/app/e/flz_budget.png",ile=0,socle_c='#F2B51E',socle_me=0),lampes=[['fenetre',(-95,-30,90),(10,40,10),26,60,330000,(1.0,.84,.80)],['lisere',(60,34,40),(2,4,10),14,50,110000,(.82,.78,1.0)]])
+KER=dict(ecran='pie.png',mur='#17606B',table='#0A2E36',metal='#5B5963',cadre='#6A6B70',lum=.95,rot=-16,pos=(0,0),tel=dict(img='/home/claude/w/app/e/ker_accueil.png',ile=0,socle_c='#F2621F',socle_me=0),lampes=[['fenetre',(-95,-30,90),(10,40,10),26,60,230000,(1.0,.90,.82)],['lisere',(60,34,40),(2,4,10),14,50,80000,(1.0,.80,.66)]])
 PLID={**PLI,'ecran':'/home/claude/w/app/e/pli_d_auj.png','rot':-8};PLID.pop('tel')
-P={'plid':PLID,'flz':FLZ,'pli':PLI,'pie':{},'sou':SOU,'fil':FIL}
+P={'ker':KER,'plid':PLID,'flz':FLZ,'pli':PLI,'pie':{},'sou':SOU,'fil':FIL}
 import os
 def go(vue,q,spp,out,**k): return json.dumps({**C,'vue':vue,'q':q,'spp':spp,'sortie':out,**k})
 if __name__=='__main__': print(go(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4],**{**P[sys.argv[5] if len(sys.argv)>5 else 'pie'],**(json.loads(sys.argv[6]) if len(sys.argv)>6 else {})}))

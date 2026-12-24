@@ -353,6 +353,7 @@
   </url>
   <url><loc>https://studioes.fr/metiers/outils/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/outils.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/carte.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/fm_outil.webp</image:loc></image:image>
@@ -468,9 +469,9 @@
     <image:image><image:loc>https://studioes.fr/projets/fill/img/tel-accueil.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/tel-espace.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/planche.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/gros-temps/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/flouz/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/flouz.jpg</image:loc></image:image>
@@ -480,11 +481,11 @@
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/pictos.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/jauges.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/flouz/img/planche.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/gros-temps/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/la-soute/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/gros-temps/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/projets/gros-temps/img/og.jpg</image:loc></image:image>
@@ -497,6 +498,20 @@
     <image:image><image:loc>https://studioes.fr/projets/gros-temps/img/ecrire.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/gros-temps/img/lire.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/gros-temps/img/planche.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/carte-480.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte-480.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://studioes.fr/projets/kerlaouen/</loc><lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/avant.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/avec.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/grille.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/compteur.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/etats.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/numero.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/planche.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/gros-temps/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/carte-480.webp</image:loc></image:image>
   </url>
@@ -547,9 +562,9 @@
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/tel-menu.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/tel-soins.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/planche.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/gros-temps/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/fill/img/carte-480.webp</image:loc></image:image>
   </url>
   <url><loc>https://studioes.fr/projets/plateforme-interne/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://studioes.fr/og/plateforme-interne.jpg</image:loc></image:image>
@@ -561,8 +576,8 @@
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/pictos.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/ruban.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/plateforme-interne/img/planche.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/projets/kerlaouen/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/gros-temps/img/carte-480.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/fill/img/carte-480.webp</image:loc></image:image>
-    <image:image><image:loc>https://studioes.fr/projets/pierceval-tattoo/img/carte-480.webp</image:loc></image:image>
   </url>
 </urlset>

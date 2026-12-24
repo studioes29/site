@@ -1,5 +1,5 @@
 import sys;from PIL import Image
-D='/home/claude/site/projets/';SL={'pie':'pierceval-tattoo','fil':'fill','flz':'flouz','pli':'plateforme-interne'}
+D='/home/claude/site/projets/';SL={'pie':'pierceval-tattoo','fil':'fill','flz':'flouz','pli':'plateforme-interne','ker':'kerlaouen'}
 def w(im,p,q=90): im.save(p,quality=q,method=6)
 for n in sys.argv[1:]:
     I=D+SL[n]+'/img/';o=lambda f:Image.open(f'/home/claude/w/ecr/s_{n}/{f}.png').convert('RGB')

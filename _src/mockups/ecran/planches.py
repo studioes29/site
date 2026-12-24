@@ -7,6 +7,9 @@ def jeu(n):
     if n=='flz':
         w=11.2;H=w*2.135;P=[('tel',e(k),i*(w+2.5),(0,5.6)[i%2],w,H) for i,k in enumerate(('tableau','budget','inverse','objectifs','semaine','saisie'))]
         M=[('tel',e(k),(i%2)*17.6,(i//2)*36.4,15.9,15.9*2.135) for i,k in enumerate(('tableau','budget','objectifs','semaine','inverse','saisie'))];return P,M
+    if n=='ker':
+        w=11.2;H=w*2.135;P=[('tel',e(k),i*(w+2.5),(0,5.6)[i%2],w,H) for i,k in enumerate(('accueil','choix','revision','rentre'))]+[('papier',e('etiq'),4*(w+2.5)+.4,-.1,21,29.7)]
+        M=[('tel',e(k),(i%2)*17.7,(i//2)*36.4,15.9,15.9*2.135) for i,k in enumerate(('accueil','choix','revision','rentre'))]+[('papier',e('etiq_m'),0,73.2,33.6,21)];return P,M
     if n=='pli':
         w=10.82;H=w*2.135;y=H+2.6;P=[('ecran',e('d_auj'),0,0,50,31.4),('ecran',e('d_arg'),0,34,24,15.24),('ecran',e('d_vei'),26,34,24,15.24)]+[('tel',e(k),53+i*(w+2.4),0,w,H) for i,k in enumerate(('home','cli','dev'))]+[('ecran',e('d_cli'),53,y,3*w+4.8,49.24-y)]
         M=[('ecran',e('d_auj'),0,0,33.6,21.2)]+[('tel',e(k),i*11.8,23.6,10,21.4) for i,k in enumerate(('home','cli','dev'))]+[('ecran',e('d_cli'),0,47.4,33.6,21.2),('ecran',e('d_arg'),0,71,33.6,21.2)];return P,M
