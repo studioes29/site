@@ -208,5 +208,6 @@ page('realisations', 'Réalisations : photo, web et design graphique · Studio E
 exec(open(os.path.join(D, 'voisins.py'), encoding='utf8').read())
 # sécurité : CSP par empreintes et politique de référent, sur les pages générées uniquement
 import subprocess
+subprocess.run([sys.executable, os.path.join(D, 'journee.py'), os.path.join(OUT, 'metiers/photographie/index.html')], check=True)  # ouverture et planche de la page Photographie
 subprocess.run([sys.executable, os.path.join(D, 'securite.py')] + [os.path.join(OUT, x, 'index.html') for x in ('',) + REFONTE_PAGES + tuple(i for i, _ in RP_PAGES)], check=True)
 print('ok')

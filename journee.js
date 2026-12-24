@@ -7,7 +7,7 @@
     s.classList.toggle('nuit', n >= NUIT); document.querySelector('.top#hd').classList.toggle('clair', n < NUIT); s.style.setProperty('--k', n / (L.length - 1));
     const t = L[n].querySelector('.fe-l').dataset.m; m.textContent = t; r.value = n; r.setAttribute('aria-valuetext', t);
   };
-  const prend = () => { if (main) return; main = true; h.forEach(clearTimeout); a.style.visibility = 'hidden'; };
+  const prend = () => { if (main) return; main = true; h.forEach(clearTimeout); a.style.opacity = 0; };
   r.addEventListener('input', () => { prend(); va(+r.value); });
   /* on peut aussi balayer ou toucher la pile */
   const p = document.querySelector('#pile'); let x = null, y = 0;
