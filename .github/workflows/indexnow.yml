@@ -1,0 +1,28 @@
+name: Prévenir les moteurs de recherche
+# À chaque mise en ligne d'une page, l'adresse est envoyée à IndexNow (Bing, DuckDuckGo, Ecosia, Yandex, et les IA qui s'appuient sur Bing).
+# Google n'utilise pas IndexNow : il relit le sitemap. Aucun secret : la clé est un fichier public à la racine du site.
+on:
+  push:
+    branches: [main]
+    paths: ['**/index.html', 'index.html']
+  workflow_dispatch:
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Attendre la mise en ligne, puis envoyer les pages modifiées
+        run: |
+          sleep 150
+          python3 - <<'PY'
+          import json, re, subprocess, urllib.request
+          H, K = 'studioes.fr', '7170da5cd65f359696796fa4ae91ab22'
+          plan = re.findall(r'<loc>(.*?)</loc>', open('sitemap.xml', encoding='utf8').read())
+          try: modif = subprocess.run(['git', 'diff', '--name-only', 'HEAD~1', 'HEAD'], capture_output=True, text=True, check=True).stdout.split('\n')
+          except Exception: modif = []
+          U = {f'https://{H}/' + f[:-10] for f in modif if f.endswith('index.html') and not f.startswith('_')}
+          L = [u for u in plan if u in U] or plan   # lancée à la main : tout le plan du site
+          r = urllib.request.Request('https://api.indexnow.org/indexnow', json.dumps({'host': H, 'key': K, 'keyLocation': f'https://{H}/{K}.txt', 'urlList': L}).encode(), {'Content-Type': 'application/json; charset=utf-8'})
+          print(len(L), 'pages,', urllib.request.urlopen(r, timeout=30).status)
+          PY
