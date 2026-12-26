@@ -23,7 +23,7 @@
       .catch(function () { etat('Aperçu introuvable', 'Ce lien ne correspond à aucun aperçu.', ['Préparer un aperçu', '/metiers/sites/#apercu']); });
     return;
   }
-  fetch(FN + '?a=' + encodeURIComponent(id)).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j, st: r.status }; }); }).then(function (x) {
+  fetch(FN + '?a=' + encodeURIComponent(id) + (q.has('moi') ? '&moi' : '')).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j, st: r.status }; }); }).then(function (x) {
     if (x.ok && x.j && x.j.site) return rendre(x.j);
     if (x.st === 410) return etat('Cet aperçu a expiré', 'Les aperçus restent visibles trente jours. Le site, lui, peut toujours être réalisé.', ['Contacter Studio ES', 'https://studioes.fr/#contact']);
     etat('Aperçu introuvable', 'Ce lien ne correspond à aucun aperçu. Vérifiez qu’il est complet.', ['Préparer un aperçu', '/metiers/sites/#apercu']);

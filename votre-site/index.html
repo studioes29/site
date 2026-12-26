@@ -254,6 +254,13 @@ iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#
   }
   if (!id) return message('Adresse incomplète', 'le lien semble coupé', 'Écrivez-nous, nous vous le renvoyons.');
 
+  /* relecture depuis Hors-champ : un mot confirme que rien n'est compté, puis disparaît */
+  if (moi) {
+    const m = document.createElement('div'); m.textContent = 'Relecture, visite non comptée'; m.setAttribute('role', 'status');
+    m.style.cssText = 'position:fixed;z-index:9999;left:50%;top:14px;transform:translateX(-50%);padding:10px 16px;border-radius:14px;background:#141414;color:#F7F4EC;font:600 14px/1.2 var(--texte);white-space:nowrap;pointer-events:none;transition:opacity .5s';
+    document.body.append(m); setTimeout(() => { m.style.opacity = 0; }, 3400); setTimeout(() => m.remove(), 4000);
+  }
+
   let d;
   try {
     const r = await fetch(B + '/rest/v1/rpc/site_lire', { method: 'POST', headers: { apikey: 'sb_publishable_MxiZLadQLogoTmBYHi0ZJw_mNmcW38Q', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id, p_compter: !moi }) });
