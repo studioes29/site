@@ -22,7 +22,7 @@ def photo(n, x):
 def moment(n, x):
     return '<li><button type="button" data-n="%d"%s><i aria-hidden="true"></i><span>%s</span></button></li>' % (n, ' aria-current="true"' if n == 0 else '', x[1])
 OUV = ('<section class="jo feuille" id="jour" aria-labelledby="h1"><span class="jo-nuit" aria-hidden="true"></span>'
-       '<div class="jo-t"><h1 class="d" id="h1">La scène<span class="it">sur le vif</span></h1><p>Photographie de concerts et de festivals&nbsp;: la&nbsp;scène, le&nbsp;public, les&nbsp;coulisses.</p>'
+       '<div class="jo-t"><h1 class="d" id="h1">La scène<span class="it">sur le vif</span></h1><p>Photographe de concerts et de festivals en&nbsp;Bretagne&nbsp;: la&nbsp;scène, le&nbsp;public, les&nbsp;coulisses.</p>'
        '<a class="jo-px" href="#formules">À partir de 350&nbsp;€ ' + FL + '</a></div>'
        '<ol class="jo-ph" id="photos">' + ''.join(photo(n, x) for n, x in enumerate(M)) + '</ol>'
        '<div class="jo-n"><p aria-live="polite"><b id="mom">' + M[0][1] + '</b><span id="lieu">' + M[0][2] + '</span></p>'
