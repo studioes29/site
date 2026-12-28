@@ -3,7 +3,7 @@ import cv2,numpy as np,sys
 sys.path.insert(0,'/home/claude/w/acc');from dev import dev;from devs import dev as devs
 A='/home/claude/site/accueil/';O='/home/claude/w/acc/o/'
 # nom : (source, exposition, largeur du fichier, largeur affichée, épaisseur : rayon proche et haut en px)
-T={'tirage':('tir_rimk',1.45,1040,326,4.5,15),'brochure':('brochure',1.5,640,190,6,17),'cartevisite':('avant',1.6,680,172,4,12),'cartevisitedos':('arriere',1.6,680,172,4,12),'tel':('tel',1.4,420,112,6.5,17),'ordi':('ordi',1.3,1100,216,8,24)}
+T={'tirage':('tir_faye',1.45,1040,326,4.5,15),'brochure':('brochure',1.5,640,190,6,17),'cartevisite':('avant',1.6,680,172,4,12),'cartevisitedos':('arriere',1.6,680,172,4,12),'tel':('tel',1.4,420,112,6.5,17),'ordi':('ordi',1.3,1100,216,8,24)}
 def coupe(i,m=2):
     ys,xs=np.where(i[...,3]>8);return i[max(0,ys.min()-m):ys.max()+m+1,max(0,xs.min()-m):xs.max()+m+1]
 def w(n,i,q=90): cv2.imwrite(A+n+'.webp',i,[cv2.IMWRITE_WEBP_QUALITY,q])
