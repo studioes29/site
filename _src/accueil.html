@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 @media (hover:hover){.burger:hover i+i{width:28px}.burger:hover i:first-child{transform:translateX(-4px)}}
 
 /* la carte de la bannière : beige texturée, arrondie, posée sur le noir */
-.scene{position:sticky;top:0;z-index:1;padding:var(--m);height:100svh;min-height:600px}
+.scene{will-change:transform;position:sticky;top:0;z-index:1;padding:var(--m);height:100svh;min-height:600px}
 .carte{position:relative;height:100%;display:flex;flex-direction:column;background:var(--pap),var(--papier);background-blend-mode:multiply;border-radius:var(--ray);overflow:hidden;isolation:isolate;transform-origin:50% 0;color:var(--noir)}
 .voile{position:absolute;inset:0;z-index:90;background:#0b0b0b;opacity:0;pointer-events:none;border-radius:inherit}
 .fenetre{position:relative;flex:1 1 auto;min-height:0;container-type:size}
@@ -124,6 +124,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 @media (hover:hover){
   .ec .fen:has(.rev){transition:--dv 1.15s cubic-bezier(.4,0,.12,1)}
   .ec:is(:hover,:focus-visible) .fen:has(.rev){--dv:152%}
+  .ec .fen img.rev,.ec .fen:has(.rev)::after{visibility:hidden;transition:visibility 0s 1.15s}
+  .ec:is(:hover,:focus-visible) .fen img.rev,.ec:is(:hover,:focus-visible) .fen:has(.rev)::after{visibility:visible;transition-delay:0s}
   .ec .fen img.rev{display:block;-webkit-mask:linear-gradient(118deg,#000 calc(var(--dv) - 48%),rgba(0,0,0,.86) calc(var(--dv) - 38%),rgba(0,0,0,.5) calc(var(--dv) - 24%),rgba(0,0,0,.14) calc(var(--dv) - 10%),transparent var(--dv));mask:linear-gradient(118deg,#000 calc(var(--dv) - 48%),rgba(0,0,0,.86) calc(var(--dv) - 38%),rgba(0,0,0,.5) calc(var(--dv) - 24%),rgba(0,0,0,.14) calc(var(--dv) - 10%),transparent var(--dv))}
   .ec .fen:has(.rev)::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(118deg,transparent calc(var(--dv) - 50%),rgba(255,226,214,.10) calc(var(--dv) - 38%),rgba(255,232,224,.34) calc(var(--dv) - 20%),rgba(226,208,255,.10) calc(var(--dv) - 4%),transparent calc(var(--dv) + 10%))}
 }
@@ -790,8 +792,8 @@ html.menu-ouvert .panneau{position:absolute;top:calc(var(--menu-y,0px) + var(--m
     const t = performance.now(), v = (scrollY - yA) / Math.max(8, t - tA); yA = scrollY; tA = t;
     if (!calme) { vise = borne(1 + v * 7, -6, 8); if (!tourneNom) { tourneNom = true; requestAnimationFrame(nomPas); } }
     const p = Math.min(1, scrollY / innerHeight);
+    scene.style.visibility = p >= 1 ? 'hidden' : '';  // entièrement recouverte : plus rien à composer
     couvre.style.opacity = (p * .55).toFixed(3); scene.style.transform = p ? `scale(${(1 - .04 * p).toFixed(4)})` : '';
-    table.style.filter = p > .02 && !calme ? `blur(${(p * 5).toFixed(2)}px)` : '';
   }, { passive: true });
 
   const nbsp = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
@@ -920,6 +922,6 @@ html.menu-ouvert .panneau{position:absolute;top:calc(var(--menu-y,0px) + var(--m
   if (location.hash === '#mentions') setTimeout(() => ouvreF('#fLeg'), 600);
 })();
 </script>
-<script src="/rare.js?v=10" defer></script><script src="/carte.js?v=7" defer></script><script src="/mesure.js?v=2" defer></script>
+<script src="/rare.js?v=11" defer></script><script src="/carte.js?v=7" defer></script><script src="/mesure.js?v=2" defer></script>
 </body>
 </html>

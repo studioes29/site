@@ -79,8 +79,11 @@ void main(){vec2 p=vec2(gl_FragCoord.x,S.y*D-gl_FragCoord.y)/D-S*.5;vec2 w=vec2(
   cherche(); new MutationObserver(cherche).observe(document.body, { childList: true, subtree: true });
   if (calme) return;
   const tactile = matchMedia('(hover: none)').matches;
-  let img = 0;
-  const pas = now => { img++; const peint = !tactile || img % 2;  // téléphone : le métal est redessiné une image sur deux
+  let img = 0, defile = 0;
+  // ordinateur : pendant le défilement de la page, la lumière des cartes attend ; tout le temps de calcul va au défilement
+  if (!tactile) addEventListener('scroll', () => { defile = performance.now(); }, { passive: true });
+  const pas = now => { img++; const pair = img % 2;  // au repos, le métal est redessiné une image sur deux (à chaque image sous la souris)
+    if (!tactile && defile && performance.now() - defile < 140) { requestAnimationFrame(pas); return; }
     const t = now / 1000, H = innerHeight, W = innerWidth;
     C.forEach((c, el) => {
       if (!c.vu) return;
@@ -103,7 +106,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,S.y*D-gl_FragCoord.y)/D-S*.5;vec2 w=vec2(
       s.setProperty('--mx', (50 + c.a * 44).toFixed(1) + '%'); s.setProperty('--my', (38 + c.b * 34).toFixed(1) + '%');
       s.setProperty('--bx', (50 + c.a * 46).toFixed(1) + '%'); s.setProperty('--by', (50 + c.b * 40).toFixed(1) + '%');
       if (c.p) { c.lx += ((c.p.x - .5) * c.w - c.lx) * (c.lf < .05 ? 1 : .22); c.ly += ((c.p.y - .5) * c.h - c.ly) * (c.lf < .05 ? 1 : .22); } c.lf += ((c.p ? 1 : 0) - c.lf) * .09;
-      if (peint) c.peint();
+      if (pair || (!tactile && c.p)) c.peint();
       s.setProperty('--ang', ((T * 36) % 360).toFixed(1) + 'deg');
     });
     requestAnimationFrame(pas);
