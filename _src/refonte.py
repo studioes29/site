@@ -341,9 +341,9 @@ def _exemple(t, d, q):
     return ('<li><button type="button" data-ex="%s"><b class="d">%s</b><span class="ds">%s</span><span class="px"><b class="d">%s</b>%s</span></button></li>') % (
         ' '.join('%s:%d' % x for x in n.items()), t, d, _px(sum(_LG[k][2] * v for k, v in n.items())), '<small>puis %d%s par mois</small>' % (mois, E) if mois else '')
 _EXS = ''.join(_exemple(*x) for x in EXEMPLES)
-# sur téléphone, l'en-tête donne le prix d'entrée des cinq services (il mène à chacun) ; les trois exemples passent sous la liste complète
-_RESUME = {'Culture': 'saison, déclinaisons, pièces', 'Photographie': 'soirée, journée, festival', 'Sites': 'vitrine ou sur mesure', 'Outils': 'simple ou sur mesure', 'Audit': 'un service ou plusieurs'}
-_ENTREE = ''.join('<li><a href="#tq-%s"><b class="d">%s</b><span class="ds">%s</span><span class="px"><b class="d"><small>dès</small> %s</b></span></a></li>' % (n.lower(), n, _RESUME[n], _px(min(x[2] for x in L if x[3] != 'par mois' and not x[6]))) for n, _, L in LIGNES)
+# sur téléphone, l'en-tête donne le prix d'entrée des cinq services (la première ligne de chacun, comme sur l'accueil) ; les trois exemples passent sous la liste complète
+_RESUME = {'Culture': 'saison, déclinaisons', 'Photographie': 'soirée, journée, festival', 'Sites': 'vitrine ou sur mesure', 'Outils': 'simple ou sur mesure', 'Audit': 'un service ou plusieurs'}
+_ENTREE = ''.join('<li><a href="#tq-%s"><b class="d">%s</b><span class="ds">%s</span><span class="px"><b class="d"><small>dès</small> %s</b></span></a></li>' % (n.lower(), n, _RESUME[n], _px(L[0][2])) for n, _, L in LIGNES)
 tf = tf.replace('@@EXEMPLES@@', '<div class="tx tx-h"><p id="t-ex">Trois exemples</p><ul aria-labelledby="t-ex">%s</ul></div><nav class="tx tx-i" aria-label="Tarifs par service"><ul>%s</ul></nav>' % (_EXS, _ENTREE))
 _TQ_IM = {'Culture': '/accueil/m_culture.webp', 'Photographie': '/accueil/m_photo.webp', 'Sites': '/accueil/fm_mesure.webp', 'Outils': '/accueil/fm_outils.webp', 'Audit': '/p/t/fl-auto-photo-4.webp'}
 _TL_IM = {'bro': '/p/t/atrium-4.webp', 'cah': '/p/t/atrium-2.webp', 'dec': '/p/t/affiches-15.webp', 'evt': '/p/t/affiches-12.webp', 'pie': '/p/t/editions-1.webp',

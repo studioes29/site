@@ -27,6 +27,9 @@ GTXT = {
 }
 KLAB = {'scene': 'Concert', 'public': 'Festival', 'corp': 'Événementiel et institutions', 'ident': 'Identités visuelles', 'camp': 'Campagnes', 'edit': 'Éditions'}
 
+# montages : la légende décrit la création, au lieu de « photo n sur N »
+MONTAGES = {'la-fouine-12': 'La Fouine rit devant son portrait géant en rouge', 'franglish-8': 'Franglish chante devant une grande lune bleue'}
+def _leg(leg, p, j, n): return '%s, montage : %s' % (leg, MONTAGES[p]) if p in MONTAGES else '%s, photo %d sur %d' % (leg, j + 1, n)
 def de(t):
     if t.startswith('Les '): return 'des ' + t[4:]
     if t.startswith('Le '): return 'du ' + t[3:]
@@ -108,7 +111,7 @@ def rp_page(r, gal):
     ph = []
     for j, p in enumerate(r['ph']):
         w, h = ratio(p)
-        alt = _h.escape('%s, photo %d sur %d' % (leg, j + 1, n), quote=True)
+        alt = _h.escape(_leg(leg, p, j, n), quote=True)
         if j == 0:
             ph.append('<a class="une" href="/p/%s.jpg" data-i="0"><img src="/p/%s.jpg" alt="%s" width="%d" height="%d" fetchpriority="high" decoding="async"></a>' % (p, p, alt, w, h))
         else:
@@ -134,7 +137,7 @@ def rp_page(r, gal):
     for j, p in enumerate(r['ph']):
         w, h = ratio(p)
         imgs.append({"@type": "ImageObject", "contentUrl": "https://studioes.fr/p/%s.jpg" % p, "thumbnailUrl": "https://studioes.fr/p/t/%s.webp" % p,
-                     "width": w, "height": h, "name": "%s, photo %d sur %d" % (leg, j + 1, n), "creator": {"@id": "https://studioes.fr/#studio"},
+                     "width": w, "height": h, "name": _leg(leg, p, j, n), "creator": {"@id": "https://studioes.fr/#studio"},
                      "creditText": "Studio ES", "copyrightNotice": "© Studio ES"})
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "ImageGallery", "@id": url + "#galerie", "url": url, "name": "%s · %s" % (titre, sous), "description": desc, "inLanguage": "fr",

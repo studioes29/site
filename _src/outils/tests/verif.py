@@ -36,7 +36,7 @@ async def main():
             print(nom,'| note:',note,'| faq ouvertes:',ouv,'| projet ->',pg.url,'(',href,')')
             # retour, clic sur le grand tirage
             await pg.goto('http://localhost:8772/'); await pg.wait_for_timeout(4500)
-            box=await pg.evaluate("(()=>{const r=document.querySelector('[data-o=helena]').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
+            box=await pg.evaluate("(()=>{const r=document.querySelector('[data-o=tirage]').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
             if t: await pg.touchscreen.tap(*box)
             else: await pg.mouse.click(*box)
             await pg.wait_for_timeout(1500); print(nom,'| clic tirage ->',pg.url)

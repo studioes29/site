@@ -14,7 +14,7 @@ async def main():
                 for u in P: await pg.goto('http://localhost:8772'+u); await pg.wait_for_timeout(400)
             for u,k in [('/','acc'),('/metiers/sites/','sit')]:
                 await pg.goto('http://localhost:8772'+u); await pg.wait_for_timeout(1500)
-                if u=='/' and t:
+                if u=='/' and t and await pg.query_selector('.rangee.grande'):
                     await pg.evaluate("document.querySelector('.rangee.grande').scrollIntoView({block:'center',behavior:'instant'})"); await pg.wait_for_timeout(1800)
                     await pg.screenshot(path='/tmp/cap/rg_m.png')
                 H=await pg.evaluate('document.body.scrollHeight')
