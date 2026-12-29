@@ -3,6 +3,7 @@
 À recopier en début de session : `cp _src/outils/genere.sh /tmp/outil/genere.sh` (le script attend le site dans /home/claude/site).
 
 ## Construire
+- Toute retouche se fait dans `_src`, jamais seulement dans la page en ligne : la construction suivante l'effacerait. Avant de publier, `git status` ne doit montrer que les pages voulues.
 - `bash _src/outils/genere.sh` : build.py, redirections.py, securite.py, sitemap.py. Il masque les erreurs : en cas de doute, lancer `python3 _src/build.py "/" . "index, follow, max-image-preview:large"` seul.
 - genere.sh ne copie pas `_src/socle.css` : faire `cp _src/socle.css socle.css` après chaque build, et augmenter `socle.css?v=` dans `_src/tpl.html`.
 - `_src/s.css` se minifie à part : `npx lightningcss-cli@1 --minify _src/s.css -o s.css`, puis augmenter `s.css?v=`.
