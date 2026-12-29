@@ -180,7 +180,7 @@ def page(path, title, desc, canon, main, home=False, ld='', og=''):
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(h)
 
-page('', 'Studio ES · Saisons culturelles, photographie, sites et outils', 'Une agence, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.', 'https://studioes.fr/', HOME + '\n' + sect('contact'), True)
+page('', 'Studio ES · Saisons culturelles, photographie, sites et outils', 'Un studio, sans les délais d’agence : saisons culturelles, photographie de concerts et de festivals, sites et outils, conçus et produits en Bretagne.', 'https://studioes.fr/', HOME + '\n' + sect('contact'), True)
 exec(open(os.path.join(D, 'accueil.py'), encoding='utf8').read())  # accueil 2027 : remplace la page générée ci-dessus
 
 contact = sect('contact')
