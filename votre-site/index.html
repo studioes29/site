@@ -240,7 +240,7 @@ iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#
 (async () => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const B = 'https://nfnbseonwgmtouxsaajd.supabase.co', PRIX = 490, SUIVI = 9;
-  const qs = location.search.slice(1).split('&'), id = (qs[0] || '').replace(/[^a-z0-9-]/g, '').slice(0, 80), moi = qs.includes('moi');
+  let qs = location.search.slice(1).split('&'), id = (qs[0] || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 80), moi = qs.includes('moi');
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, mq = matchMedia('(max-width:600px),(max-width:860px) and (orientation:portrait)'), petit = () => mq.matches;
   const att = $('#att'), carte = $('#carte'), cadre = $('#cadre'), lab = $('#ouvrir'), cde = $('#cde'), H = document.documentElement;
   const sur = t => String(t).replace(/[<>&]/g, '');
@@ -268,6 +268,9 @@ iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#
   } catch (e) { return message('Pas de connexion', 'le site ne se charge pas', 'Vérifiez votre connexion, puis rechargez la page.'); }
   if (d.etat === 'retire') return message('Ce site est retiré', 'il est resté visible 30&nbsp;jours', 'Écrivez-nous&nbsp;: nous pouvons préparer de nouveau le site de ' + sur(d.nom) + '.');
   if (d.etat !== 'ok') return message('Site introuvable', 'aucun site à&nbsp;cette adresse', 'Si ce lien vient de nous, écrivez-nous.');
+
+  /* adresse courte imprimée sur un courrier (studioes.fr/votre-site?mot123) : la base rend le vrai jeton */
+  if (d.id) id = d.id;
 
   /* le site d'un projet en cours n'a rien à commander : il s'affiche seul */
   if (d.commande === false) { document.open(); document.write(d.html); document.close(); return; }
