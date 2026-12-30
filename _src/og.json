@@ -943,5 +943,13 @@
 "86% 45%"
 ]
 ]
+],
+"votre-affiche": [
+"Votre affiche",
+"avant, puis redessinée",
+[
+["/affiches/loto-avant.webp",1,"50% 0%"],
+["/affiches/loto-apres.webp",1.5,"50% 42%"]
+]
 ]
 }

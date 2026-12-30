@@ -346,6 +346,11 @@
     <image:image><image:loc>https://studioes.fr/accueil/fm_mesure.webp</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/accueil/fm_vitrine.webp</image:loc></image:image>
   </url>
+  <url><loc>https://studioes.fr/votre-affiche/</loc><lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://studioes.fr/og/votre-affiche.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/affiches/loto-avant.webp</image:loc></image:image>
+    <image:image><image:loc>https://studioes.fr/affiches/loto-apres.webp</image:loc></image:image>
+  </url>
   <url><loc>https://studioes.fr/guides/creer-une-affiche-de-spectacle/</loc><lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://studioes.fr/og.jpg</image:loc></image:image>
     <image:image><image:loc>https://studioes.fr/projets/la-petite-scene/img/cover-800.webp</image:loc></image:image>
