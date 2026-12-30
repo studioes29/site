@@ -28,7 +28,8 @@ GTXT = {
 KLAB = {'scene': 'Concert', 'public': 'Festival', 'corp': 'Événementiel et institutions', 'ident': 'Identités visuelles', 'camp': 'Campagnes', 'edit': 'Éditions'}
 
 # montages : la légende décrit la création, au lieu de « photo n sur N »
-MONTAGES = {'la-fouine-12': 'La Fouine rit devant son portrait géant en rouge', 'franglish-8': 'Franglish chante devant une grande lune bleue'}
+MONTAGES = {'gael-faye-8': 'Gaël Faye bras ouverts sous une pluie de pétales mauves', 'gael-faye-9': 'Gaël Faye au micro, au-dessus de sa silhouette dans la fumée rouge',
+            'la-fouine-12': 'La Fouine rit devant son portrait géant en rouge', 'franglish-8': 'Franglish chante devant une grande lune bleue'}
 def _leg(leg, p, j, n): return '%s, montage : %s' % (leg, MONTAGES[p]) if p in MONTAGES else '%s, photo %d sur %d' % (leg, j + 1, n)
 def de(t):
     if t.startswith('Les '): return 'des ' + t[4:]
