@@ -80,9 +80,20 @@ guide('creer-une-affiche-de-spectacle', 'Comment créer une affiche', 'de specta
      ('Peut-on utiliser une image faite par une intelligence artificielle ?', 'Oui, mais une vraie photo du spectacle dit au public ce qu’il va voir. Relisez aussi chaque lettre : ces outils inventent encore des textes.'),
      ('Combien de temps avant la date faut-il afficher ?', 'Trois semaines pour une date locale, davantage si la billetterie ouvre plus tôt.')])
 
-# la liste des guides, seule page qui les réunit
-_gl = ''.join('<li><a href="/guides/%s/"><b>%s</b> %s</a></li>' % (a, _g(b), _g(c).replace('de ', 'de&nbsp;')) for a, b, c, _ in _GU)
+# la liste des guides : trois grandes cartes du site (image découpée par ses deux encoches), la réponse courte dans l'encoche du haut
+_GI = {'prix-brochure-saison-culturelle': ('/projets/la-soute/img/carte.webp', 'jusqu’à 28 pages', '1 490 €', '50% 50%', 'Ce qui fait varier le prix, trois exemples chiffrés et le bon moment pour s’y mettre.'),
+  'prix-photographe-concert': ('/p/matmatah-1.jpg', 'la soirée', '350 €', '50% 30%', 'Ce qui est compris, les droits, les délais et la préparation de la soirée.'),
+  'creer-une-affiche-de-spectacle': ('/projets/la-petite-scene/img/affiches.webp', 'le format courant', 'A3', '50% 50%', 'Choisir l’image, classer les informations, préparer le fichier pour l’imprimeur.')}
+_gl = ''.join('<a class="rc gd" href="/guides/%s/" aria-label="%s"><span class="im"><img src="%s" alt="" style="object-position:%s" decoding="async"></span><span class="lab"><b>%s <i>%s</i></b><span>%s</span></span><span class="lab-d"><small>%s</small><em>%s</em></span></a>' % (
+    a, _g(b + ' ' + c), _GI[a][0], _GI[a][3], _g(b), _g(c).replace('de ', 'de&nbsp;'), _g(_GI[a][4]), _g(_GI[a][1]), _g(_GI[a][2])) for a, b, c, _ in _GU)
 page('guides', 'Guides : prix et conseils · Studio ES', 'Combien coûte une brochure de saison, un photographe de concert, comment créer une affiche de spectacle : les réponses de Studio ES, avec ses prix.', 'https://studioes.fr/guides/',
- _GCSS + '<style>.gu .gl li{display:block;padding:0}.gu .gl a{display:block;padding:22px 0;color:inherit;text-decoration:none;font-size:clamp(20px,2vw,28px);line-height:1.2;letter-spacing:-.02em}.gu .gl b{white-space:normal;font-weight:700}@media(hover:hover){.gu .gl a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}}</style>'
- + AG('<section class="sec feuille cg-h u-noir" data-dark aria-labelledby="h1"><div class="w"><p class="fil"><a href="/">Studio ES</a><span>/</span><span>Guides</span></p><h1 class="d" id="h1">Guides<span class="it">' + _g('nos prix, nos réponses') + '</span></h1></div></section><section class="sec feuille cg-f gu u-papier" aria-label="Les guides"><div class="w"><ul class="gl">' + _gl + '</ul></div></section>') + contact_p)
+ _GCSS + '<style>.gds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}'
+ 'html body .rc.gd{--f:12px;--r:20px;width:auto!important;aspect-ratio:auto;height:clamp(560px,50vw,760px);border-radius:30px!important;display:block;text-decoration:none}'
+ '.rc.gd .lab{width:88%;padding:20px 22px calc(var(--f) + 14px) calc(var(--f) + 14px)!important}.rc.gd .lab b{font-size:clamp(27px,2.5vw,40px);line-height:.98;text-wrap:balance}'
+ '.rc.gd .lab b i{display:block;font-family:Urbanist,system-ui,sans-serif;font-weight:300;font-size:.74em;line-height:1.12;letter-spacing:-.025em;margin-top:.22em}.rc.gd .lab>span{font-size:15px;line-height:1.42;margin-top:12px;max-width:26em}'
+ '.rc.gd .lab-d{position:absolute;right:0;top:0;z-index:2;text-align:right;padding:calc(var(--f) + 6px) calc(var(--f) + 10px) 14px 20px}.rc.gd .lab-d small{display:block;font-size:13.5px;line-height:1.2;opacity:.7}'
+ '.rc.gd .lab-d em{display:block;font-style:normal;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(26px,2.4vw,38px);letter-spacing:-.05em;line-height:1.05;white-space:nowrap}'
+ 'html body .rc.gd .im img{filter:none!important}@media(hover:hover){.rc.gd:hover .im img{transform:scale(1.045)}}@media(max-width:860px){.gds{grid-template-columns:minmax(0,1fr)}html body .rc.gd{width:100%!important;height:560px}.rc.gd .lab b{font-size:30px}.rc.gd .lab-d em{font-size:30px}}</style>'
+ + AG('<section class="mh rh u-noir dk" data-dark aria-labelledby="h1"><div class="w"><p class="fil"><a href="/">Studio ES</a><span>/</span><span>Guides</span></p><h1 class="d" id="h1">Guides<span class="it">' + _g('les prix, et comment s’y\u00a0prendre') + '</span></h1></div></section>'
+ '<section class="sec feuille u-papier" aria-label="Les guides"><span class="fg" style="right:-2vw;bottom:-.3em;font-size:calc(var(--fg-t) * .72)" aria-hidden="true">Combien</span><div class="w"><div class="gds">' + _gl + '</div></div></section>') + contact_p)
 if GUIDES_ESSAI: en_essai('guides')
