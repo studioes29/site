@@ -1,6 +1,7 @@
 # ---------- Guides : une question que Google affiche, une réponse avec de vrais prix (30 déc. 2026) ----------
-# En essai tant qu'Ewen ne les a pas relus : GUIDES_ESSAI = True (pages non référencées, sans aucun lien vers elles).
-GUIDES_ESSAI = True
+# Relus par Ewen le 30 déc. 2026 : ouverts à Google. Un seul lien, « Guides », en pied de page ; aucun lien dans les pages du site. GUIDES_ESSAI = True les referme.
+_GU = []
+GUIDES_ESSAI = False
 def _g(s):
     s = s.replace("'", '’')
     s = re.sub(r' ([:;?!€%»])', r'&nbsp;\1', s).replace('« ', '«&nbsp;')
@@ -17,7 +18,7 @@ def guide(slug, h1, it, court, desc, arts, qr, og=''):
     som = ''.join('<li><a href="#%s">%s</a></li>' % (_ancre(t), _g(t)) for t, _ in arts)
     txt = ''.join('<section class="cg-a" id="%s"><h2>%s</h2>%s</section>' % (_ancre(t), _g(t), c) for t, c in arts)
     url = 'https://studioes.fr/guides/%s/' % slug
-    h = ('<section class="sec feuille cg-h u-noir" data-dark aria-labelledby="h1"><div class="w"><p class="fil"><a href="/">Studio ES</a><span>/</span><span>Guide</span></p>'
+    h = ('<section class="sec feuille cg-h u-noir" data-dark aria-labelledby="h1"><div class="w"><p class="fil"><a href="/">Studio ES</a><span>/</span><a href="/guides/">Guides</a></p>'
          '<h1 class="d" id="h1" style="font-size:clamp(42px,6.2vw,104px)">%s<span class="it">%s</span></h1></div></section>'
          '<section class="sec feuille cg-f gu u-papier" aria-label="Réponse"><div class="w cg-g"><nav class="cg-s" aria-label="Sommaire"><p>Sommaire</p><ol>%s</ol></nav><div class="cg-t">%s</div></div></section>') % (_g(h1), _g(it), som, txt)
     ld = {"@context": "https://schema.org", "@graph": [
@@ -25,6 +26,7 @@ def guide(slug, h1, it, court, desc, arts, qr, og=''):
         ld_faq([(q, a) for q, a in qr])]}
     if re.search('[\u2013\u2014]', h): raise SystemExit('Tiret long ou demi-cadratin dans un guide')
     page('guides/' + slug, court + ' · Studio ES', desc, url, _GCSS + AG(h + faq([(_g(q), _g(a)) for q, a in qr])) + contact_p, ld=json.dumps(ld, ensure_ascii=False))
+    _GU.append((slug, h1, it, qr))
     if GUIDES_ESSAI: en_essai('guides/' + slug)
 
 guide('prix-brochure-saison-culturelle', 'Combien coûte une brochure', 'de saison culturelle ?', 'Prix d’une brochure de saison culturelle',
@@ -77,3 +79,10 @@ guide('creer-une-affiche-de-spectacle', 'Comment créer une affiche', 'de specta
  ], [('Quel format choisir pour une affiche de spectacle ?', 'L’A3 (29,7 x 42 cm) pour les commerces et les lieux publics, le 40 x 60 cm pour les vitrines, le 120 x 176 cm pour les panneaux d’affichage.'),
      ('Peut-on utiliser une image faite par une intelligence artificielle ?', 'Oui, mais une vraie photo du spectacle dit au public ce qu’il va voir. Relisez aussi chaque lettre : ces outils inventent encore des textes.'),
      ('Combien de temps avant la date faut-il afficher ?', 'Trois semaines pour une date locale, davantage si la billetterie ouvre plus tôt.')])
+
+# la liste des guides, seule page qui les réunit
+_gl = ''.join('<li><a href="/guides/%s/"><b>%s</b> %s</a></li>' % (a, _g(b), _g(c).replace('de ', 'de&nbsp;')) for a, b, c, _ in _GU)
+page('guides', 'Guides : prix et conseils · Studio ES', 'Combien coûte une brochure de saison, un photographe de concert, comment créer une affiche de spectacle : les réponses de Studio ES, avec ses prix.', 'https://studioes.fr/guides/',
+ _GCSS + '<style>.gu .gl li{display:block;padding:0}.gu .gl a{display:block;padding:22px 0;color:inherit;text-decoration:none;font-size:clamp(20px,2vw,28px);line-height:1.2;letter-spacing:-.02em}.gu .gl b{white-space:normal;font-weight:700}@media(hover:hover){.gu .gl a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}}</style>'
+ + AG('<section class="sec feuille cg-h u-noir" data-dark aria-labelledby="h1"><div class="w"><p class="fil"><a href="/">Studio ES</a><span>/</span><span>Guides</span></p><h1 class="d" id="h1">Guides<span class="it">' + _g('nos prix, nos réponses') + '</span></h1></div></section><section class="sec feuille cg-f gu u-papier" aria-label="Les guides"><div class="w"><ul class="gl">' + _gl + '</ul></div></section>') + contact_p)
+if GUIDES_ESSAI: en_essai('guides')
