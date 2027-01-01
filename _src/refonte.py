@@ -134,7 +134,7 @@ saison = ('<div class="cz rv" data-sz><div class="cz-g">'
              'Au-delà de 28 pages, 180' + E + ' par cahier de 4 pages. Mise en page complète, vos relectures comprises, fichier aux normes de votre imprimeur et suivi du bon à tirer.', True)
   + carte_ck('dec', 'Déclinaisons', '10 événements compris.', '1&nbsp;490' + E, '/p/t/affiches-15.webp',
              'Votre saison déclinée sur tous vos supports. Pour la saison : affiche, programme de poche, annonce sur vos réseaux, habillage de vos comptes, bannières du site et de la billetterie, gabarits. Pour chaque événement : affiche, publication, story, bannière pour le site, visuel pour écran. <span class="nw">Au-delà</span> de 10&nbsp;événements, 75' + E + ' par événement.', False)
-  + carte_ck('ph', 'Photographie de scène', '350' + E + ' la soirée.', '0' + E, '/p/t/danakil-2.webp',
+  + carte_ck('ph', 'Photographie de scène', '350' + E + ' la soirée.', '0' + E, '/p/t/danakil-4.webp',
              'Prise de vue, traitement et trajet, droits d’utilisation inclus, sélection livrée sous trois jours.', False)
   + '</div></div>')
 
@@ -347,7 +347,7 @@ _ENTREE = ''.join('<li><a href="#tq-%s"><b class="d">%s</b><span class="ds">%s</
 tf = tf.replace('@@EXEMPLES@@', '<div class="tx tx-h"><p id="t-ex">Trois exemples</p><ul aria-labelledby="t-ex">%s</ul></div><nav class="tx tx-i" aria-label="Tarifs par service"><ul>%s</ul></nav>' % (_EXS, _ENTREE))
 _TQ_IM = {'Culture': '/accueil/m_culture.webp', 'Photographie': '/accueil/m_photo.webp', 'Sites': '/accueil/fm_mesure.webp', 'Outils': '/accueil/fm_outils.webp', 'Audit': '/p/t/fl-auto-photo-4.webp'}
 _TL_IM = {'bro': '/p/t/atrium-4.webp', 'cah': '/p/t/atrium-2.webp', 'dec': '/p/t/affiches-15.webp', 'evt': '/p/t/affiches-12.webp', 'pie': '/p/t/editions-1.webp',
-          'soi': '/p/t/danakil-2.webp', 'jou': '/p/t/pub-petites-folies-1.webp', 'vit': '/accueil/fm_vitrine.webp', 'pag': '/accueil/fm_vitrine.webp', 'mes': '/accueil/fm_mesure.webp', 'sui': '/accueil/fm_vitrine.webp',
+          'soi': '/p/t/danakil-4.webp', 'jou': '/p/t/pub-petites-folies-1.webp', 'vit': '/accueil/fm_vitrine.webp', 'pag': '/accueil/fm_vitrine.webp', 'mes': '/accueil/fm_mesure.webp', 'sui': '/accueil/fm_vitrine.webp',
           'out': '/accueil/fm_outil.webp', 'suo': '/accueil/fm_outil.webp', 'aud': '/p/t/fl-auto-photo-4.webp', 'syn': '/accueil/m_synthese.webp'}
 def _ligne(k, lab, px, u, d, q, req, add):
     return ('<div class="tl" data-id="%s" data-p="%d" data-m="%d" data-d="%d" data-n="%s"%s%s%s>'

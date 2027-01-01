@@ -260,6 +260,12 @@ html body .tk{border-radius:23px;background:var(--sx-nuit),var(--sx-noir);backgr
 .gp-g .une,.gp-g a.une img{border-radius:23px!important}
 .gp-g .une{background:none!important;box-shadow:none!important;overflow:visible!important}
 .gp-g .une img{background:none!important;border-radius:23px!important;display:block;box-shadow:0 1px 1px rgba(0,0,0,.3),0 26px 36px -24px rgba(0,0,0,.85)}
+/* galeries : lignes pleines, dans l'ordre (parts calculées par reportages.py), jamais de place vide */
+.gp-g.rp-g{columns:auto;display:flex;flex-wrap:wrap;--j:clamp(10px,1.1vw,16px);gap:var(--j)}
+.rp-g a:not(.une){flex:none;width:calc((100% - var(--j)*var(--oj) - .5px)*var(--o));margin:0!important}
+.rp-g a.une{flex:0 0 100%;width:100%;max-height:none;margin:0!important;text-align:center}
+.rp-g a.une img{margin-inline:auto}
+@media (max-width:600px){.rp-g a:not(.une){width:calc((100% - var(--j)*var(--tj) - .5px)*var(--t))}}
 html body .gp-f{background:none!important;color:inherit!important;padding:clamp(26px,3vw,44px) 0 0!important;margin:0!important;border-top:1px solid rgba(247,244,236,.14);border-radius:0!important;margin-top:clamp(20px,2.5vw,36px)!important}
 html body .gp-f p{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,48px)!important;letter-spacing:-.05em;line-height:1}
 .rp-a{padding-top:clamp(40px,4.6vw,68px)!important}

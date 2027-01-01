@@ -29,7 +29,8 @@ KLAB = {'scene': 'Concert', 'public': 'Festival', 'corp': 'Événementiel et ins
 
 # montages : la légende décrit la création, au lieu de « photo n sur N »
 MONTAGES = {'gael-faye-8': 'Gaël Faye bras ouverts sous une pluie de pétales mauves', 'gael-faye-9': 'Gaël Faye au micro, au-dessus de sa silhouette dans la fumée rouge',
-            'la-fouine-12': 'La Fouine rit devant son portrait géant en rouge', 'franglish-8': 'Franglish chante devant une grande lune bleue'}
+            'la-fouine-12': 'La Fouine rit devant son portrait géant en rouge', 'franglish-8': 'Franglish chante devant une grande lune bleue',
+            'axel-bauer-7': 'Axel Bauer à la guitare, une seule lampe allumée derrière lui dans la fumée rouge'}
 def _leg(leg, p, j, n): return '%s, montage : %s' % (leg, MONTAGES[p]) if p in MONTAGES else '%s, photo %d sur %d' % (leg, j + 1, n)
 def de(t):
     if t.startswith('Les '): return 'des ' + t[4:]
@@ -93,6 +94,26 @@ def _groupe(t):
         g.append(x); i += 1
     return max(len(x) for x in g) if g else 9
 
+def _coupe(R, large, jeu, vise, mini, maxi):
+    """Range les photos en lignes pleines, dans l'ordre : hauteur de chaque ligne au plus près de « vise », aucune place vide."""
+    n = len(R); best = [(0, [])] + [None] * n
+    for j in range(1, n + 1):
+        for i in range(max(0, j - 6), j):
+            h = (large - jeu * (j - i - 1)) / sum(R[i:j])
+            cout = best[i][0] + ((h - vise) / vise) ** 2 * (1 if h > vise else 1.4) + (4 if h < mini or h > maxi else 0)
+            if best[j] is None or cout < best[j][0]: best[j] = (cout, best[i][1] + [(i, j)])
+    return best[n][1]
+def rangees(L):
+    """Largeur de chaque photo sur ordinateur (--o, --oj) et sur téléphone (--t, --tj) : part de la ligne et nombre d'espaces."""
+    R = [w / h for w, h in map(ratio, L)]; V = [''] * len(R)
+    for a, large, jeu, vise, mini, maxi in (('o', 1300, 16, 460, 320, 640), ('t', 345, 10, 225, 125, 360)):
+        for i, j in _coupe(R, large, jeu, vise, mini, maxi):
+            for k in range(i, j): V[k] += '--%s:%.4f;--%sj:%d;' % (a, R[k] / sum(R[i:j]), a, j - i - 1)
+    return [v.rstrip(';') for v in V]
+
+def _tailles(st):
+    v = dict(x.split(':') for x in st.split(';'))  # une photo affichée en grand est prise dans le grand fichier
+    return '(max-width: 600px) %dvw, %dvw' % (round(92 * float(v['--t'])), round(92 * float(v['--o'])))
 RP_PAGES = []
 def rp_page(r, gal):
     i, n = r['id'], len(r['ph'])
@@ -109,14 +130,14 @@ def rp_page(r, gal):
         FG(KLAB.get(k, 'Reportage'), 'right:-2vw;bottom:-.3em;font-size:calc(var(--fg-t) * .72)'), rub_url, rub, titre,
         max(9, _groupe(_h.unescape(titre))), titre, act)  # --l : le plus long groupe insécable, pour que le titre tienne sur téléphone
     # galeries : ni sous-titre ni introduction générique, les photos parlent d'elles-mêmes (le titre de page et la description restent pour le référencement)
-    ph = []
+    ph = []; rangs = rangees(r['ph'][1:])
     for j, p in enumerate(r['ph']):
         w, h = ratio(p)
         alt = _h.escape(_leg(leg, p, j, n), quote=True)
         if j == 0:
             ph.append('<a class="une" href="/p/%s.jpg" data-i="0"><img src="/p/%s.jpg" alt="%s" width="%d" height="%d" fetchpriority="high" decoding="async"></a>' % (p, p, alt, w, h))
         else:
-            ph.append('<a href="/p/%s.jpg" data-i="%d"><img src="/p/t/%s.webp" alt="%s" width="640" height="%d" loading="lazy" decoding="async"></a>' % (p, j, p, alt, round(640 * h / w)))
+            ph.append('<a href="/p/%s.jpg" data-i="%d" style="%s"><img src="/p/t/%s.webp" srcset="/p/t/%s.webp 640w, /p/%s.jpg %dw" sizes="%s" alt="%s" width="640" height="%d" loading="lazy" decoding="async"></a>' % (p, j, rangs[j - 1], p, p, p, w, _tailles(rangs[j - 1]), alt, round(640 * h / w)))
     corps = ('''
 <section class="sec feuille dk u-noir rp-f" data-dark id="photos" aria-label="%s">
   <div class="w">

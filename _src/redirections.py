@@ -16,7 +16,7 @@ CIBLES = {
     # refonte 2027 : pages remplacées ou retirées
     'metiers/sites-et-outils': '/metiers/sites/', 'metiers/graphisme': '/metiers/culture/', 'offres': '/tarifs/', 'realisations': '/',
     'identites': '/metiers/culture/', 'affiches': '/metiers/culture/', 'atrium': '/projets/atrium/', 'signaletique': '/metiers/culture/',
-    **{x: '/metiers/photographie/' for x in ('synapson', 'the-avener', 'sara-lugo', 'inauguration', 'voeux-ph', 'forum-asso', 'commemo', 'fl-auto-photo')},
+    **{x: '/metiers/photographie/' for x in ('starfish', 'perceval', 'synapson', 'the-avener', 'sara-lugo', 'inauguration', 'voeux-ph', 'forum-asso', 'commemo', 'fl-auto-photo')},
     **{'projets/' + x: '/' for x in ('academie-des-sports', 'boucherie-les-fistons', 'budget-participatif', 'campagnes-de-recrutement', 'christopher-poupon', 'creche-oceane', 'don-d-organes',
                                      'elodie-viconte', 'ete-sportif', 'fl-auto', 'laureen-boudigou', 'maison-ble', 'mam-our-et-merveilles', 'molan-move', 'objectif-zero-plastique', 'voeux-2025')},
 }
