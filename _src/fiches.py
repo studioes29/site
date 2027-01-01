@@ -229,7 +229,7 @@ FICHES = {
         ('image', 'La composition', 'un spectacle par page', 'La photographie en tête, la date dans l’image, puis le titre au centre. Durée, tarif et distribution suivent, toujours au même endroit.',
             [('compo', 'La brochure ouverte sur deux spectacles, Le songe d’une nuit d’été et Vive')]),
         ('image', 'La bâche', 'la couverture en grand format', 'La même image, agrandie pour le lieu. Le nom et la saison se lisent de loin.',
-            [('bache-g', 'La bâche de la saison 2025/2026 suspendue à une structure, dans le noir')]),
+            [('bache-g', 'La bâche de la saison 2025/2026 tendue sur un grand mur rose, avec une passante devant')]),
     ],
     'comme': ('Culture', 'Brochure de saison'),
     'planche': ('Les supports posés sur une table au soleil : le visuel en grand, la brochure fermée et ouverte', 'une brochure, une bâche',
